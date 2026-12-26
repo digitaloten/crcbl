@@ -472,6 +472,12 @@ git ls-files -z '*.md' '*.js' '*.mjs' '*.json' '*.yml' '*.yaml' '*.css' '*.html'
   browser gates are in `web/`. A bare `cargo test` compiles several suites out.
 - The environment variable prefix is `CRCBL_`. Settings keys are dotted TOML
   (`engine.*`, `game.*`). Spawn with `crcbl_spawn::command`, not `Command::new`.
+- When a file needs more than about 20 items from one module, import the module
+  and qualify the names (`use crcbl_hal as hal;`, then `hal::BufferDesc`), as
+  `crcbl-vk` does with `use ash::vk;`. No glob as the shortcut; globs stay fine
+  for a prelude, `use super::*` in tests and an enum's variants in a small
+  function. This is guidance for new code and files a change already touches,
+  not a mass rewrite, and is never mixed into a move.
 - Tests: `<module>/tests.rs` for a module's tests; parent-declared `*_tests.rs`
   files for one feature area each (`crates/crcbl-phys/src/world/`,
   `apps/editor/src/document/`). Follow the directory you are in.
