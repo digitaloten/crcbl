@@ -432,15 +432,15 @@ impl Device for MetalDevice {
     /// list inside this call for the same read, because an `ID3D12QueryHeap` can
     /// be neither mapped nor resolved without one.
     ///
-    /// **Waits for the submissions that name the set**, matching `crcbl-vk`'s
-    /// `wait_for_query_set` and `crcbl-dx12`'s read. It blocks until the latest
-    /// submission whose command buffers named the set has finished, so a fresh
-    /// set never reads zeros while its recording is running and a reused set
-    /// never reads the previous frame's values. The wait is taken without the
-    /// device lock, and the handle is resolved again afterwards, because the
-    /// set may have been destroyed meanwhile. Both kinds are tracked: a
-    /// timestamped pass and a counter resolve name a counter set, and a
-    /// visibility reset or resolve names the visibility buffer.
+    /// **Waits for the last command buffer that named the set**, the point at
+    /// which `crcbl-vk` and `crcbl-dx12` wait for the whole submission. It
+    /// blocks until that command buffer completes, so a fresh set never reads
+    /// zeros while its recording is running and a reused set never reads the
+    /// previous frame's values. The wait is taken without the device lock, and
+    /// the handle is resolved again afterwards, because the set may have been
+    /// destroyed meanwhile. Both kinds are tracked: a timestamped pass and a
+    /// counter resolve name a counter set, and a visibility reset or resolve
+    /// names the visibility buffer.
     ///
     /// A set no submission has named — never submitted, or only recorded into
     /// a command buffer not yet submitted — has no completion point and reads

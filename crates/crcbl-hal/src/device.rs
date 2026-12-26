@@ -1142,27 +1142,27 @@ pub trait Device: core::fmt::Debug + crate::threading::HalThreadSafe {
     /// [`Features::TIMESTAMP_QUERY`] rather than failing — the profiler HUD
     /// degrades, it does not break.
     ///
-    /// **On `crcbl-vk`, `crcbl-dx12` and `crcbl-mtl` it blocks until every
-    /// submission that names the set has finished**, so what it returns is
-    /// that work's answer and never a previous use's. A set no submission has
+    /// **On `crcbl-vk` and `crcbl-dx12` it blocks until every submission that
+    /// names the set has finished, and on `crcbl-mtl` until the last command
+    /// buffer that names the set completes**, so what it returns is that
+    /// work's answer and never a previous use's. A set no submission has
     /// named returns at once with its current contents (a command buffer that
     /// is recorded but not yet submitted does not name it until
-    /// [`Device::submit`]), and a submission that failed while naming the set
-    /// returns [`HalError::DeviceLost`] instead of a stale value when the
-    /// command buffer whose completion it waits for failed; on `crcbl-mtl`
-    /// that is the latest command buffer naming the set, the same point a
-    /// readback waits on. A caller
-    /// that reads a set whose latest submission waits on a semaphore the
-    /// caller has yet to signal therefore waits forever there: signal first,
-    /// then read. A caller that must not stall reads a set whose frame is
-    /// known to have retired, which is the portable rule whatever a backend
-    /// does.
+    /// [`Device::submit`]). A failed completion point returns
+    /// [`HalError::DeviceLost`] instead of a stale value; on Metal that point
+    /// is the last naming command buffer, the same point a readback waits on,
+    /// and when several command buffers in one submission name the set, an
+    /// earlier failure is not reported once it completes. A caller that reads
+    /// a set whose latest submission waits on a semaphore the caller has yet
+    /// to signal therefore waits forever there: signal first, then read. A
+    /// caller that must not stall reads a set whose frame is known to have
+    /// retired, which is the portable rule whatever a backend does.
     ///
     /// # Errors
     ///
     /// [`HalError::InvalidHandle`], or [`HalError::InvalidDescriptor`] if the
-    /// range exceeds the set, or [`HalError::DeviceLost`] if the command buffer
-    /// that named the set failed.
+    /// range exceeds the set, or [`HalError::DeviceLost`] if the completion
+    /// point the read waits for failed.
     fn query_results(
         &self,
         set: QuerySetHandle,

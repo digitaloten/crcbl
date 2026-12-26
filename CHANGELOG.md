@@ -111,16 +111,17 @@ effect, test-only and docs-only changes, CI repairs — is deliberately left out
 
 ### Fixed
 
-- **Metal query reads wait for the submission that filled the set.** On
+- **Metal query reads wait for the last command buffer that named the set.** On
   `crcbl-mtl`, `Device::query_results` used to read a timestamp or visibility
   set while its command buffer was still running, returning zeros for a fresh
   set and the previous frame's values for a reused one. It now waits for the
-  latest submission that named the set, as `crcbl-vk` and `crcbl-dx12` do,
-  without holding the device lock and after resolving the handle again. A set no
-  submission named (including one only recorded) still reads its current
-  contents without waiting, and a failed command buffer naming the set returns
-  `DeviceLost`. The point waited on is the last command buffer naming the set,
-  matching the completion point a readback waits on.
+  last command buffer naming the set (where `crcbl-vk` and `crcbl-dx12` wait for
+  the submission), without holding the device lock and after resolving the
+  handle again. A set no submission named (including one only recorded) still
+  reads its current contents without waiting, and a failed command buffer at
+  that point returns `DeviceLost`; it is the same completion point a readback
+  waits on, and an earlier naming buffer's failure is not reported once it
+  completes.
 
 ## [0.23.0] - 2026-12-23
 

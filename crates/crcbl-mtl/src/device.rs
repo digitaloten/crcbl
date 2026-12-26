@@ -404,10 +404,10 @@ struct QuerySetEntry {
     /// if none has.
     ///
     /// [`Device::query_results`] waits for this command buffer and reports its
-    /// failure before reading, like the completion point
-    /// `crcbl-vk`'s query pool and `crcbl-dx12`'s query heap keep under the
-    /// same name. If several command buffers in one submission name the set,
-    /// the later one is the point; an earlier naming buffer's failure is not
+    /// failure before reading; `crcbl-vk`'s query pool and `crcbl-dx12`'s
+    /// query heap keep a submission completion value under the same field
+    /// name. If several command buffers in one submission name the set, the
+    /// later one is the point; an earlier naming buffer's failure is not
     /// reported once that point completes, which is the same scope a
     /// readback's completion point checks on Metal.
     last_submission: Option<Retained<ProtocolObject<dyn MTLCommandBuffer>>>,

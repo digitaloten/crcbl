@@ -324,8 +324,8 @@ impl MetalDevice {
 }
 
 impl DeviceInner {
-    /// Waits for the latest submission whose command buffers named `handle`, if
-    /// any, without holding the device lock.
+    /// Waits for the last command buffer that named `handle`, if any, without
+    /// holding the device lock.
     ///
     /// A command buffer's failure lives only on its own `status` and `error`,
     /// so it is checked before and after waiting and reported as
