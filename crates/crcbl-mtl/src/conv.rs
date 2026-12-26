@@ -28,8 +28,8 @@
 //! `MTLDevice::isDepth24Stencil8PixelFormatSupported` says so (Apple silicon
 //! says no), and the BC formats only with
 //! [`Features::TEXTURE_COMPRESSION_BC`](crcbl_hal::Features::TEXTURE_COMPRESSION_BC).
-//! Both are checked in `device.rs` at image creation, where the device is in
-//! hand; a table cannot answer them and must not pretend to.
+//! Both are checked in `device/resources.rs` at image creation, where the
+//! device is in hand; a table cannot answer them and must not pretend to.
 
 use crcbl_hal::{
     BlendFactor,
@@ -412,8 +412,8 @@ pub(crate) fn mip_filter(filter: FilterMode) -> MTLSamplerMipFilter {
 ///
 /// [`SamplerAddressMode::ClampToBorder`] becomes
 /// [`MTLSamplerAddressMode::ClampToBorderColor`], and the border colour itself
-/// is set beside it in `device.rs` — transparent black, which is what the
-/// seam's variant documents and what a shadow atlas needs.
+/// is set beside it in `device/resources.rs` — transparent black, which is
+/// what the seam's variant documents and what a shadow atlas needs.
 /// [`MTLSamplerAddressMode::ClampToZero`] is a different thing (clamp to
 /// transparent black *without* a border colour) and is not what the seam asked
 /// for.

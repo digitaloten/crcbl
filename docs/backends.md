@@ -3043,8 +3043,8 @@ Record; the coverage gap it leaves is in
 [seam coverage gaps](backlog/gpu-seam-coverage-gaps.md). `ImageDesc::check`
 lives on the seam (`crcbl-hal/src/resource.rs`), lifted verbatim out of the null
 backend, and is now called by the null backend, by `crcbl-webgpu` and by
-`crcbl-vk`. `crcbl-mtl` (`device.rs`) and `crcbl-dx12` (`validate.rs`) still
-carry their own, with their own wording.
+`crcbl-vk`. `crcbl-mtl` (`device/resources.rs`) and `crcbl-dx12` (`validate.rs`)
+still carry their own, with their own wording.
 
 **The audit that consolidating `crcbl-vk` forced is the point of this entry**,
 because the copies had in fact drifted, in different directions:
