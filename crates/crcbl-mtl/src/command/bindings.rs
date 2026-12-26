@@ -1,0 +1,268 @@
+//! Graphics pipeline, index buffer, bind group and push-constant bindings.
+
+use core::ptr::NonNull;
+
+use crcbl_hal::{
+    BindGroupHandle,
+    BufferHandle,
+    GraphicsPipelineHandle,
+    HalError,
+    IndexFormat,
+    PipelineLayoutHandle,
+    ShaderStages,
+};
+use objc2::rc::Retained;
+use objc2::runtime::ProtocolObject;
+use objc2_metal::{
+    MTLBuffer,
+    MTLComputeCommandEncoder,
+};
+
+use crate::bind_cache::Stage;
+use crate::binding_mask::BindingMask;
+use crate::device::to_ns;
+
+use super::replay::RenderCommand;
+use super::{
+    MetalCommandEncoder,
+    Open,
+};
+
+/// Which pass a command with no bind point of its own belongs to.
+///
+/// See [`MetalCommandEncoder::pass_target`]. The render arm carries nothing
+/// because a recording render pass has no Metal object yet; the compute arm
+/// carries its encoder, which is what the call is made on.
+enum Target {
+    Render,
+    Compute(Retained<ProtocolObject<dyn MTLComputeCommandEncoder>>),
+}
+
+/// Replaces the group at `slot`, or appends it, keeping the list in the order
+/// the surviving binds were issued in.
+///
+/// Order matters because two sets of one pipeline layout occupy disjoint ranges
+/// of the argument tables but two *layouts* need not: a group re-applied out of
+/// order could overwrite a slot a later bind had claimed. Moving a re-bound
+/// slot to the end keeps the list in exactly the order the still-effective
+/// binds were made in.
+fn remember<T>(groups: &mut Vec<(u32, T, BindingMask)>, slot: u32, bindings: T, mask: BindingMask) {
+    groups.retain(|(bound, ..)| *bound != slot);
+    groups.push((slot, bindings, mask));
+}
+
+impl MetalCommandEncoder {
+    pub(super) fn bind_graphics_pipeline_impl(&mut self, pipeline: GraphicsPipelineHandle) {
+        if !self.ok() {
+            return;
+        }
+        if !self.recording() {
+            self.fail(HalError::InvalidDescriptor(
+                "bind_graphics_pipeline outside a render pass: Metal keeps pipeline state on the \
+                 render encoder, so there is nowhere to record it"
+                    .to_string(),
+            ));
+            return;
+        }
+        let bound = match self.device.graphics_pipeline_raw(pipeline) {
+            Ok(bound) => bound,
+            Err(error) => {
+                self.fail(error);
+                return;
+            }
+        };
+        // The topology is read at the *draw* rather than sent to Metal, so it
+        // stays encoder state here; `replay` makes every call the rest of this
+        // binding becomes. A mesh pipeline's two threadgroup sizes stay for the
+        // same reason and are read by the same kind of call.
+        self.bound_primitive = Some(bound.raster.primitive);
+        self.bound_mesh = bound.mesh;
+        self.record(RenderCommand::BindPipeline(bound));
+    }
+
+    pub(super) fn bind_index_buffer_impl(
+        &mut self,
+        buffer: BufferHandle,
+        offset: u64,
+        format: IndexFormat,
+    ) {
+        if !self.ok() {
+            return;
+        }
+        let Some(raw) = self.buffer(buffer) else {
+            return;
+        };
+        let capacity = match crate::draw::plan_index_binding(offset, format, raw.length() as u64) {
+            Ok(capacity) => capacity,
+            Err(error) => {
+                self.fail(error);
+                return;
+            }
+        };
+        self.index = Some(crate::draw::IndexBinding {
+            raw,
+            offset,
+            format,
+            capacity,
+        });
+    }
+
+    pub(super) fn bind_group_impl(
+        &mut self,
+        slot: u32,
+        group: BindGroupHandle,
+        dynamic_offsets: &[u32],
+        layout: PipelineLayoutHandle,
+    ) {
+        if !self.ok() {
+            return;
+        }
+        let target = match self.pass_target(
+            "bind_group outside a render or compute pass: Metal keeps its argument tables on the \
+             encoder, so there is nowhere to record it",
+        ) {
+            Some(target) => target,
+            None => return,
+        };
+        let limits = self.device.caps.limits;
+        match self
+            .device
+            .bind_group_raw(slot, group, dynamic_offsets, layout, &limits)
+        {
+            Ok(bindings) => match target {
+                Target::Render => self.record(RenderCommand::BindGroup { slot, bindings }),
+                Target::Compute(encoder) => {
+                    let mask = self.compute_mask;
+                    crate::binding::apply_compute(&bindings, &encoder, &mut self.binds, mask);
+                    remember(&mut self.compute_groups, slot, bindings, mask);
+                }
+            },
+            Err(error) => self.fail(error),
+        }
+    }
+
+    pub(super) fn push_constants_impl(
+        &mut self,
+        _stages: ShaderStages,
+        offset: u32,
+        data: &[u8],
+        layout: PipelineLayoutHandle,
+    ) {
+        if !self.ok() {
+            return;
+        }
+        let target = match self.pass_target(
+            "push_constants outside a render or compute pass: Metal has no push constants and this \
+             backend sends the block with setBytes:length:atIndex:, which writes the open \
+             encoder's argument table",
+        ) {
+            Some(target) => target,
+            None => return,
+        };
+        // The layout is resolved before the emptiness check, so an empty write
+        // through a layout that declares no range is still the refusal the seam
+        // asks for rather than a quiet no-op.
+        let block = match self.device.push_constant_block(layout) {
+            Ok(block) => block,
+            Err(error) => {
+                self.fail(error);
+                return;
+            }
+        };
+        // A shadow planned from another layout has another index and another
+        // length, so it is replaced rather than spliced into.
+        let mut shadow = match self.push_constants.take() {
+            Some(shadow) if shadow.matches(layout) => shadow,
+            _ => crate::argument::Shadow::new(layout, block),
+        };
+        if let Err(error) = shadow.splice(offset, data) {
+            self.push_constants = Some(shadow);
+            self.fail(error);
+            return;
+        }
+        if data.is_empty() {
+            // Nothing was asked for, and the layout was still checked above.
+            self.push_constants = Some(shadow);
+            return;
+        }
+
+        match target {
+            Target::Render => {
+                let vertex = block.stages.contains(ShaderStages::VERTEX);
+                let fragment = block.stages.contains(ShaderStages::FRAGMENT);
+                let object = block.stages.contains(ShaderStages::TASK);
+                let mesh = block.stages.contains(ShaderStages::MESH);
+                // A layout naming no render stage writes nothing here, and
+                // recording a command that would make no call is not worth the
+                // copy of the block that carrying it costs.
+                if vertex || fragment || object || mesh {
+                    // A **copy** of the shadow rather than a pointer into it,
+                    // which is the one thing deferral changes about this call:
+                    // a later `push_constants` splices the same shadow in
+                    // place, and the two draws either side of it are meant to
+                    // see different blocks.
+                    let bytes = shadow.bytes().to_vec();
+                    self.record(RenderCommand::PushConstants {
+                        slot: block.index,
+                        bytes,
+                        vertex,
+                        fragment,
+                        object,
+                        mesh,
+                    });
+                }
+            }
+            Target::Compute(encoder) => {
+                let bytes = shadow.bytes();
+                // The bytes decide, because `setBytes:` copies them; see
+                // `crate::bind_cache`'s `bytes_changed` and the render arm's
+                // note above. Asked only when the block would be sent at all,
+                // so a layout that names no compute stage records nothing.
+                if block.stages.contains(ShaderStages::COMPUTE)
+                    && self.binds.bytes_changed(Stage::Compute, block.index, bytes)
+                {
+                    let length = to_ns(bytes.len() as u64);
+                    let source = NonNull::from(bytes).cast::<core::ffi::c_void>();
+                    // SAFETY: `objc2` marks this unsafe because Metal
+                    // bounds-checks neither the pointer nor the argument-table
+                    // index. `source` points at `length` initialised bytes of a
+                    // slice this encoder owns and does not touch for the
+                    // duration of the call, and Metal copies them before
+                    // returning — that is what "inlined buffer contents" means.
+                    // `length` is the shadow's own length, which
+                    // `crate::argument::plan` bounded by
+                    // `Limits::max_push_constant_size`, and the index is the
+                    // buffer-table entry after the last binding, which the same
+                    // call bounded by `BUFFER_TABLE_ENTRIES`. The encoder is
+                    // kept alive by the `Retained` held across the call.
+                    unsafe {
+                        encoder.setBytes_length_atIndex(
+                            source,
+                            length,
+                            to_ns(u64::from(block.index)),
+                        );
+                    }
+                }
+            }
+        }
+        self.push_constants = Some(shadow);
+    }
+
+    /// Which kind of pass is open, or the failure that says none is.
+    ///
+    /// The two commands the seam gives no bind point — `bind_group` and
+    /// `push_constants` — read the open pass to decide where they go, and each
+    /// has its own sentence for the case where there is none. A render pass
+    /// carries no encoder here (see [`Open::Render`]), so this answers *which*
+    /// and the caller records or encodes accordingly.
+    fn pass_target(&mut self, refusal: &str) -> Option<Target> {
+        match &self.open {
+            Open::Render(_) => Some(Target::Render),
+            Open::Compute(encoder) => Some(Target::Compute(encoder.clone())),
+            _ => {
+                self.fail(HalError::InvalidDescriptor(refusal.to_string()));
+                None
+            }
+        }
+    }
+}
