@@ -1143,17 +1143,39 @@ pub trait Device: core::fmt::Debug + crate::threading::HalThreadSafe {
     /// degrades, it does not break.
     ///
     /// **On `crcbl-vk` and `crcbl-dx12` it blocks until every submission that
-    /// names the set has finished**, so what it returns is that work's answer
-    /// and never a previous use's. A caller that reads a set whose latest
-    /// submission waits on a semaphore the caller has yet to signal therefore
-    /// waits forever there: signal first, then read. A caller that must not
-    /// stall reads a set whose frame is known to have retired, which is the
+    /// names the set has finished, and on `crcbl-mtl` until the last command
+    /// buffer that named the set completes**, so what it returns is that
+    /// work's answer and never a previous use's. On all three backends a set no
+    /// submission has named returns at once with its current contents; a
+    /// command buffer that is recorded but not yet submitted does not name it
+    /// until [`Device::submit`]. On `crcbl-mtl`, the last command buffer that
+    /// named the set is the completion point, the same point a readback waits
+    /// on: when several command buffers in one submission name the set, the
+    /// last one is the point and an earlier failure is not reported once it
+    /// completes, and a failure at that point returns [`HalError::DeviceLost`]
+    /// instead of a stale value. `crcbl-vk` and `crcbl-dx12` report the error
+    /// of their wait or readback map.
+    ///
+    /// A caller that reads a set whose latest submission waits on a semaphore
+    /// it has yet to signal should signal first. On `crcbl-vk` and
+    /// `crcbl-dx12` the wait has no timeout a caller would reach: Vulkan's
+    /// `vkWaitSemaphores` gets `u64::MAX` nanoseconds and D3D12's fence ceiling
+    /// is seven weeks. On `crcbl-mtl` it does not wait forever. At commit
+    /// `7582beec8` on an M3 Pro (macOS 26.7.1), three runs with API validation
+    /// on and three off returned after 5.01 s each with `Ok` and real ordered
+    /// timestamps, a second read the same, while `fault.rs` logged
+    /// `kIOGPUCommandBufferCallbackErrorTimeout`; other macOS versions and GPUs
+    /// were not measured. See
+    /// `docs/backlog/gpu-metal-semaphore-waits-time-out.md`. A caller that must
+    /// not stall reads a set whose frame is known to have retired, which is the
     /// portable rule whatever a backend does.
     ///
     /// # Errors
     ///
     /// [`HalError::InvalidHandle`], or [`HalError::InvalidDescriptor`] if the
-    /// range exceeds the set.
+    /// range exceeds the set, or the wait's error: on `crcbl-mtl`,
+    /// [`HalError::DeviceLost`] if the last naming command buffer failed;
+    /// `crcbl-vk` and `crcbl-dx12` report what their wait or map reports.
     fn query_results(
         &self,
         set: QuerySetHandle,

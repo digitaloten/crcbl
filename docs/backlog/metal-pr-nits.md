@@ -30,5 +30,7 @@ From #104 (N8), both about its entry in [the flaky tests](ci-flaky-tests.md):
   which wraps around, so there is no "48-frame camera path". The grass test's
   camera is fixed and has no path.
 - "Few frames report" and the drain after `wait_idle` explain the occlusion test
-  only. For the grass test, see
-  [Metal timestamp reads](gpu-metal-query-reads-do-not-wait.md).
+  only. The grass timestamp read now waits (see
+  [timestamp reads gaps](gpu-query-readback-gaps.md)); other GPU tests running
+  at the same time caused the grass failures (see
+  [the flaky tests](ci-flaky-tests.md)).
