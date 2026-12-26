@@ -3,7 +3,7 @@
 2026-10-28
 
 The [profiler](../plan/profiler.md) plan; driver quirks are in
-[driver bugs](driver-bugs-to-report.md).
+[known issues](../known-issues.md).
 
 - AMD's Windows Vulkan driver cannot count task and mesh stages
   (`meshShaderQueries = false`); radv, ANV, lavapipe and NVIDIA unchecked. On

@@ -70,7 +70,8 @@ test-group = 'windows-desktop'
 # 56 s at -j 4, 39 s at 8, 41-63 s at 16 and 47 s at 24 on Vulkan, so the GPU
 # is already the bottleneck at 8, and eight tests holding two devices each
 # would still be under twenty. CI's runners have four cores, so the cap
-# never binds there. The losses are written up in `docs/ci.md`.
+# never binds there. The losses are written up in `docs/ci.md`. See
+# `docs/known-issues.md`, "AMD Windows Vulkan keeps only twenty devices alive".
 [[profile.default.overrides]]
 filter = 'binary_id(crcbl::*_e2e) | binary_id(crcbl-vk::vk_e2e) | binary_id(crcbl-cli::cli_e2e) | binary_id(quarry::device) | binary_id(*::golden)'
 test-group = 'gpu'
@@ -84,6 +85,8 @@ test-group = 'gpu'
 # The whole crate rather than the device tests alone: a filterset cannot select
 # on `#[ignore]`, they sit in more than one module, and the pure tests held back
 # beside them cost next to nothing. Off Windows the crate holds only pure tests.
+# See `docs/known-issues.md`,
+# "D3D12 device creation fails now and then under concurrency".
 [[profile.default.overrides]]
 platform = 'cfg(windows)'
 filter = 'binary_id(crcbl-dx12)'

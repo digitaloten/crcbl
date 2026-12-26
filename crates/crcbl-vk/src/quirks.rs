@@ -25,6 +25,8 @@
 //! [`Features::TASK_SHADER`](crcbl_hal::Features::TASK_SHADER) on a device
 //! [`radv_rdna2_family`] names, so geometry-path selection falls back to
 //! indirect count; [`MESH_ON_RDNA2_VAR`] set to `1` reports them again.
+//! See `docs/known-issues.md`,
+//! "radv loses the device on the mesh path on RDNA2".
 
 use ash::vk;
 

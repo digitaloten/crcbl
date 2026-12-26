@@ -1512,7 +1512,7 @@ fn storage_writes_from_the_amplification_stage_do_not_remove_the_device() {
 ///
 /// [`the_cluster_shaders_dag_descent_draws_the_cut_it_chose`]: super::cluster::the_cluster_shaders_dag_descent_draws_the_cut_it_chose
 #[test]
-#[ignore = "known-red: a mesh pipeline with no pixel shader removes the WARP device (docs/backlog.md)"]
+#[ignore = "needs a real D3D12 device; run tests/run-dx12-e2e.sh"]
 fn a_depth_only_mesh_pipeline_draws_the_toy_triangle_on_this_device() {
     // What the rasteriser must leave at the centre, taken from the toy
     // shader's own vertices rather than written here. The guards that make

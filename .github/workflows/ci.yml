@@ -2975,9 +2975,11 @@ jobs:
       # an access violation inside the stencil reference exercise, in llvmpipe's
       # JIT-compiled code, on runners whose CPU is an AMD EPYC 7763 (Zen 3) and
       # never on the EPYC 9V45 (Zen 5) ones, so it lands on some runs and not
-      # others. `docs/backlog/driver-bugs-to-report.md` carries the evidence and
-      # what would settle it. Every other test in the suite still runs here, and
-      # that one still runs on Linux lavapipe, D3D12 and Metal.
+      # others. The evidence is in `docs/known-issues.md`, "lavapipe faults in
+      # JIT code on Zen 3 runners"; what would settle it is in
+      # `docs/backlog/driver-bugs-to-report.md`. Every other test in the suite
+      # still runs here, and that one still runs on Linux lavapipe, D3D12 and
+      # Metal.
       - name: Check the HAL seam on lavapipe
         shell: bash
         env:

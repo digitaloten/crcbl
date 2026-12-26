@@ -92,9 +92,10 @@ comments in `mesh.slang` and `grass.slang` name it.
   `a_query_set_and_a_semaphore_handle_refuse_as_unresolvable_not_as_unimplemented`
   links it and says that the encoder still refuses a non-zero fill, though that
   parameter is gone.
-- Not comments: two `#[ignore]` reasons in
-  `crates/crcbl-dx12/src/device/tests/`, one in `mesh.rs` and one in
-  `cluster.rs`, name `docs/backlog.md` for the same record.
+- The doc comments in `crates/crcbl-dx12/src/device/tests/` (`cluster.rs`,
+  `mesh.rs`, `raster.rs`) still say that a mesh pipeline with no pixel shader
+  removes the WARP device; since 139f346f such a pipeline gets a stand-in shader
+  there.
 - `crcbl-hal/src/query.rs` says a backend without `TIMESTAMP_QUERY` returns
   zeros from `query_results`, which no caller can reach: `create_query_set`
   refuses, so there is no set to ask with.

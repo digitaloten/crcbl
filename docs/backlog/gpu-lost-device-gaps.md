@@ -3,7 +3,11 @@
 2026-10-02
 
 `crcbl-vk` and `crcbl-dx12` report a retire timeline past its last submission as
-`DeviceLost` ([how it was found](../ci.md)).
+`DeviceLost` ([how it was found](../ci.md)). The driver faults behind it are in
+known issues:
+[twenty devices](../known-issues.md#amd-windows-vulkan-keeps-only-twenty-devices-alive)
+and
+[a lost device's timeline read as `u64::MAX`](../known-issues.md#amd-windows-vulkan-reads-a-lost-devices-timeline-as-u64max).
 
 - **`crcbl-vk`'s `query_results`, `semaphore_value` and `wait_semaphores` have
   never run on a lost device.** Opening 21 devices in one process would lose

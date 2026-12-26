@@ -394,6 +394,8 @@ fn swapchain_config(
 /// these and opens each window with [`open`](Self::open), so no window's close
 /// takes the device from the others. See
 /// [`Presenter`'s docs](Presenter#one-device-for-several-windows) for why.
+/// See `docs/known-issues.md`,
+/// "NVIDIA's Wayland WSI crashes with a device per window".
 #[derive(Clone, Debug)]
 pub struct SharedGpu {
     instance: Arc<dyn Instance>,

@@ -545,7 +545,9 @@ fn the_cascade_tints_are_the_ones_the_host_declares() {
     // And the tint is the selection the *shading* made rather than a second
     // one: `sun_visibility` reports the cascade and the fade it used, and
     // `fragmentMain` colours from those two values and multiplies the
-    // finished radiance by the result.
+    // finished radiance by the result. The constant subscripts in
+    // `cascade_tint` work round a driver: see `docs/known-issues.md`, "AMD
+    // Windows Vulkan mistranslates a subscript into a static table".
     for line in [
         "float2 pixel, out uint selected,",
         "sun_cascade_tint = cascade_tint(sun_cascade, sun_fade);",

@@ -19,7 +19,8 @@
 //! list of instances and their drivers, which is state no single instance owns
 //! and which a re-scan rewrites. A test suite has two instances live in one
 //! process all the time, so it hits this; an application with one instance
-//! never does.
+//! never does. See `docs/known-issues.md`,
+//! "The Vulkan loader races device naming against driver unloading".
 //!
 //! # Exclusive and shared
 //!

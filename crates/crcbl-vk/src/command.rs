@@ -1653,7 +1653,9 @@ impl CommandEncoder for VkCommandEncoder {
         // scope named `ALL_COMMANDS` or `MEMORY_WRITE` — or
         // `COMPUTE_SHADER`/`SHADER_WRITE`, which suggests the driver copies
         // with a dispatch. Every stage and every write is the scope that
-        // covers whichever engine a driver copies with.
+        // covers whichever engine a driver copies with. See
+        // `docs/known-issues.md`, "AMD Windows Vulkan does not show a query
+        // copy to a transfer barrier".
         //
         // The destination scope is `TransferDst`'s own, so the caller's
         // barrier out of that state chains onto this one exactly as it would

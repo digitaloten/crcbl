@@ -9,7 +9,7 @@
   (correct), so the timers' "latency is the synchronisation" argument holds only
   on a presented ring.
 - The vk barrier after `vkCmdCopyQueryPoolResults` rests on one AMD driver; see
-  [driver bugs](driver-bugs-to-report.md).
+  [known issues](../known-issues.md#amd-windows-vulkan-does-not-show-a-query-copy-to-a-transfer-barrier).
 - **`crcbl-vk`'s `resolve_query_set` waits over its whole range**, so resolving
   a query that was reset and never written blocks for ever. The settled fix
   (written-slot tracking, zero fill) and the hang test's shape are in

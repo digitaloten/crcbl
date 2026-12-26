@@ -83,6 +83,9 @@
 //! first passes' queries, which then read as never written — up to 27 of
 //! lantern's 90 passes on the iGPU, and none once the reset moved a frame ahead.
 //! The timestamps' reset stays where it was, since no driver here loses them.
+//! See `docs/known-issues.md`,
+//! "AMD Windows Vulkan loses counts when a statistics pool is reset beside its
+//! passes".
 
 use core::fmt::Write as _;
 

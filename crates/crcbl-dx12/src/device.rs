@@ -664,6 +664,8 @@ pub(crate) struct DeviceInner {
     /// null pixel shader, on a software adapter only: WARP removes the device
     /// for a mesh pipeline whose pixel shader is null. See
     /// [`pipeline::mesh`]. `None` on hardware, which keeps the null shader.
+    /// See `docs/known-issues.md`,
+    /// "WARP removes the device on a mesh pipeline with no pixel shader".
     null_pixel: Option<Dxil>,
     /// [`ZERO_SOURCE_BYTES`] of zeroes on the default heap: the source every
     /// `clear_buffer` copies out of.

@@ -38,8 +38,7 @@ profiling plan left behind_ and _Profiling and benchmarking: decisions taken
   proved against fixtures with known counts; `CRCBL_PASS_STATISTICS=1` or
   `PassTimers::counting` puts each pass's counts in the frame and run reports.
   Metal refuses until the Mac work. What AMD's drivers got wrong on the way and
-  how it is worked around is in
-  [driver bugs](../backlog/driver-bugs-to-report.md).
+  how it is worked around is in [known issues](../known-issues.md).
 
 - **The capture** (part of P2): `profile_capture` in the console writes a
   `.crcblprof` (`crcbl-profile`) of CPU spans and GPU passes,

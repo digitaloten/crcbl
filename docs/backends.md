@@ -1520,6 +1520,10 @@ still not separated" list below asks for exist and all pass on WARP:
 `a_mesh_pipeline_with_a_fragment_stage_and_a_depth_attachment_draws_both` and
 `a_depth_only_raster_pipeline_draws_the_triangle_into_depth`.
 
+**Whose defect it is stays open.** The answer above names the trigger, not the
+side at fault. The passages below that weigh it, "far more likely ours than
+theirs" among them (2026-08-20), were written before the trigger was known.
+
 **And "hardware works" was one card's answer.** An RX 7900 XTX on driver
 32.0.21036.18 runs the same cluster probe and its amplification stage rejects
 every cluster by the frustum whatever the planes, the transform or the constant

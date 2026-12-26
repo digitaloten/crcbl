@@ -501,6 +501,8 @@ struct WrittenQueries {
 /// [`PipelineStatistics`](crcbl_hal::PipelineStatistics) promises never to say
 /// for a stage it cannot speak for, so such a count is marked void and read as
 /// every stage `None`. The pass that holds the draw is counted correctly.
+/// See `docs/known-issues.md`,
+/// "AMD D3D12 counts nothing after a draw through an amplification stage".
 #[derive(Clone, Debug)]
 pub(crate) struct CountedQuery {
     pub(crate) heap: ID3D12QueryHeap,

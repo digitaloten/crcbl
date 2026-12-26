@@ -143,16 +143,6 @@ const PROBE_DEPTH: f32 = 0.5;
 /// frustum test rejects all three selected clusters whatever the planes
 /// hold — that record lists what was varied.
 ///
-/// Its `#[ignore]` reason therefore names the **defect**, not a hardware
-/// requirement — but read it as documentation and nothing more, because
-/// **the reason string does not keep this test out of any run.** Every
-/// device test in this crate is `#[ignore]`d so that
-/// `tests/run-dx12-e2e.sh` can name them, and that harness selects them with
-/// `--run-ignored only`, which takes every ignored test whatever its reason
-/// says. Keeping a known-red one out of that run needs a filter — a
-/// `-E 'not test(…)'` the harness or its caller passes — and there is
-/// deliberately no such mechanism invented here.
-///
 /// Run it by itself with
 ///
 /// ```text
@@ -200,7 +190,7 @@ const PROBE_DEPTH: f32 = 0.5;
 ///
 /// [`a_depth_only_mesh_pipeline_draws_the_toy_triangle_on_this_device`]: super::mesh::a_depth_only_mesh_pipeline_draws_the_toy_triangle_on_this_device
 #[test]
-#[ignore = "known-red: no pixel shader removes the WARP device, and an RX 7900 XTX culls every cluster (docs/backlog.md)"]
+#[ignore = "needs a real D3D12 device; run tests/run-dx12-e2e.sh"]
 fn the_cluster_shaders_dag_descent_draws_the_cut_it_chose() {
     use crcbl_shaders::cluster_select::{
         CLUSTER_SELECT_STRIDE,

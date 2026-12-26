@@ -1312,7 +1312,8 @@ fn the_mesh_dispatch_extent_is_the_culled_instance_count() {
     // on 2026-08-20. The one deliberate exception is radv on RDNA2, where
     // `crcbl-vk`'s quirks module withholds mesh shading because the mesh path
     // loses the device; that adapter fails here by design, and
-    // `CRCBL_VK_MESH_ON_RDNA2=1` is how to run this test on it anyway.
+    // `CRCBL_VK_MESH_ON_RDNA2=1` is how to run this test on it anyway. See
+    // `docs/known-issues.md`, "radv loses the device on the mesh path on RDNA2".
     assert_eq!(
         renderer.geometry_path(),
         crcbl_hal::GeometryPath::MeshShader,

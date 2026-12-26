@@ -1000,10 +1000,8 @@ different question from the one this entry was open on.
 
 ### Vulkan on Windows: the loader ignores its environment when elevated
 
-Record; what is still unknown is in
-[driver bugs to report](backlog/driver-bugs-to-report.md). **The cause, in the
-loader's own words** (`44bdf32`, with `VK_LOADER_DEBUG=all` finally on the right
-job):
+Record. **The cause, in the loader's own words** (`44bdf32`, with
+`VK_LOADER_DEBUG=all` finally on the right job):
 
 ```
 [Vulkan Loader] INFO: Loader is running with elevated permissions.

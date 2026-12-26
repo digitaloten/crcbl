@@ -332,7 +332,8 @@ pub(super) unsafe fn destroy_trash(
 /// Taken at its word that reading completes every wait, so a readback copied
 /// memory the GPU never wrote and a test failed on a blank frame with no error
 /// anywhere. `docs/ci.md`'s "More than twenty Vulkan devices at once"
-/// has the runs.
+/// has the runs. See `docs/known-issues.md`,
+/// "AMD Windows Vulkan reads a lost device's timeline as `u64::MAX`".
 pub(super) fn retire_reading(reached: u64, submitted: u64) -> Result<u64, HalError> {
     if reached > submitted {
         return Err(HalError::DeviceLost(format!(
