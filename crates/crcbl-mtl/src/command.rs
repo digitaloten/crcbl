@@ -340,14 +340,14 @@ pub(crate) struct MetalCommandEncoder {
     /// The bound **compute** pipeline's [`BindingMask`], or
     /// [`BindingMask::none`] before one is bound.
     ///
-    /// The compute half of what [`RenderReplay`] keeps for a render pass, and
+    /// The compute half of what `RenderReplay` keeps for a render pass, and
     /// here rather than there for [`Self::binds`]'s reason exactly: a compute
     /// pass is encoded as the seam calls arrive, so its state lives as long as
     /// the encoder this type owns. Cleared by [`Self::close_open`] alongside
     /// [`Self::bound_threads`].
     compute_mask: BindingMask,
     /// The compute pass's bind groups in force, one per slot, in the order
-    /// their binds were issued — [`RenderReplay::arguments`] argues why they are
+    /// their binds were issued — `RenderReplay::arguments` argues why they are
     /// kept, and the argument is the seam's rather than the render encoder's.
     ///
     /// The bindings are **owned** here where the render side borrows them from
