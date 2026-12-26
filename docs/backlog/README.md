@@ -252,6 +252,7 @@ deletes its file and its line.
 ## CI and release
 
 - [Intermittent CI failures not yet explained](ci-flaky-tests.md)
+- [Two mesh_e2e price tests are flaky on Metal in the full suite](mesh-e2e-price-tests-flaky-on-metal.md)
 - [CI gaps found by reading](ci-gaps-cron-apt-scripts.md)
 - [Coverage gates one workspace floor, not per-crate floors](ci-per-crate-coverage-floors.md)
 - [Scope PR CI runs to the jobs a change needs](ci-scope-pr-runs.md)
