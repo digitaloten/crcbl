@@ -9,7 +9,7 @@ const OTHER: [f32; 4] = [204.0 / 255.0, 187.0 / 255.0, 170.0 / 255.0, 1.0];
 const OTHER_TEXEL: [u8; 4] = [0xCC, 0xBB, 0xAA, 0xFF];
 
 /// One texel repeated across a whole [`TARGET`]-sized copy.
-pub(super) fn expected(texel: [u8; 4]) -> Vec<u8> {
+fn expected(texel: [u8; 4]) -> Vec<u8> {
     texel.iter().copied().cycle().take(TARGET_BYTES).collect()
 }
 
