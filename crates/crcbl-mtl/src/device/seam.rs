@@ -432,11 +432,29 @@ impl Device for MetalDevice {
     /// list inside this call for the same read, because an `ID3D12QueryHeap` can
     /// be neither mapped nor resolved without one.
     ///
-    /// **A caller still has to have waited.** Metal makes a `Shared` allocation
-    /// coherent at command-buffer boundaries, so a read taken while the command
-    /// buffer that filled the pool is still running sees whatever was there
-    /// before — the same rule `Device::request_readback` is built around, and the
-    /// reason it exists rather than this call blocking.
+    /// **Waits for the submissions that name the set**, matching `crcbl-vk`'s
+    /// `wait_for_query_set` and `crcbl-dx12`'s read. It blocks until the latest
+    /// submission whose command buffers named the set has finished, so a fresh
+    /// set never reads zeros while its recording is running and a reused set
+    /// never reads the previous frame's values. The wait is taken without the
+    /// device lock, and the handle is resolved again afterwards, because the
+    /// set may have been destroyed meanwhile. Both kinds are tracked: a
+    /// timestamped pass and a counter resolve name a counter set, and a
+    /// visibility reset or resolve names the visibility buffer.
+    ///
+    /// A set no submission has named — never submitted, or only recorded into
+    /// a command buffer not yet submitted — has no completion point and reads
+    /// its current contents at once, the behaviour `crcbl-vk` and `crcbl-dx12`
+    /// have with no latest submission. A command buffer that failed while it
+    /// named the set returns [`HalError::DeviceLost`] with its failure
+    /// description, never a stale value and never a wait that cannot finish.
+    /// The point is the **last** command buffer naming the set: when several
+    /// name it in one submission, an earlier one's failure is not reported
+    /// once the last completes, the same completion point a readback waits on,
+    /// and later command buffers that never touch the set are not waited for.
+    /// A caller that reads a set whose latest submission waits on a semaphore
+    /// it has yet to signal therefore waits forever there: signal first, then
+    /// read.
     ///
     /// # A timestamp comes back in nanoseconds, and Metal states no period
     ///
@@ -456,10 +474,11 @@ impl Device for MetalDevice {
     ///
     /// [`HalError::InvalidHandle`] or [`HalError::ForeignObject`] for a set this
     /// device did not create, [`HalError::InvalidDescriptor`] for a range that
-    /// exceeds the set, and [`HalError::Unsupported`] for a
+    /// exceeds the set, [`HalError::Unsupported`] for a
     /// [`QueryKind::PipelineStatistics`] set — see `device.rs`'s
     /// `STATISTICS_ARE_WIDER_THAN_A_U64`, which is the wall `crcbl-dx12` meets
-    /// from the same side.
+    /// from the same side — and [`HalError::DeviceLost`] if the command buffer
+    /// naming the set failed.
     fn query_results(
         &self,
         set: QuerySetHandle,

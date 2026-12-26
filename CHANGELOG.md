@@ -109,6 +109,19 @@ effect, test-only and docs-only changes, CI repairs — is deliberately left out
   and `import_gltf` still imports it: a caller that must not calls the new
   `GltfScene::require_supported`.
 
+### Fixed
+
+- **Metal query reads wait for the submission that filled the set.** On
+  `crcbl-mtl`, `Device::query_results` used to read a timestamp or visibility
+  set while its command buffer was still running, returning zeros for a fresh
+  set and the previous frame's values for a reused one. It now waits for the
+  latest submission that named the set, as `crcbl-vk` and `crcbl-dx12` do,
+  without holding the device lock and after resolving the handle again. A set no
+  submission named (including one only recorded) still reads its current
+  contents without waiting, and a failed command buffer naming the set returns
+  `DeviceLost`. The point waited on is the last command buffer naming the set,
+  matching the completion point a readback waits on.
+
 ## [0.23.0] - 2026-12-23
 
 ### Added

@@ -291,6 +291,11 @@ pub(crate) struct CommandBufferEntry {
     /// raise aborts the process, so a handle submitted twice has to be refused
     /// before it reaches the driver rather than after.
     pub(crate) committed: bool,
+    /// The query sets this recording named, retained so that submission can
+    /// move each live set's [`QuerySetEntry::last_submission`] to this
+    /// submission's completion point. Matched by Metal object address, as
+    /// `crcbl-dx12` matches its heaps and `crcbl-vk` its query pools.
+    pub(crate) query_sets: Vec<QuerySetRaw>,
 }
 
 /// A semaphore: an `MTLSharedEvent` for a timeline, a plain `MTLEvent` for a
@@ -363,6 +368,21 @@ pub(crate) enum QuerySetRaw {
     Counters(Retained<ProtocolObject<dyn MTLCounterSampleBuffer>>),
 }
 
+impl QuerySetRaw {
+    /// Whether two handles name the same Metal query-set object.
+    ///
+    /// Address equality is stable while either side retains the object, and
+    /// `crcbl-dx12` and `crcbl-vk` use the same identity for their heaps and
+    /// pools.
+    pub(crate) fn same_object(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Self::Visibility(left), Self::Visibility(right)) => core::ptr::eq(&**left, &**right),
+            (Self::Counters(left), Self::Counters(right)) => core::ptr::eq(&**left, &**right),
+            _ => false,
+        }
+    }
+}
+
 /// A query set: its Metal object, what it measures, and how many queries it
 /// holds.
 ///
@@ -380,6 +400,17 @@ struct QuerySetEntry {
     kind: QueryKind,
     raw: QuerySetRaw,
     count: u32,
+    /// The last command buffer that named this set, in commit order, or `None`
+    /// if none has.
+    ///
+    /// [`Device::query_results`] waits for this command buffer and reports its
+    /// failure before reading, like the completion point
+    /// `crcbl-vk`'s query pool and `crcbl-dx12`'s query heap keep under the
+    /// same name. If several command buffers in one submission name the set,
+    /// the later one is the point; an earlier naming buffer's failure is not
+    /// reported once that point completes, which is the same scope a
+    /// readback's completion point checks on Metal.
+    last_submission: Option<Retained<ProtocolObject<dyn MTLCommandBuffer>>>,
 }
 
 /// A query set resolved to what an encoder needs: the object, the kind that

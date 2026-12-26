@@ -1,13 +1,23 @@
-# Timestamp reads: what the dx12 and vk fixes left open
+# Timestamp reads: what the dx12, vk and mtl fixes left open
 
 2026-09-22
 
 - dx12 resolves each list's timestamps at `finish`, one `ResolveQueryData` per
   contiguous run, not priced alone; no test has two encoders write disjoint
   queries of one set in one submission.
-- On an offscreen ring `PassTimers` reads wait for the frame on vk and dx12
+- On an offscreen ring `PassTimers` reads wait for the frame on vk, dx12 and mtl
   (correct), so the timers' "latency is the synchronisation" argument holds only
   on a presented ring.
+- **Metal's `query_results` now waits** for the last command buffer that names
+  the set. A set no submission named, including one only recorded, reads without
+  waiting; a failed command buffer naming the set is `DeviceLost`. The
+  fresh/reused regression test holds the timed submission behind a gate and
+  polls it in flight just before the read. It does not cure the grass price
+  flake: with this fix in, on the M3 Pro, `grass::the_price_of_the_blade_passes`
+  failed 3 of 10 full mesh suites, against 1 of 5 on N7 and N8 — too few runs to
+  compare rates — while the occlusion price test failed 0 of 10. The three grass
+  failure pairs were 3.908333 / 14.938667, 7.895625 / 8.068416 and 3.513958 /
+  5.467791 ms near / far. The cause of the grass failure is still open.
 - The vk barrier after `vkCmdCopyQueryPoolResults` rests on one AMD driver; see
   [driver bugs](driver-bugs-to-report.md).
 - **`crcbl-vk`'s `resolve_query_set` waits over its whole range**, so resolving
