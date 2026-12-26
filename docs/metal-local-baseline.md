@@ -231,8 +231,8 @@ At `7582beec8` a read behind a timeline gate nobody opens was run three times
 with API validation on and three times off: 5.01 s each, `Ok` with real ordered
 timestamps, a second read the same. `fault.rs` logged
 `Caused GPU Timeout Error (00000002:kIOGPUCommandBufferCallbackErrorTimeout)`.
-Other macOS versions and GPUs were not measured; the hypothesis is in
-[the backlog item](backlog/gpu-metal-semaphore-waits-time-out.md).
+Other macOS versions and GPUs were not measured; the mechanism and measurements
+are in [the backlog item](backlog/gpu-metal-semaphore-waits-time-out.md).
 
 ### Offscreen mesh price tests
 
