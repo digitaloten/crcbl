@@ -6,7 +6,7 @@
 //! Metal's debug layer answers a `set*` whose argument equals what the slot
 //! already holds with `redundant setting of <object>`, and prints a descriptor
 //! dump of the object under it. [`crate::binding`]'s
-//! [`apply`](crate::binding::apply) re-sets every binding of a group at every
+//! [`apply`](fn@crate::binding::apply) re-sets every binding of a group at every
 //! bind and [`crate::command`]'s `push_constants` re-sends the whole block at
 //! every write, so a pass that binds one material for a hundred draws makes a
 //! hundred identical calls — a message send each, and with
