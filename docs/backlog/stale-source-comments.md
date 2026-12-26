@@ -160,9 +160,9 @@ comments in `mesh.slang` and `grass.slang` name it.
 - `crcbl-mtl` says `DESCRIPTOR_INDEXING` takes Tier 2 argument buffers, and in
   places a Metal 3 device. `adapter::features_of` asks only
   `gpu_address_is_available`, a macOS version check. The claim is in the comment
-  on the `BindlessDescriptorArray` arm of `supports` (`device.rs`), the doc of
-  `create_bind_group_layout_impl` (`binding.rs`), the `DESCRIPTOR_INDEXING`
-  bullet in `lib.rs` and the doc of
+  on the `BindlessDescriptorArray` arm of `supports` (`device/support.rs`), the
+  doc of `create_bind_group_layout_impl` (`binding.rs`), the
+  `DESCRIPTOR_INDEXING` bullet in `lib.rs` and the doc of
   `the_default_device_desc_opens_and_the_rest_degrades` (`instance.rs`).
 - Not a comment: `crcbl-dx12`'s `BindlessDescriptorArray` reason
   (`device/support.rs`) says "so its resource binding tier is below 3", which is
