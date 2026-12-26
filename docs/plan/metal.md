@@ -1,8 +1,8 @@
 # Metal
 
-**Status:** planned 2026-12-26, for a contributor who has a Mac. Only slices N7
-and N8 of the file splits are done; the slices below are otherwise open. This is
-the one place for open work on `crcbl-mtl`.
+**Status:** planned 2026-12-26, for a contributor who has a Mac. Only slices N7,
+N8 and N11 of the file splits are done; the slices below are otherwise open.
+This is the one place for open work on `crcbl-mtl`.
 
 The backend is built: it runs the engine's renderer offscreen, mesh and task
 stages included. How it works, what was measured and why it is shaped as it is
@@ -196,8 +196,8 @@ changed since.
 ### Phase 1: the file splits
 
 The [native GPU splits](file-splits-native-gpu.md)' Metal slices: **N7** (done),
-**N8** (done), **N11**, **N13**, **N15**, then **N23**, the Metal files of
-**N25** and the Metal part of **N26**. The owner said on 2026-12-26 to split
+**N8** (done), **N11** (done), **N13**, **N15**, then **N23**, the Metal files
+of **N25** and the Metal part of **N26**. The owner said on 2026-12-26 to split
 them now. They need no Mac (CI proves them), and they land before new code in
 those files, so that nothing is written twice.
 
