@@ -174,3 +174,11 @@ comments in `mesh.slang` and `grass.slang` name it.
   false of a device not granted the feature.
 - The comment on the `PushConstants` arm in the same file says the gate never
   fires; it fires on a device not granted `PUSH_CONSTANTS`.
+- `crcbl`'s `screenshot/scene.rs`: four variants claim to be the only frame in
+  the tree, and are not. `Scene::AreaLight`: `mesh_e2e`'s `area_light.rs` draws
+  a polygon's highlight and an earlier fill light. `Scene::Spot`: `SpotShadow`
+  and `FillLight` draw spot lights too. `Scene::SpotShadow`: `PointShadow` has a
+  point light with casters. `Scene::FillLight`: `mesh_e2e`'s `fill_light.rs`
+  draws both kinds. "The only scene here" holds for `AreaLight` and `FillLight`.
+  The same claim on `PointShadow`, `AlphaMask`, `Ao`, `Bloom`, `Aa` and the
+  meadow scenes is unchecked.
