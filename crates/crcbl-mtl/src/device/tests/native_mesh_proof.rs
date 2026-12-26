@@ -31,6 +31,7 @@ fn native_mesh_pipelines_are_refused_where_the_stages_were_not_granted() {
                 ..device_desc(adapter)
             })
             .unwrap();
+        assert!(device.inner.raw.supportsFamily(MTLGPUFamily::Metal3));
         let module = device
             .create_shader_module(&msl_module(MESH_MSL, "ungranted mesh"))
             .unwrap();
