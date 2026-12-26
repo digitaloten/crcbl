@@ -18,6 +18,8 @@ use objc2_foundation::{
 };
 use objc2_metal::{
     MTLBuffer,
+    MTLCommandBuffer,
+    MTLCommandBufferStatus,
     // The counter-sampled query kinds: the descriptor `create_query_set` fills,
     // the buffer it gets back, the domain and code a refusal carries, and the
     // storage mode that makes `resolveCounterRange:` legal on the result.
@@ -79,6 +81,7 @@ impl MetalDevice {
             kind: desc.kind,
             raw,
             count: desc.count,
+            last_submission: None,
         });
         Ok(self.stamp(handle))
     }
@@ -88,6 +91,15 @@ impl MetalDevice {
         take_owned(&mut state.query_sets, set, &*self.inner);
     }
 
+    /// Reads a query set after waiting for the submissions that named it.
+    ///
+    /// Matches `crcbl-vk`'s `wait_for_query_set` and `crcbl-dx12`'s read: a
+    /// set never submitted, or only recorded into a command buffer not yet
+    /// submitted, has no completion point and reads its current contents
+    /// without waiting; a submission whose latest command buffer named the
+    /// set is waited for before the read. A failed command buffer is
+    /// [`HalError::DeviceLost`], not a wait for a completion that will never
+    /// arrive and not a stale read.
     pub(super) fn query_results_impl(
         &self,
         set: QuerySetHandle,
@@ -107,6 +119,12 @@ impl MetalDevice {
         if out.is_empty() {
             return Ok(());
         }
+        // The wait is outside the state lock so other threads keep recording
+        // and submitting; the handle is resolved again afterwards because the
+        // set may have been destroyed while this thread waited.
+        self.inner.wait_for_query_set(set)?;
+        let resolved = self.inner.query_set_raw(set)?;
+        crate::query::check_range(resolved.count, first_query, out.len() as u64)?;
         match &resolved.raw {
             QuerySetRaw::Visibility(raw) => {
                 let state = self.state();
@@ -306,6 +324,38 @@ impl MetalDevice {
 }
 
 impl DeviceInner {
+    /// Waits for the latest submission whose command buffers named `handle`, if
+    /// any, without holding the device lock.
+    ///
+    /// A command buffer's failure lives only on its own `status` and `error`,
+    /// so it is checked before and after the wait and reported as
+    /// [`HalError::DeviceLost`]: waiting out a failed buffer would hang when
+    /// the GPU will never complete it, and reading without noticing would
+    /// return stale values. `None` is a set no submission has named, which
+    /// includes one only recorded; it has nothing to wait for, like
+    /// `crcbl-vk`'s submission value zero and `crcbl-dx12`'s fence value zero.
+    pub(crate) fn wait_for_query_set(&self, handle: QuerySetHandle) -> Result<(), HalError> {
+        let pending = {
+            let state = self.state();
+            lookup(&state.query_sets, "query set", handle, self)?
+                .last_submission
+                .clone()
+        };
+        let Some(pending) = pending else {
+            return Ok(());
+        };
+        match pending.status() {
+            MTLCommandBufferStatus::Completed => return Ok(()),
+            MTLCommandBufferStatus::Error => return Err(query_wait_failure(&pending)),
+            _ => {}
+        }
+        pending.waitUntilCompleted();
+        match pending.status() {
+            MTLCommandBufferStatus::Completed => Ok(()),
+            _ => Err(query_wait_failure(&pending)),
+        }
+    }
+
     /// The Metal object a query-set handle names, with the kind that says how to
     /// use it and the number of queries in it.
     ///
@@ -327,6 +377,15 @@ impl DeviceInner {
             count: entry.count,
         })
     }
+}
+
+/// The error a failed command buffer that named a query set reports through
+/// [`Device::query_results`], with the same description a readback wait uses.
+fn query_wait_failure(command_buffer: &ProtocolObject<dyn MTLCommandBuffer>) -> HalError {
+    HalError::DeviceLost(format!(
+        "the submission a query read was waiting for failed: {}",
+        crate::fault::describe(command_buffer)
+    ))
 }
 
 /// Whether a failed `newCounterSampleBufferWithDescriptor:error:` ran out of

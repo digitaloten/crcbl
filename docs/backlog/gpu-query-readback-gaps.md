@@ -1,13 +1,19 @@
-# Timestamp reads: what the dx12 and vk fixes left open
+# Timestamp reads: what the dx12, vk and mtl fixes left open
 
 2026-09-22
 
 - dx12 resolves each list's timestamps at `finish`, one `ResolveQueryData` per
   contiguous run, not priced alone; no test has two encoders write disjoint
   queries of one set in one submission.
-- On an offscreen ring `PassTimers` reads wait for the frame on vk and dx12
+- On an offscreen ring `PassTimers` reads wait for the frame on vk, dx12 and mtl
   (correct), so the timers' "latency is the synchronisation" argument holds only
   on a presented ring.
+- **Metal's `query_results` now waits** for the latest submission that names the
+  set. A set no submission named, including one only recorded, reads without
+  waiting; a failed command buffer is `DeviceLost`. The fresh/reused regression
+  test holds this with the GPU busy at the read. It is not yet measured whether
+  `grass::the_price_of_the_blade_passes` stops failing; run that test in the
+  full `mesh_e2e` suite before claiming it.
 - The vk barrier after `vkCmdCopyQueryPoolResults` rests on one AMD driver; see
   [driver bugs](driver-bugs-to-report.md).
 - **`crcbl-vk`'s `resolve_query_set` waits over its whole range**, so resolving

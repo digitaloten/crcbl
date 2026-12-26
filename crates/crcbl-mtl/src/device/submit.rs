@@ -29,6 +29,7 @@ use super::{
     CommandBufferEntry,
     DeviceInner,
     MetalDevice,
+    QuerySetRaw,
     SemaphoreEntry,
 };
 
@@ -70,6 +71,9 @@ impl MetalDevice {
         // submission that fails halfway would leave some of its command buffers
         // running and some not, with no way to tell a caller which.
         let mut commands = Vec::with_capacity(submit.command_buffers.len());
+        // Every query set these command buffers name, so each live set's
+        // `last_submission` moves to this submission once it is committed.
+        let mut named_query_sets: Vec<QuerySetRaw> = Vec::new();
         for handle in submit.command_buffers {
             let entry = lookup(
                 &state.command_buffers,
@@ -100,6 +104,11 @@ impl MetalDevice {
                 ));
             }
             commands.push(entry.raw.clone());
+            for raw in &entry.query_sets {
+                if !named_query_sets.iter().any(|held| held.same_object(raw)) {
+                    named_query_sets.push(raw.clone());
+                }
+            }
         }
         let mut waits = Vec::with_capacity(submit.waits.len());
         for wait in submit.waits {
@@ -196,6 +205,7 @@ impl MetalDevice {
             }
         }
         let carrier = committed.last().cloned();
+        let submission_point = committed.last().cloned();
 
         for raw in &committed {
             raw.commit();
@@ -216,6 +226,16 @@ impl MetalDevice {
                 && let Some(entry) = state.command_buffers.get_mut(local)
             {
                 entry.committed = true;
+            }
+        }
+        if let Some(point) = &submission_point {
+            for (_, set) in state.query_sets.iter_mut() {
+                if named_query_sets
+                    .iter()
+                    .any(|named| named.same_object(&set.raw))
+                {
+                    set.last_submission = Some(point.clone());
+                }
             }
         }
         for (handle, _, value) in signals {
