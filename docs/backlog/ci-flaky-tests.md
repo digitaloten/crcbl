@@ -80,10 +80,9 @@ Re-run only the failed job; treat a second failure on the same commit as real.
   against 151.3 over 48 reported frames; full suites reported only 4 to 8
   frames, with averages from 33 to 185 (culled) and 91 to 265 (plain) across
   `6f162f89`, `4d20549c` and `f7628a86`, and it passed in 5 more full suites on
-  each of the last two. Grass failed 1 of 5 full suites on each of `4d20549c`
-  and `f7628a86`; the message on `f7628a86`: "3.692417 ms with every blade near
-  and 19.555125 ms with every blade far". Both helpers submit the loop's frames
-  back to back and call `PassStats::record(timers.latest())` each iteration;
+  each of the last two. **Occlusion:** the few-frames report and the drain after
+  `wait_idle` explain this test only. Both helpers submit the loop's frames back
+  to back and call `PassStats::record(timers.latest())` each iteration;
   `PassStats::record` ignores an empty report and a frame id already recorded,
   and neither reads or records the timer ring again after `device.wait_idle()`.
   `occlusion_price` also averages `renderer.cull_stats()` over distinct reported
@@ -93,4 +92,22 @@ Re-run only the failed job; treat a second failure on the same commit as real.
   identical — drain and record every remaining resolved timer report after
   `wait_idle` (or wait for each frame's report before moving on), and tie each
   cull-stats sample to the path index that produced it so both rows average the
-  same indices, or assert over matched per-frame pairs.
+  same indices, or assert over matched per-frame pairs. Its cause is likely the
+  same parallel GPU load as grass: it also passed 24 of 24 alone across N7 and
+  N8, and every serialized full mesh suite passed; it was not rerun alone at
+  `7582beec8`. **Grass:** other GPU tests running at the same time cause it. It
+  failed 1 of 5 full suites on each of `4d20549c` and `f7628a86`; the message on
+  `f7628a86`: "3.692417 ms with every blade near and 19.555125 ms with every
+  blade far". At `7582beec8` on the M3 Pro it passed 20 of 20 alone and 123 of
+  123 in five full mesh suites with `--test-threads 1` (p50 near 3.12–3.22 ms,
+  far 1.05–1.07 ms); in parallel full suites near swung 3.3–16.2 ms and far
+  1.1–14.9. Ten parallel full mesh suites at `195f57f8d` failed 3, and all 48
+  frames were reported in every row; the message on run 8: "3.908333 ms with
+  every blade near and 14.938667 ms with every blade far" (run 9: 7.895625 /
+  8.068416; run 10: 3.513958 / 5.467791). Medians swung about 5 to 13 times
+  between runs, passing runs included, and which tests overlapped did not
+  separate pass from fail. Metal pass timings from an offscreen loop cannot be
+  trusted while other GPU work runs at the same time; measurements are in
+  [the Metal baseline](../metal-local-baseline.md). **What a fix would take:**
+  give the price tests `threads-required = "num-test-threads"` in
+  `.config/nextest.toml` so they run alone.

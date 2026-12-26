@@ -1177,6 +1177,15 @@ pub(crate) struct MetalCommandEncoder {
     /// the recorded command, because there is no recording: `bind_group`
     /// resolves them, encodes them and would otherwise drop them.
     compute_groups: Vec<(u32, Vec<crate::binding::BoundBinding>, BindingMask)>,
+    /// Query sets this recording named, in first-use order, carried to
+    /// `finish` so submission can move their `last_submission`.
+    ///
+    /// Only calls that actually encode a GPU operation on the set are here:
+    /// a timestamped pass, a visibility reset, a resolve. A counter reset is
+    /// a no-op on Metal and names nothing. Identity is the Metal object's
+    /// address; `crcbl-dx12` tracks its heaps and `crcbl-vk` its query pools
+    /// the same way.
+    query_sets: Vec<QuerySetRaw>,
 }
 
 impl core::fmt::Debug for MetalCommandEncoder {
@@ -1234,6 +1243,7 @@ impl MetalCommandEncoder {
             binds: BindCache::default(),
             compute_mask: BindingMask::none(),
             compute_groups: Vec::new(),
+            query_sets: Vec::new(),
         };
         // The queue is checked before the command buffer is taken, so a handle
         // belonging to another device is reported as the crossing it is rather
@@ -1268,6 +1278,14 @@ impl MetalCommandEncoder {
         if self.failed.is_none() {
             crcbl_core::log::error!("crcbl-mtl: command recording failed: {error}");
             self.failed = Some(error);
+        }
+    }
+
+    /// Records that this recording named `raw`, once, for `finish` to hand to
+    /// submission's query-wait tracking.
+    fn note_query_set(&mut self, raw: &QuerySetRaw) {
+        if !self.query_sets.iter().any(|held| held.same_object(raw)) {
+            self.query_sets.push(raw.clone());
         }
     }
 
@@ -1316,6 +1334,7 @@ impl MetalCommandEncoder {
             self.fail(error);
             return Err(());
         }
+        self.note_query_set(&resolved.raw);
         let QuerySetRaw::Counters(raw) = resolved.raw else {
             // Unreachable through `check_timestamp_pair`, which has just
             // established the kind is `Timestamp` and therefore that the object
@@ -2907,6 +2926,7 @@ impl CommandEncoder for MetalCommandEncoder {
         let Some(encoder) = self.blit() else {
             return;
         };
+        self.note_query_set(&resolved.raw);
         let queries = u64::from(range.end - range.start);
         let kind = resolved.kind;
         encoder.fillBuffer_range_value(
@@ -3005,6 +3025,7 @@ impl CommandEncoder for MetalCommandEncoder {
         let Some(encoder) = self.blit() else {
             return;
         };
+        self.note_query_set(&resolved.raw);
         match &resolved.raw {
             QuerySetRaw::Visibility(raw) => {
                 // SAFETY: `objc2` marks this unsafe because Metal bounds-checks
@@ -3078,6 +3099,7 @@ impl CommandEncoder for MetalCommandEncoder {
             owner: device.id,
             raw,
             committed: false,
+            query_sets: core::mem::take(&mut self.query_sets),
         });
         Ok(device.stamp(handle))
     }
