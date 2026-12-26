@@ -31,7 +31,7 @@ TARGET=wasm32-unknown-unknown
 # `ci.yml`'s fuzz run already uses: `-Z build-std` is nightly-only, and
 # `rust-toolchain.toml` pins an exact stable on purpose — its own comment calls
 # a floating channel a broken promise.
-NIGHTLY=nightly-2026-07-02
+NIGHTLY=nightly-2026-08-06
 THREADED_DIR="${THREADED_TARGET_DIR:-$REPO/target/wasm-threaded}"
 # The site `--threads` assembles, and it is deliberately NOT `$SITE`: the Pages
 # workflow builds `target/site` and uploads exactly that directory, so a

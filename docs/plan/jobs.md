@@ -504,7 +504,7 @@ so isolation gates nothing.
   measurement someone once took: `./web/build.sh --threads` builds every demo
   crate that way and gates each artifact's worker-capable surface with
   `web/tools/check-exports.mjs --threads`. It needs `rust-src` on
-  `nightly-2026-07-02`, and `.github/workflows/ci.yml`'s `wasm32` job installs
+  `nightly-2026-08-06`, and `.github/workflows/ci.yml`'s `wasm32` job installs
   exactly that toolchain and component and runs both gates on every push and
   pull request. This bullet called it a local gate with no runner for the
   nightly; the job landed the same day the sentence did, five hours later, and

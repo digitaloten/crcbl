@@ -257,8 +257,8 @@ node web/tools/worker-gate.mjs \
   target/wasm-threaded/wasm32-unknown-unknown/release/examples/web_worker_gate.wasm
 ```
 
-The `--threads` half is a **local** gate: it needs the pinned
-`nightly-2026-07-02` with `rust-src`, which no CI runner has.
+The `--threads` half needs the pinned `nightly-2026-08-06` with `rust-src`,
+which CI's `wasm32` job installs.
 
 `check-exports.mjs` compares three lists: what the Rust sources declare with
 `#[unsafe(no_mangle)]`, what the shim calls off the exports object, and what the

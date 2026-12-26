@@ -26,7 +26,7 @@
 //! # Decision: one thread, cooperative servicing
 //!
 //! The peer is driven by `Peer::service`, which the test calls in the same
-//! loop as [`Shell::pump`](crate::Shell::pump). It is not a thread, and that is
+//! loop as [`Shell::pump`]. It is not a thread, and that is
 //! the point: the X11 clipboard's hardest case is an owner and a requestor
 //! making alternating progress, and a test that put the peer on its own thread
 //! would let the operating system schedule around a bug this backend is

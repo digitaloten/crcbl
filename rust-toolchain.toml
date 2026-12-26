@@ -16,5 +16,5 @@
 # found, in the same commit — and move `rust-version` in the workspace
 # `Cargo.toml` with it, which `ci.yml`'s `linux` job checks.
 [toolchain]
-channel = "1.98.1"
+channel = "1.99.1"
 components = ["rustfmt", "clippy"]

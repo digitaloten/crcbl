@@ -31,7 +31,7 @@
 //! * **DXIL** (`dxil/push_constant_probe.computeMain.dxil`) — HLSL has no push
 //!   constants either; Slang emits a `cbuffer`, which the source declares at
 //!   register **`b0`** in
-//!   [`D3D12_PUSH_CONSTANT_SPACE`](crate::D3D12_PUSH_CONSTANT_SPACE), sixteen
+//!   [`D3D12_PUSH_CONSTANT_SPACE`], sixteen
 //!   bytes, with `destination` at `u0` in space 0. A D3D12 root
 //!   signature therefore carries a root-constants entry of
 //!   [`CONSTANTS_BYTES`](crate::push_constant_probe::CONSTANTS_BYTES) / 4 32-bit

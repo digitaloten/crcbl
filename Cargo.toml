@@ -11,11 +11,11 @@ homepage = "https://www.kryptic.sh/projects/crcbl/"
 authors = ["mxaddict <mxaddict@kryptic.sh>"]
 # The oldest toolchain a published crate promises to build on: the release
 # `rust-toolchain.toml` pins, because that is the only one CI proves. Major and
-# minor only: a patch-level `1.98.1` would refuse the `1.98.0-nightly` the
+# minor only: a patch-level `1.99.1` would refuse the `1.99.0-nightly` the
 # fuzz and threaded-wasm jobs pin, since cargo reads a nightly as the `.0` of
 # its release. The two move together, and `ci.yml`'s `linux` job fails when
 # they name different releases.
-rust-version = "1.98"
+rust-version = "1.99"
 
 # Shared dependency versions. Add a crate here only in the slice that first uses
 # it — `ash`, `objc2`, `windows-rs` and friends land with their backends.

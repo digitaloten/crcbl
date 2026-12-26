@@ -102,6 +102,11 @@ effect, test-only and docs-only changes, CI repairs — is deliberately left out
 
 ### Changed
 
+- **The minimum supported Rust version is now 1.99**, and `rust-toolchain.toml`
+  pins 1.99.1. A game building against the engine needs that compiler or a newer
+  one. The threaded wasm build's pinned nightly moved to `nightly-2026-08-06`,
+  which `web/build.sh --threads` needs installed with `rust-src`.
+
 - **A glTF that requires an extension the importer does not implement is refused
   by the tools that would work on it.** `crcbl lod` and `crcbl import` fail with
   the extension's name, and the editor and the engine's scene editing draw such

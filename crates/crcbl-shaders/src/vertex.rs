@@ -15,7 +15,7 @@
 //! values behind it, and that the Slang decode written beside it can be held to
 //! the same ones.
 //!
-//! Beside [`mesh`](crate::mesh) rather than inside it because that module is
+//! Beside [`mesh`] rather than inside it because that module is
 //! the largest file in the crate already.
 //!
 //! # What is here and what is not

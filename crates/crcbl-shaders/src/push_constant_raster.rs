@@ -28,7 +28,7 @@
 //! * **DXIL** (`dxil/push_constant_raster.vertexMain.dxil` and its
 //!   `fragmentMain` twin) — HLSL has no push constants either; Slang emits a
 //!   `cbuffer`, which the source declares at register **`b0`** in
-//!   [`D3D12_PUSH_CONSTANT_SPACE`](crate::D3D12_PUSH_CONSTANT_SPACE),
+//!   [`D3D12_PUSH_CONSTANT_SPACE`],
 //!   [`CONSTANTS_BYTES`](crate::push_constant_raster::CONSTANTS_BYTES) bytes, in
 //!   each container. A D3D12 root signature therefore carries a root-constants
 //!   entry of that many bytes' worth of 32-bit values at `b0` in that space,

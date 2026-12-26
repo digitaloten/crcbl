@@ -1,7 +1,7 @@
 //! The geometry and the uniform block `mesh.slang` reads, in the byte layouts
 //! that shader declares.
 //!
-//! Same argument as [`triangle`](crate::triangle): `struct MeshVertex`,
+//! Same argument as [`triangle`]: `struct MeshVertex`,
 //! `struct FrameUniforms` and `struct GpuInstance` in `shaders/mesh.slang` fix
 //! a memory layout, and any producer of those bytes has to agree with it
 //! exactly. Keeping them in the

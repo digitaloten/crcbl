@@ -35,7 +35,6 @@ deletes its file and its line.
 - [D3D12 records draws it was not granted](gpu-d3d12-withheld-features.md)
 - [Speed up CI: Pages sets the push cycle](ci-speed.md)
 - [lyr and pikr: standing requests and what is left](lyr-pikr-open-needs.md)
-- [Move to Rust 1.99, whose `rust-lld` no longer corrupts its heap](tooling-rust-1-99.md)
 - [Runs owed on the Windows machine with the RX 9060 XT](windows-graphics-tools.md)
 
 ## Rendering

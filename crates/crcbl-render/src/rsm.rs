@@ -23,7 +23,7 @@
 //! # Two maps, because the two halves are priced differently
 //!
 //! One frame draws one cascade and up to
-//! [`shadow::LIGHT_TILES`](crate::shadow::LIGHT_TILES) punctual faces, and the
+//! [`shadow::LIGHT_TILES`] punctual faces, and the
 //! gather walks every texel of every one of them for every probe. So the
 //! punctual half's cost is quadratic in a side that is multiplied by the faces a
 //! frame lights, where the sun's is quadratic in a side paid once — and the two
@@ -34,7 +34,7 @@
 //! The punctual map is an **atlas** laid out on
 //! [`crate::shadow`]'s own grid: tile `t` of the light region is at
 //! [`crate::rsm::punctual_tile`]'s answer, which is
-//! [`shadow::tile_origin`](crate::shadow::tile_origin) scaled to this map's
+//! [`shadow::tile_origin`] scaled to this map's
 //! side. A tile index therefore maps the same way in both images, and a face
 //! drawn into the shadow atlas's tile `n` is the face this map holds at its
 //! tile `n`.
@@ -44,7 +44,7 @@
 //! [`crate::forward`]'s `shadow` pass has one attachment, a depth, and every
 //! pipeline it runs is fragment-free — `depthVertexMain` and the tile-reset
 //! triangle alike. Colour attachments there would span the whole
-//! [`shadow::atlas_extent`](crate::shadow::atlas_extent) at the tile side that
+//! [`shadow::atlas_extent`] at the tile side that
 //! atlas is drawn at, which is orders of magnitude more texels than a gather
 //! that walks every one of them for every probe can afford. So these are passes
 //! of their own at their own extents, reusing the very matrices — through the

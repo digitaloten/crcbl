@@ -262,7 +262,6 @@ impl BlendSpace1d {
 
     /// The position of each stop, in ascending order.
     #[inline]
-    #[must_use]
     pub fn positions(&self) -> impl ExactSizeIterator<Item = f32> + '_ {
         self.positions.iter().copied()
     }
