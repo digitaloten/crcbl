@@ -16,6 +16,6 @@ checks and the package channels.
 - `cargo-deny` and `cargo-machete` keep their own pins (`deny.toml` is
   calibrated against 0.20.2); move to the actions' defaults once a run on them
   has been read.
-- The two `miri` jobs stay on their own steps: the shared `miri` action cannot
-  save its cache on `main` only, which the 10 GB cache limit needs (the
+- The Miri steps of the `nightly` job stay as they are: the shared `miri` action
+  cannot save its cache on `main` only, which the 10 GB cache limit needs (the
   [web and CI splits](../plan/file-splits-web-and-ci.md) plan, C8, leaves them).

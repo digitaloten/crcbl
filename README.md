@@ -282,7 +282,7 @@ gates under `web/`.
 CI runs those on Linux, macOS and Windows and then goes further: a nested-sway
 Wayland session, Xvfb with and without a window manager, a real Windows desktop,
 lavapipe for Vulkan, WARP for D3D12, a Metal runner, headless Chromium for
-WebGPU, golden-image comparison, a decoder fuzz job and coverage.
+WebGPU, golden-image comparison, a decoder fuzz run and coverage.
 
 ## Layout
 

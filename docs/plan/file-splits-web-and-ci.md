@@ -114,8 +114,8 @@ Three things were checked against that.
 - **One `needs` graph holds it together.** `github-release` needs every gate
   job, and `ci-result` and `tag-release-status` list job ids. A second file can
   only be a reusable workflow, called with that list.
-- **It does not solve the size.** Four device suites (`vk-e2e`,
-  `vk-e2e-windows`, `dx12-e2e`, `mtl-e2e`) hold more code lines than all the
+- **It does not solve the size.** Four device suites (`vk-e2e`, and the Vulkan
+  and D3D12 steps of `windows`, and `mtl-e2e`) hold more code lines than all the
   release jobs together. Moving suites into reusable workflows renames their
   checks to "caller / job".
 - **It cannot be proven before a release.** `github-release`, `publish-crates`,
@@ -126,15 +126,15 @@ repeat (C7, C8). Decision 1 asks the owner.
 
 ### What the workflows repeat
 
-| Repeated                                                                     | Where it belongs                                                                                                                        |
-| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `setup-rust-toolchain` then `rust-cache`, in most jobs                       | `kryptic-sh/actions`' `rust-setup`, which `wasm32`, `freebsd` and `package` already use (C8)                                            |
-| The "Check the browser gate's assumptions" step, in `pages.yml`, `ci.yml`    | A local action, `find-browser`: it knows this repository's gates (C7)                                                                   |
-| The four `CRCBL_VK_*` values on every run step of `vk-e2e` and its mesh half | The job's `env` (C7)                                                                                                                    |
-| The `MTL_*` blocks of the Metal jobs                                         | Nowhere: the steps differ (`assert` and `nslog`)                                                                                        |
-| The golden-diff upload step                                                  | Nowhere: a short call with its own artifact name                                                                                        |
-| The dispatch `if:` of each job                                               | Nowhere: each names its own id, and `dispatch-selection` greps `ci.yml` for it                                                          |
-| `apt-packages`, `cargo-tool`                                                 | Local actions already. `cargo-tool` stays for the cache `kryptic-sh/actions` lacks ([backlog](../backlog/ci-shared-release-actions.md)) |
+| Repeated                                                                  | Where it belongs                                                                                                                        |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `setup-rust-toolchain` then `rust-cache`, in most jobs                    | `kryptic-sh/actions`' `rust-setup`, which `wasm32` already uses (C8)                                                                    |
+| The "Check the browser gate's assumptions" step, in `pages.yml`, `ci.yml` | A local action, `find-browser`: it knows this repository's gates (C7)                                                                   |
+| The four `CRCBL_VK_*` values on every run step of `vk-e2e`                | The job's `env` (C7)                                                                                                                    |
+| The `MTL_*` blocks of the Metal jobs                                      | Nowhere: the steps differ (`assert` and `nslog`)                                                                                        |
+| The golden-diff upload step                                               | Nowhere: a short call with its own artifact name                                                                                        |
+| The dispatch `if:` of each job                                            | Nowhere: each names its own id, and `dispatch-selection` greps `ci.yml` for it                                                          |
+| `apt-packages`, `cargo-tool`                                              | Local actions already. `cargo-tool` stays for the cache `kryptic-sh/actions` lacks ([backlog](../backlog/ci-shared-release-actions.md)) |
 
 The local composite actions get Dependabot updates through the
 `/.github/actions/*` entry of `dependabot.yml`.
@@ -186,7 +186,7 @@ new files. No slice here moves an export between files the site serves, so no
 mix breaks.
 
 Workflow and job names stay, except that the three jobs of C2 appear under a new
-workflow's name. CI artifact names (`site`, `web-e2e-<demo>`) stay.
+workflow's name. CI artifact names (`site`, `web-e2e-row-<row>`) stay.
 
 **No status check is required on `main` today.** The repository's rulesets
 forbid deletion and non-fast-forward pushes only. So a renamed job blocks no
@@ -216,7 +216,7 @@ own.
 
 **What checks each script:**
 
-- `shellcheck` in the `shell` job covers every tracked `.sh` (the tracked list
+- `shellcheck` in the `linux` job covers every tracked `.sh` (the tracked list
   was compared with its globs).
 - **No PowerShell file is parsed or linted by any step.** Two run in the Windows
   jobs or the summary test. `tools/run-samples-windowed.ps1` is run by no
@@ -248,10 +248,10 @@ land alone, ahead of the rest of the plan.
 
 1. **C1: two checks that can fail.** (a) The `cargo miri test` runs of
    `cron.yml` that filter by name (`ffi::`, `draw_list::`) fail when no test
-   ran; today a filter that matches nothing passes. (b) The `shell` job parses
+   ran; today a filter that matches nothing passes. (b) The `linux` job parses
    every tracked `.ps1` with PowerShell's parser, and fails on an error or an
    empty list. Proof: a wrong filter turns a dispatched `cron.yml` run of the
-   branch red, and a planted syntax error a dispatched `shell` job.
+   branch red, and a planted syntax error a dispatched `linux` job.
 2. **C2: the verification jobs into `verify.yml`** (decided by the owner; read
    decision 2 first). `probe-macos` (still `if: false`), `probe-windows` and
    `render-harness` move. `deploy` needs only `build` and `demos`, so these jobs
@@ -267,13 +267,12 @@ land alone, ahead of the rest of the plan.
      too. The setup steps (toolchain, cache, node) become a local action both
      workflows call; each keeps its own `web/build.sh` and upload steps.
    - `tools/check-browser-gate-demos.sh` reads the headless steps from the new
-     file, in the same commit. A second commit makes it say that the job holding
-     them is disabled, in place of "run by both browser-gate jobs".
+     file, in the same commit.
    - Text that places these jobs in `pages.yml` moves with them: grep
      `docs/browser.md`, `backends.md` and `rendering.md`, `web/README.md`, the
      backlog, [apps splits](file-splits-apps.md), `run-probe-e2e.sh`,
      `run-render-harness-e2e.sh`, `probe-e2e.mjs`, the guard's header and the
-     `shell` job's comment.
+     `linux` job's shell-check comment.
 
    Proof: the job bodies compare equal by script; the pull request shows
    `probe-windows` and `render-harness` passing under the new workflow;
@@ -303,14 +302,14 @@ land alone, ahead of the rest of the plan.
    `harness.mjs`. Proof: the line comparison and the `demos` jobs.
 7. **C7: the repeated steps.** `find-browser` (inputs for the `Xvfb` install and
    for exporting `CRCBL_CHROMIUM`, since the copies differ; the "runner CPU"
-   line of `demos` stays, the backlog's timing entries read it), then the Vulkan
-   `env` of `vk-e2e` and `vk-e2e-mesh`. Proof: a script resolves the environment
-   of every step that had the values, before and after, and finds no difference.
-   A job's `env` also reaches the checkout, cache, `apt` and upload steps, which
-   read none of the four. The pull request's jobs pass and log the same browser
-   path.
+   line of `demos` stays, the backlog's timing entries read it), then the
+   repeated Vulkan values into the job `env` of `vk-e2e`. Proof: a script
+   resolves the environment of every step that had the values, before and after,
+   and finds no difference. A job's `env` also reaches the checkout, cache,
+   `apt` and upload steps, which read none of the four. The pull request's jobs
+   pass and log the same browser path.
 8. **C8: `rust-setup`** in the jobs that still pair the two actions, and in C2's
-   local action, one commit per file. The `miri` jobs stay
+   local action, one commit per file. The Miri steps of `nightly` stay
    ([backlog](../backlog/ci-shared-release-actions.md)). `publish-crates` stays
    too, since only a tag runs it. `target` becomes `targets`. Proof: every job
    green, with a dispatch for `build`, which a pull request skips; `RUSTFLAGS`,
@@ -352,8 +351,8 @@ land alone, ahead of the rest of the plan.
     checks the file alone, so a variable it only sets for its callers needs an
     export or a disable with its reason. Proof: each runner's log is the same
     but for times and display numbers, in `pages.yml`, in `verify.yml` (the
-    probe gate on Windows) and in `jobs-worker-e2e`; a helper broken on purpose
-    turns a red run's verdict.
+    probe gate on Windows) and in `ci.yml`'s `wasm32` job; a helper broken on
+    purpose turns a red run's verdict.
 15. **C15: cut `attachShell` and `bootDemo`,** in their files. Two crates read
     `shell.js`: `crcbl-webgpu`'s tests want the one writer of the canvas size to
     stay three adjacent statements, and `crcbl-shell`'s web module reads the
@@ -363,7 +362,7 @@ land alone, ahead of the rest of the plan.
     table before and after; the two WebGPU refusals of `bootDemo` run in no gate
     and are proven by the line comparison.
 16. **C16: cut the three gate functions,** then the two idiom items. Proof:
-    - `jobs/main.js`: the same `ok` lines in `jobs-worker-e2e`, and its red runs
+    - `jobs/main.js`: the same `ok` lines in the `wasm32` job, and its red runs
       still turn red.
     - `worker-gate.mjs`: CI runs it with `--quiet`, which prints no `ok` line.
       The coder builds with `web/build.sh --threads --gate-only` and runs it
@@ -385,9 +384,6 @@ land alone, ahead of the rest of the plan.
   the Rust test green while the gate reads another. The slice moves it.
 - **A check that stops being made.** A block that is never called reports
   nothing, and only the required names and the name comparison notice.
-- **`tools/check-browser-gate-demos.sh` counts a job that never runs.** It
-  requires a headless step per demo, and all of them are in `probe-macos`, which
-  is `if: false` (backlog).
 - **Comments that name `EXPECTATIONS` or a function "in `browser-e2e.mjs`".**
   The path stays, so the citation check passes. C3 to C13 grep the apps, the
   crates, `web/` and `docs/`.
@@ -411,17 +407,17 @@ searches it too.
 
 The frame's. This area has no `cargo` gate of its own. Per slice: prettier on
 the workflows, scripts and pages touched, `shellcheck`, the guard scripts of the
-`shell` job, `tools/check-doc-citations.sh`, and for C4 the workspace's tests,
+`linux` job, `tools/check-doc-citations.sh`, and for C4 the workspace's tests,
 since the apps' tests are what read the gate.
 
 How a workflow change is proven:
 
-| Change                       | Proof                                                                                                   |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `ci.yml`, `pages.yml`        | the pull request runs them as the branch has them; `gh workflow run ci.yml -f jobs=…` for one job       |
-| `verify.yml`, new            | its `pull_request` trigger; a dispatch works only once the file is on `main`                            |
-| `cron.yml`                   | `gh workflow run cron.yml --ref <branch>`; its `report` job runs on the schedule only, so by reading    |
-| The release jobs (`v*` only) | only a tag; `rehearse-release` on `main` covers part of them. No slice edits a job that only a tag runs |
+| Change                       | Proof                                                                                                       |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `ci.yml`, `pages.yml`        | the pull request runs them as the branch has them; `gh workflow run ci.yml -f jobs=…` for one job           |
+| `verify.yml`, new            | its `pull_request` trigger; a dispatch works only once the file is on `main`                                |
+| `cron.yml`                   | `gh workflow run cron.yml --ref <branch>`; its `report` job runs on the schedule only, so by reading        |
+| The release jobs (`v*` only) | only a tag; the release rehearsal in `linux` covers part of them. No slice edits a job that only a tag runs |
 
 Only CI proves the macOS and Windows legs and the Metal values. The browser
 gates need Chromium with a WebGPU adapter; where the machine cannot run them,

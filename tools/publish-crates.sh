@@ -7,7 +7,7 @@
 # re-run after a timeout or a failure resumes rather than failing on the first
 # crate it already uploaded. The helper is tmxr's, which is hjkl's.
 #
-# `--no-verify`: the tag's `package` job has already built every crate from its
+# `--no-verify`: the tag's `linux` job has already built every crate from its
 # own tarball against the others' tarballs, on the same commit, and this job
 # runs only once that one passed. Verifying again here would spend the
 # rate-limited job's hours compiling the engine a crate at a time.

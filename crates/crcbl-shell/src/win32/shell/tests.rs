@@ -1,7 +1,7 @@
 // Every test here takes the real desktop through `desktop::shell` and most open
 // visible windows, so each is `#[ignore]`d: an unattended `cargo test` or
-// nextest sweep opens none. `tests/run-win32-e2e.ps1`, which CI's `win32 e2e
-// (real desktop)` job runs, selects them with `--run-ignored all` beside the
+// nextest sweep opens none. `tests/run-win32-e2e.ps1`, which CI's `windows`
+// job runs, selects them with `--run-ignored all` beside the
 // e2e binary and fails a run that executed none.
 
 use super::*;
@@ -1251,7 +1251,7 @@ fn the_pointer_enters_moves_clicks_scrolls_and_leaves() {
 // 20-round loop on a sweep runner). They came straight back out: un-ignored,
 // they run in every developer's plain `cargo nextest run`, which clips and
 // warps the cursor of the desktop being worked at, and one failed there the
-// same day on a desktop in use. The `win32 e2e (real desktop)` job runs them on
+// same day on a desktop in use. The `windows` job runs them on
 // every push through `run-win32-e2e.ps1`'s `--run-ignored all`, so the sweep
 // added nothing that job does not already gate. Deleting them was never the
 // alternative: a process that keeps the cursor clipped after losing focus has
@@ -1345,7 +1345,7 @@ fn confining_the_pointer_clips_it_and_losing_focus_gives_the_desktop_back() {
 // 20-round loop on a sweep runner). They came straight back out: un-ignored,
 // they run in every developer's plain `cargo nextest run`, which clips and
 // warps the cursor of the desktop being worked at, and one failed there the
-// same day on a desktop in use. The `win32 e2e (real desktop)` job runs them on
+// same day on a desktop in use. The `windows` job runs them on
 // every push through `run-win32-e2e.ps1`'s `--run-ignored all`, so the sweep
 // added nothing that job does not already gate. Deleting them was never the
 // alternative: a process that keeps the cursor clipped after losing focus has

@@ -13,6 +13,8 @@
   cancelled without giving it a runner.
 - Pages on the newest commit of `main`.
 
+The job names above are the ones that run used.
+
 A Mac job that ends as cancelled with no steps was never given a runner: rerun
 it once its run has finished. Also unchecked: that a complete Linux job saves
 the full sample shelf cache (`viewer-shelf-…`) and a later one restores it.

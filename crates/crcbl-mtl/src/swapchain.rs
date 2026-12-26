@@ -1398,7 +1398,7 @@ mod tests {
     /// Core Animation builds a layer with no `NSView`, no run loop and no window
     /// at all. `nextDrawable` is the one call that needs more than the object —
     /// a live window server to vend from — and it has one on the hosted macOS
-    /// runner as well as on a desktop Mac: `ci.yml`'s `mtl hardware e2e` job ran
+    /// runner as well as on a desktop Mac: `ci.yml`'s Metal hardware job ran
     /// the drawable test green on `30751f67` after this comment's earlier claim
     /// that a runner's detached layer vends none was put to the test. Nothing
     /// here is ever ordered on screen, so a run disturbs no one's desktop.
@@ -2408,8 +2408,8 @@ mod tests {
     ///
     /// **This ran nowhere automated until 2026-09-11.** The `mtl-e2e` job
     /// excluded it by name on the claim that a headless runner's detached
-    /// `CAMetalLayer` vends no drawable; `ci.yml`'s `mtl hardware e2e` job now
-    /// runs it, and it passed on the hosted macOS 26 runner the first time it
+    /// `CAMetalLayer` vends no drawable; `ci.yml`'s `macos` job now runs
+    /// it, and it passed on the hosted macOS 26 runner the first time it
     /// was asked. So the present-feedback path is covered on every push, and a
     /// detached layer that vends drawables whose handlers never fire shows up
     /// here as a timeout naming the id it gave up on.

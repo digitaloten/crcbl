@@ -4,9 +4,8 @@
 
 - **Only horde's demo is driven on a threaded site.** The six demos that existed
   on 2026-08-23 were checked there by hand, and nothing re-checks them.
-- **The threaded gates run on Linux only** (`threaded wasm gates (linux)`,
-  headless Chrome); Firefox, WebKit, macOS and Windows are untried (not checked
-  since 2026-08-30).
+- **The threaded gates run on Linux only** (CI's `wasm32` job, headless Chrome);
+  Firefox, WebKit, macOS and Windows are untried (not checked since 2026-08-30).
 - `web/tools/check-exports.mjs` runs on each demo's artifact, not on the gate's
   wasm, and does not read `web/jobs/main.js`. Its `+mutable-globals` assert
   could not be made to fail by any flag tried (not checked since 2026-08-30).

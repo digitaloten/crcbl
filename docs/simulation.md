@@ -1117,7 +1117,7 @@ retrofit after. Built from it, in `crcbl-net`: the seam itself with
 the handshake's protocol, build and schema-hash gate (`HandshakeGate`, `Hello`,
 `RejectReason`); sessions and reconnect (`SessionManager`, `ResumeToken`); the
 `ConditionSimulator` wrapper (`condition.rs`); `InboundRateLimiter` and the
-decoder fuzz tree `crates/crcbl-net/fuzz`, which CI's `decoder-fuzz` job runs;
+decoder fuzz tree `crates/crcbl-net/fuzz`, which CI's `nightly` job runs;
 ack-baseline deltas with removals, keyframe recovery and sector keys
 (`delta.rs`, `SectorId`, `SnapshotWriter::new_with_sector`, and `crcbl-server`'s
 `KEYFRAME_RECOVERY_SNAPSHOTS`); per-session HMAC with a `ReplayWindow`
@@ -1877,15 +1877,14 @@ Record; the owed work is in [jobs](backlog/jobs-unbuilt-topology.md) and
 **The atomics are checked by Miri and by nothing else.** x86-64 is
 total-store-order, so a `Release` store and a `Relaxed` one compile to the same
 instruction and weakening one is invisible to any test on this machine — which
-is why the Miri job is load-bearing. **It runs per commit**, as `ci.yml`'s
-`miri-jobs` job — moved there 2026-08-23 on the argument that the per-commit
-value is concentrated in this one small crate, while the full crate list is
-minutes of interpretation per PR and stays weekly in `cron.yml`. So an ordering
-regression is caught on the push that introduces it, and the pre-push ritual and
-manual cron trigger this entry used to prescribe are no longer needed. The
-weekly job went red on 2026-08-03 for want of a `libasound2-dev` install and was
-found only because it was briefly on the per-PR path, which is the argument that
-moved it.
+is why the Miri job is load-bearing. **It runs per commit**, in `ci.yml`'s
+`nightly` job — moved there 2026-08-23 on the argument that the per-commit value
+is concentrated in this one small crate, while the full crate list is minutes of
+interpretation per PR and stays weekly in `cron.yml`. So an ordering regression
+is caught on the push that introduces it, and the pre-push ritual and manual
+cron trigger this entry used to prescribe are no longer needed. The weekly job
+went red on 2026-08-03 for want of a `libasound2-dev` install and was found only
+because it was briefly on the per-PR path, which is the argument that moved it.
 
 **The primitives DO run on a weakly-ordered machine, and this entry said they
 did not.** Corrected 2026-08-23: the entry asked for an aarch64 runner as
@@ -2062,12 +2061,12 @@ a consumer-side drain-and-discard or an MPSC design, not a flag on this one.
   red check meant dropping those three exports as well, and then the gate
   reports the unshared memory by name. The flags are not independent.
 
-- **`jobs-worker-e2e` is measured, on one runner and one commit.** The first
-  run, with a cold `Swatinem/rust-cache`, took 5.0 min end to end on
-  `ubuntu-latest`: 48 s for the jobs gate, 223 s for horde's, the rest toolchain
-  and browser setup. Locally with warm target directories the same two are 22 s
-  and 151 s. One sample of each, so the timeout is headroom rather than a
-  budget.
+- **The threaded gates are measured as a job of their own, on one runner and one
+  commit.** The first run, with a cold `Swatinem/rust-cache`, took 5.0 min end
+  to end on `ubuntu-latest`: 48 s for the jobs gate, 223 s for horde's, the rest
+  toolchain and browser setup. Locally with warm target directories the same two
+  are 22 s and 151 s. One sample of each, so the timeout is headroom rather than
+  a budget.
 
 ### Deferred: browser multiplayer over WebRTC
 

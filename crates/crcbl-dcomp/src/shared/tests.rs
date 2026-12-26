@@ -324,7 +324,7 @@ fn present_frames(
 ///
 /// What it cannot prove is what DWM shows: nothing reads the desktop back.
 #[test]
-#[ignore = "shows a window on the desktop; CI's dx12 e2e job runs it"]
+#[ignore = "shows a window on the desktop; CI's windows job runs it"]
 fn a_shared_presenter_presents_a_renderer_s_frames_to_a_transparent_window() {
     let luid = warp_luid();
     let window = TestWindow::open(EXTENT);

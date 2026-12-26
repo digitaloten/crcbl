@@ -3,8 +3,8 @@
 2026-10-16
 
 pikr asked that an unsupported feature be a decode error, never a partial icon;
-`svg`'s module docs list what is refused. Judged against resvg by CI's
-`svg corpus` job.
+`svg`'s module docs list what is refused. Judged against resvg by the SVG corpus
+step of CI's `linux` job.
 
 - **Filters:** primitives beyond the drop-shadow set (`feBlend` is in one
   Papirus icon), filter functions, `BackgroundImage`/`FillPaint` inputs, `href`

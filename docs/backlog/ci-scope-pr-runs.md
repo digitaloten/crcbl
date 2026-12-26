@@ -15,3 +15,6 @@ Keep: pushes to `main`, tags and the cron run everything, since EW pins and
 releases build from them; a skipped job says why in the run summary; the release
 job's `needs` tolerates a skip; `ci-result`'s `allow-skipped` names the scoped
 jobs.
+
+The pattern to follow is gatr's `scripts/ci-changes.sh`, which its `changes` job
+runs.

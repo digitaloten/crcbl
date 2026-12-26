@@ -238,8 +238,8 @@ objects and a silent validation layer, not behaviour.
 | `options`   | the browser gate                                                      |
 | `editor`    | `tests/vocabularies.rs` and `app/tests/`: no golden, no browser build |
 
-The threaded gate is `web/run-horde-threads-e2e.sh` (`ci.yml`'s
-`jobs-worker-e2e`), and it checks the steering that A2 moves.
+The threaded gate is `web/run-horde-threads-e2e.sh` (`ci.yml`'s `wasm32` job),
+and it checks the steering that A2 moves.
 
 The golden runners fail when no test ran and when no device line is printed. The
 windowed gate has a self-test that must fail.

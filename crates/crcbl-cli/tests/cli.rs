@@ -10,7 +10,7 @@
 //! what a user sees. The line between them is that `cli_e2e.rs` goes on to
 //! *build* the project `crcbl new` scaffolds, and building a scaffold means
 //! building the whole engine behind it. Minutes, not milliseconds. So that half
-//! sits behind the `cli-e2e` feature with a CI job of its own, and this half
+//! sits behind the `cli-e2e` feature with a CI step of its own, and this half
 //! stays in the run a developer does on every change, exactly as the shell
 //! crate's two display-dependent suites are split from its ordinary one.
 //!

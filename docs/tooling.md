@@ -1742,7 +1742,7 @@ and 3, the three remaining deletions being the comment it meant to replace.
 - **pikr's condition on the SVG renderer** (2026-10-16): real icon themes render
   correctly, and an unsupported element or attribute is a decode error, never a
   partial image. The themes cannot be committed (Papirus is GPL-3.0, Adwaita's
-  icons CC-BY-SA), so CI's `svg corpus` job downloads them and compares with the
+  icons CC-BY-SA), so CI's `linux` job downloads them and compares with the
   resvg command-line tool.
 - **Where crcbl differs from resvg on purpose:** `gradientTransform` is
   inherited through `href`, as SVG and the browsers do (most of breeze's large

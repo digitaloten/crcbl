@@ -36,10 +36,11 @@
 //!
 //! **The sample-level pass.** The Linux suites drive a running game and press
 //! F11 at it. What is missing is that suite, not a renderer to run it against:
-//! `windows-latest` has had one since 2026-08-10, when `vk-e2e-windows` began
-//! registering a lavapipe ICD, and `dx12-e2e` presents through a real `HWND` on
-//! WARP. It is recorded in `docs/backlog/shell-platform-coverage.md` as the gap
-//! it is rather than approximated here.
+//! `windows-latest` has had one since 2026-08-10, when CI began registering a
+//! lavapipe ICD, and the `windows` job's D3D12 steps present through a real
+//! `HWND` on WARP. It is recorded in
+//! `docs/backlog/shell-platform-coverage.md` as the gap it is rather than
+//! approximated here.
 //!
 //! Also absent: a **real** drag and drop (the shell allocates the `HDROP` in
 //! the target's own context, so no test process can hand one over) and

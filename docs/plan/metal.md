@@ -121,14 +121,12 @@ quarry suite passed under strict validation on the M3 Pro
 
 ## What CI covers and what it cannot
 
-| Job (`.github/workflows/ci.yml`) | Image        | Runs                                                                                           |
-| -------------------------------- | ------------ | ---------------------------------------------------------------------------------------------- |
-| `linux`                          | Linux        | type check and rustdoc for `aarch64-apple-darwin`; feature-gated tests are not compiled        |
-| `macos`                          | macos-latest | clippy and workspace tests with all features, a default-feature build, `appkit_session`        |
-| `mtl-hardware-e2e`               | macos-26     | `run-mtl-e2e.sh`, a detached-layer drawable test included                                      |
-| `mtl-e2e`                        | macos-15     | `xcrun metal -c` over the committed MSL; render (strict), seam, draw-gen, sprite, tiling, glTF |
-| `mtl-e2e-mesh`                   | macos-15     | the forward and lit mesh suites, strict ("mesh" is the lit mesh, not mesh shaders)             |
-| `build`                          | macos-latest | an `aarch64-apple-darwin` release binary                                                       |
+| Job (`.github/workflows/ci.yml`) | Image        | Runs                                                                                                                                                           |
+| -------------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `linux`                          | Linux        | type check and rustdoc for `aarch64-apple-darwin`; feature-gated tests are not compiled                                                                        |
+| `macos`                          | macos-26     | clippy and workspace tests with all features, a default-feature build, `appkit_session`, `run-mtl-e2e.sh` with a detached-layer drawable test                  |
+| `mtl-e2e`                        | macos-15     | `xcrun metal -c` over the committed MSL; render, forward and lit mesh (strict; "mesh" is the lit mesh, not mesh shaders), seam, draw-gen, sprite, tiling, glTF |
+| `build`                          | macos-latest | an `aarch64-apple-darwin` release binary                                                                                                                       |
 
 `.github/workflows/pages.yml`'s `render-harness` draws the browser's golden
 scenes on macos-15 and compares them with a live Metal frame
@@ -144,9 +142,8 @@ statistics buffer; it proves nothing about a real driver. Why the jobs use two
 images is in the [baseline](../metal-local-baseline.md) and in `ci.yml`'s
 comments.
 
-So a green `mtl-e2e-mesh` job (`mtl e2e forward + mesh`) does not check the task
-stage. Five `mesh_e2e` tests print "no task stage on this device" there, return
-early and count as passed:
+So a green `mtl-e2e` job does not check the task stage. Five `mesh_e2e` tests
+print "no task stage on this device" there, return early and count as passed:
 
 - `the_chunked_task_stage_draws_what_one_workgroup_per_pair_draws`
 - `the_chunked_task_stage_counts_every_pair_once`

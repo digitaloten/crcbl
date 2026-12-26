@@ -8,13 +8,13 @@
 # it resolves to whatever the newest stable release is on the day the job runs,
 # which contradicts this file's own promise that "local and CI never drift" —
 # and since every clippy job runs with `-D warnings`, a new stable release with
-# a new lint turns CI red on a repository nobody touched. The `decoder-fuzz` job
-# already pins its nightly by date for the same reason.
+# a new lint turns CI red on a repository nobody touched. `ci.yml`'s `nightly`
+# job already pins its nightly by date for the same reason.
 #
 # Bumping it is a deliberate act: change the version here, run
 # `cargo clippy --all-targets -- -D warnings` and fix whatever the new release
 # found, in the same commit — and move `rust-version` in the workspace
-# `Cargo.toml` with it, which `ci.yml`'s `package` job checks.
+# `Cargo.toml` with it, which `ci.yml`'s `linux` job checks.
 [toolchain]
 channel = "1.98.1"
 components = ["rustfmt", "clippy"]

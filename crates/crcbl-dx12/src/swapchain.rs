@@ -1064,7 +1064,7 @@ mod tests {
     /// Linux; `windows-latest` is the first machine to run a line of it, which
     /// is also true of every other test in this crate. What is new here is that
     /// it needs a *window*, and the runner has one — `crcbl-shell`'s win32 e2e
-    /// job creates real windows on the same image.
+    /// suite creates real windows on the same image.
     ///
     /// What a green run proves, none of which any host-side test can:
     ///

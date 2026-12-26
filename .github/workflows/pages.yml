@@ -45,10 +45,17 @@ env:
 # workflow queued main instead for a while. What bounds it now is the push
 # cadence rather than the workflow: every tenth push holds until its run
 # completes, so the site is at most ten pushes behind and never silently
-# stuck. A tag run is never cancelled either way.
+# stuck. A workflow_dispatch is started by hand: it gets a group of its own, by
+# run id, and is never cancelled, so `deploy` takes a group of its own to keep
+# two runs from deploying at once.
 concurrency:
-  group: pages-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+  group: >-
+    pages-${{ github.event_name == 'pull_request' &&
+    github.event.pull_request.number || (github.event_name == 'push' &&
+    github.ref_type == 'branch' && github.ref) || github.run_id }}
+  cancel-in-progress: >-
+    ${{ github.event_name == 'pull_request' || (github.event_name == 'push' &&
+    github.ref_type == 'branch') }}
 
 jobs:
   build:
@@ -67,12 +74,12 @@ jobs:
     # check green, shard never reached — and the site had not deployed since
     # `00c92e3`.
     #
-    # **The gates are the `demos` matrix job now**, one per demo, each
-    # downloading the `site` artifact this job uploads before it drives
-    # anything. The total is the slowest single demo rather than the sum of all
-    # of them, a step cap is a bound on a hang again, and a gate that goes red
-    # fails the deploy through `deploy`'s `needs` instead of skipping it. The
-    # header this replaces had named that answer for three raises running.
+    # **The gates are the `demos` matrix job now**, a row of demos each, every
+    # row downloading the `site` artifact this job uploads before it drives
+    # anything. The total is the slowest row rather than the sum of all of them,
+    # a cap per share is a bound on a hang again, and a gate that goes red fails
+    # the deploy through `deploy`'s `needs` instead of skipping it. The header
+    # this replaces had named that answer for three raises running.
     #
     # 30 covers the wasm build (55 s at `80022df`), the five node checks ahead
     # of it and the eight-second seam probe, with room for a cold Rust cache.
@@ -268,9 +275,9 @@ jobs:
       #
       # The site is uploaded above instead, before anything drives it, and the
       # gates download it — the way `probe-macos`, `probe-windows` and the
-      # golden legs already do. They run as one matrix job per demo, so the
-      # total is the slowest demo rather than the sum of all of them, and a
-      # step cap goes back to bounding a hang. This is the structural answer
+      # golden legs already do. They run as rows of a matrix job, so the total
+      # is the slowest row rather than the sum of all of them, and a cap per
+      # demo share goes back to bounding a hang. This is the structural answer
       # this job's header has been naming.
 
       # THE crcbl-webgpu SEAM GATE. **It must not be deleted**, nor folded into
@@ -345,16 +352,17 @@ jobs:
   #
   # **A MATRIX RATHER THAN A LIST OF STEPS, SINCE 2026-08-28.** These were
   # fourteen steps of `build`. `build`'s header carries what that cost; what it
-  # bought here is that the wall clock is the slowest demo instead of the sum,
-  # and that `fail-fast: false` lets thirteen demos report while one is red —
+  # bought here is that the wall clock is the slowest row instead of the sum,
+  # and that `fail-fast: false` and each row's loop let every other demo
+  # report while one is red —
   # under the old arrangement the first failure ended the job and every gate
   # behind it went unrun, which is why sparks had not completed since `cec27b3`
   # and shard had never completed at all.
   #
   # **NOTHING HERE BUILDS THE SITE**, and no Rust toolchain is installed:
   # `web/run-browser-e2e.sh` only invokes `web/build.sh` when `target/site` is
-  # missing, and the download above puts it there. Fourteen rebuilds would be
-  # fourteen different artifacts under test.
+  # missing, and the download above puts it there. A rebuild per row
+  # would be as many different artifacts under test.
   #
   # The script warns that its sources are newer than the site it drives — a
   # fresh checkout's mtimes always are, and the artifact carries the build
@@ -410,104 +418,105 @@ jobs:
   # commit that got through — that has now happened three times. If a demo
   # ever does stop, the live page log `web/tools/browser-e2e.mjs` writes as
   # lines arrive is what says where.
+  #
+  # **Since the demos were grouped into rows, the job cap covers several of
+  # them.** Each share has its own `timeout` in the step, so a hung demo fails
+  # by name and the rest of the row still runs; the job cap stays clear of a
+  # row's shares added up at their slowest measured.
   demos:
-    name:
-      render ${{ matrix.demo }}${{ matrix.groups && format(' ({0})',
-      matrix.groups) || '' }} in a real browser
+    name: render demo row ${{ matrix.row }} in a real browser
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
-        demo:
-          - breakout
-          - flappy
-          - asteroids
-          - horde
-          # hud is the one demo that takes no input at all — `HostedGame::key_event`
-          # is empty by design and a scripted ticker drives the page — so group C
-          # reads "the simulation is advancing" off the ticker's own rng cursor.
-          # It is not the only row the driver dispatches no key for: `key: null`
-          # says "no start key", which several demos that do take input carry
-          # because they open with no waiting state to leave. Each row in
-          # `web/tools/browser-e2e.mjs` gives its own reason.
-          - hud
-          # quarry and lantern are the site's two 3D demos, and until 2026-08
-          # neither ran here for one cause: `crcbl-render`'s draw-argument pass
-          # bound fourteen storage buffers in a single compute stage, and
-          # Chrome's SwiftShader adapter reports a ceiling of ten, so the
-          # pipeline was never created and the canvas stayed black. That pass
-          # binds eight now — `crates/crcbl-render/src/draw_gen.rs` records the
-          # merges — and both score every check here.
-          #
-          # What keeps them slow is not the picture but the simulation: the
-          # runner's software rasteriser advances the demo's clock at a fraction
-          # of real time, and `web/tools/browser-e2e.mjs` scales every wall-clock
-          # budget by the beat it measures, so a slower frame stretches the run
-          # rather than failing it. Each demo's log prints its own factor —
-          # 1.0x for the 2D demos, 51.1x for breach on `80022df`. If one of
-          # these goes red, read **which** check failed before touching a
-          # number: the cap says "out of wall clock", never "too slow".
-          # quarry and lantern run as two jobs each: see `include`.
-          # alcove is the third 3D fixture and it sits with lantern rather than
-          # with shard: one small flat-shaded court, no animation and a fixed
-          # camera, so what it costs is the occlusion chain rather than the
-          # scene. Measured on a desktop's software adapter on 2026-09-04 — the
-          # same box, the same afternoon — it reported "every later budget
-          # scaled" 5.2x and 5.5x across two runs against lantern's 5.6x, where
-          # shard's own note here records 87x on a runner. Its `EXPECTATIONS`
-          # row also carries `still`: nothing in the court moves, so group D
-          # reads the loop's frame counter instead of a changed picture,
-          # exactly as options does. And it is the first demo whose *page*
-          # controls are gated — `knobs` in that row presses them and reads what
-          # the engine's own heartbeat says they did; sundial's row is the
-          # other. It runs as two jobs: see `include`.
-          # sundial sits with alcove and runs as two jobs: see `include`.
-          # tide is a 3D fixture and it sits with sundial: one small
-          # flat-shaded courtyard, a fixed sun and a fixed camera, so what it
-          # costs is the two water passes over the frame rather than the scene.
-          # Its `EXPECTATIONS` row carries `still`, on alcove's ground: nothing
-          # in the courtyard moves until a knob does. Its page controls are gated
-          # too — `knobs` in that row cycles the scene, the
-          # medium preset and the camera and reads what the heartbeat says the
-          # frame staged — and its heartbeat carries the water passes' cost,
-          # which is where their browser price is read. It runs as two jobs:
-          # see `include`.
-          # viewer and orbit are the two samples whose subject does not move on
-          # its own, and both answer group C off something the sample itself
-          # advances — viewer's idle turntable, orbit's scripted ascent.
-          - viewer
-          - orbit
-          # options goes one further: nothing it draws moves at all, because a
-          # settings screen has nothing to animate. It is the one demo whose
-          # `EXPECTATIONS` row carries `still`, which swaps group D's frame hash
-          # for the loop's own frame counter — see that row.
-          - options
-          - bracket
-          - sparks
-          # towers is the flagship sample and the newest demo here. It is a 3D
-          # greybox field on a fixed overhead camera — a slab, a lane, five
-          # build pads and a box per creep — so what it costs is closer to
-          # alcove than to shard. Its gate presses keys: the `loop` block in
-          # `web/tools/browser-e2e.mjs` builds a tower, watches the purse pay
-          # for it, and then asks the server for a plot that is already taken,
-          # which is the refusal this sample exists to make a number.
-          - towers
-          # tumble is the physics gallery, and its gate is the one on this site
-          # that holds a hash to a constant: the `determinism` block in
-          # `web/tools/browser-e2e.mjs` reads the wasm build's state hash at
-          # the check tick and compares it with the one the native test pins.
-          # Its stage is a slab and three boxes, so it costs little.
-          - tumble
-        # **THE HEAVY DEMOS RUN AS TWO JOBS EACH, SINCE 2026-10-31.** The
+        # **EACH ROW IS SEVERAL DEMOS**, because each job waits for a runner of
+        # its own. A row's `shares` run one after another on one runner: a bare
+        # name is a whole demo, and `puppet:E` is puppet's group E alone (see
+        # the split below). The `2d` row holds the demos that take about a
+        # minute; the numbered rows are balanced on measured times from Pages
+        # runs, leaving room under the cap for the slow runner hosts.
+        # `tools/check-browser-gate-demos.sh` holds the rows to
+        # `web/build.sh`'s demos.
+        #
+        # What each demo is and why it costs what it does:
+        #
+        # hud is the one demo that takes no input at all — `HostedGame::key_event`
+        # is empty by design and a scripted ticker drives the page — so group C
+        # reads "the simulation is advancing" off the ticker's own rng cursor.
+        # It is not the only row the driver dispatches no key for: `key: null`
+        # says "no start key", which several demos that do take input carry
+        # because they open with no waiting state to leave. Each row in
+        # `web/tools/browser-e2e.mjs` gives its own reason.
+        # quarry and lantern are the site's two 3D demos, and until 2026-08
+        # neither ran here for one cause: `crcbl-render`'s draw-argument pass
+        # bound fourteen storage buffers in a single compute stage, and
+        # Chrome's SwiftShader adapter reports a ceiling of ten, so the
+        # pipeline was never created and the canvas stayed black. That pass
+        # binds eight now — `crates/crcbl-render/src/draw_gen.rs` records the
+        # merges — and both score every check here.
+        #
+        # What keeps them slow is not the picture but the simulation: the
+        # runner's software rasteriser advances the demo's clock at a fraction
+        # of real time, and `web/tools/browser-e2e.mjs` scales every wall-clock
+        # budget by the beat it measures, so a slower frame stretches the run
+        # rather than failing it. Each demo's log prints its own factor —
+        # 1.0x for the 2D demos, 51.1x for breach on `80022df`. If one of
+        # these goes red, read **which** check failed before touching a
+        # number: the cap says "out of wall clock", never "too slow".
+        # quarry and lantern run as two shares each.
+        # alcove is the third 3D fixture and it sits with lantern rather than
+        # with shard: one small flat-shaded court, no animation and a fixed
+        # camera, so what it costs is the occlusion chain rather than the
+        # scene. Measured on a desktop's software adapter on 2026-09-04 — the
+        # same box, the same afternoon — it reported "every later budget
+        # scaled" 5.2x and 5.5x across two runs against lantern's 5.6x, where
+        # shard's own note here records 87x on a runner. Its `EXPECTATIONS`
+        # row also carries `still`: nothing in the court moves, so group D
+        # reads the loop's frame counter instead of a changed picture,
+        # exactly as options does. And it is the first demo whose *page*
+        # controls are gated — `knobs` in that row presses them and reads what
+        # the engine's own heartbeat says they did; sundial's row is the
+        # other. It runs as two shares.
+        # sundial sits with alcove and runs as two shares.
+        # tide is a 3D fixture and it sits with sundial: one small
+        # flat-shaded courtyard, a fixed sun and a fixed camera, so what it
+        # costs is the two water passes over the frame rather than the scene.
+        # Its `EXPECTATIONS` row carries `still`, on alcove's ground: nothing
+        # in the courtyard moves until a knob does. Its page controls are gated
+        # too — `knobs` in that row cycles the scene, the
+        # medium preset and the camera and reads what the heartbeat says the
+        # frame staged — and its heartbeat carries the water passes' cost,
+        # which is where their browser price is read. It runs as two shares.
+        # viewer and orbit are the two samples whose subject does not move on
+        # its own, and both answer group C off something the sample itself
+        # advances — viewer's idle turntable, orbit's scripted ascent.
+        # options goes one further: nothing it draws moves at all, because a
+        # settings screen has nothing to animate. It is the one demo whose
+        # `EXPECTATIONS` row carries `still`, which swaps group D's frame hash
+        # for the loop's own frame counter — see that row.
+        # towers is the flagship sample and the newest demo here. It is a 3D
+        # greybox field on a fixed overhead camera — a slab, a lane, five
+        # build pads and a box per creep — so what it costs is closer to
+        # alcove than to shard. Its gate presses keys: the `loop` block in
+        # `web/tools/browser-e2e.mjs` builds a tower, watches the purse pay
+        # for it, and then asks the server for a plot that is already taken,
+        # which is the refusal this sample exists to make a number.
+        # tumble is the physics gallery, and its gate is the one on this site
+        # that holds a hash to a constant: the `determinism` block in
+        # `web/tools/browser-e2e.mjs` reads the wasm build's state hash at
+        # the check tick and compares it with the one the native test pins.
+        # Its stage is a slab and three boxes, so it costs little.
+        #
+        # **THE HEAVY DEMOS RUN AS TWO SHARES EACH, SINCE 2026-10-31.** The
         # driver makes its lettered groups in order on one page, and on this
         # runner's software rasteriser breach, sundial, shard and puppet each
         # spent longer in them than any other demo, then quarry, then alcove,
         # tide and lantern — so the slowest of them, not the sum, set the
         # workflow's wall clock, and every push waited on it. `--groups` on
-        # `web/run-browser-e2e.sh` makes a share of them, and each demo below
-        # runs as two shares whose union is every group.
+        # `web/run-browser-e2e.sh` makes a share of them, and each split demo
+        # below runs as two shares whose union is every group.
         #
         # **The cut is where the measured group times balance**, read off the
         # timestamps of Pages runs 41163797261 and 41177732812, and only where
@@ -565,41 +574,39 @@ jobs:
         # budget scaled 87.0x" in the one CI log that reached it. It has never
         # completed in this workflow — every run before `e010015` was
         # cancelled by a later push while it was still going, and every run
-        # since died at a demo ahead of it. This job is what gives it a clock
-        # of its own.
+        # since died at a demo ahead of it. Its shares are what give it a clock of
+        # its own.
         include:
-          - demo: breach
-            groups: C
-          - demo: breach
-            groups: D,E,F,G,H,I
-          - demo: sundial
-            groups: C
-          - demo: sundial
-            groups: D,E,F,G,H,I
-          - demo: shard
-            groups: C,D
-          - demo: shard
-            groups: E,F,G,H,I
-          - demo: puppet
-            groups: E
-          - demo: puppet
-            groups: C,D,F,G,H,I
-          - demo: quarry
-            groups: C,E
-          - demo: quarry
-            groups: D,F,G,H,I
-          - demo: alcove
-            groups: C,D
-          - demo: alcove
-            groups: E,F,G,H,I
-          - demo: tide
-            groups: C,E
-          - demo: tide
-            groups: D,F,G,H,I
-          - demo: lantern
-            groups: C,D,E
-          - demo: lantern
-            groups: F,G,H,I
+          - row: '2d'
+            shares: >-
+              breakout flappy asteroids horde hud orbit options bracket
+          - row: '1'
+            shares: >-
+              lantern:F,G,H,I quarry:D,F,G,H,I sundial:D,E,F,G,H,I
+          - row: '2'
+            shares: >-
+              tide:D,F,G,H,I viewer lantern:C,D,E
+          - row: '3'
+            shares: >-
+              shard:E,F,G,H,I breach:D,E,F,G,H,I
+          - row: '4'
+            shares: >-
+              sparks tide:C,E towers
+          - row: '5'
+            shares: >-
+              sundial:C shard:C,D
+          - row: '6'
+            shares: >-
+              alcove:E,F,G,H,I breach:C
+          - row: '7'
+            shares: >-
+              quarry:C,E alcove:C,D
+          - row: '8'
+            shares: >-
+              tumble puppet:C,D,F,G,H,I
+          - row: '9'
+            shares: >-
+              puppet:E
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -634,30 +641,47 @@ jobs:
           # run, unexplained; the host CPU behind the runner is the first suspect.
           echo "runner CPU: $(nproc) x $(lscpu | sed -n 's/^Model name: *//p'), load $(cut -d' ' -f1-3 /proc/loadavg)"
 
-      # `groups` is set only on the rows under `include`; every other row runs
-      # every group, exactly as it did before the split. Through `env` rather
-      # than spliced into the command, and not named `GROUPS`, which is a bash
-      # variable of its own that ignores assignment.
-      - name:
-          Render ${{ matrix.demo }}${{ matrix.groups && format(' ({0})',
-          matrix.groups) || '' }} in a real browser
+      # Every share runs even when one fails, each in a log group of its own, and
+      # the step then names the ones that failed. `timeout` bounds one share, so
+      # a hung demo fails by name instead of using up the row's time. The list
+      # goes through `env`, and not as `GROUPS`, which is a bash variable of its
+      # own that ignores assignment.
+      - name: Render each demo share of the row in a real browser
         env:
-          SHARE: ${{ matrix.groups }}
+          SHARES: ${{ matrix.shares }}
         run: |
-          CRCBL_WEB_E2E_DEMO=${{ matrix.demo }} ./web/run-browser-e2e.sh ${SHARE:+--groups "$SHARE"}
+          if [ -z "${SHARES// /}" ]; then
+            echo "::error::this row names no demo, so it would check nothing"
+            exit 1
+          fi
+          failed=()
+          for share in $SHARES; do
+            demo=${share%%:*}
+            groups=${share#"$demo"}
+            groups=${groups#:}
+            echo "::group::$share"
+            if ! CRCBL_WEB_E2E_DEMO=$demo timeout --kill-after=30s 60m \
+              ./web/run-browser-e2e.sh ${groups:+--groups "$groups"}; then
+              failed+=("$share")
+              echo "::error::the browser gate failed for $share"
+            fi
+            echo "::endgroup::"
+          done
+          if [ "${#failed[@]}" -ne 0 ]; then
+            echo "::error::browser gate failed for: ${failed[*]}"
+            exit 1
+          fi
 
       # The canvas as a PNG and the page's whole log. On a failure these are the
       # first two things anyone will ask for, and neither can be reconstructed
-      # from the step log. Named per demo, and per share for a split demo: one
-      # artifact name across the matrix would have every job uploading over
-      # the others.
+      # from the step log. The driver names each file for its demo, and its
+      # groups for a share, and the artifact is named per row: one name across
+      # the matrix would have every job uploading over the others.
       - name: Upload the browser evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name:
-            web-e2e-${{ matrix.demo }}${{ matrix.groups && format('-{0}',
-            matrix.groups) || '' }}
+          name: web-e2e-row-${{ matrix.row }}
           path: target/web-e2e
           if-no-files-found: warn
           retention-days: 7
@@ -1386,6 +1410,11 @@ jobs:
     # a site no gate had passed.
     needs: [build, demos]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    # `queue: max` keeps every waiting deploy: without it GitHub holds one and
+    # cancels it, a manual run's too, when another arrives.
+    concurrency:
+      group: pages-deploy
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Scoped to this job alone. Nothing here compiles or runs repository code:

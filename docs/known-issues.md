@@ -138,7 +138,7 @@ what lets us delete the entry. Work of ours that follows from one is a
   AVX-512 hosts, where LLVM takes another vector path. Unsettled: whether crcbl
   hands the draw something only that path dereferences, or llvmpipe miscompiles;
   the validation layer reports nothing.
-- **Avoid it:** CI's `vk e2e (lavapipe, windows)` leaves that test out.
+- **Avoid it:** CI's `windows` job leaves that test out of its HAL seam suite.
 - **Upstream:** not reported.
 - **Delete when:** unknown, retry at the next Mesa upgrade
   ([backlog](backlog/driver-bugs-to-report.md)).
@@ -229,7 +229,7 @@ what lets us delete the entry. Work of ours that follows from one is a
 - **Cause:** unknown. It is not crcbl's: a standalone Swift control without
   crcbl fails the same way
   ([control](metal-local-baseline.md#hosted-shader-validation-control)).
-- **Avoid it:** CI runs the Metal renderer jobs on macOS 15.
+- **Avoid it:** CI runs the Metal renderer suites on macOS 15, in `mtl-e2e`.
 - **Upstream:** not known to be reported.
 - **Delete when:** unknown, retry at the next runner image upgrade
   ([backlog](backlog/driver-bugs-to-report.md)).
@@ -242,7 +242,7 @@ what lets us delete the entry. Work of ours that follows from one is a
 - **Cause:** not diagnosed. That it is the hosted driver is inferred: the same
   probes passed in a separate job on macOS 26
   ([baseline](metal-local-baseline.md#hosted-shader-validation-control)).
-- **Avoid it:** CI runs the Metal hardware probes on macOS 26.
+- **Avoid it:** CI runs the Metal hardware probes on macOS 26, in `macos`.
 - **Upstream:** not known to be reported.
 - **Delete when:** unknown, retry at the next runner image upgrade
   ([backlog](backlog/driver-bugs-to-report.md)).

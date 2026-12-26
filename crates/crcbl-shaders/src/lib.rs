@@ -63,9 +63,9 @@
 //!    the pinned `slangc` gets a byte-for-byte comparison for free, which
 //!    catches the one thing a hash cannot: a manifest regenerated against a
 //!    source that was then not committed.
-//! 3. **CI recompiles, always.** The `shaders` job installs the pinned `slangc`
+//! 3. **CI recompiles, always.** The `linux` job installs the pinned `slangc`
 //!    and runs `tools/compile-shaders.sh --check`, so drift is caught by a
-//!    machine that is not the author's. That job is the reason the version is
+//!    machine that is not the author's. That check is the reason the version is
 //!    pinned: two Slang releases legitimately emit different SPIR-V for
 //!    identical source, so an unpinned byte comparison would fail for reasons
 //!    that are not drift.

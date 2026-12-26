@@ -30,7 +30,7 @@
 #                        each belong to a group and are asked only of a run
 #                        that selected it. Default: every group. CI's `demos`
 #                        job in `.github/workflows/pages.yml` splits its
-#                        heaviest demos into two jobs with it
+#                        heaviest demos into two shares with it
 #
 #   The refusal is the point of writing them out here. This script recognises
 #   three flags and forwards the rest without looking at them, so a flag from a
@@ -322,8 +322,8 @@ else
 fi
 
 # Which demo this run drives. One at a time, because the driver launches its own
-# browser and reads one canvas; the loop over every demo is the caller's, and CI
-# runs the script once per demo so a failure names the game.
+# browser and reads one canvas; the loop over demos is the caller's, and CI's
+# loop names each demo that failed.
 DEMO="${CRCBL_WEB_E2E_DEMO:-breakout}"
 if [ ! -f "$SITE/demos/$DEMO/index.html" ]; then
     echo "crcbl web e2e: $SITE has no $DEMO demo; run ./web/build.sh" >&2

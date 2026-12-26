@@ -256,8 +256,8 @@ do for test roots: `harness`, `refusals`, `compute`, `raster`, `copies`,
 
 `every_declared_capability_behaves_the_way_it_was_declared`,
 `the_parity_report_matches_the_reviewed_divergence_list` and `exercise` stay in
-the root. `vk-e2e-windows` excludes the first by exact name, which a module path
-would no longer match.
+the root. The `windows` job's Vulkan suite excludes the first by exact name,
+which a module path would no longer match.
 
 ## Long functions
 
@@ -397,16 +397,16 @@ skip them. In this area as well:
 - Run `cargo nextest`, not `cargo test`, for `crcbl-vk`'s unit tests: the
   backlog records a deadlock in one process.
 
-| Slices                                       | CI jobs                                                                                                 | Device they run on                                |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| N1 to N3, N18, N19                           | `linux`, `wasm32`                                                                                       | none needed                                       |
-| N4, N21                                      | `linux`, `windows`, `vk-e2e`, `vk-e2e-mesh`, `windowed-e2e`, `vk-e2e-windows`                           | lavapipe; the last two present to a real window   |
-| N16                                          | those of N4, and `wayland-e2e`, the one job that reaches the Wayland arm of `create_surface`            | lavapipe, and a Wayland surface under nested sway |
-| N9, N12, N24, N25's vk files                 | `linux`, `vk-e2e`, `vk-e2e-mesh`, `vk-e2e-windows`                                                      | lavapipe                                          |
-| N5, N6, N10, N14, N17, N22, N25's dx12 files | `linux` (cross-lint and docs, compile only), `windows`, `dx12-e2e`                                      | WARP only                                         |
-| N7, N8, N11, N13, N15, N23, N25's mtl files  | `linux` (cross-lint without features, and docs), `macos`, `mtl-hardware-e2e`, `mtl-e2e`, `mtl-e2e-mesh` | Apple's paravirtual device                        |
-| N20                                          | `vk-e2e`, `vk-e2e-windows`, `dx12-e2e`, `mtl-e2e`                                                       | as above                                          |
-| N26                                          | the rows of the backends each commit touches                                                            |                                                   |
+| Slices                                       | CI jobs                                                                                      | Device they run on                                |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| N1 to N3, N18, N19                           | `linux`, `wasm32`                                                                            | none needed                                       |
+| N4, N21                                      | `linux`, `windows`, `vk-e2e`, `display-e2e`                                                  | lavapipe; the last two present to a real window   |
+| N16                                          | those of N4, and `display-e2e`, the one job that reaches the Wayland arm of `create_surface` | lavapipe, and a Wayland surface under nested sway |
+| N9, N12, N24, N25's vk files                 | `linux`, `vk-e2e`, `windows`                                                                 | lavapipe                                          |
+| N5, N6, N10, N14, N17, N22, N25's dx12 files | `linux` (cross-lint and docs, compile only), `windows`                                       | WARP only                                         |
+| N7, N8, N11, N13, N15, N23, N25's mtl files  | `linux` (cross-lint without features, and docs), `macos`, `mtl-e2e`                          | Apple's paravirtual device                        |
+| N20                                          | `vk-e2e`, `windows`, `mtl-e2e`                                                               | as above                                          |
+| N26                                          | the rows of the backends each commit touches                                                 |                                                   |
 
 N4 also runs `cargo check --release -p crcbl-vk`. The release arm of
 `provoke_validation` is compiled only by the `build` job, which skips pull

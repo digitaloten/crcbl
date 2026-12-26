@@ -3616,9 +3616,9 @@ The room is now wide enough to crop those `±X` strips while retaining the `±Z`
 walls as context. That changes no measured floor point, probe row, tolerance, or
 semantic assertion. The centre is still compared against both endpoints, and the
 widened-to-room negative control still fails on an 11.60-level endpoint-region
-change against its 0.5-level flatness budget. **The crop held**:
-`dx12 e2e (software adapter)`'s ForwardRenderer step runs `render_e2e` on WARP,
-and it has been green with `Scene::Probes` in it since.
+change against its 0.5-level flatness budget. **The crop held**: the `windows`
+job's D3D12 ForwardRenderer step runs `render_e2e` on WARP, and it has been
+green with `Scene::Probes` in it since.
 
 ## The effect toggles landed, and two things about them are owed (2026-08-14)
 

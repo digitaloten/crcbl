@@ -7,7 +7,8 @@
 # WHY THIS EXISTS
 #   A `run:` step on a Windows runner is PowerShell unless it says otherwise,
 #   and PowerShell given `path/to/script.sh` runs none of it and succeeds. The
-#   `dx12-e2e` job's refusal step stood green that way, without running a test.
+#   refusal step of what was then the `dx12-e2e` job stood green that way,
+#   without running a test.
 #
 # WHAT IT CHECKS
 #   In a job that can run on Windows — `runs-on` names Windows, or is an

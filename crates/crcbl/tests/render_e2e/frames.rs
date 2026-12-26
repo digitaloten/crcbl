@@ -133,7 +133,7 @@ pub(super) fn the_cube_scene_drew_its_geometry_and_every_material_column(image: 
 /// **Cannot-run and did-not-work are different answers, and this separates
 /// them.** A device with no [`Features::TASK_SHADER`] declines above and says
 /// so; failing it instead would red every backend whose hardware simply has no
-/// amplification stage, which is what `dx12 e2e` on WARP and `mtl e2e` on the
+/// amplification stage, which is what `windows` on WARP and `mtl e2e` on the
 /// macOS runner did for a day. What stays an assertion is the case that is
 /// genuinely wrong: a device that *has* the stage and still drew another path.
 /// So the skip is bounded by a capability rather than by a result, and it

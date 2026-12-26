@@ -316,14 +316,13 @@ slice of its platform, after the moves there.
 **CI jobs.** Each letter names who compiles and who runs the slice's code.
 
 - **L:** `linux` compiles (clippy with all features, `cargo doc`, including the
-  Darwin and MSVC docs of `crcbl-shell`) and runs the unit tests; `freebsd`
-  cross-lints the shell and both bindings.
-- **WL:** L, then `wayland-e2e` and `hyprland-e2e` run it.
-- **X:** L, then `x11-e2e` and `windowed-e2e` run it.
-- **W:** `windows` compiles and runs the unit tests; `win32-e2e`, a job of its
-  own, is the only one that runs the session and the ignored
-  `win32::shell::tests`. A Linux run sees only the modules built under
-  `cfg(test)`.
+  Darwin and MSVC docs of `crcbl-shell`) and runs the unit tests; also
+  cross-lints the shell and both bindings for FreeBSD.
+- **WL:** L, then `display-e2e` and `hyprland-e2e` run it.
+- **X:** L, then `display-e2e` runs it.
+- **W:** `windows` compiles and runs the unit tests; its win32 session step is
+  the only thing that runs the session and the ignored `win32::shell::tests`. A
+  Linux run sees only the modules built under `cfg(test)`.
 - **M:** `macos` compiles, runs the unit tests and `appkit_session`. A Linux run
   sees only the modules built under `cfg(test)`.
 - **B:** `wasm32` compiles, `linux` runs the unit tests, and `pages.yml`'s
@@ -423,8 +422,8 @@ The frame's checks. In this area as well:
 - After each move, `cargo doc` with `--document-private-items`, for Linux and,
   where the machine has the targets, for Darwin and MSVC.
 - S1, S11 to S19, S22, S23, S25 and S26 change Windows or macOS code. Each lands
-  only on green `windows`, `win32-e2e` and `macos` jobs for its exact commit,
-  and S12, S14, S15 and S22 on a green `win32-ime` job too.
+  only on green `windows` and `macos` jobs for its exact commit, and S12, S14,
+  S15 and S22 on a green `win32-ime` job too.
 
 ## Order against other work
 

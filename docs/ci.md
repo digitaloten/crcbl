@@ -17,11 +17,12 @@ killed on its own step bound and shard never started. A job cap firing **skips**
 the deploy rather than failing it, so every one of those runs looked green with
 the site a commit behind — it had not deployed since `00c92e3`.
 
-They are the `demos` matrix job now, one job per demo, each downloading the
-`site` artifact that `build` uploads before it drives anything, and `deploy`
-waits on both. The wall clock is the slowest single demo rather than the sum,
-`fail-fast: false` means one red gate no longer leaves thirteen unrun, and a red
-gate is now **loud**: the Pages run itself goes red.
+They are the `demos` matrix job now, a row of demos each, every row downloading
+the `site` artifact that `build` uploads before it drives anything, and `deploy`
+waits on both. The wall clock is the slowest row rather than the sum,
+`fail-fast: false` and a row's loop over its shares mean one red gate no longer
+leaves the others unrun, and a red gate is now **loud**: the Pages run itself
+goes red.
 
 **Precisely, because the distinction is the whole point of this entry** —
 observed 2026-09-02 on `d0bc715`, whose lantern gate failed. The
@@ -54,9 +55,9 @@ consecutive Pages runs, job durations read off `gh run view <id> --json jobs`:
 | `a1e5168` | 33371443850 | 45 min | cancelled at the cap |
 | `031696a` | 33375515324 | 45 min | cancelled at the cap |
 
-**What settles it is the spread between runs of the same code.** Each demo's
-`web-e2e-<demo>` artifact holds the page log, and `PassStats` in it reports the
-forward pass per frame. Across the four runs that uploaded one, in ms:
+**What settles it is the spread between runs of the same code.** The Pages run's
+`web-e2e-*` artifacts hold each demo's page log, and `PassStats` in it reports
+the forward pass per frame. Across the four runs that uploaded one, in ms:
 
 | demo    | `79a555a` | `9bd267b` | `458a5ed` | `a1e5168` |
 | ------- | --------- | --------- | --------- | --------- |
@@ -427,26 +428,16 @@ hand; that is the right cost for this, not a standing gate.
 form the tree can confirm — say, always with its module path. That is a writing
 convention, and worth proposing only if this rots again.
 
-### `render_e2e` never runs against dx12's own e2e job, and that hid a step
+### `render_e2e` reaches dx12 through one step of its own
 
-Found while trying to reproduce the WARP device removal. The
-`dx12 e2e (software adapter)` job runs
-`crates/crcbl-dx12/tests/run-dx12-e2e.sh`, which is
-`cargo nextest run --package crcbl-dx12` — so the crate's own suite — and then a
-_separate later step_, "Draw a frame through ForwardRenderer on WARP", runs
-`run-render-e2e.sh` with `CRCBL_GPU=dx12`. The `render_e2e` tests are
-`#[ignore]`d and appear as SKIP in every other job, including `windows`, so a
-reader scanning that job's 3993 passing tests would conclude the renderer is
-covered on Windows. It is not; only that one step covers it.
-
-The consequence to remember: **a failure in the crate suite stops the job before
-the renderer step runs at all.** The first diagnostic attempt hit exactly that
-and produced no evidence. Any future "did the renderer break on WARP?" question
-has to check that the step actually executed rather than that the job went red.
-
-Not a defect to fix so much as a shape to know. If it is ever worth changing,
-the options are to run the render step first, or to give it its own job so the
-two failures cannot mask each other.
+Found while trying to reproduce the WARP device removal. `run-dx12-e2e.sh` is
+`cargo nextest run --package crcbl-dx12`, the crate's own suite, and the
+renderer on D3D12 is covered only by the separate "Draw a frame through
+ForwardRenderer on WARP" step, `run-render-e2e.sh` with `CRCBL_GPU=dx12`. The
+`render_e2e` tests are `#[ignore]`d and appear as SKIP in the workspace sweep,
+so a reader scanning its passing count would conclude the renderer is covered on
+Windows. It is not; only that one step covers it. Any "did the renderer break on
+WARP?" question has to check that the step executed.
 
 ### The apt cache does not close the mirror window
 
@@ -520,9 +511,9 @@ longer exist:
 
 | job                          | backend | adapter                               |
 | ---------------------------- | ------- | ------------------------------------- |
-| `vk-e2e`                     | vk      | **lavapipe** (`CRCBL_VK_ICD` pins it) |
-| `dx12-e2e`                   | dx12    | **WARP** (`CRCBL_ADAPTER=cpu`)        |
-| `mtl-e2e`                    | mtl     | **Apple Paravirtual device**          |
+| `vk-e2e`, `windows`          | vk      | **lavapipe** (`CRCBL_VK_ICD` pins it) |
+| `windows`                    | dx12    | **WARP** (`CRCBL_ADAPTER=cpu`)        |
+| `macos`, `mtl-e2e`           | mtl     | **Apple Paravirtual device**          |
 | Pages probe (Linux, Windows) | webgpu  | **SwiftShader**                       |
 | Pages probe (macOS)          | webgpu  | Apple Paravirtual, through Metal      |
 
@@ -653,10 +644,10 @@ it through. `is_foreground` stays because it is also the only check after the
 synthetic pump, where a grant that was accepted and then overtaken shows up.
 
 **Considered and declined, 2026-10-23: putting them back in the sweep.** The
-`win32 e2e (real desktop)` job had run all three green, and they passed twenty
-rounds un-ignored on `windows-latest`, but un-ignored they also clip and warp
-the cursor of a developer's desktop in every plain `cargo nextest run`, where
-one failed the same day. The sweep added no gate that job does not already run.
+win32 session suite had run all three green, and they passed twenty rounds
+un-ignored on `windows-latest`, but un-ignored they also clip and warp the
+cursor of a developer's desktop in every plain `cargo nextest run`, where one
+failed the same day. The sweep added no gate that suite does not already run.
 Reopen only if it stops running them.
 
 **The test group is nextest's, and `cargo test` does not read it:** a plain
@@ -740,16 +731,17 @@ it on Windows and macOS. The golden legs are unaffected, which is why the
 workflow still looks like it is verifying things.
 
 **Still open, and it is the user's call**, because it is about runner minutes
-rather than correctness. `pages.yml` sets `cancel-in-progress` at the workflow
-level for everything but a tag push, on the argument that a superseded deploy is
-worth cancelling while two racing to publish are not. That argument is right
-about the **deploy** and is applied to the whole run, including three
-verification jobs that are not deploys. Job-level `concurrency:` cannot rescue
-them — workflow-level cancellation kills the run outright, whatever a job
-declares. The deploy is not gated on the harness, so the site ships either way
-and what a cancellation costs is only the signal. Now that the leg is minutes
-rather than hours the stake is smaller, but a burst of pushes still lands with
-none of the three legs having answered:
+rather than correctness. `ci.yml` and `pages.yml` cancel only a superseded push
+or pull request run, while a manual or tag run gets a group of its own.
+`pages.yml` sets `cancel-in-progress` at the workflow level, on the argument
+that a superseded deploy is worth cancelling while two racing to publish are
+not. That argument is right about the **deploy** and is applied to the whole
+run, including three verification jobs that are not deploys. Job-level
+`concurrency:` cannot rescue them — workflow-level cancellation kills the run
+outright, whatever a job declares. The deploy is not gated on the harness, so
+the site ships either way and what a cancellation costs is only the signal. Now
+that the leg is minutes rather than hours the stake is smaller, but a burst of
+pushes still lands with none of the three legs having answered:
 
 - _Leave it._ Cheapest, and the gate does answer on a quiet branch — but least
   often exactly when the tree is moving fastest.
@@ -1156,11 +1148,11 @@ per cargo invocation on the Windows leg despite `--locked`, and
 `CARGO_NET_OFFLINE=true` would remove it. **Not applied, because the workflow
 cannot be read as making it safe.** `Swatinem/rust-cache@v2` restore is
 best-effort — a cold key, an evicted entry or a changed lockfile hash all leave
-the registry index absent — and no step in either vk e2e job runs `cargo fetch`
-first, so an offline cargo would fail the job outright rather than fetch. Making
-it safe means an explicit `cargo fetch --locked` step before the suite, and only
-then the variable; that is a workflow change with its own failure mode and wants
-the user's call.
+the registry index absent — and no step before either vk e2e suite runs
+`cargo fetch` first, so an offline cargo would fail the job outright rather than
+fetch. Making it safe means an explicit `cargo fetch --locked` step before the
+suite, and only then the variable; that is a workflow change with its own
+failure mode and wants the user's call.
 
 The other cost in the same job, also untouched: the pinned LunarG SDK install is
 about 46s and `Swatinem/rust-cache` does not cover it, since it caches cargo
@@ -1247,20 +1239,35 @@ where it stopped. Every later release publishes versions, not crates, and fits
 easily. crates.io raises a project's limits on request, which would make the
 first run fit in one go.
 
-`--no-verify` on the uploads is deliberate: `package`, which every publish job
-waits on, has already built each crate from its own tarball against the others'
-on the same commit. Verifying again would spend the rate-limited job's hours
-recompiling the engine one crate at a time.
+`--no-verify` on the uploads is deliberate: the crates.io dry run in `linux`,
+which every publish job waits on, has already built each crate from its own
+tarball against the others' on the same commit. Verifying again would spend the
+rate-limited job's hours recompiling the engine one crate at a time.
 
 ## CI speed: ideas not taken (2026-10)
 
-- **Moving `Check the forward pass on Metal` into `mtl-e2e`** (2026-10-31): the
-  step is larger than half the gap between the two halves, so `mtl-e2e` would
-  become the longer critical path. Balancing needs the step split or a smaller
-  suite moved.
 - **Building the wasm once** is already done through the `site` artifact;
   reordering the matrix does nothing (start order measured as random); `sccache`
   and profile tweaks do not help, since compilation is not where the time goes.
+
+## CI jobs are grouped by what they share
+
+Each job waits for a runner of its own, and the organisation's job slots, the
+macOS ones above all, are shared with its other repositories. So a check is a
+step of a job that already has what it needs, the shape the sibling projects
+use: one job per operating system for the checks and that system's suites, one
+per macOS image, and a few Linux jobs by toolchain or window system. A later
+suite runs when an earlier one failed, so a red job still reports each of them.
+
+What stays apart, and why:
+
+- `coverage` builds the workspace instrumented.
+- `hyprland-e2e` runs in an Arch container and builds into `target/` against
+  Arch's glibc, which a cache shared with the Ubuntu jobs would carry to them.
+- `preflight`, `build`, `install-packages` and the publish jobs are the release
+  path. The macOS and Windows legs of `build` are its dry run too: moving them
+  into the OS jobs would change how a tag builds, or copy the steps into a
+  second place that does not run them.
 
 ## CI's Windows jobs link with the default stack (2026-09-22)
 

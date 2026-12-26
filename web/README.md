@@ -173,7 +173,7 @@ silently ignored.
 
 `--groups C,D` runs only the named check groups after the ones every run needs
 (A, B and the opening of C, which starts the demo); the Pages workflow uses it
-to split each heavy demo across two jobs. An unknown letter, or a selection that
+to split each heavy demo into two shares. An unknown letter, or a selection that
 checks nothing past C's opening, fails the run, and the verdict line names the
 groups that ran.
 

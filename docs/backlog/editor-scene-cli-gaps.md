@@ -27,4 +27,4 @@ binary, `--lan` and the loopback default's mutation, two servers, a link
 dropping mid-fetch, a scene near `MAX_SCENE_BYTES` over UDP, a lossy link or a
 drag between machines, two editor processes, and the changed-on-disk question
 after a new scene. The fuzz seeds were replayed, not run under libFuzzer there;
-CI's decoder fuzz job runs it.
+CI's `nightly` job runs it.

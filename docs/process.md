@@ -280,11 +280,11 @@ Naming and placement:
   would widen two backends' public APIs just to host tests — the opposite of
   what `seam_from_outside.rs` checks. Every test whose body creates a real
   device, instance or adapter is `#[ignore]`d with a reason naming its harness;
-  the split was read off the bodies, not the files. So on `macos-latest` and
+  the split was read off the bodies, not the files. So on `macos-26` and
   `windows-latest` the workspace sweep runs their pure tests only; device tests
-  run in `mtl e2e` and `dx12 e2e`, and the `windows` job's DX12 adapter report
-  step passes `--run-ignored all` because the adapter line it publishes is
-  printed by a device test.
+  run in the `macos` job and in the `windows` job's D3D12 steps, whose adapter
+  report step passes `--run-ignored all` because the adapter line it publishes
+  is printed by a device test.
 - **Filenames name the subject, never the tier.** `<platform>_e2e.rs` for a
   hardware or window-system suite (a directory such as `vk_e2e/` when it wants
   modules); `seam_from_outside.rs` for a test of a crate's public surface from

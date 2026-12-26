@@ -27,8 +27,8 @@ SITE="${SITE_DIR:-$REPO/target/site}"
 PROFILE="${PROFILE:-release}"
 TARGET=wasm32-unknown-unknown
 
-# `--threads` only. A second toolchain pinned by date, in the shape the
-# `decoder-fuzz` job already uses: `-Z build-std` is nightly-only, and
+# `--threads` only. A second toolchain pinned by date, in the shape
+# `ci.yml`'s fuzz run already uses: `-Z build-std` is nightly-only, and
 # `rust-toolchain.toml` pins an exact stable on purpose — its own comment calls
 # a floating channel a broken promise.
 NIGHTLY=nightly-2026-07-02

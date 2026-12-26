@@ -655,7 +655,7 @@ both are kept.
   a C++ probe's `sizeof`/`offsetof` over the headers, under both packings.
 - **Never reference a packed field.** A payload is size-checked, a null pointer
   refused, then copied by one `read_unaligned` into a plain-data type; Miri (the
-  `miri (crcbl-steam)` CI job) interprets the decode tests.
+  Miri step of CI's `nightly` job) interprets the decode tests.
 - **By-value `pack(1)` returns are ABI-unverified (R10).**
   `GetAnalogActionData`, `GetDigitalActionData` and `GetMotionData` return a
   packed struct by value with no out-pointer alternative. Reasoned, not tested:
@@ -2941,12 +2941,12 @@ mesh shaders, parameter blocks as argument buffers, `SubpassInput` framebuffer
 fetch, specialization constants as function constants, address spaces — with no
 `command_buffer` or `render_command` anywhere, and an explicit unsupported list
 that does not mention them either because they were never in scope. Every shader
-in this repo is Slang and the
-`shaders (committed artifacts match their sources)` CI job hashes each source
-against its artifacts, so anything needing an ICB kernel needs hand-written MSL
-outside that pipeline. Nothing does today — `indirect_count_args.slang` is an
-ordinary Slang kernel with a committed `msl/indirect_count_args.metal` — and
-this is the fact to check first if something ever wants one.
+in this repo is Slang and the shader check in CI's `linux` job hashes each
+source against its artifacts, so anything needing an ICB kernel needs
+hand-written MSL outside that pipeline. Nothing does today —
+`indirect_count_args.slang` is an ordinary Slang kernel with a committed
+`msl/indirect_count_args.metal` — and this is the fact to check first if
+something ever wants one.
 
 **Two alternatives to the shipped route, considered and declined, with reasons
 that still hold:**
@@ -3330,7 +3330,7 @@ platform where both can run against the same GPU.
   today that it would render better.
 - It is a crate comparable in size to `crcbl-vk`, the largest in the workspace,
   plus a third shader artifact (DXIL) in `crcbl-shaders` and its manifest, plus
-  another pinned toolchain in the `shaders` job, plus a second Windows path to
+  another pinned toolchain for CI's shader check, plus a second Windows path to
   test permanently.
 
 Ranked below finishing Metal — which after the same day's decision is the _only_

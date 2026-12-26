@@ -64,7 +64,7 @@ impl Dx12Device {
         // D3D12 — so without this check a device opened without the feature
         // declares timelines unsupported and then builds one anyway. The same
         // inconsistency was found and fixed on `crcbl-vk` by running the seam
-        // suite with `CRCBL_SEAM_WITHHOLD=all`, which `ci.yml`'s `dx12-e2e`
+        // suite with `CRCBL_SEAM_WITHHOLD=all`, which `ci.yml`'s `windows`
         // job runs against this backend too.
         if matches!(desc.kind, SemaphoreKind::Timeline { .. })
             && !self

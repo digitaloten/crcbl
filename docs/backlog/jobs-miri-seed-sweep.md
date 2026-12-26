@@ -2,12 +2,12 @@
 
 2026-09-10
 
-`miri (crcbl-jobs)` runs one seed. A protected-borrow UB in `pool::run_one`
-(fixed) passed six CI runs; a sweep of
+The `crcbl-jobs` Miri step of CI's `nightly` job runs one seed. A
+protected-borrow UB in `pool::run_one` (fixed) passed six CI runs; a sweep of
 `MIRIFLAGS="-Zmiri-disable-isolation -Zmiri-many-seeds=0..128" cargo miri test -p crcbl-jobs --tests pool::`
 caught it (the seed number is not a handle). Nothing goes red if the borrow is
 put back; `run_one`'s docs carry the recipe. A sweep costs minutes against the
-per-PR job's half-minute. `mailbox`, `ring` and `deque` were never swept.
+per-PR step's half-minute. `mailbox`, `ring` and `deque` were never swept.
 
 Options:
 

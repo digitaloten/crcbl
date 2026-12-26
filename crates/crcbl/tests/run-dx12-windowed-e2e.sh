@@ -21,7 +21,7 @@
 #
 #   CRCBL_ADAPTER        The adapter class every presenter here is opened on, in
 #                        `crcbl_app::adapter`'s vocabulary. Defaults to `cpu`,
-#                        which on Windows is WARP — the same pin the dx12 job's
+#                        which on Windows is WARP — the same pin the `windows` job's
 #                        `crcbl` suites use. A pin that matches nothing fails the
 #                        open rather than falling back.
 #   CRCBL_DX12_VALIDATION

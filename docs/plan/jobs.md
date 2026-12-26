@@ -216,7 +216,7 @@ by the determinism rule.
 | ECS parallel schedule (startup DAG, debug access asserts) — **built 2026-10-06** as greedy stages over the declared conflicts, ticked on a host-supplied `Pool`; opt-in, see [the simulation notes](../simulation.md)                                                                                                                                                                                                                                                                                                                                                                                 | P8                                                                                                                                                                                                                                                                                                                                 |
 | Pipeline-thread formalization (named threads, timeline profiler view)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | P8                                                                                                                                                                                                                                                                                                                                 |
 | Physics/anim/VFX `par_for` adoption — **not inside any of the three crates**: neither `crcbl-phys`, `crcbl-anim` nor `crcbl-vfx` depends on `crcbl-jobs`. What exists is adoption **by a caller**: `apps/horde` holds the `Pool` and runs its steering `par_for` over results a batch query filled, and `crcbl-phys`'s allocation-free `*_into` query forms exist so that it can. That is what a crate-side adoption would build on, and it is not the same thing                                                                                                                                     | P8 → wave 1 as each system scales                                                                                                                                                                                                                                                                                                  |
-| wasm-threads pool re-enable (SharedArrayBuffer) — **built**: `./web/build.sh --threads`, gated per push by `ci.yml`'s `jobs-worker-e2e`; the published site stays the unthreaded build and runs `Inline`, which is supported                                                                                                                                                                                                                                                                                                                                                                          | post-MVP                                                                                                                                                                                                                                                                                                                           |
+| wasm-threads pool re-enable (SharedArrayBuffer) — **built**: `./web/build.sh --threads`, gated per push by `ci.yml`'s `wasm32` job; the published site stays the unthreaded build and runs `Inline`, which is supported                                                                                                                                                                                                                                                                                                                                                                               | post-MVP                                                                                                                                                                                                                                                                                                                           |
 
 The P2 line matters most: it costs almost nothing and prevents the classic
 retrofit disaster.
@@ -285,12 +285,12 @@ a documented threshold.
 **This topic is moved up: the wasm target reaches thread-topology parity with
 native, rather than staying single-threaded as a post-MVP note.** Building one
 is now a command anyone runs — `./web/build.sh --threads`, gated by
-`.github/workflows/ci.yml`'s `jobs-worker-e2e` — so what is kept here is not how
-that was brought up but the part no amount of work removes: two link-time rules
-that fail **silently** when they are missed, and three platform ceilings.
+`.github/workflows/ci.yml`'s `wasm32` job — so what is kept here is not how that
+was brought up but the part no amount of work removes: two link-time rules that
+fail **silently** when they are missed, and three platform ceilings.
 
-**It needs a second, pinned nightly for that target only**, in the shape the
-`decoder-fuzz` job already uses. The build wants
+**It needs a second, pinned nightly for that target only**, in the shape
+`ci.yml`'s fuzz run already uses. The build wants
 `-C target-feature=+atomics,+bulk-memory,+mutable-globals` and
 `-Z build-std=std,panic_abort`, and `rust-toolchain.toml` pins an exact stable
 on purpose — its own comment calls a floating channel a broken promise, because
@@ -478,14 +478,14 @@ so isolation gates nothing.
 - **loom and TSAN are specified; Miri is what runs.** The testing section asks
   for loom-style exhaustive tests on the primitives and a TSAN job in scheduled
   CI. Neither exists. What exists is `cargo miri test --tests -p crcbl-jobs` as
-  `miri-jobs` in `ci.yml`, **per pull request and per push**, which models
-  memory ordering more thoroughly than any test on x86-64 can — a `Release`
-  store and a `Relaxed` one compile identically there, so Miri is load-bearing
-  rather than supplementary. This bullet said weekly, and named the week-long
-  window as the gap that followed; the job moved to per-commit six and a half
-  hours after that was written, precisely because the weekly one had sat red for
-  six days unwatched. `cron.yml`'s census still names `-p crcbl-jobs`, so a
-  weekly run does exist — it is simply not the gate any more.
+  a step of `ci.yml`'s `nightly` job, **per pull request and per push**, which
+  models memory ordering more thoroughly than any test on x86-64 can — a
+  `Release` store and a `Relaxed` one compile identically there, so Miri is
+  load-bearing rather than supplementary. This bullet said weekly, and named the
+  week-long window as the gap that followed; the job moved to per-commit six and
+  a half hours after that was written, precisely because the weekly one had sat
+  red for six days unwatched. `cron.yml`'s census still names `-p crcbl-jobs`,
+  so a weekly run does exist — it is simply not the gate any more.
 
   This bullet used to name a second gap — that nothing runs the primitives on a
   weakly-ordered machine, and an aarch64 runner would be independent evidence.
@@ -504,8 +504,8 @@ so isolation gates nothing.
   measurement someone once took: `./web/build.sh --threads` builds every demo
   crate that way and gates each artifact's worker-capable surface with
   `web/tools/check-exports.mjs --threads`. It needs `rust-src` on
-  `nightly-2026-07-02`, and `.github/workflows/ci.yml`'s `jobs-worker-e2e`
-  installs exactly that toolchain and component and runs both gates on every
-  push and pull request. This bullet called it a local gate with no runner for
-  the nightly; the job landed the same day the sentence did, five hours later,
-  and the sentence outlived five later edits to this file.
+  `nightly-2026-07-02`, and `.github/workflows/ci.yml`'s `wasm32` job installs
+  exactly that toolchain and component and runs both gates on every push and
+  pull request. This bullet called it a local gate with no runner for the
+  nightly; the job landed the same day the sentence did, five hours later, and
+  the sentence outlived five later edits to this file.

@@ -2532,8 +2532,8 @@ const BOOT_GROUPS = ['A', 'B'];
  * **This exists to split one demo's run across CI jobs.** The groups run in
  * order on one page, and on a runner's software rasteriser a heavy demo's run
  * is the longest job in the Pages workflow — so `.github/workflows/pages.yml`
- * runs such a demo as two jobs, each naming its share, and the workflow waits
- * on the longer share rather than on the whole.
+ * runs such a demo as two shares in different rows, so that no one job waits on
+ * the whole of it.
  *
  * A and B always run, named or not, and so does the opening of C — the click
  * that gives the canvas the keyboard and the check that the simulation moves —
@@ -3595,8 +3595,8 @@ const budget = (ms) => Math.round(ms * slowdown);
  * Five minutes, from the slowest thing measured against the slowest demo:
  * shard's group I drew 15 of 20 frames in 90 s on 2026-08-28, so a 20-frame
  * window there costs 120 s and this leaves it two and a half times that. The
- * ceiling above it is the `demos` job's own `timeout-minutes: 45` in
- * `.github/workflows/pages.yml`; shard's red run spent 18 minutes with three
+ * ceiling above it is the cap `.github/workflows/pages.yml`'s `demos`
+ * job puts on each demo share; shard's red run spent 18 minutes with three
  * polls burning the unscaled ceiling, and three polls burning this one instead
  * lands near 28, which is the arithmetic this number was chosen by.
  */
@@ -11834,7 +11834,7 @@ try {
     // back and holds it against `WASM_HEAP_CEILING`.
     //
     // Read off the page log rather than only off `crcbl.memory` because the log
-    // is what CI keeps: shard's `web-e2e-shard-*` artifacts hold this console, and a
+    // is what CI keeps: the `web-e2e-row-*` artifacts hold shard's console, and a
     // figure that exists only in a driver's memory is a figure no Pages run
     // records. The live reading is taken as well, and the two are compared — a
     // logged peak *above* the live `byteLength` is a page reporting a heap it

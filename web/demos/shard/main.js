@@ -60,7 +60,7 @@ bootDemo({
     // plausibly approach the ceiling, and a reading every demo prints is a
     // reading nobody asked for on every other page. `web/tools/browser-e2e.mjs`
     // reads these lines back — its `wasmHeap` row is what opts a demo in — and
-    // CI's `web-e2e-shard` artifact is the page log, which is how the figure
+    // CI's `web-e2e-row-*` artifacts hold the page log, which is how the figure
     // survives a run nobody watched.
     const memory = /** @type {WebAssembly.Memory} */ (ex.memory);
     let peak = 0;
