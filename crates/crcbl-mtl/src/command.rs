@@ -688,15 +688,6 @@ impl CommandEncoder for MetalCommandEncoder {
     /// Sets the pipeline state, **and the rasteriser state Metal keeps on the
     /// encoder rather than in the pipeline object**.
     ///
-    /// Cull mode, winding, fill mode, depth clip, depth bias and the
-    /// depth/stencil test are all encoder calls in Metal and all fields of
-    /// [`GraphicsPipelineDesc`](crcbl_hal::GraphicsPipelineDesc) here, so
-    /// binding replays every one of them from `crcbl_mtl::pipeline`'s
-    /// `RasterState`. Leaving any of them out would make a pipeline draw with
-    /// whatever the *previous* pipeline set, which is the class of bug that
-    /// shows up as one pass rendering correctly and the next one inheriting its
-    /// culling.
-    ///
     /// **The stencil reference is the one encoder call a bind must not make.**
     /// It is pass state on the seam, set only by
     /// [`set_stencil_reference`](crcbl_hal::CommandEncoder::set_stencil_reference),
@@ -712,12 +703,8 @@ impl CommandEncoder for MetalCommandEncoder {
     /// Records which buffer a later indexed draw reads, because Metal takes it
     /// at the draw rather than as encoder state.
     ///
-    /// `drawIndexedPrimitives:` takes the index buffer, its offset and its type
-    /// as **arguments of the draw itself**, so there is no encoder call to make
-    /// here and the backend carries the binding across to
-    /// [`draw_indexed`](CommandEncoder::draw_indexed) itself. Two consequences,
-    /// both argued in `crcbl_mtl::draw`: this is legal outside a render pass,
-    /// and the binding survives a pass boundary the way Vulkan's does.
+    /// This is legal outside a render pass, and the binding survives a pass
+    /// boundary the way Vulkan's does.
     fn bind_index_buffer(&mut self, buffer: BufferHandle, offset: u64, format: IndexFormat) {
         self.bind_index_buffer_impl(buffer, offset, format)
     }
@@ -725,12 +712,9 @@ impl CommandEncoder for MetalCommandEncoder {
     /// Sets one bind group's resources on the open encoder, whichever kind of
     /// pass it belongs to.
     ///
-    /// The indices come from `crcbl_mtl::binding`'s flattening of
-    /// `(set, binding)` onto Metal's three per-stage argument tables; the
-    /// pipeline layout is what says where this slot's tables start, which is
-    /// exactly why the seam passes one. **The open pass is what decides the
-    /// bind point** — the seam has no compute-vs-graphics parameter here, and
-    /// the scope is the only signal a backend gets.
+    /// **The open pass is what decides the bind point** — the seam has no
+    /// compute-vs-graphics parameter here, and the scope is the only signal a
+    /// backend gets.
     ///
     /// Outside a pass this is a caller error rather than a no-op, for the
     /// reason [`bind_graphics_pipeline`](CommandEncoder::bind_graphics_pipeline)
@@ -761,13 +745,6 @@ impl CommandEncoder for MetalCommandEncoder {
     /// which is exactly what `crcbl_mtl::binding`'s `apply` does with a
     /// compute-only binding.
     ///
-    /// **The whole block goes every time**, spliced into the shadow this encoder
-    /// keeps: `setBytes:length:atIndex:` replaces the argument and has no
-    /// destination offset, so sending only the caller's `data` would bind a
-    /// block starting at the caller's `offset` and every member behind it would
-    /// be read from the wrong bytes. `crcbl_mtl::argument` holds that arithmetic
-    /// and its tests.
-    ///
     /// **Outside a pass this is a caller error rather than a no-op**, for the
     /// reason [`bind_group`](CommandEncoder::bind_group) gives: Metal keeps its
     /// argument tables on the encoder, so there is nowhere to record the write
@@ -786,19 +763,11 @@ impl CommandEncoder for MetalCommandEncoder {
 
     /// `drawPrimitives:vertexStart:vertexCount:instanceCount:baseInstance:`.
     ///
-    /// The five-argument form always, not the three-argument one: the seam
-    /// hands over an instance *range*, and the short form has no base instance
-    /// to put its start in. Passing `0..1` through the long form costs nothing
-    /// and keeps one code path.
-    ///
     /// # The topology comes from the pipeline, and there must be one
     ///
-    /// Metal takes the primitive type as a **draw** argument while the seam
-    /// declares it on the pipeline, so this reads the value
-    /// `bind_graphics_pipeline` recorded. With nothing bound there is no
-    /// topology and no pipeline state, and Metal answers that by raising —
-    /// which aborts the process — so it is refused here while it is still an
-    /// error a caller can catch.
+    /// With nothing bound there is no topology and no pipeline state, and
+    /// Metal answers that by raising — which aborts the process — so it is
+    /// refused here while it is still an error a caller can catch.
     ///
     /// An empty vertex or instance range draws nothing and is not an error: the
     /// seam's ranges are half-open and `0..0` is a legitimate "no work this
@@ -811,10 +780,6 @@ impl CommandEncoder for MetalCommandEncoder {
     /// buffer [`bind_index_buffer`](CommandEncoder::bind_index_buffer)
     /// recorded.
     ///
-    /// The eight-argument form always, for the reason [`draw`](CommandEncoder::draw)
-    /// takes the five-argument one: the seam hands over a base vertex and an
-    /// instance *range*, and the shorter forms have nowhere to put either.
-    ///
     /// An indexed draw with no index buffer bound is refused rather than left
     /// to Metal, which has no nil to pass — `indexBuffer` is a non-optional
     /// argument of the selector, so there is no call to make at all.
@@ -822,9 +787,6 @@ impl CommandEncoder for MetalCommandEncoder {
         self.draw_indexed_impl(indices, base_vertex, instances)
     }
 
-    /// One `drawPrimitives:indirectBuffer:indirectBufferOffset:` per argument
-    /// structure. See `crcbl_mtl::draw` for why a loop *is* multi-draw-indirect
-    /// here rather than an approximation of it.
     fn draw_indirect(&mut self, draw: &DrawIndirect) {
         self.draw_indirect_impl(draw)
     }
@@ -833,12 +795,6 @@ impl CommandEncoder for MetalCommandEncoder {
         self.draw_indexed_indirect_impl(draw)
     }
 
-    /// The multi-draw loop above, with a **prologue** that reads the count.
-    ///
-    /// `crcbl_mtl::indirect_count` carries the design; the short of it is that
-    /// a compute kernel packs the argument structures this loop will read and
-    /// leaves every structure past the count with no instances, so the draws
-    /// past the count render nothing.
     fn draw_indirect_count(&mut self, draw: &DrawIndirectCount) {
         self.draw_indirect_count_impl(draw)
     }
@@ -852,14 +808,7 @@ impl CommandEncoder for MetalCommandEncoder {
     /// The seam's `x`, `y` and `z` are **threadgroups**, not threads — Vulkan's
     /// rule for `vkCmdDrawMeshTasksEXT`, D3D12's for `DispatchMesh` and Metal's
     /// for this call, which is why the seam adopted it and why the three agree
-    /// argument for argument. The two *threadgroup sizes* Metal wants beside
-    /// them are the ones the bound pipeline was built with; `crcbl_mtl::pipeline`
-    /// says why they have to travel on the pipeline at all, and MSL declaring
-    /// none is the whole of it.
-    ///
-    /// `threadsPerObjectThreadgroup` is passed whether or not there is an
-    /// object stage, because Metal documents itself as ignoring it when there
-    /// is none — a branch here would be a second rule with nothing behind it.
+    /// argument for argument.
     ///
     /// A draw with **no mesh pipeline bound is refused**, and a raster one
     /// counts as none: the seam gives both kinds one
@@ -870,36 +819,12 @@ impl CommandEncoder for MetalCommandEncoder {
         self.draw_mesh_tasks_impl(x, y, z)
     }
 
-    /// One `drawMeshThreadgroupsWithIndirectBuffer:indirectBufferOffset:…` per
-    /// argument structure.
-    ///
-    /// The same loop the raster indirect draws take and for the same reason:
-    /// Metal emits one draw per GPU-written structure and
-    /// [`DrawIndirect::draw_count`] is a CPU value by definition, so N calls
-    /// *are* the multi-draw rather than an approximation of it. `crcbl_mtl::draw`
-    /// argues that in full; what differs here is only the structure's width —
-    /// three words, which is `MTLDispatchThreadgroupsIndirectArguments` and is
-    /// `VkDrawMeshTasksIndirectCommandEXT` and `D3D12_DISPATCH_MESH_ARGUMENTS`
-    /// field for field, as the seam says.
-    ///
-    /// There is no count-limited twin because the seam has none: mesh work is
-    /// culled by the amplification stage rather than by a count somebody wrote.
     fn draw_mesh_tasks_indirect(&mut self, draw: &DrawIndirect) {
         self.draw_mesh_tasks_indirect_impl(draw)
     }
 
     // --- compute scope ---
 
-    /// Opens a compute pass, **and the `MTLComputeCommandEncoder` that is its
-    /// Metal object**.
-    ///
-    /// The encoder's lifetime is the pass's, which is the one shape that keeps
-    /// the seam's scope and Metal's agreeing: everything a compute pass does —
-    /// the pipeline state, the argument tables a `bind_group` writes, the
-    /// dispatches — lives on that encoder and dies with `endEncoding`. Opening
-    /// it at the first dispatch instead would leave `bind_group` and
-    /// `bind_compute_pipeline` with nowhere to record, which is precisely the
-    /// state this backend was in before compute could dispatch at all.
     fn begin_compute_pass(&mut self, desc: &ComputePassDesc<'_>) {
         self.begin_compute_pass_impl(desc)
     }
@@ -908,15 +833,6 @@ impl CommandEncoder for MetalCommandEncoder {
         self.end_compute_pass_impl()
     }
 
-    /// Sets the pipeline state, and records the threadgroup size the dispatch
-    /// after it will need.
-    ///
-    /// Metal takes threads-per-threadgroup at
-    /// `dispatchThreadgroups:threadsPerThreadgroup:` while every other backend
-    /// reads it out of the module, which is why
-    /// [`ComputePipelineDesc::workgroup_size`](crcbl_hal::ComputePipelineDesc::workgroup_size)
-    /// exists — see `crcbl_mtl::pipeline`, where the size is checked and stored
-    /// on the pipeline entry. This is where it comes back off.
     fn bind_compute_pipeline(&mut self, pipeline: ComputePipelineHandle) {
         self.bind_compute_pipeline_impl(pipeline)
     }
@@ -925,13 +841,6 @@ impl CommandEncoder for MetalCommandEncoder {
         self.dispatch_impl(x, y, z)
     }
 
-    /// `dispatchThreadgroupsWithIndirectBuffer:indirectBufferOffset:threadsPerThreadgroup:`.
-    ///
-    /// The argument structure is `MTLDispatchThreadgroups­IndirectArguments` —
-    /// three `uint32_t`s, field for field what Vulkan calls
-    /// `VkDispatchIndirectCommand`, which is what lets one compute pass write
-    /// arguments both backends read. The **threadgroup size is still a CPU
-    /// value**: only the counts come from the buffer.
     fn dispatch_indirect(&mut self, args: BufferHandle, offset: u64) {
         self.dispatch_indirect_impl(args, offset)
     }
@@ -941,60 +850,40 @@ impl CommandEncoder for MetalCommandEncoder {
     /// Puts a defined value under every query in the range, which on Metal is
     /// two different answers for the two objects.
     ///
-    /// **An occlusion pool is zeroed.** Metal has no `vkCmdResetQueryPool`: that
-    /// pool is a plain `MTLBuffer` (`crate::query` says why) and a fresh
-    /// allocation's contents are not promised to be anything. So "reset so it can
-    /// be written again" is a `fillBuffer:range:value:` of zero — the same call
-    /// [`clear_buffer`](CommandEncoder::clear_buffer) makes — and it is what puts
-    /// a defined value under every
+    /// **An occlusion pool is zeroed**, which puts a defined value under every
     /// [`Device::query_results`](crcbl_hal::Device::query_results) of a query
     /// nothing has counted into. Zero is the right one: it is what a query that
     /// passed no samples reports.
     ///
-    /// **A counter sample buffer needs nothing, and there is nothing to do it
-    /// with.** An `MTLCounterSampleBuffer` is opaque — it has no contents a blit
-    /// can reach and no reset call of its own — and it needs neither: a sample
-    /// index is written wholesale by the pass that names it, and an index no pass
-    /// has written resolves to `MTLCounterErrorValue`, which
-    /// [`Device::query_results`](crcbl_hal::Device::query_results) already
+    /// **A counter sample buffer needs nothing.** A sample index is written
+    /// wholesale by the pass that names it, and an index no pass has written
     /// reports as zero. That is the seam's "a no-op on backends that reset
     /// implicitly", and it is why the range is still checked here: a caller's
     /// out-of-range reset is a mistake worth reporting whichever object is
     /// behind the handle.
     ///
-    /// Recorded outside a pass, like every other command that needs the blit
-    /// encoder; `crcbl_hal::null`'s recorder puts `ResetQuerySet` through the
-    /// same `need_outside` check, so that is the seam's rule rather than Metal's.
+    /// Recorded outside a pass, like every other command, so that is the seam's
+    /// rule rather than Metal's.
     fn reset_query_set(&mut self, set: QuerySetHandle, range: Range<u32>) {
         self.reset_query_set_impl(set, range)
     }
 
-    /// Copies the results into a caller's buffer, which is an ordinary blit for
-    /// one object and Metal's own counter resolve for the other.
-    ///
-    /// An occlusion pool is already one `u64` per query, which is the layout the
-    /// seam's two read paths assume, so it is `copyFromBuffer:…:size:` at
-    /// `crate::query`'s offsets. A counter sample buffer is opaque and its values
-    /// come out through
-    /// `resolveCounters:inRange:destinationBuffer:destinationOffset:`, which
-    /// writes the counter set's own structure per query — one `u64` for a
-    /// timestamp, a whole `MTLCounterResultStatistic` for a statistics query.
+    /// Copies the results into a caller's buffer, one `u64` per query for an
+    /// occlusion pool and a timestamp, and the statistics structure for a
+    /// statistics query.
     ///
     /// **The destination is bounds-checked at the kind's own width**, because
     /// Metal checks neither call's bounds and an overrun raises rather than
     /// failing — and because a caller that sized a buffer for one `u64` per query
     /// is about to be written
     /// [`STATISTIC_COUNTERS`](crate::query::STATISTIC_COUNTERS) times as far as
-    /// it expected. `crate::query`'s `check_destination` names the real stride in
-    /// the error rather than reporting a size mismatch.
+    /// it expected. The error names the real stride rather than reporting a size
+    /// mismatch.
     ///
     /// The counter resolve additionally has an **alignment** rule the copy does
     /// not — `destinationOffset` "must be a multiple of the minimum constant
-    /// buffer alignment" — and the number this device promises for that is
-    /// [`Limits::min_uniform_buffer_offset_alignment`](crcbl_hal::Limits::min_uniform_buffer_offset_alignment),
-    /// which `crcbl_mtl::adapter` leaves at the seam's floor. Reading it rather
-    /// than spelling a constant is what keeps the check and the promise the same
-    /// number.
+    /// buffer alignment" — checked against
+    /// [`Limits::min_uniform_buffer_offset_alignment`](crcbl_hal::Limits::min_uniform_buffer_offset_alignment).
     ///
     /// **Values land as the device wrote them**, unconverted, which is what this
     /// verb is documented to do: a timestamp resolved here is in the GPU's own
