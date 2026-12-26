@@ -86,20 +86,21 @@ Re-run only the failed job; treat a second failure on the same commit as real.
   submit the loop's frames back to back and call
   `PassStats::record(timers.latest())` each iteration; `PassStats::record`
   ignores an empty report and a frame id already recorded, and the helpers do
-  not read or record the timer ring again after `device.wait_idle()`
-  (`occlusion_price` also averages `renderer.cull_stats()` over distinct
-  reported frames, so the culling and plain rows can report different frames of
-  the wrapped path). **HYPOTHESIS, not proven:** the suite's parallel load is
-  why few frames report. **What a fix would take:** make the measured population
-  identical — drain and record every remaining resolved timer report after
-  `wait_idle` (or wait for each frame's report before moving on), and tie each
-  cull-stats sample to the path index that produced it so both rows average the
-  same indices, or assert over matched per-frame pairs. **Grass:** the early
-  timestamp read was suspected and is ruled out as the only cause: on the M3 Pro
-  at `195f57f8d`, with that wait in place, grass failed 3 of 10 full mesh suites
-  (against 1 of 5 on each of N7 and N8; too few runs to compare rates). The
-  failing near/far p50 pairs were 3.908333 and 14.938667, 7.895625 and 8.068416,
-  and 3.513958 and 5.467791 ms. The cause is open. **HYPOTHESIS, not proven:**
-  other GPU tests in the suite run at the same time (`.config/nextest.toml` lets
-  8 through), and their work lands inside the timed passes. The Mac can test
-  that later; do not change the test yet.
+  not read or record the timer ring again after `device.wait_idle()`.
+  **Occlusion:** `occlusion_price` also averages `renderer.cull_stats()` over
+  distinct reported frames, so the culling and plain rows can report different
+  frames of the wrapped path. **HYPOTHESIS, not proven:** the suite's parallel
+  load is why few occlusion frames report. **What a fix would take:** in
+  `occlusion_price`, make the measured population identical — drain and record
+  every remaining resolved timer report after `wait_idle` (or wait for each
+  frame's report before moving on), and tie each cull-stats sample to the path
+  index that produced it so both rows average the same indices, or assert over
+  matched per-frame pairs. **Grass:** the early timestamp read was suspected and
+  is ruled out as the only cause: on the M3 Pro at `195f57f8d`, with that wait
+  in place, grass failed 3 of 10 full mesh suites (against 1 of 5 on each of N7
+  and N8; too few runs to compare rates). The failing near/far p50 pairs were
+  3.908333 and 14.938667, 7.895625 and 8.068416, and 3.513958 and 5.467791 ms.
+  The cause is open. **HYPOTHESIS, not proven:** other GPU tests in the suite
+  run at the same time (`.config/nextest.toml` lets 8 through), and their work
+  lands inside the timed passes. The Mac can test that later; do not change the
+  test yet.
