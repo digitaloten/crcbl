@@ -2884,8 +2884,9 @@ mod tests {
     /// of the Metal source with its table length written down beside it, which
     /// is two numbers for one fact — and the copy was left declaring sixty-four
     /// descriptors after `bindless_probe.slang` was recast at
-    /// [`SOURCE_CAPACITY`]. The artifact is the only source now, and
-    /// `crcbl_shaders::bindless_probe` carries every length beside it.
+    /// `crcbl_shaders::bindless_probe::SOURCE_CAPACITY`. The artifact is the
+    /// only source now, and `crcbl_shaders::bindless_probe` carries every
+    /// length beside it.
     #[cfg(feature = "mtl-e2e")]
     fn bindless_msl() -> &'static str {
         crcbl_shaders::BINDLESS_PROBE
