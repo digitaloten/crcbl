@@ -281,8 +281,9 @@ All are proved by CI unless said otherwise.
   run). It demands `slangc` 2026.14 while the pin has moved on, and nothing runs
   it. Owner's call below.
 - **H15: stop the empty blit encoder after a refused render pass** (Any;
-  unproven). A strict `nslog` run on an M3 Pro at `4d20549c8` (2026-12-27)
-  printed `MTLDebugBlitCommandEncoder: endEncoding without use` in
+  unproven). The normal `nslog` run on an M3 Pro at `4d20549c8` (2026-12-27),
+  with shader validation off for the seam suite, printed
+  `MTLDebugBlitCommandEncoder: endEncoding without use` in
   `every_declared_capability_behaves_the_way_it_was_declared`, right after a
   clear-only render pass and the refusal "begin_render_pass writes both of its
   timestamps into query 0". Whether the test opens the empty blit encoder or
