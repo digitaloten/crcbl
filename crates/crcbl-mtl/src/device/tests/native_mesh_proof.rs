@@ -23,10 +23,7 @@ fn open_mesh_proof_device() -> (crate::fault::Validated, MetalDevice) {
 fn native_mesh_pipelines_are_refused_where_the_stages_were_not_granted() {
     let instance = open_instance();
     let adapter = instance.adapters()[0].id;
-    for (granted, task) in [
-        (Features::empty(), false),
-        (Features::MESH_SHADER, true),
-    ] {
+    for (granted, task) in [(Features::empty(), false), (Features::MESH_SHADER, true)] {
         let device = instance
             .open_device(&DeviceDesc {
                 optional_features: granted,
@@ -288,7 +285,11 @@ struct Payload {{ uint4 color; }};
         encoder.draw_mesh_tasks(1, 1, 1);
     });
     assert!(
-        culled.as_chunks::<4>().0.iter().all(|pixel| *pixel == CLEAR_TEXEL),
+        culled
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .all(|pixel| *pixel == CLEAR_TEXEL),
         "object stage with a zero mesh launch leaves every pixel clear"
     );
     let bytes = draw_canvas(&device, Format::Rgba8Unorm, |encoder| {
@@ -1075,7 +1076,9 @@ struct Payload {{ uint value; }};
         .unwrap();
     let bytes = drain(&device, request, 16);
     let words: Vec<_> = bytes
-        .as_chunks::<4>().0.iter()
+        .as_chunks::<4>()
+        .0
+        .iter()
         .map(|word| u32::from_ne_bytes(*word))
         .collect();
     assert_eq!(
