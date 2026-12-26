@@ -1,4 +1,5 @@
-//! Draw and dispatch declarations: direct, indexed, indirect, count-limited and mesh.
+//! Draw and dispatch declarations: direct, indexed, indirect, count-limited
+//! and mesh.
 
 use super::render::PackDispatch;
 use super::*;

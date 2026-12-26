@@ -1,4 +1,5 @@
-//! Render passes: opening the descriptor, recording the commands, and encoding them.
+//! Render passes: opening the descriptor, recording the commands, and
+//! encoding them.
 
 use super::replay::{
     RenderReplay,
