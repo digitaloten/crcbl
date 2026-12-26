@@ -3,8 +3,11 @@
 use super::geometry::{
     MIN_FAR,
     face_axis,
+    face_matrix,
+    face_of,
 };
 use super::*;
+use crcbl_shaders::probe_visibility::texel_direction;
 
 /// **The pair the resolve rests on**: for every texel of a layer, the face
 /// its direction's major axis picks is a face whose 90° frustum really does
