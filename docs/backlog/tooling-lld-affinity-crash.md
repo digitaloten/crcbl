@@ -10,8 +10,12 @@ a different crate, while a job runner was changing CPU masks. That the runner
 widened the mask at that moment is inferred; the crash itself was reproduced 12
 of 12 times by faking the CPU count, and never with `--threads=8`.
 
-Until it is fixed, a `cc` wrapper early on `PATH` that adds `-Wl,--threads=8` to
-lld links avoids it, without changing `RUSTFLAGS`.
+gatr 0.3.0 no longer changes a running job's CPUs outside `gatr mode`, so builds
+here should not meet it. Elsewhere, a `cc` wrapper early on `PATH` that adds
+`-Wl,--threads=8` to lld links avoids it, without changing `RUSTFLAGS`.
 
-Decision: file it with LLVM, or leave it. The report needs a reproducer that
-does not depend on this repository; one was not written.
+Decision: file it with LLVM, or leave it. A reproducer needs none of this
+repository: link 64 C objects full of initialised pointer arrays (many relative
+relocations) as a position-independent executable, under an `LD_PRELOAD` shim
+whose `sched_getaffinity` reports two CPUs for the first two calls and all of
+them from the third.
