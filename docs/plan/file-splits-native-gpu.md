@@ -1,8 +1,8 @@
 # File splits: Native GPU
 
-**Status:** planned 2026-12-23, on the owner's request. N1 to N8 are done; the
-other slices are not. The frame, the sizes and the checks every area shares are
-in [file splits](file-splits.md).
+**Status:** planned 2026-12-23, on the owner's request. N1 to N8 and N11 are
+done; the other slices are not. The frame, the sizes and the checks every area
+share are in [file splits](file-splits.md).
 
 The area is `crcbl-hal`, `crcbl-vk`, `crcbl-mtl`, `crcbl-dx12`, `crcbl-dcomp`
 and the seam suite, `crates/crcbl/tests/hal_seam_e2e.rs`.
@@ -34,7 +34,7 @@ corrected.
 | `crates/crcbl-hal/src/null/tests.rs`  |          0 | 5,748 | pre-split size; by subject (N2)   |
 | `crates/crcbl-vk/src/device.rs`       |      4,632 |   118 | pre-split size; modules (N4, N21) |
 | `crates/crcbl-mtl/src/device.rs`      |      3,400 | 4,453 | pre-split size; a cut (N23)       |
-| `crates/crcbl-mtl/src/command.rs`     |      3,517 |   224 | modules (N11)                     |
+| `crates/crcbl-mtl/src/command.rs`     |      3,517 |   224 | pre-split size; cuts (N25)        |
 | `crates/crcbl-hal/src/null.rs`        |      3,434 |     0 | pre-split size; modules (N1)      |
 | `crates/crcbl-dx12/src/command.rs`    |      3,266 |    37 | modules (N10)                     |
 | `crates/crcbl-vk/src/command.rs`      |      1,954 |    75 | modules (N9)                      |
@@ -232,11 +232,14 @@ and the `include!` goes. The path of its tests keeps the segment that
 cannot span modules either, so it delegates as above. In `crcbl-dx12`,
 `Transitions` moves to `barriers` with its field still private.
 
+The `mtl` row is measured after N11, with its two test modules included; the
+other rows are estimates from item spans.
+
 | File under `src/` | New modules, about                                                                                         |
 | ----------------- | ---------------------------------------------------------------------------------------------------------- |
 | vk `command.rs`   | `queries` 350, `draws` 280, `render` 270, `bindings` 220, `barriers` 210, `copies` 180; compute (70) stays |
 | dx12 `command.rs` | `copies` 800, `queries` 500, `render` 450, `draws` 280, `barriers` 270, `bindings` 220, `compute` 180      |
-| mtl `command.rs`  | `draws` 600, `replay` 580, `render` 460, `copies` 360, `queries` 260, `compute` 250, `bindings` 180        |
+| mtl `command.rs`  | `draws` 503, `replay` 688, `render` 465, `copies` 435, `queries` 511, `compute` 241, `bindings` 313        |
 | hal `pipeline.rs` | `bindings` 720, `state` 480; the handles and pipeline descriptors stay                                     |
 | vk `pipeline.rs`  | `bindings`, `graphics`; shaders, layouts, compute and the hook stay                                        |
 | mtl `binding.rs`  | `plan` (set and layout planning) 300, `apply` 350                                                          |
