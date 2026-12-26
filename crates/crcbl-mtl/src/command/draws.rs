@@ -47,6 +47,14 @@ type IndexArguments = (
 );
 
 impl MetalCommandEncoder {
+    /// The five-argument form always, not the three-argument one: the seam
+    /// hands over an instance *range*, and the short form has no base instance
+    /// to put its start in. Passing `0..1` through the long form costs nothing
+    /// and keeps one code path.
+    ///
+    /// Metal takes the primitive type as a **draw** argument while the seam
+    /// declares it on the pipeline, so this reads the value
+    /// `bind_graphics_pipeline` recorded.
     pub(super) fn draw_impl(&mut self, vertices: Range<u32>, instances: Range<u32>) {
         let Some(primitive) = self.draw_target("draw") else {
             return;
@@ -63,6 +71,9 @@ impl MetalCommandEncoder {
         });
     }
 
+    /// The eight-argument form always, for the reason `draw` takes the
+    /// five-argument one: the seam hands over a base vertex and an instance
+    /// *range*, and the shorter forms have nowhere to put either.
     pub(super) fn draw_indexed_impl(
         &mut self,
         indices: Range<u32>,
@@ -104,6 +115,9 @@ impl MetalCommandEncoder {
         });
     }
 
+    /// One `drawPrimitives:indirectBuffer:indirectBufferOffset:` per argument
+    /// structure. See `crcbl_mtl::draw` for why a loop *is*
+    /// multi-draw-indirect here rather than an approximation of it.
     pub(super) fn draw_indirect_impl(&mut self, draw: &DrawIndirect) {
         self.indirect(draw, false);
     }
@@ -112,6 +126,12 @@ impl MetalCommandEncoder {
         self.indirect(draw, true);
     }
 
+    /// The multi-draw loop above, with a **prologue** that reads the count.
+    ///
+    /// `crcbl_mtl::indirect_count` carries the design; the short of it is that
+    /// a compute kernel packs the argument structures this loop will read and
+    /// leaves every structure past the count with no instances, so the draws
+    /// past the count render nothing.
     pub(super) fn draw_indirect_count_impl(&mut self, draw: &DrawIndirectCount) {
         self.indirect_count(draw, false);
     }
@@ -120,6 +140,14 @@ impl MetalCommandEncoder {
         self.indirect_count(draw, true);
     }
 
+    /// The two *threadgroup sizes* Metal wants beside them are the ones the
+    /// bound pipeline was built with; `crcbl_mtl::pipeline` says why they have
+    /// to travel on the pipeline at all, and MSL declaring none is the whole
+    /// of it.
+    ///
+    /// `threadsPerObjectThreadgroup` is passed whether or not there is an
+    /// object stage, because Metal documents itself as ignoring it when there
+    /// is none — a branch here would be a second rule with nothing behind it.
     pub(super) fn draw_mesh_tasks_impl(&mut self, x: u32, y: u32, z: u32) {
         let Some(threads) = self.mesh_draw_target("draw_mesh_tasks") else {
             return;
@@ -141,6 +169,22 @@ impl MetalCommandEncoder {
         });
     }
 
+    /// One `drawMeshThreadgroupsWithIndirectBuffer:indirectBufferOffset:…` per
+    /// argument structure.
+    ///
+    /// The same loop the raster indirect draws take and for the same reason:
+    /// Metal emits one draw per GPU-written structure and
+    /// [`DrawIndirect::draw_count`] is a CPU value by definition, so N calls
+    /// *are* the multi-draw rather than an approximation of it.
+    /// `crcbl_mtl::draw` argues that in full; what differs here is only the
+    /// structure's width — three words, which is
+    /// `MTLDispatchThreadgroupsIndirectArguments` and is
+    /// `VkDrawMeshTasksIndirectCommandEXT` and `D3D12_DISPATCH_MESH_ARGUMENTS`
+    /// field for field, as the seam says.
+    ///
+    /// There is no count-limited twin because the seam has none: mesh work is
+    /// culled by the amplification stage rather than by a count somebody
+    /// wrote.
     pub(super) fn draw_mesh_tasks_indirect_impl(&mut self, draw: &DrawIndirect) {
         let Some(threads) = self.mesh_draw_target("draw_mesh_tasks_indirect") else {
             return;

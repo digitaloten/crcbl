@@ -2,6 +2,8 @@
 
 use core::ptr::NonNull;
 
+#[cfg(doc)]
+use crcbl_hal::CommandEncoder;
 use crcbl_hal::{
     BindGroupHandle,
     BufferHandle,
@@ -52,6 +54,14 @@ fn remember<T>(groups: &mut Vec<(u32, T, BindingMask)>, slot: u32, bindings: T, 
 }
 
 impl MetalCommandEncoder {
+    /// Cull mode, winding, fill mode, depth clip, depth bias and the
+    /// depth/stencil test are all encoder calls in Metal and all fields of
+    /// [`GraphicsPipelineDesc`](crcbl_hal::GraphicsPipelineDesc) here, so
+    /// binding replays every one of them from `crcbl_mtl::pipeline`'s
+    /// `RasterState`. Leaving any of them out would make a pipeline draw with
+    /// whatever the *previous* pipeline set, which is the class of bug that
+    /// shows up as one pass rendering correctly and the next one inheriting its
+    /// culling.
     pub(super) fn bind_graphics_pipeline_impl(&mut self, pipeline: GraphicsPipelineHandle) {
         if !self.ok() {
             return;
@@ -80,6 +90,10 @@ impl MetalCommandEncoder {
         self.record(RenderCommand::BindPipeline(bound));
     }
 
+    /// `drawIndexedPrimitives:` takes the index buffer, its offset and its type
+    /// as **arguments of the draw itself**, so there is no encoder call to make
+    /// here and the backend carries the binding across to
+    /// [`draw_indexed`](CommandEncoder::draw_indexed) itself.
     pub(super) fn bind_index_buffer_impl(
         &mut self,
         buffer: BufferHandle,
@@ -107,6 +121,10 @@ impl MetalCommandEncoder {
         });
     }
 
+    /// The indices come from `crcbl_mtl::binding`'s flattening of `(set,
+    /// binding)` onto Metal's three per-stage argument tables; the pipeline
+    /// layout is what says where this slot's tables start, which is exactly
+    /// why the seam passes one.
     pub(super) fn bind_group_impl(
         &mut self,
         slot: u32,
@@ -141,6 +159,12 @@ impl MetalCommandEncoder {
         }
     }
 
+    /// The whole block goes every time, spliced into the shadow this encoder
+    /// keeps: `setBytes:length:atIndex:` replaces the argument and has no
+    /// destination offset, so sending only the caller's `data` would bind a
+    /// block starting at the caller's `offset` and every member behind it
+    /// would be read from the wrong bytes. `crcbl_mtl::argument` holds that
+    /// arithmetic and its tests.
     pub(super) fn push_constants_impl(
         &mut self,
         _stages: ShaderStages,

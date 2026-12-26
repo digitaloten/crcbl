@@ -31,6 +31,16 @@ use super::{
 };
 
 impl MetalCommandEncoder {
+    /// Opens a compute pass, **and the `MTLComputeCommandEncoder` that is its
+    /// Metal object**.
+    ///
+    /// The encoder's lifetime is the pass's, which is the one shape that keeps
+    /// the seam's scope and Metal's agreeing: everything a compute pass does —
+    /// the pipeline state, the argument tables a `bind_group` writes, the
+    /// dispatches — lives on that encoder and dies with `endEncoding`. Opening
+    /// it at the first dispatch instead would leave `bind_group` and
+    /// `bind_compute_pipeline` with nowhere to record, which is precisely the
+    /// state this backend was in before compute could dispatch at all.
     pub(super) fn begin_compute_pass_impl(&mut self, desc: &ComputePassDesc<'_>) {
         if !self.ok() {
             return;
@@ -107,6 +117,15 @@ impl MetalCommandEncoder {
         self.in_compute_pass = false;
     }
 
+    /// Sets the pipeline state, and records the threadgroup size the dispatch
+    /// after it will need.
+    ///
+    /// Metal takes threads-per-threadgroup at
+    /// `dispatchThreadgroups:threadsPerThreadgroup:` while every other backend
+    /// reads it out of the module, which is why
+    /// [`ComputePipelineDesc::workgroup_size`](crcbl_hal::ComputePipelineDesc::workgroup_size)
+    /// exists — see `crcbl_mtl::pipeline`, where the size is checked and
+    /// stored on the pipeline entry. This is where it comes back off.
     pub(super) fn bind_compute_pipeline_impl(&mut self, pipeline: ComputePipelineHandle) {
         if !self.ok() {
             return;
@@ -167,6 +186,13 @@ impl MetalCommandEncoder {
         );
     }
 
+    /// `dispatchThreadgroupsWithIndirectBuffer:indirectBufferOffset:threadsPerThreadgroup:`.
+    ///
+    /// The argument structure is `MTLDispatchThreadgroups­IndirectArguments` —
+    /// three `uint32_t`s, field for field what Vulkan calls
+    /// `VkDispatchIndirectCommand`, which is what lets one compute pass write
+    /// arguments both backends read. The **threadgroup size is still a CPU
+    /// value**: only the counts come from the buffer.
     pub(super) fn dispatch_indirect_impl(&mut self, args: BufferHandle, offset: u64) {
         let Some((encoder, threads)) = self.dispatch_target("dispatch_indirect") else {
             return;
