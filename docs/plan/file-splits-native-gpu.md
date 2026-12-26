@@ -1,6 +1,6 @@
 # File splits: Native GPU
 
-**Status:** planned 2026-12-23, on the owner's request. N1 to N6 are done; the
+**Status:** planned 2026-12-23, on the owner's request. N1 to N7 are done; the
 other slices are not. The frame, the sizes and the checks every area shares are
 in [file splits](file-splits.md).
 
@@ -33,7 +33,7 @@ corrected.
 | `crates/crcbl/tests/hal_seam_e2e.rs`  |          0 | 9,596 | by subject (N20)                  |
 | `crates/crcbl-hal/src/null/tests.rs`  |          0 | 5,748 | pre-split size; by subject (N2)   |
 | `crates/crcbl-vk/src/device.rs`       |      4,632 |   118 | pre-split size; modules (N4, N21) |
-| `crates/crcbl-mtl/src/device.rs`      |      3,400 | 4,453 | tests out, modules (N7, N8, N23)  |
+| `crates/crcbl-mtl/src/device.rs`      |      3,400 | 4,453 | pre-split size; modules (N8, N23) |
 | `crates/crcbl-mtl/src/command.rs`     |      3,517 |   224 | modules (N11)                     |
 | `crates/crcbl-hal/src/null.rs`        |      3,434 |     0 | pre-split size; modules (N1)      |
 | `crates/crcbl-dx12/src/command.rs`    |      3,266 |    37 | modules (N10)                     |
@@ -188,10 +188,13 @@ parks is with its subject, and its `refs` takes `push_constants` and
 Test subjects of `crcbl-dx12`, under `device/tests/`: `harness`,
 `compute_probe`, `raster`, `copies`, `mesh`, `cluster`, `commands`, `resources`,
 `caps`, `semaphores`, `swapchains`, `queries`, `compute`, `bindings` and
-`refusals`. Of `crcbl-mtl`: harness, handles, resources, pipelines, submission,
-bindings and compute, indirect command buffers, and the native mesh proof. The
-helpers other modules use stay at `crate::device::tests::`, among them
-`open_device`, `drain`, `readback_buffer`, `fill_mapped` and `POISON`.
+`refusals`. Of `crcbl-mtl`, under `device/tests/`: `harness`, `handles`,
+`raster`, `pipelines`, `commands`, `submission`, `caps`, `resources`,
+`refusals`, `indirect_commands`, and the native mesh proof. The helpers other
+modules use live in `device/tests/harness.rs`, among them `open_device`,
+`drain`, `readback_buffer`, `fill_mapped` and `POISON`; `device/tests.rs`
+re-exports `open_device` and `fill_mapped` at `crate::device::tests::` for the
+crate's other tests.
 
 `mesh_proof.rs` moves beside those tests as a real module, `native_mesh_proof`,
 and the `include!` goes. The path of its tests keeps the segment that
