@@ -68,3 +68,29 @@ Re-run only the failed job; treat a second failure on the same commit as real.
 - **A lavapipe segfault** in
   `two_submissions_referencing_one_destroyed_buffer_keep_it_alive`, seen once in
   CI and never locally. If it recurs, compare the Mesa versions first.
+- **Two `mesh_e2e` price tests on Metal:**
+  `grass::the_price_of_the_blade_passes` compares p50 (median) pass timings of
+  near and far levels;
+  `occlusion_price::the_price_of_occlusion_culling_behind_walls` compares
+  average instances per reported frame between culling and plain renderers. Both
+  orderings can compare different subsets of one path (M3 Pro, 2026-12-26).
+  Occlusion failed once on `f7628a86`: "the culling renderer drew 132.1
+  instances a frame and the plain one 129.4 over the same path, hiding 297".
+  Alone it passed 12 of 12 on `4d20549c` and `f7628a86`, each time with 58.7
+  against 151.3 over 48 reported frames; full suites reported only 4 to 8
+  frames, with averages from 33 to 185 (culled) and 91 to 265 (plain) across
+  `6f162f89`, `4d20549c` and `f7628a86`, and it passed in 5 more full suites on
+  each of the last two. Grass failed 1 of 5 full suites on each of `4d20549c`
+  and `f7628a86`; the message on `f7628a86`: "3.692417 ms with every blade near
+  and 19.555125 ms with every blade far". Both helpers submit the loop's frames
+  back to back and call `PassStats::record(timers.latest())` each iteration;
+  `PassStats::record` ignores an empty report and a frame id already recorded,
+  and neither reads or records the timer ring again after `device.wait_idle()`.
+  `occlusion_price` also averages `renderer.cull_stats()` over distinct reported
+  frames, so the culling and plain rows can report different frames of the
+  48-frame camera path. **HYPOTHESIS, not proven:** the suite's parallel load is
+  why few frames report. **What a fix would take:** make the measured population
+  identical — drain and record every remaining resolved timer report after
+  `wait_idle` (or wait for each frame's report before moving on), and tie each
+  cull-stats sample to the path index that produced it so both rows average the
+  same indices, or assert over matched per-frame pairs.
