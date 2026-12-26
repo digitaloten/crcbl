@@ -8,11 +8,27 @@ use std::time::Duration;
 use crcbl::client::Client;
 use crcbl::core::TickId;
 use crcbl::ecs::World;
-use crcbl::net::{ConsoleOutcome, ConsoleReply, ConsoleSet, InMemoryTransport};
-use crcbl::server::{Host, HostConfig};
+use crcbl::net::{
+    ConsoleOutcome,
+    ConsoleReply,
+    ConsoleSet,
+    InMemoryTransport,
+};
+use crcbl::server::{
+    Host,
+    HostConfig,
+};
 
-use super::imp::{COMPATIBILITY, serve, world};
-use crate::spin::{hosted_seconds, replicated_seconds, sv_spin_rate};
+use super::imp::{
+    COMPATIBILITY,
+    serve,
+    world,
+};
+use crate::spin::{
+    hosted_seconds,
+    replicated_seconds,
+    sv_spin_rate,
+};
 
 const TICK_HZ: u32 = 60;
 

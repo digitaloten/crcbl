@@ -9,9 +9,15 @@
 use proptest::prelude::*;
 use proptest::sample::Index;
 
-use crcbl::reflect::{Value, ValueKind};
+use crcbl::reflect::{
+    Value,
+    ValueKind,
+};
 
-use super::super::mesh_tests::{GONE, TRIANGLE};
+use super::super::mesh_tests::{
+    GONE,
+    TRIANGLE,
+};
 
 /// The text a text leaf is written and the key a drop places: asset keys a
 /// mesh admits — one the asset root holds and one it does not — none at all,

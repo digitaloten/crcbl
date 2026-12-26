@@ -3,15 +3,26 @@
 use glam::DVec3;
 
 use crate::broadphase::Segment;
-use crate::collider::{Aabb, Capsule, LyingCapsule};
+use crate::collider::{
+    Aabb,
+    Capsule,
+    LyingCapsule,
+};
 use crate::contact::manifold::gap;
 use crate::contact::shape::ContactShape;
 use crate::contact::sweep::time_of_contact;
 use crate::query;
 
 use super::{
-    ColliderId, OverlapQueries, Primitive, QueryFilter, QueryScratch, ResolvedFilter, SweptContact,
-    SweptHit, closest_swept_core,
+    ColliderId,
+    OverlapQueries,
+    Primitive,
+    QueryFilter,
+    QueryScratch,
+    ResolvedFilter,
+    SweptContact,
+    SweptHit,
+    closest_swept_core,
 };
 
 pub(crate) enum CapsuleSweepShape {

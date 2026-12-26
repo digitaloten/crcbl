@@ -1,20 +1,42 @@
 //! What the encoder asks the device for while recording.
 
 use crcbl_hal::{
-    BindGroupHandle, BufferHandle, ComputePipelineHandle, Extent3d, GraphicsPipelineHandle,
-    HalError, ImageHandle, ImageSubresourceRange, ImageType, ImageViewHandle, PipelineLayoutHandle,
+    BindGroupHandle,
+    BufferHandle,
+    ComputePipelineHandle,
+    Extent3d,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageHandle,
+    ImageSubresourceRange,
+    ImageType,
+    ImageViewHandle,
+    PipelineLayoutHandle,
     QuerySetHandle,
 };
 use windows::Win32::Graphics::Direct3D12::{
-    D3D12_COMMAND_SIGNATURE_DESC, D3D12_INDIRECT_ARGUMENT_DESC,
-    D3D12_INDIRECT_ARGUMENT_TYPE_DISPATCH, D3D12_INDIRECT_ARGUMENT_TYPE_DISPATCH_MESH,
-    D3D12_INDIRECT_ARGUMENT_TYPE_DRAW, D3D12_INDIRECT_ARGUMENT_TYPE_DRAW_INDEXED,
-    D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES, ID3D12CommandSignature, ID3D12RootSignature,
+    D3D12_COMMAND_SIGNATURE_DESC,
+    D3D12_INDIRECT_ARGUMENT_DESC,
+    D3D12_INDIRECT_ARGUMENT_TYPE_DISPATCH,
+    D3D12_INDIRECT_ARGUMENT_TYPE_DISPATCH_MESH,
+    D3D12_INDIRECT_ARGUMENT_TYPE_DRAW,
+    D3D12_INDIRECT_ARGUMENT_TYPE_DRAW_INDEXED,
+    D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES,
+    ID3D12CommandSignature,
+    ID3D12RootSignature,
 };
 
 use super::{
-    AttachmentRef, BoundCompute, BoundGroup, BoundPipeline, BoundRoot, BufferRef, DeviceInner,
-    ImageRef, QuerySetRef, resolve_count,
+    AttachmentRef,
+    BoundCompute,
+    BoundGroup,
+    BoundPipeline,
+    BoundRoot,
+    BufferRef,
+    DeviceInner,
+    ImageRef,
+    QuerySetRef,
+    resolve_count,
 };
 use crate::draw::IndirectKind;
 use crate::handle;

@@ -3,16 +3,39 @@
 use std::sync::Arc;
 
 use crcbl_hal::{
-    BindGroupLayoutDesc, BindGroupLayoutEntry, BindGroupLayoutHandle, BindingFlags, BindingKind,
-    ComputePipelineHandle, Device, HalError, ImageViewType, PipelineLayoutDesc,
-    PipelineLayoutHandle, SampleType, ShaderStages, check_portable_storage_buffers,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    ComputePipelineHandle,
+    Device,
+    HalError,
+    ImageViewType,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    SampleType,
+    ShaderStages,
+    check_portable_storage_buffers,
 };
 use crcbl_shaders::{
-    CLEAR_COUNTERS, CULL, DRAW_GEN, clear_counters, cull as cull_shader, draw_gen,
+    CLEAR_COUNTERS,
+    CULL,
+    DRAW_GEN,
+    clear_counters,
+    cull as cull_shader,
+    draw_gen,
 };
 
-use crate::compute::{compute_pipeline, compute_pipeline_entry};
-use crate::layout_entry::{UINT_STRIDE, storage, uniform};
+use crate::compute::{
+    compute_pipeline,
+    compute_pipeline_entry,
+};
+use crate::layout_entry::{
+    UINT_STRIDE,
+    storage,
+    uniform,
+};
 use crate::partial::Partial;
 use crate::pipeline_batch;
 

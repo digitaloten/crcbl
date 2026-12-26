@@ -32,7 +32,11 @@ use std::fmt;
 
 use crcbl_core::TickId;
 
-use crate::codec::{ByteReader, CONSOLE_REPLY_TAG, DecodeError};
+use crate::codec::{
+    ByteReader,
+    CONSOLE_REPLY_TAG,
+    DecodeError,
+};
 
 /// The kind byte of a console set, the first thing in a command's `data`.
 pub const CONSOLE_SET_KIND: u8 = 0x01;

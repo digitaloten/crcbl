@@ -48,10 +48,16 @@
 //! room for a probe, so a caller that never authors one pays neither the memory
 //! nor the capture — the same shape as the grid itself adding exactly zero.
 
-use crcbl_shaders::mesh::{self, MeshVertex};
+use crcbl_shaders::mesh::{
+    self,
+    MeshVertex,
+};
 use glam::Mat4;
 
-use crate::scene::{Geometry, SceneDesc};
+use crate::scene::{
+    Geometry,
+    SceneDesc,
+};
 
 crcbl_console::convar! {
     /// Weigh each probe by whether it can see the surface it lights: on ships.

@@ -21,13 +21,30 @@
 //! clock, draw the page — and nothing else.
 
 use crcbl::core::input::KeyCode;
-use crcbl::engine::{Booted, Clock, FrameInfo, HostedGame, RunSummary, wait_for_configure};
+use crcbl::engine::{
+    Booted,
+    Clock,
+    FrameInfo,
+    HostedGame,
+    RunSummary,
+    wait_for_configure,
+};
 use crcbl::prelude::*;
-use crcbl::shell::{DisplayMode, WindowId};
+use crcbl::shell::{
+    DisplayMode,
+    WindowId,
+};
 
-use crate::game::{Game, HudStats, RenderState};
+use crate::game::{
+    Game,
+    HudStats,
+    RenderState,
+};
 use crate::gpu::Gpu;
-use crate::menu::{MenuKind, Menus};
+use crate::menu::{
+    MenuKind,
+    Menus,
+};
 use crate::page::PageStats;
 use crate::styled::StyledHud;
 
@@ -332,10 +349,22 @@ crcbl::impl_pending_loop!(
 mod tests {
     use super::*;
     use crcbl::args::Common;
-    use crcbl::engine::{DEBUG_OVERLAY_KEY, ExitReason, Flow, PAUSE_KEY};
-    use crcbl::shell::{HeadlessShell, ShellBackend as Backend};
+    use crcbl::engine::{
+        DEBUG_OVERLAY_KEY,
+        ExitReason,
+        Flow,
+        PAUSE_KEY,
+    };
+    use crcbl::shell::{
+        HeadlessShell,
+        ShellBackend as Backend,
+    };
     use crcbl_sample_test::{
-        assert_menu_art_above_the_cut_and_under, headless_common, pass_labels, row_value, ui_text,
+        assert_menu_art_above_the_cut_and_under,
+        headless_common,
+        pass_labels,
+        row_value,
+        ui_text,
     };
 
     fn scripted(options: &Options) -> Loop<HeadlessShell> {

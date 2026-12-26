@@ -21,15 +21,28 @@
 //!
 //! **`render_scale` and every public `VIDEO_KEYS` switch are held below.**
 
-use crcbl::hal::{CommandEncoderDesc, PresentInfo, SubmitInfo};
+use crcbl::hal::{
+    CommandEncoderDesc,
+    PresentInfo,
+    SubmitInfo,
+};
 use crcbl::render::{
-    Antialiasing, EffectRequest, ForwardRenderer, RenderEffects, RenderGraph, TransientPool,
+    Antialiasing,
+    EffectRequest,
+    ForwardRenderer,
+    RenderEffects,
+    RenderGraph,
+    TransientPool,
 };
 use crcbl::store::MemoryStorage;
 use crcbl::store::settings::SettingsStack;
 
 use crate::harness::Headless;
-use crate::mesh_scene::{MESH_EXTENT, mesh_camera, place_cube};
+use crate::mesh_scene::{
+    MESH_EXTENT,
+    mesh_camera,
+    place_cube,
+};
 
 /// The pass labels a rung puts in a frame, transcribed from the two modules
 /// that record them — `crcbl_render::fxaa` adds one pass and

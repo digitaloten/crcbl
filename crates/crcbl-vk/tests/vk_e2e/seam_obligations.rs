@@ -33,11 +33,30 @@
 //! target is not a surface this backend can make, and the error has to say
 //! which backend can.
 
-use crate::harness::{CLEAR, Headless, instance};
+use crate::harness::{
+    CLEAR,
+    Headless,
+    instance,
+};
 use crcbl_hal::{
-    Barriers, BufferDesc, BufferUsage, ClearValue, ColorAttachment, CommandEncoderDesc, DeviceDesc,
-    Features, ImageSubresourceRange, Instance, LoadOp, MemoryLocation, PresentInfo, Rect2d,
-    RenderPassDesc, ResourceState, StoreOp, SubmitInfo,
+    Barriers,
+    BufferDesc,
+    BufferUsage,
+    ClearValue,
+    ColorAttachment,
+    CommandEncoderDesc,
+    DeviceDesc,
+    Features,
+    ImageSubresourceRange,
+    Instance,
+    LoadOp,
+    MemoryLocation,
+    PresentInfo,
+    Rect2d,
+    RenderPassDesc,
+    ResourceState,
+    StoreOp,
+    SubmitInfo,
 };
 
 /// Obligation 1: a `Device` may outlive its `Instance`. Getting this wrong is a
@@ -190,7 +209,10 @@ fn a_transparent_win32_window_is_refused_and_names_the_d3d12_backend() {
     use core::ptr::NonNull;
 
     use crcbl_core::SurfaceTarget;
-    use crcbl_hal::{BackendKind, HalError};
+    use crcbl_hal::{
+        BackendKind,
+        HalError,
+    };
 
     let instance = instance();
     let target = SurfaceTarget::Win32 {

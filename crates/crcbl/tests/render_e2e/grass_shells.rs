@@ -13,13 +13,35 @@
 //! is a relation to a second frame that differs in exactly the one thing the
 //! claim is about, and each prints what it measured.
 
-use crcbl::render::grass::{BladeLook, Shells, placement};
-use crcbl::screenshot::{MeadowWind, OffscreenSetup, Scene};
-use crcbl::shaders::grass::{DEFAULT_SHELLS, GrassInstance, INSTANCE_STRIDE};
+use crcbl::render::grass::{
+    BladeLook,
+    Shells,
+    placement,
+};
+use crcbl::screenshot::{
+    MeadowWind,
+    OffscreenSetup,
+    Scene,
+};
+use crcbl::shaders::grass::{
+    DEFAULT_SHELLS,
+    GrassInstance,
+    INSTANCE_STRIDE,
+};
 use crcbl_golden::Image;
 
-use super::grass::{Slot, cells_of, frame_of, generated, opened};
-use super::{EXTENT, Offscreen, SUITE};
+use super::grass::{
+    Slot,
+    cells_of,
+    frame_of,
+    generated,
+    opened,
+};
+use super::{
+    EXTENT,
+    Offscreen,
+    SUITE,
+};
 
 /// The anti-vacuity colour count for [`Scene::MeadowShells`]: a lit hillside of
 /// shaded, patched strands over an earth plate under a sky.
@@ -504,7 +526,12 @@ enum Levers {
 #[test]
 #[ignore = "needs a real GPU and a backend pin; run tests/run-render-e2e.sh"]
 fn the_levers_restyle_cards_and_shells_alike() {
-    use crcbl::render::grass::{BladeNormal, BladeStyle, BladeType, GrassField};
+    use crcbl::render::grass::{
+        BladeNormal,
+        BladeStyle,
+        BladeType,
+        GrassField,
+    };
 
     let restyled = |look: BladeLook, levers: Option<Levers>| {
         let styles = crcbl::screenshot::meadow_shell_blades();

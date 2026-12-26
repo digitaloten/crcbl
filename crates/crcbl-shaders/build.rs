@@ -31,7 +31,10 @@
 //!    binary targets are compared without normalization.
 //! 5. Writes `$OUT_DIR/shaders.rs`, the static table `src/lib.rs` includes.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 // `#[path]` rather than `include!`: both files open with `//!` module docs, and
 // an inner attribute spliced into the middle of a file is a parse error. This
@@ -49,7 +52,12 @@ mod manifest;
 #[path = "src/sha256.rs"]
 mod sha256;
 
-use manifest::{EntryArtifact, Manifest, ShaderRecord, parse_manifest};
+use manifest::{
+    EntryArtifact,
+    Manifest,
+    ShaderRecord,
+    parse_manifest,
+};
 use sha256::sha256_hex;
 
 fn main() {

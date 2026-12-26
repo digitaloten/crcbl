@@ -49,12 +49,47 @@ pub mod page;
 #[cfg(target_arch = "wasm32")]
 pub mod web;
 
-pub use app::{Loop, Orbit, OrbitError, PendingLoop, Summary, run, start, with_shell};
-pub use args::{Invocation, Options, USAGE, parse};
-pub use game::{
-    AIR, Controls, DEFAULT_TICK_HZ, DRY_MASS, FUEL_MASS, FlightStats, Game, GameError,
-    HEARTBEAT_TICKS, MAX_THRUST, MOON_MU, MOON_ORBIT, MOON_RADIUS, PATH_SAMPLES, PLANET_MU,
-    PLANET_RADIUS, Phase, RenderState, SUBSTEPS, TARGET_APOAPSIS, WARP_RATES,
+pub use app::{
+    Loop,
+    Orbit,
+    OrbitError,
+    PendingLoop,
+    Summary,
+    run,
+    start,
+    with_shell,
 };
-pub use menu::{MenuKind, Menus};
+pub use args::{
+    Invocation,
+    Options,
+    USAGE,
+    parse,
+};
+pub use game::{
+    AIR,
+    Controls,
+    DEFAULT_TICK_HZ,
+    DRY_MASS,
+    FUEL_MASS,
+    FlightStats,
+    Game,
+    GameError,
+    HEARTBEAT_TICKS,
+    MAX_THRUST,
+    MOON_MU,
+    MOON_ORBIT,
+    MOON_RADIUS,
+    PATH_SAMPLES,
+    PLANET_MU,
+    PLANET_RADIUS,
+    Phase,
+    RenderState,
+    SUBSTEPS,
+    TARGET_APOAPSIS,
+    WARP_RATES,
+};
+pub use menu::{
+    MenuKind,
+    Menus,
+};
 pub use page::PageStats;

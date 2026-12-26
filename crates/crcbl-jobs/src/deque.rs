@@ -55,7 +55,12 @@
 
 use core::fmt;
 use core::ptr::NonNull;
-use core::sync::atomic::{AtomicIsize, AtomicPtr, Ordering, fence};
+use core::sync::atomic::{
+    AtomicIsize,
+    AtomicPtr,
+    Ordering,
+    fence,
+};
 use std::sync::Arc;
 
 struct Inner<T> {

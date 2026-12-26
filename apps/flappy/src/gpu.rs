@@ -39,19 +39,35 @@
 //! load the target rather than clearing it, so declaring the UI pass first
 //! would put the course on top of the score.
 
-use crcbl::engine::{FrameOutcome, GpuContext, GpuContextDesc, GpuError, GpuOptions};
+use crcbl::engine::{
+    FrameOutcome,
+    GpuContext,
+    GpuContextDesc,
+    GpuError,
+    GpuOptions,
+};
 use crcbl::hal::CommandEncoderDesc;
 use crcbl::math::Vec3;
 use crcbl::render::{
-    Camera, ForwardRenderer, MAX_TIMED_PASSES, PassTimers, Projection, RenderGraph, SpriteRenderer,
-    TransientPool, UiRenderer,
+    Camera,
+    ForwardRenderer,
+    MAX_TIMED_PASSES,
+    PassTimers,
+    Projection,
+    RenderGraph,
+    SpriteRenderer,
+    TransientPool,
+    UiRenderer,
 };
 use crcbl::ui::draw_list::DrawList;
 use crcbl::ui::menu::MenuSkin;
 use crcbl::ui::text::FontAtlas;
 
 use crate::art::Scene;
-use crate::game::{PipeView, RenderState};
+use crate::game::{
+    PipeView,
+    RenderState,
+};
 
 const FRAMES_IN_FLIGHT: usize = crcbl::engine::FRAMES_IN_FLIGHT;
 

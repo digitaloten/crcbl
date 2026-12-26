@@ -27,15 +27,34 @@
 
 use std::collections::BTreeMap;
 
-use crcbl::render::grass::{SLOT_CAPACITY, placement};
-use crcbl::screenshot::{OffscreenSetup, Scene};
+use crcbl::render::grass::{
+    SLOT_CAPACITY,
+    placement,
+};
+use crcbl::screenshot::{
+    OffscreenSetup,
+    Scene,
+};
 use crcbl::shaders::grass::{
-    BLADE_FAR_DRAW, BLADE_NEAR_DRAW, CARD_DRAW, DRAW_ARGS_BYTES, FIN_DRAW, GrassInstance,
-    INSTANCE_STRIDE, SHELL_DRAW, SLOT_ARGS_BYTES,
+    BLADE_FAR_DRAW,
+    BLADE_NEAR_DRAW,
+    CARD_DRAW,
+    DRAW_ARGS_BYTES,
+    FIN_DRAW,
+    GrassInstance,
+    INSTANCE_STRIDE,
+    SHELL_DRAW,
+    SLOT_ARGS_BYTES,
 };
 use crcbl_golden::Image;
 
-use super::{EXTENT, Offscreen, SUITE, block_channel, channel_order};
+use super::{
+    EXTENT,
+    Offscreen,
+    SUITE,
+    block_channel,
+    channel_order,
+};
 
 /// The anti-vacuity colour count for [`Scene::Meadow`]: a lit hillside of cards
 /// over an earth plate under a sky gradient, so the count runs into the
@@ -669,7 +688,10 @@ fn a_calm_texel_leaves_a_blade_upright_and_a_windy_one_bends_it() {
 #[test]
 #[ignore = "needs a real GPU and a backend pin; run tests/run-render-e2e.sh"]
 fn a_denser_tile_draws_more_instances() {
-    use crcbl::screenshot::{MEADOW_DENSE, MEADOW_SPARSE};
+    use crcbl::screenshot::{
+        MEADOW_DENSE,
+        MEADOW_SPARSE,
+    };
 
     let mut setup = meadow();
     let slots = generated(&mut setup);

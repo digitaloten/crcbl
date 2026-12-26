@@ -2,7 +2,10 @@
 
 use std::fmt;
 
-use glam::{Quat, Vec3};
+use glam::{
+    Quat,
+    Vec3,
+};
 
 /// How to read between two keyframes.
 ///
@@ -316,8 +319,17 @@ impl Clip {
 
 #[cfg(test)]
 mod tests {
-    use super::{Channel, Clip, ClipError, Interpolation, Track};
-    use glam::{Quat, Vec3};
+    use super::{
+        Channel,
+        Clip,
+        ClipError,
+        Interpolation,
+        Track,
+    };
+    use glam::{
+        Quat,
+        Vec3,
+    };
 
     #[test]
     fn refuses_a_channel_with_no_keyframes() {

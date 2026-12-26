@@ -7,10 +7,23 @@
 //! an error type that compiles and then says or chains something other than
 //! what its author wrote.
 
-use proc_macro2::{Span, TokenStream};
+use proc_macro2::{
+    Span,
+    TokenStream,
+};
 use syn::parse::ParseStream;
 use syn::spanned::Spanned;
-use syn::{Attribute, Data, DeriveInput, Fields, Ident, LitStr, Member, Token, Type};
+use syn::{
+    Attribute,
+    Data,
+    DeriveInput,
+    Fields,
+    Ident,
+    LitStr,
+    Member,
+    Token,
+    Type,
+};
 
 /// What one `#[error(…)]` says. No `Debug`, for the reason
 /// `crcbl-reflect-derive` gives for its own: `syn`'s types implement it only

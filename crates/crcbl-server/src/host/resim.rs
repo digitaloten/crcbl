@@ -11,13 +11,26 @@
 //! it read live — each peer's player included, which a re-simulation takes
 //! from the peer's recorded join.
 
-use std::collections::{BTreeSet, VecDeque};
+use std::collections::{
+    BTreeSet,
+    VecDeque,
+};
 use std::fmt;
 
-use crcbl_core::{PlayerId, TickId};
+use crcbl_core::{
+    PlayerId,
+    TickId,
+};
 use crcbl_net::ConsoleSet;
 
-use super::{AppliedSimSet, Host, PeerFrames, PeerId, RosterChange, TickInputs};
+use super::{
+    AppliedSimSet,
+    Host,
+    PeerFrames,
+    PeerId,
+    RosterChange,
+    TickInputs,
+};
 use crate::sim_hash::hash_world;
 
 /// Why [`Host::resimulate`] did not reproduce a recording.

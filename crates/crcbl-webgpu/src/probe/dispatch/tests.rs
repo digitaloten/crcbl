@@ -1,21 +1,40 @@
 use super::shim::{
-    __crcbl_web_gpu_probe_dispatch, __crcbl_web_gpu_probe_dispatch_bytes_len,
-    __crcbl_web_gpu_probe_dispatch_bytes_ptr, __crcbl_web_gpu_probe_dispatch_poll,
-    __crcbl_web_gpu_probe_dispatch_reason_len, __crcbl_web_gpu_probe_dispatch_reason_ptr,
+    __crcbl_web_gpu_probe_dispatch,
+    __crcbl_web_gpu_probe_dispatch_bytes_len,
+    __crcbl_web_gpu_probe_dispatch_bytes_ptr,
+    __crcbl_web_gpu_probe_dispatch_poll,
+    __crcbl_web_gpu_probe_dispatch_reason_len,
+    __crcbl_web_gpu_probe_dispatch_reason_ptr,
     __crcbl_web_gpu_probe_dispatch_state,
 };
 use super::*;
-use crate::probe::shim::{__crcbl_web_gpu_probe_device, __crcbl_web_gpu_probe_device_state};
+use crate::probe::shim::{
+    __crcbl_web_gpu_probe_device,
+    __crcbl_web_gpu_probe_device_state,
+};
 use crate::probe::tests::{
-    deliver, export_reason, grant, granted, open_device, take_frame, waiting_replies,
+    deliver,
+    export_reason,
+    grant,
+    granted,
+    open_device,
+    take_frame,
+    waiting_replies,
 };
 use crate::probe::{
-    DEVICE_WAITING, PROBE, PROBE_COMPUTE_PIPELINE, PROBE_DRAW_BUFFER, PROBE_DRAW_READBACK,
+    DEVICE_WAITING,
+    PROBE,
+    PROBE_COMPUTE_PIPELINE,
+    PROBE_DRAW_BUFFER,
+    PROBE_DRAW_READBACK,
     ReadbackState,
 };
 use crate::reply::Reply;
 use crate::web::shim::__crcbl_web_gpu_stream_len;
-use crate::{Command, ReplyWriter};
+use crate::{
+    Command,
+    ReplyWriter,
+};
 
 /// The dispatch probe's bytes, read the way JS reads them.
 fn compute_bytes() -> Vec<u8> {

@@ -45,16 +45,41 @@ mod notify;
 mod policy_config;
 mod session;
 
-use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
-use std::thread::{JoinHandle, ThreadId};
-use std::time::{Duration, Instant};
+use std::sync::atomic::{
+    AtomicBool,
+    Ordering,
+};
+use std::sync::mpsc::{
+    self,
+    Receiver,
+    RecvTimeoutError,
+    Sender,
+};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+    PoisonError,
+};
+use std::thread::{
+    JoinHandle,
+    ThreadId,
+};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use audio::Audio;
 
 use crate::visible::Visible;
-use crate::{Action, Interest, MixerError, MixerState, Target};
+use crate::{
+    Action,
+    Interest,
+    MixerError,
+    MixerState,
+    Target,
+};
 
 /// How long [`open`] waits for the thread's first full picture.
 const OPEN_TIMEOUT: Duration = Duration::from_secs(5);
@@ -344,7 +369,13 @@ fn follow(shared: &Shared, audio: &mut Audio, inbox: &Receiver<Message>) -> bool
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::model::{Device, DeviceId, Direction, Stream, StreamId};
+    use crate::model::{
+        Device,
+        DeviceId,
+        Direction,
+        Stream,
+        StreamId,
+    };
     use std::sync::atomic::AtomicUsize;
 
     fn state(device_volume: u32, stream_volume: Option<u32>) -> MixerState {

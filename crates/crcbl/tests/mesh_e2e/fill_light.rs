@@ -46,11 +46,22 @@
 //! edge to lose.
 
 use crcbl::math::Vec3;
-use crcbl::render::{Light, PointLight, Projection, SpotLight};
+use crcbl::render::{
+    Light,
+    PointLight,
+    Projection,
+    SpotLight,
+};
 
-use crate::area_light::{radiance_lost, slab_frame};
+use crate::area_light::{
+    radiance_lost,
+    slab_frame,
+};
 use crate::harness::Headless;
-use crate::mesh_scene::{MESH_EXTENT, mesh_camera};
+use crate::mesh_scene::{
+    MESH_EXTENT,
+    mesh_camera,
+};
 
 /// How far above the slab each light here hangs.
 ///

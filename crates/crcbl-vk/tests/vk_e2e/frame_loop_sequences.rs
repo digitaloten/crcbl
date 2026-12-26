@@ -18,13 +18,44 @@
 //! no fences to destroy. The sequence is written here anyway because it is the
 //! same one the windowed sandbox runs drive.
 
-use crate::harness::{CLEAR, EXTENT, Headless, poisoned};
+use crate::harness::{
+    CLEAR,
+    EXTENT,
+    Headless,
+    poisoned,
+};
 use crcbl_hal::{
-    Barriers, BufferDesc, BufferUsage, ClearValue, ColorAttachment, CommandEncoderDesc,
-    CompositeAlpha, Extent3d, Format, ImageDesc, ImageSubresourceRange, ImageType, ImageUsage,
-    ImageViewDesc, ImageViewType, LoadOp, MemoryLocation, PresentInfo, PresentMode, ReadbackDesc,
-    ReadbackState, Rect2d, RenderPassDesc, ResourceState, SemaphoreDesc, SemaphoreKind,
-    SemaphoreSignal, SemaphoreWait, StoreOp, SubmitInfo, SwapchainDesc,
+    Barriers,
+    BufferDesc,
+    BufferUsage,
+    ClearValue,
+    ColorAttachment,
+    CommandEncoderDesc,
+    CompositeAlpha,
+    Extent3d,
+    Format,
+    ImageDesc,
+    ImageSubresourceRange,
+    ImageType,
+    ImageUsage,
+    ImageViewDesc,
+    ImageViewType,
+    LoadOp,
+    MemoryLocation,
+    PresentInfo,
+    PresentMode,
+    ReadbackDesc,
+    ReadbackState,
+    Rect2d,
+    RenderPassDesc,
+    ResourceState,
+    SemaphoreDesc,
+    SemaphoreKind,
+    SemaphoreSignal,
+    SemaphoreWait,
+    StoreOp,
+    SubmitInfo,
+    SwapchainDesc,
 };
 
 /// A **read-only** depth attachment must begin rendering in the layout the

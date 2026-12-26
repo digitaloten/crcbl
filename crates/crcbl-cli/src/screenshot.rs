@@ -23,7 +23,10 @@ use crcbl::screenshot::channel_order;
 
 use crate::args::ScreenshotArgs;
 use crate::json::Json;
-use crate::report::{Failure, Outcome};
+use crate::report::{
+    Failure,
+    Outcome,
+};
 
 pub fn run(args: &ScreenshotArgs) -> Result<Outcome, Failure> {
     let mut setup = crcbl::screenshot::OffscreenSetup::open(args.width, args.height, args.scene)

@@ -1,19 +1,37 @@
 //! Command lists from their opening to their release, and submission.
 
 use crcbl_hal::{
-    CommandBufferHandle, HalError, QueueHandle, QueueKind, SemaphoreHandle, SubmitInfo,
+    CommandBufferHandle,
+    HalError,
+    QueueHandle,
+    QueueKind,
+    SemaphoreHandle,
+    SubmitInfo,
 };
 use windows::Win32::Graphics::Direct3D12::{
-    D3D12_COMMAND_LIST_TYPE_DIRECT, ID3D12CommandAllocator, ID3D12CommandList, ID3D12Fence,
+    D3D12_COMMAND_LIST_TYPE_DIRECT,
+    ID3D12CommandAllocator,
+    ID3D12CommandList,
+    ID3D12Fence,
     ID3D12GraphicsCommandList,
 };
 use windows::core::Interface;
 
 use super::{
-    CommandBufferEntry, DeviceInner, DeviceState, Dx12Device, FIRST_NODE, Retired, creation_error,
+    CommandBufferEntry,
+    DeviceInner,
+    DeviceState,
+    Dx12Device,
+    FIRST_NODE,
+    Retired,
+    creation_error,
     label_object,
 };
-use crate::{debug, handle, sync};
+use crate::{
+    debug,
+    handle,
+    sync,
+};
 
 #[cfg(doc)]
 use crcbl_hal::Device;

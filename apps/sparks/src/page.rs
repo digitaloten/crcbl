@@ -30,7 +30,10 @@
 //! offscreen ring at whatever `--size` asked for.
 
 use crcbl::ui::draw_list::DrawList;
-use crcbl::ui::readout::{ReadoutPanel, ReadoutRow};
+use crcbl::ui::readout::{
+    ReadoutPanel,
+    ReadoutRow,
+};
 use crcbl::ui::text::FontAtlas;
 
 use crate::show::Reading;

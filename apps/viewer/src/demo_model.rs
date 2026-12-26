@@ -770,8 +770,16 @@ mod tests {
             model.bounds
         );
     }
-    use crcbl::math::{Mat4, Quat, Vec3};
-    use crcbl::scene::{GltfSamples, GltfScene, import_gltf};
+    use crcbl::math::{
+        Mat4,
+        Quat,
+        Vec3,
+    };
+    use crcbl::scene::{
+        GltfSamples,
+        GltfScene,
+        import_gltf,
+    };
     use std::path::Path;
 
     /// What the browser calls the document. Nothing resolves it against a

@@ -20,10 +20,20 @@
     any(target_os = "linux", target_os = "windows", target_os = "macos")
 ))]
 
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use crcbl_steam::{
-    AppId, CallState, LeaderboardDisplay, LeaderboardSort, Range, Steam, SteamEvent, UploadMethod,
+    AppId,
+    CallState,
+    LeaderboardDisplay,
+    LeaderboardSort,
+    Range,
+    Steam,
+    SteamEvent,
+    UploadMethod,
 };
 
 /// How long to wait for any one answer.

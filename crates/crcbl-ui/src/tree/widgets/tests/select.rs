@@ -8,7 +8,13 @@ use std::time::Duration;
 
 use super::*;
 use crate::edit::Edit;
-use crate::tree::{Jump, POPUP_MARGIN, Response, TYPEAHEAD_TIMEOUT, Ui};
+use crate::tree::{
+    Jump,
+    POPUP_MARGIN,
+    Response,
+    TYPEAHEAD_TIMEOUT,
+    Ui,
+};
 
 /// The options every page offers.
 const OPTIONS: [&str; 3] = ["low", "mid", "high"];

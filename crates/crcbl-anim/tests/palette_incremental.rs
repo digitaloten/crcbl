@@ -7,10 +7,21 @@
 //! skip has to get right, and `==` would excuse the first and fail the second.
 
 use crcbl_anim::{
-    Joint, Palette, Pose, Skeleton, Trs, rotate_joint, rotate_joints, solve_two_bone,
+    Joint,
+    Palette,
+    Pose,
+    Skeleton,
+    Trs,
+    rotate_joint,
+    rotate_joints,
+    solve_two_bone,
 };
 use crcbl_rand::Rng;
-use glam::{Mat4, Quat, Vec3};
+use glam::{
+    Mat4,
+    Quat,
+    Vec3,
+};
 
 /// The palette's full composition as it stood before it skipped anything:
 /// every joint, forwards, `global = parent · local`, `skin = global · bind⁻¹`.

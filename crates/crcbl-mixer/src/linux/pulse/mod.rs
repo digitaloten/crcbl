@@ -17,23 +17,58 @@ mod proto;
 mod tagstruct;
 
 use std::collections::BTreeMap;
-use std::io::{self, Read, Write};
+use std::io::{
+    self,
+    Read,
+    Write,
+};
 use std::os::unix::net::UnixStream;
 use std::path::PathBuf;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{
+    AtomicBool,
+    Ordering,
+};
 use std::sync::mpsc;
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+    PoisonError,
+};
 use std::thread::JoinHandle;
 use std::time::Duration;
 
-use proto::{CardInfo, DeviceInfo, NO_INDEX, StreamInfo, VOLUME_NORM};
-use tagstruct::{Reader, Writer};
+use proto::{
+    CardInfo,
+    DeviceInfo,
+    NO_INDEX,
+    StreamInfo,
+    VOLUME_NORM,
+};
+use tagstruct::{
+    Reader,
+    Writer,
+};
 
 use crate::model::{
-    Card, CardId, Choice, Device, DeviceId, Direction, MixerState, Stream, StreamId,
+    Card,
+    CardId,
+    Choice,
+    Device,
+    DeviceId,
+    Direction,
+    MixerState,
+    Stream,
+    StreamId,
 };
 use crate::visible::Visible;
-use crate::{Action, Interest, MixerError, Target, level};
+use crate::{
+    Action,
+    Interest,
+    MixerError,
+    Target,
+    level,
+};
 
 /// How long [`Pulse::open`] waits for the server's first full picture.
 const OPEN_TIMEOUT: Duration = Duration::from_secs(5);

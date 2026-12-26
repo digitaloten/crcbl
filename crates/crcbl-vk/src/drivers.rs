@@ -32,7 +32,10 @@
 //! start-up path.
 
 use std::ffi::OsString;
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 use ash::vk;
 
@@ -303,8 +306,15 @@ fn push_manifests(entry: &Path, found: &mut Vec<PathBuf>) {
 
 #[cfg(unix)]
 fn load(library: &Path) -> Result<vk::PFN_vkGetInstanceProcAddrLUNARG, DriverError> {
-    use core::ffi::{c_char, c_int, c_void};
-    use std::ffi::{CStr, CString};
+    use core::ffi::{
+        c_char,
+        c_int,
+        c_void,
+    };
+    use std::ffi::{
+        CStr,
+        CString,
+    };
     use std::os::unix::ffi::OsStrExt;
 
     unsafe extern "C" {

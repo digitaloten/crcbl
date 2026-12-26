@@ -28,7 +28,12 @@
 
 use std::collections::HashMap;
 
-use crate::body::{BodyError, WaterBody, orient, signed_area};
+use crate::body::{
+    BodyError,
+    WaterBody,
+    orient,
+    signed_area,
+};
 
 /// The most grid cells an outline's bounds may hold at the spacing asked for.
 ///

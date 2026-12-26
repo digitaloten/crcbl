@@ -1,20 +1,45 @@
 //! The Metal [`Instance`] implementation — adapter enumeration, device
 //! creation, and the refusals that still name themselves.
 
-use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::atomic::{
+    AtomicU64,
+    Ordering,
+};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+};
 
 use crcbl_core::Pool;
 use crcbl_hal::{
-    AdapterId, AdapterInfo, BackendKind, DeviceCaps, DeviceDesc, DeviceRequestState, HalError,
-    Instance, PendingDevice, SurfaceCaps, SurfaceHandle, SurfaceTarget,
+    AdapterId,
+    AdapterInfo,
+    BackendKind,
+    DeviceCaps,
+    DeviceDesc,
+    DeviceRequestState,
+    HalError,
+    Instance,
+    PendingDevice,
+    SurfaceCaps,
+    SurfaceHandle,
+    SurfaceTarget,
 };
 use objc2::rc::Retained;
 use objc2::runtime::ProtocolObject;
-use objc2_metal::{MTLCopyAllDevices, MTLDevice};
+use objc2_metal::{
+    MTLCopyAllDevices,
+    MTLDevice,
+};
 
 use crate::adapter;
-use crate::device::{MetalDevice, Owner, device_tag, lookup};
+use crate::device::{
+    MetalDevice,
+    Owner,
+    device_tag,
+    lookup,
+};
 use crate::swapchain::SurfaceEntry;
 
 /// Process-wide source of owner ids.
@@ -384,7 +409,13 @@ impl PendingDevice for MetalPendingDevice {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
-    use crcbl_hal::{BindingModel, Features, GeometryPath, LightingPath, Limits};
+    use crcbl_hal::{
+        BindingModel,
+        Features,
+        GeometryPath,
+        LightingPath,
+        Limits,
+    };
 
     /// Opening the backend, with the failure loud.
     ///

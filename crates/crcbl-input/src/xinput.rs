@@ -86,13 +86,28 @@
 
 mod ffi;
 
-use crate::{GamepadEvent, GamepadId, GamepadSnapshot, PadAxis, PadButton, PadKind};
-use ffi::{ERROR_DEVICE_NOT_CONNECTED, XInputGamepad, XInputState, XUSER_MAX_COUNT};
+use crate::{
+    GamepadEvent,
+    GamepadId,
+    GamepadSnapshot,
+    PadAxis,
+    PadButton,
+    PadKind,
+};
+use ffi::{
+    ERROR_DEVICE_NOT_CONNECTED,
+    XInputGamepad,
+    XInputState,
+    XUSER_MAX_COUNT,
+};
 
 /// Valve's USB vendor id, which Steam's virtual pads carry — see "Steam's
 /// virtual pads" in the module docs.
 pub const VALVE_VENDOR_ID: u16 = 0x28DE;
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 /// What went wrong reaching XInput.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -369,11 +384,23 @@ pub use loaded::XInput;
 #[cfg(windows)]
 mod loaded {
     use super::ffi::{
-        ERROR_SUCCESS, FreeLibrary, GET_CAPABILITIES_EX_ORDINAL, GetLastError, GetProcAddress,
-        LoadLibraryW, Module, XInputCapabilitiesEx, XInputGetCapabilitiesExFn, XInputGetStateFn,
+        ERROR_SUCCESS,
+        FreeLibrary,
+        GET_CAPABILITIES_EX_ORDINAL,
+        GetLastError,
+        GetProcAddress,
+        LoadLibraryW,
+        Module,
+        XInputCapabilitiesEx,
+        XInputGetCapabilitiesExFn,
+        XInputGetStateFn,
         XInputState,
     };
-    use super::{Poller, StateSource, XInputError};
+    use super::{
+        Poller,
+        StateSource,
+        XInputError,
+    };
     use crate::GamepadEvent;
     use std::time::Instant;
 
@@ -556,7 +583,13 @@ mod loaded {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{ActionDecl, ActionKind, ActionMap, Binding, PadButtons};
+    use crate::{
+        ActionDecl,
+        ActionKind,
+        ActionMap,
+        Binding,
+        PadButtons,
+    };
 
     /// Hand-worked values at both ends, the centre, and the one code the
     /// negative half has spare.

@@ -7,19 +7,41 @@
 //! other shapes of [`crate::PhysicsWorld`] do. To a query a triangle is a
 //! surface with two sides: a hit's normal faces the side the query came from.
 
-use glam::{DMat3, DQuat, DVec3};
+use glam::{
+    DMat3,
+    DQuat,
+    DVec3,
+};
 
 use super::TriangleMesh;
 use super::geometry::{
-    Cuboid, box_triangle_axes, closest_on_triangle, ray_triangle, segment_triangle,
+    Cuboid,
+    box_triangle_axes,
+    closest_on_triangle,
+    ray_triangle,
+    segment_triangle,
     sweep_into_triangle,
 };
-use crate::broadphase::{BvhHit, Ray, Segment};
-use crate::collider::{Aabb, Capsule, Sphere};
+use crate::broadphase::{
+    BvhHit,
+    Ray,
+    Segment,
+};
+use crate::collider::{
+    Aabb,
+    Capsule,
+    Sphere,
+};
 use crate::components::Transform;
 use crate::contact::shape::ContactShape;
 use crate::query::{
-    AcceleratedPath, ArcHit, OverlapHit, Penetration, ShapeHit, contact_where, support,
+    AcceleratedPath,
+    ArcHit,
+    OverlapHit,
+    Penetration,
+    ShapeHit,
+    contact_where,
+    support,
 };
 
 /// A query's nearest hit on a [`TriangleMesh`].

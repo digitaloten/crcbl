@@ -3,18 +3,39 @@
 
 use std::time::Duration;
 
-use chacha20poly1305::{AeadInOut, Key, KeyInit, Tag, XChaCha20Poly1305, XNonce};
+use chacha20poly1305::{
+    AeadInOut,
+    Key,
+    KeyInit,
+    Tag,
+    XChaCha20Poly1305,
+    XNonce,
+};
 
 use super::nonce::Direction;
 use super::*;
 use crate::reliable::tests::{
-    PROTOCOL, Wire, accept, hostile_conditions, numbered_message, payloads,
+    PROTOCOL,
+    Wire,
+    accept,
+    hostile_conditions,
+    numbered_message,
+    payloads,
 };
 use crate::reliable::{
-    Channel, Delivery, Endpoint, MAX_DATAGRAM_BYTES, MAX_PACKET_BYTES, MAX_RELIABLE_MESSAGE_BYTES,
+    Channel,
+    Delivery,
+    Endpoint,
+    MAX_DATAGRAM_BYTES,
+    MAX_PACKET_BYTES,
+    MAX_RELIABLE_MESSAGE_BYTES,
     MAX_UNRELIABLE_PAYLOAD,
 };
-use crate::{Clock, ManualClock, SimConditions};
+use crate::{
+    Clock,
+    ManualClock,
+    SimConditions,
+};
 
 /// Bytes from a hex string; whitespace is skipped, so a vector can be laid
 /// out the way its specification prints it.

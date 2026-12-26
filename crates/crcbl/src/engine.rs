@@ -110,30 +110,79 @@
 //! 6. **A render pass needed a view the seam would not give it** — *fixed in
 //!    the seam*, [`AcquiredFrame::view`].
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::time::Duration;
 
-use crcbl_app::present::{PendingPresenter, PresentError, Presenter, PresenterDesc, Transparency};
-use crcbl_core::time::{ManualTime, MonotonicTime, TimeSource};
+use crcbl_app::present::{
+    PendingPresenter,
+    PresentError,
+    Presenter,
+    PresenterDesc,
+    Transparency,
+};
+use crcbl_core::time::{
+    ManualTime,
+    MonotonicTime,
+    TimeSource,
+};
 use crcbl_hal::Device;
 use crcbl_hal::{
-    AcquiredFrame, BindingModel, CommandBufferHandle, Features, Format, GeometryPath, HalError,
-    LightingPath, QueueHandle, SurfaceError, SwapchainHandle,
+    AcquiredFrame,
+    BindingModel,
+    CommandBufferHandle,
+    Features,
+    Format,
+    GeometryPath,
+    HalError,
+    LightingPath,
+    QueueHandle,
+    SurfaceError,
+    SwapchainHandle,
 };
-use crcbl_render::{EffectRequest, RenderEffects};
+use crcbl_render::{
+    EffectRequest,
+    RenderEffects,
+};
 use crcbl_shell::{
-    CloseReply, CursorIcon, DisplayMode, PhysicalSize, PointerMode, Shell, ShellError, ShellEvent,
+    CloseReply,
+    CursorIcon,
+    DisplayMode,
+    PhysicalSize,
+    PointerMode,
+    Shell,
+    ShellError,
+    ShellEvent,
     WindowId,
 };
 use crcbl_store::StorageSource;
-use crcbl_store::settings::{LaunchLayers, SETTINGS_FILE, SettingsStack, StorageSettingsFile};
+use crcbl_store::settings::{
+    LaunchLayers,
+    SETTINGS_FILE,
+    SettingsStack,
+    StorageSettingsFile,
+};
 
-use crate::adapter::{AdapterPick, PowerPreference};
+use crate::adapter::{
+    AdapterPick,
+    PowerPreference,
+};
 use crate::backend::GpuBackend;
 use crate::settings::VideoSettings;
 
-use events::{fresh_press, game_captures, reserved_key_use, toggles_console};
-use pointer::{logical_extent, normalised, surface_pixels};
+use events::{
+    fresh_press,
+    game_captures,
+    reserved_key_use,
+    toggles_console,
+};
+use pointer::{
+    logical_extent,
+    normalised,
+    surface_pixels,
+};
 use window::can_honour;
 
 mod boot;
@@ -165,31 +214,94 @@ mod settings_source;
 pub mod steam;
 mod window;
 
-pub use boot::{Booted, PolledBoot, PolledGpu, arm_screenshot};
-pub use bundle::{GameGpu, GpuSurface, HoldsContext};
-pub use clock::{Clock, FrameLimit, FramePacer, RealClock};
+pub use boot::{
+    Booted,
+    PolledBoot,
+    PolledGpu,
+    arm_screenshot,
+};
+pub use bundle::{
+    GameGpu,
+    GpuSurface,
+    HoldsContext,
+};
+pub use clock::{
+    Clock,
+    FrameLimit,
+    FramePacer,
+    RealClock,
+};
 pub use console_button::ConsoleButton;
 #[cfg(not(target_arch = "wasm32"))]
 pub use context::ScreenshotRequest;
-pub use context::{GpuContext, GpuContextDesc, GpuOptions, PendingGpuContext};
-pub use error::{GpuError, LoopError};
+pub use context::{
+    GpuContext,
+    GpuContextDesc,
+    GpuOptions,
+    PendingGpuContext,
+};
+pub use error::{
+    GpuError,
+    LoopError,
+};
 pub use events::{
-    CONSOLE_KEY, DEBUG_OVERLAY_KEY, FULLSCREEN_KEY, Handled, MENU_ACTIVATE_KEY, MENU_DOWN_KEY,
-    MENU_LEFT_KEY, MENU_RIGHT_KEY, MENU_UP_KEY, PAUSE_BUTTON, PAUSE_KEY, Pending, TouchContact,
+    CONSOLE_KEY,
+    DEBUG_OVERLAY_KEY,
+    FULLSCREEN_KEY,
+    Handled,
+    MENU_ACTIVATE_KEY,
+    MENU_DOWN_KEY,
+    MENU_LEFT_KEY,
+    MENU_RIGHT_KEY,
+    MENU_UP_KEY,
+    PAUSE_BUTTON,
+    PAUSE_KEY,
+    Pending,
+    TouchContact,
 };
 pub use game_loop::{
-    ExitReason, Flow, FrameBudget, GameLoop, drive, heartbeat_due, lose_focus, run_ticks,
+    ExitReason,
+    Flow,
+    FrameBudget,
+    GameLoop,
+    drive,
+    heartbeat_due,
+    lose_focus,
+    run_ticks,
 };
-pub use hosted::{FrameInfo, HostedGame, LoopConfig, RunSummary};
-pub use menu::{PAUSE_TITLE, menu_actions, pause_items, pause_menu, pause_only};
+pub use hosted::{
+    FrameInfo,
+    HostedGame,
+    LoopConfig,
+    RunSummary,
+};
+pub use menu::{
+    PAUSE_TITLE,
+    menu_actions,
+    pause_items,
+    pause_menu,
+    pause_only,
+};
 pub use menu_pump::{
-    DEBUG_OVERLAY_ID, FIRST_GAME_ID, FULLSCREEN_ID, MenuAction, MenuPump, RESUME_ID,
+    DEBUG_OVERLAY_ID,
+    FIRST_GAME_ID,
+    FULLSCREEN_ID,
+    MenuAction,
+    MenuPump,
+    RESUME_ID,
 };
 pub use pads::PadSource;
 pub use page::PageBundle;
-pub use paths::{DevicePathRows, ForcedPaths};
+pub use paths::{
+    DevicePathRows,
+    ForcedPaths,
+};
 pub use pause::PauseControl;
-pub use pointer::{PointerCapture, PointerUpdate, TouchUpdate};
+pub use pointer::{
+    PointerCapture,
+    PointerUpdate,
+    TouchUpdate,
+};
 pub use settings_source::SettingsSource;
 #[cfg(all(
     feature = "steam",
@@ -198,7 +310,12 @@ pub use settings_source::SettingsSource;
 ))]
 pub use steam::SteamSource;
 pub use window::{
-    DEFAULT_WINDOW_SIZE, ModeRequest, accept_close, open_shell, open_window, requested_window_size,
+    DEFAULT_WINDOW_SIZE,
+    ModeRequest,
+    accept_close,
+    open_shell,
+    open_window,
+    requested_window_size,
 };
 
 // ---------------------------------------------------------------------------
@@ -253,13 +370,21 @@ pub const FRAMES_IN_FLIGHT: usize = crcbl_render::forward::FRAMES_IN_FLIGHT;
 // rather than a renderer whose uniform ring and frame ring disagree.
 const _: () = assert!(crcbl_app::present::FRAMES_IN_FLIGHT == FRAMES_IN_FLIGHT);
 
-pub use crcbl_app::present::{FrameOutcome, PRESENT_WAIT_TIMEOUT, Pacing};
+pub use crcbl_app::present::{
+    FrameOutcome,
+    PRESENT_WAIT_TIMEOUT,
+    Pacing,
+};
 
 // ---------------------------------------------------------------------------
 // Window bring-up
 // ---------------------------------------------------------------------------
 
-pub use crcbl_app::window::{CONFIGURE_TIMEOUT, ConfigureError, wait_for_configure};
+pub use crcbl_app::window::{
+    CONFIGURE_TIMEOUT,
+    ConfigureError,
+    wait_for_configure,
+};
 
 // ---------------------------------------------------------------------------
 // The engine-owned loop

@@ -108,11 +108,19 @@
 //! [`SKIPPED`], because nothing on the engine's panel is a warning.
 
 use crcbl::math::Vec2;
-use crcbl::render::{Geometry, MeshDesc, PageKind};
+use crcbl::render::{
+    Geometry,
+    MeshDesc,
+    PageKind,
+};
 use crcbl::shaders::mesh::VERTEX_STRIDE;
 use crcbl::ui::draw_list::DrawList;
 use crcbl::ui::text::FontAtlas;
-use crcbl::ui::{DebugStyle, LINE_HEIGHT, NATURAL_FONT_SIZE};
+use crcbl::ui::{
+    DebugStyle,
+    LINE_HEIGHT,
+    NATURAL_FONT_SIZE,
+};
 
 use crate::model::Model;
 

@@ -10,7 +10,11 @@
 
 use glam::DVec3;
 
-use crate::collider::{Aabb, BoxCollider, Sphere};
+use crate::collider::{
+    Aabb,
+    BoxCollider,
+    Sphere,
+};
 use crate::components::Transform;
 use crate::compound_shape::CompoundShape;
 use crate::mesh::PlacedMesh;

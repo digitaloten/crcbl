@@ -1,29 +1,71 @@
 //! The Direct3D 12 [`Instance`] implementation — adapter enumeration, the WARP
 //! question, device creation, and the refusals that still name themselves.
 
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
+use std::sync::atomic::{
+    AtomicBool,
+    AtomicU64,
+    Ordering,
+};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+    OnceLock,
+};
 
 use crcbl_core::Pool;
 use crcbl_hal::{
-    AdapterId, AdapterInfo, BackendKind, DeviceCaps, DeviceDesc, DeviceRequestState, HalError,
-    Instance, PendingDevice, SurfaceCaps, SurfaceHandle, SurfaceTarget,
+    AdapterId,
+    AdapterInfo,
+    BackendKind,
+    DeviceCaps,
+    DeviceDesc,
+    DeviceRequestState,
+    HalError,
+    Instance,
+    PendingDevice,
+    SurfaceCaps,
+    SurfaceHandle,
+    SurfaceTarget,
 };
-use windows::Win32::Foundation::{HWND, RECT};
+use windows::Win32::Foundation::{
+    HWND,
+    RECT,
+};
 use windows::Win32::Graphics::Direct3D12::ID3D12Device;
 use windows::Win32::Graphics::Dxgi::{
-    CreateDXGIFactory2, DXGI_ADAPTER_DESC1, DXGI_CREATE_FACTORY_FLAGS, DXGI_ERROR_NOT_FOUND,
-    DXGI_FEATURE_PRESENT_ALLOW_TEARING, IDXGIAdapter1, IDXGIFactory4, IDXGIFactory5,
+    CreateDXGIFactory2,
+    DXGI_ADAPTER_DESC1,
+    DXGI_CREATE_FACTORY_FLAGS,
+    DXGI_ERROR_NOT_FOUND,
+    DXGI_FEATURE_PRESENT_ALLOW_TEARING,
+    IDXGIAdapter1,
+    IDXGIFactory4,
+    IDXGIFactory5,
 };
-use windows::Win32::Graphics::Gdi::{HMONITOR, MONITOR_DEFAULTTONEAREST, MonitorFromWindow};
+use windows::Win32::Graphics::Gdi::{
+    HMONITOR,
+    MONITOR_DEFAULTTONEAREST,
+    MonitorFromWindow,
+};
 use windows::Win32::UI::WindowsAndMessaging::GetClientRect;
-use windows::core::{BOOL, Interface};
+use windows::core::{
+    BOOL,
+    Interface,
+};
 
-use crate::adapter::{self, RawCaps};
+use crate::adapter::{
+    self,
+    RawCaps,
+};
 use crate::debug;
 use crate::device::Dx12Device;
 use crate::dred;
-use crate::handle::{self, Owned, Owner};
+use crate::handle::{
+    self,
+    Owned,
+    Owner,
+};
 use crate::present;
 use crcbl_dcomp::Composition;
 
@@ -1087,13 +1129,20 @@ impl PendingDevice for Dx12PendingDevice {
 pub(crate) mod tests {
     use super::*;
     use crcbl_hal::{
-        Device as _, DeviceType, Features, GeometryPath, Limits, SemaphoreDesc, SemaphoreKind,
+        Device as _,
+        DeviceType,
+        Features,
+        GeometryPath,
+        Limits,
+        SemaphoreDesc,
+        SemaphoreKind,
     };
     /// The two constants the bindless rule is written against, named here so the
     /// test compares with D3D12's own numbers rather than through the function
     /// it is checking.
     use windows::Win32::Graphics::Direct3D12::{
-        D3D_SHADER_MODEL_6_6, D3D12_RESOURCE_BINDING_TIER_3,
+        D3D_SHADER_MODEL_6_6,
+        D3D12_RESOURCE_BINDING_TIER_3,
     };
 
     /// Opening the backend, with the failure loud.

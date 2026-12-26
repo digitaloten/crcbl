@@ -1,9 +1,16 @@
 //! Generates the core protocol and wlr-output-management from XML, against
 //! `crcbl_wayland::ffi` — the build step a program outside the engine runs.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
-use crcbl_wl_scanner::{Options, Source, parse_protocol};
+use crcbl_wl_scanner::{
+    Options,
+    Source,
+    parse_protocol,
+};
 
 /// `wayland.xml` is the shell's vendored copy: the scanner resolves the
 /// `wl_output` that wlr-output-management names only within one emit set, so

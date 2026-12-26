@@ -33,14 +33,42 @@
 //! toolkit cannot see them, and giving it a "resume" would be the layer
 //! boundary this crate's split exists to hold.
 
-use crcbl_input::{ActionDecl, ActionKind, ActionMap, Binding, PadButton, PadButtons, text, ui};
-use crcbl_shell::{DisplayMode, Shell};
-use crcbl_ui::menu::{Menu, MenuItem, MenuSet};
+use crcbl_input::{
+    ActionDecl,
+    ActionKind,
+    ActionMap,
+    Binding,
+    PadButton,
+    PadButtons,
+    text,
+    ui,
+};
+use crcbl_shell::{
+    DisplayMode,
+    Shell,
+};
+use crcbl_ui::menu::{
+    Menu,
+    MenuItem,
+    MenuSet,
+};
 
 use super::{
-    DEBUG_OVERLAY_ID, FULLSCREEN_ID, GameGpu, HostedGame, Loop, LoopError, MENU_ACTIVATE_KEY,
-    MENU_DOWN_KEY, MENU_LEFT_KEY, MENU_RIGHT_KEY, MENU_UP_KEY, MenuAction, ModeRequest,
-    PAUSE_BUTTON, RESUME_ID,
+    DEBUG_OVERLAY_ID,
+    FULLSCREEN_ID,
+    GameGpu,
+    HostedGame,
+    Loop,
+    LoopError,
+    MENU_ACTIVATE_KEY,
+    MENU_DOWN_KEY,
+    MENU_LEFT_KEY,
+    MENU_RIGHT_KEY,
+    MENU_UP_KEY,
+    MenuAction,
+    ModeRequest,
+    PAUSE_BUTTON,
+    RESUME_ID,
 };
 
 /// The panel's heading.
@@ -340,7 +368,10 @@ impl<S: Shell + ?Sized, G: HostedGame> Loop<S, G> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::engine::{FIRST_GAME_ID, MenuAction};
+    use crate::engine::{
+        FIRST_GAME_ID,
+        MenuAction,
+    };
 
     /// **Every button on the panel is one the loop owns**, in the order it
     /// draws them.
@@ -393,7 +424,14 @@ mod tests {
     /// alongside the arrows.
     #[test]
     fn the_dpad_moves_through_the_loops_menu_map() {
-        use crcbl_input::{Cardinal, GamepadEvent, GamepadId, GamepadSnapshot, PadButton, PadKind};
+        use crcbl_input::{
+            Cardinal,
+            GamepadEvent,
+            GamepadId,
+            GamepadSnapshot,
+            PadButton,
+            PadKind,
+        };
         let pad = GamepadId(1);
         let holding = |buttons: &[PadButton]| GamepadEvent::State {
             id: pad,

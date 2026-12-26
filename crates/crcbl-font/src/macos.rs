@@ -14,7 +14,12 @@
 use std::path::PathBuf;
 
 use crate::scan::Catalog;
-use crate::{Defaults, FontMatch, FontQuery, Source};
+use crate::{
+    Defaults,
+    FontMatch,
+    FontQuery,
+    Source,
+};
 
 const DEFAULTS: Defaults = Defaults {
     sans_serif: &["Helvetica", "Helvetica Neue"],

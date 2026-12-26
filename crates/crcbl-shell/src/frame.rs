@@ -10,7 +10,10 @@
 //! rather than a copy per backend, so the coalescing and the destroyed-window
 //! rule cannot drift apart between them.
 
-use crate::{ShellEvent, WindowId};
+use crate::{
+    ShellEvent,
+    WindowId,
+};
 
 /// The windows that asked for a frame since the last delivery.
 #[derive(Debug, Default)]

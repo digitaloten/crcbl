@@ -10,8 +10,16 @@
 //! and `renderer.add_passes(…)` as it always has.
 
 use crcbl_frame::counters::FrameCounters;
-use crcbl_frame::graph::{ImageId, RenderGraph};
-use crcbl_hal::{Device, Format, HalError, QueueHandle};
+use crcbl_frame::graph::{
+    ImageId,
+    RenderGraph,
+};
+use crcbl_hal::{
+    Device,
+    Format,
+    HalError,
+    QueueHandle,
+};
 use crcbl_ui::draw_list::DrawList;
 use crcbl_ui::font::atlas::GlyphAtlas;
 use crcbl_ui::image::ImageAtlas;
@@ -19,8 +27,12 @@ use crcbl_ui::menu::MenuSkin;
 use crcbl_ui::text::FontAtlas;
 
 pub use crcbl_frame::ui_pass::{
-    CONSTANTS_BINDING, GLYPH_PAGES_BINDING, IMAGE_ATLAS_BINDING, IMAGE_SAMPLER_BINDING,
-    TEXTURE_SET, UiTexture,
+    CONSTANTS_BINDING,
+    GLYPH_PAGES_BINDING,
+    IMAGE_ATLAS_BINDING,
+    IMAGE_SAMPLER_BINDING,
+    TEXTURE_SET,
+    UiTexture,
 };
 
 /// The UI compositing renderer, with the engine's menu art registered.
@@ -145,8 +157,17 @@ impl UiRenderer {
 
 #[cfg(test)]
 mod tests {
-    use crcbl_hal::null::{Event, NullInstance, Recorder};
-    use crcbl_hal::{DeviceDesc, Format, Instance, QueueKind};
+    use crcbl_hal::null::{
+        Event,
+        NullInstance,
+        Recorder,
+    };
+    use crcbl_hal::{
+        DeviceDesc,
+        Format,
+        Instance,
+        QueueKind,
+    };
     use crcbl_ui::image::ImageAtlas;
     use crcbl_ui::text::FontAtlas;
 

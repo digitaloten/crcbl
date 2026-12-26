@@ -62,9 +62,15 @@ use crcbl::args::Common;
 use crcbl::backend::GpuBackend;
 use crcbl::engine::PadSource;
 use crcbl::input::GamepadEvent;
-use crcbl::ui::draw_list::{DrawCommand, DrawList};
+use crcbl::ui::draw_list::{
+    DrawCommand,
+    DrawList,
+};
 use crcbl::ui::menu::MenuSkin;
-use crcbl_golden::{Golden, Image};
+use crcbl_golden::{
+    Golden,
+    Image,
+};
 
 /// A deterministic headless run of `frames` frames at `tick_hz`.
 ///

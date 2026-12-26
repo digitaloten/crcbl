@@ -55,7 +55,11 @@ impl User<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{AppId, client::init_on, testing};
+    use crate::{
+        AppId,
+        client::init_on,
+        testing,
+    };
 
     #[test]
     fn the_steam_id_and_log_on_state_are_the_clients() {

@@ -1,12 +1,20 @@
 //! Screen-space reflection scenes and sky fallback on missed rays,
 //! held to their goldens and cross-path parity.
 
-use crcbl::screenshot::{OffscreenSetup, Scene};
+use crcbl::screenshot::{
+    OffscreenSetup,
+    Scene,
+};
 use crcbl_golden::Image;
 use crcbl_render::RenderEffects;
 
 use super::{
-    EXTENT, Offscreen, SUITE, block_channel, channel_order, draw_scene_and_match_its_golden,
+    EXTENT,
+    Offscreen,
+    SUITE,
+    block_channel,
+    channel_order,
+    draw_scene_and_match_its_golden,
     draw_scene_on_every_geometry_path,
 };
 

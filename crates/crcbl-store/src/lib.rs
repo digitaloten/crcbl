@@ -46,7 +46,11 @@ pub mod web;
 
 use std::io;
 use std::io::Write;
-use std::path::{Component, Path, PathBuf};
+use std::path::{
+    Component,
+    Path,
+    PathBuf,
+};
 
 // ── Error type ─────────────────────────────────────────────────────────────
 
@@ -532,7 +536,10 @@ pub fn write_atomic(path: &Path, data: &[u8]) -> Result<(), StorageError> {
 /// A cheap random u64 for temporary-file suffix generation.
 fn rand_suffix() -> u64 {
     // Simple Lehmer generator seeded from system time and process id.
-    use std::time::{SystemTime, UNIX_EPOCH};
+    use std::time::{
+        SystemTime,
+        UNIX_EPOCH,
+    };
     let t = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .unwrap_or_default()

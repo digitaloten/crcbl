@@ -302,7 +302,10 @@ const NOT_MIRRORED: &[&str] = &[
 /// two halves are not named alike.
 fn mirror() -> Vec<crate::js_mirror::MirrorTable> {
     use crate::tag::{
-        PRESENT_MODE_FIFO, PRESENT_MODE_FIFO_RELAXED, PRESENT_MODE_IMMEDIATE, PRESENT_MODE_MAILBOX,
+        PRESENT_MODE_FIFO,
+        PRESENT_MODE_FIFO_RELAXED,
+        PRESENT_MODE_IMMEDIATE,
+        PRESENT_MODE_MAILBOX,
         SURFACE_CAPS_FAILURE_BACKEND,
     };
 

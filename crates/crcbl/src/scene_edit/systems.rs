@@ -52,10 +52,20 @@
 
 use std::collections::BTreeMap;
 
-use crate::scene::scn::{SceneEntityId, SystemChunk};
+use crate::scene::scn::{
+    SceneEntityId,
+    SystemChunk,
+};
 
-use super::{Document, EditError, sync_colliders};
-use crate::scene::edit::{EditCommand, SystemRow};
+use super::{
+    Document,
+    EditError,
+    sync_colliders,
+};
+use crate::scene::edit::{
+    EditCommand,
+    SystemRow,
+};
 
 /// The heading of the systems the scene's manifest lists, first in the add
 /// list.

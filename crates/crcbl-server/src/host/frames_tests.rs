@@ -6,16 +6,31 @@
 
 use std::collections::hash_map::DefaultHasher;
 use std::hash::Hasher;
-use std::sync::{Arc, Mutex};
+use std::sync::{
+    Arc,
+    Mutex,
+};
 
 use crcbl_client::Client;
-use crcbl_ecs::{Access, DebugCtx, Entity, SystemTrait};
+use crcbl_ecs::{
+    Access,
+    DebugCtx,
+    Entity,
+    SystemTrait,
+};
 use crcbl_net::InMemoryTransport;
 
-use super::tests::{COMPATIBILITY, TICK, TICK_HZ};
+use super::tests::{
+    COMPATIBILITY,
+    TICK,
+    TICK_HZ,
+};
 use super::*;
 use crate::sim_hash::hash_world;
-use crate::sim_hash::tests::{StepClock, tick_times};
+use crate::sim_hash::tests::{
+    StepClock,
+    tick_times,
+};
 
 /// One peer as the module read it: its frames and the player its view named.
 type Read = (PeerFrames, Option<PlayerId>);

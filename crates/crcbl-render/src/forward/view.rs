@@ -31,10 +31,26 @@ mod renderer;
 
 pub(super) use begin::ViewFrame;
 pub use desc::{
-    FrameTargets, MAX_VIEWS, ViewBackground, ViewDesc, ViewId, ViewLighting, ViewMask, ViewTarget,
+    FrameTargets,
+    MAX_VIEWS,
+    ViewBackground,
+    ViewDesc,
+    ViewId,
+    ViewLighting,
+    ViewMask,
+    ViewTarget,
 };
-pub(super) use passes::{FramePasses, Overlays, TonemapPipeline, ViewOutput};
-pub(super) use pipelines::{ContentPasses, ViewPipelineLayouts, ViewPipelines};
+pub(super) use passes::{
+    FramePasses,
+    Overlays,
+    TonemapPipeline,
+    ViewOutput,
+};
+pub(super) use pipelines::{
+    ContentPasses,
+    ViewPipelineLayouts,
+    ViewPipelines,
+};
 
 /// Everything [`View::build`] reads out of the scene it draws.
 ///

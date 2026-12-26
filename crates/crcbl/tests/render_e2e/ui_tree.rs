@@ -7,12 +7,20 @@
 //! `ui_tree_layout` is read to know *where to look*, and nowhere else.
 
 use crcbl::screenshot::{
-    Scene, UI_TREE_CELL, UI_TREE_GAP, UI_TREE_OVERLAY_OFFSET, UiTreeLayout, ui_tree_layout,
+    Scene,
+    UI_TREE_CELL,
+    UI_TREE_GAP,
+    UI_TREE_OVERLAY_OFFSET,
+    UiTreeLayout,
+    ui_tree_layout,
 };
 use crcbl_golden::Image;
 use glam::Vec2;
 
-use super::{EXTENT, differ};
+use super::{
+    EXTENT,
+    differ,
+};
 
 /// The anti-vacuity colour count: the clear, the panel, three cells, two rows,
 /// the overlay, the border and the overflowing child.

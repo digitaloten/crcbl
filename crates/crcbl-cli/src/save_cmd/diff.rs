@@ -4,11 +4,27 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use crcbl_store::save::{SaveData, SaveHeader, SectorSave};
+use crcbl_store::save::{
+    SaveData,
+    SaveHeader,
+    SectorSave,
+};
 
-use super::{engine, open, playtime, refused, scene};
+use super::{
+    engine,
+    open,
+    playtime,
+    refused,
+    scene,
+};
 use crate::json::Json;
-use crate::report::{EXIT_DIFFERENT, EXIT_OK, EXIT_TROUBLE, Failure, Outcome};
+use crate::report::{
+    EXIT_DIFFERENT,
+    EXIT_OK,
+    EXIT_TROUBLE,
+    Failure,
+    Outcome,
+};
 
 /// `crcbl save diff`, with the code its answer exits with.
 pub(super) fn run(a: &Path, b: &Path) -> (Result<Outcome, Failure>, u8) {

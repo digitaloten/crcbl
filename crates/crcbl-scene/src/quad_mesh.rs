@@ -22,12 +22,21 @@
 
 use std::borrow::Cow;
 
-use crcbl_render::scene::{Geometry, MeshDesc};
-use crcbl_shaders::mesh::{self, MeshVertex};
+use crcbl_render::scene::{
+    Geometry,
+    MeshDesc,
+};
+use crcbl_shaders::mesh::{
+    self,
+    MeshVertex,
+};
 use crcbl_shaders::vertex::UvRange;
 use glam::Vec3;
 
-use crate::meshlet::{MeshletError, build_meshlets};
+use crate::meshlet::{
+    MeshletError,
+    build_meshlets,
+};
 
 /// Which way an axis-aligned face points along its axis.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

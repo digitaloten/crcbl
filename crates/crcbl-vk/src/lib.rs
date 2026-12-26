@@ -233,20 +233,35 @@ pub(crate) mod swapchain;
 #[cfg(target_os = "windows")]
 pub(crate) mod win32_interop;
 
-pub use debug::{Severity, ValidationMessage, ValidationReport, ValidationSink};
+pub use debug::{
+    Severity,
+    ValidationMessage,
+    ValidationReport,
+    ValidationSink,
+};
 pub use device::VkDevice;
-pub use instance::{API_VERSION, OpenError, VkInstance};
+pub use instance::{
+    API_VERSION,
+    OpenError,
+    VkInstance,
+};
 // Not part of the public surface above: a test hook for the e2e suite. Any
 // build with the `vk-e2e` feature compiles it in — `--all-features` ones too —
 // and it does nothing unless a caller arms it.
 #[cfg(feature = "vk-e2e")]
 #[doc(hidden)]
-pub use pipeline::{CompileHookGuard, during_next_pipeline_compile};
+pub use pipeline::{
+    CompileHookGuard,
+    during_next_pipeline_compile,
+};
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl_hal::{BackendKind, Instance};
+    use crcbl_hal::{
+        BackendKind,
+        Instance,
+    };
 
     /// The seam's central claim, restated for this backend: nothing about
     /// `VkInstance` requires naming it after construction.

@@ -40,9 +40,25 @@
 
 use crcbl_core::PlayerId;
 
-use crate::catalog::{Catalog, ItemId};
-use crate::command::{Access, Applied, Command, ContainerId, Held, Refusal};
-use crate::grid::{Grid, SlotId, Stack, StackId, poured};
+use crate::catalog::{
+    Catalog,
+    ItemId,
+};
+use crate::command::{
+    Access,
+    Applied,
+    Command,
+    ContainerId,
+    Held,
+    Refusal,
+};
+use crate::grid::{
+    Grid,
+    SlotId,
+    Stack,
+    StackId,
+    poured,
+};
 use crate::stash::StashLayout;
 
 /// One container: where it sits, who may touch it, and its grid.

@@ -27,17 +27,39 @@
 
 use std::collections::HashMap;
 use std::path::PathBuf;
-use std::sync::{Arc, OnceLock};
+use std::sync::{
+    Arc,
+    OnceLock,
+};
 
-use crcbl_font::{FontMatch, FontQuery, FontStyle, SystemFonts};
-use skrifa::instance::{Location, Size};
+use crcbl_font::{
+    FontMatch,
+    FontQuery,
+    FontStyle,
+    SystemFonts,
+};
+use skrifa::instance::{
+    Location,
+    Size,
+};
 use skrifa::metrics::Metrics;
-use skrifa::outline::{DrawSettings, OutlinePen};
-use skrifa::{FontRef, GlyphId, MetadataProvider};
+use skrifa::outline::{
+    DrawSettings,
+    OutlinePen,
+};
+use skrifa::{
+    FontRef,
+    GlyphId,
+    MetadataProvider,
+};
 
 use crate::ImageError;
 use crate::svg::path::Segment;
-use crate::svg::style::{Family, Slant, TextStyle};
+use crate::svg::style::{
+    Family,
+    Slant,
+    TextStyle,
+};
 use crate::svg::unsupported;
 
 /// The most font lookups one document makes, each distinct query once: a

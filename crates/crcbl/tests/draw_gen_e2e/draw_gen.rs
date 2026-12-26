@@ -29,21 +29,58 @@
 //! scene that makes a wrong sum visible, with more than one instance in more
 //! than one bucket.
 
-use crate::harness::{Headless, poisoned};
-use crate::mesh_scene::{MESH_EXTENT, mesh_camera, place, place_cube_at};
-use crcbl::hal::{
-    Barriers, BufferCopy, BufferDesc, BufferHandle, BufferUsage, CommandEncoderDesc,
-    MemoryLocation, PresentInfo, ResourceState, SubmitInfo,
+use crate::harness::{
+    Headless,
+    poisoned,
 };
-use crcbl::math::{Mat4, Vec3};
-use crcbl::render::cull::{Aabb, Frustum, visible_instances};
+use crate::mesh_scene::{
+    MESH_EXTENT,
+    mesh_camera,
+    place,
+    place_cube_at,
+};
+use crcbl::hal::{
+    Barriers,
+    BufferCopy,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    CommandEncoderDesc,
+    MemoryLocation,
+    PresentInfo,
+    ResourceState,
+    SubmitInfo,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
+use crcbl::render::cull::{
+    Aabb,
+    Frustum,
+    visible_instances,
+};
 use crcbl::render::{
-    Camera, ForwardRenderer, InstanceHandle, Projection, RenderGraph, TransientPool, ViewId,
+    Camera,
+    ForwardRenderer,
+    InstanceHandle,
+    Projection,
+    RenderGraph,
+    TransientPool,
+    ViewId,
     ViewMask,
 };
-use crcbl::shaders::draw_gen::{DRAW_INDEXED_ARGS_BYTES, DrawIndexedArgs};
+use crcbl::shaders::draw_gen::{
+    DRAW_INDEXED_ARGS_BYTES,
+    DrawIndexedArgs,
+};
 use crcbl::shaders::mesh::{
-    CUBE_INDEX_COUNT, CUBE_VERTEX_COUNT, GpuInstance, GpuMesh, PYRAMID_INDEX_COUNT, VERTEX_STRIDE,
+    CUBE_INDEX_COUNT,
+    CUBE_VERTEX_COUNT,
+    GpuInstance,
+    GpuMesh,
+    PYRAMID_INDEX_COUNT,
+    VERTEX_STRIDE,
 };
 
 // The pool suballocates in upload order, so the cube is at base vertex 0 and

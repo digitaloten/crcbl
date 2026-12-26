@@ -58,7 +58,10 @@
 //! rather than having to be lifted and put down again — see [`Controls::touch`].
 
 use crcbl::core::input::TouchPhase;
-use crcbl::engine::{PauseControl, TouchUpdate};
+use crcbl::engine::{
+    PauseControl,
+    TouchUpdate,
+};
 use crcbl::math::Vec2;
 use crcbl::ui::TouchStick;
 use crcbl::ui::draw_list::DrawList;
@@ -222,7 +225,10 @@ fn stick_radius(extent: (u32, u32)) -> f32 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl::core::input::{ContactId, TouchPhase};
+    use crcbl::core::input::{
+        ContactId,
+        TouchPhase,
+    };
 
     const EXTENT: (u32, u32) = (960, 720);
     const FIRST: ContactId = ContactId(1);

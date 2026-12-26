@@ -70,7 +70,11 @@
 //! process at all. `src/win32/ffi.rs` states it in full and `src/appkit/ffi.rs`
 //! repeats it for the frameworks.
 
-use crate::{HeadlessShell, Shell, ShellError};
+use crate::{
+    HeadlessShell,
+    Shell,
+    ShellError,
+};
 
 /// Which implementation is behind the [`Shell`] trait.
 ///

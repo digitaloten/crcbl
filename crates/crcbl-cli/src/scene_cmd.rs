@@ -52,11 +52,29 @@ use std::path::Path;
 
 use crcbl::net::EditRefusal;
 use crcbl::scene::scn::SceneEntityId;
-use crcbl::scene_edit::{Document, EditError, SceneLock, lock_scene, refusal_of};
+use crcbl::scene_edit::{
+    Document,
+    EditError,
+    SceneLock,
+    lock_scene,
+    refusal_of,
+};
 
 use crate::json::Json;
-use crate::report::{EXIT_FAILED, EXIT_HISTORY, EXIT_LOCKED, Failure, Outcome, REFUSED_BASE};
-use crate::scene_args::{EditArgs, SceneArgs, SceneEdit, SceneVerb};
+use crate::report::{
+    EXIT_FAILED,
+    EXIT_HISTORY,
+    EXIT_LOCKED,
+    Failure,
+    Outcome,
+    REFUSED_BASE,
+};
+use crate::scene_args::{
+    EditArgs,
+    SceneArgs,
+    SceneEdit,
+    SceneVerb,
+};
 
 /// The field a move writes: [`crcbl::registry::POSITION`], the one the
 /// editor's gizmo and arrow keys move.

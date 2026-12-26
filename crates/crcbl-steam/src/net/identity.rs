@@ -1,6 +1,9 @@
 //! `SteamNetworkingIdentity` in its one form this crate uses: a Steam id.
 
-use crate::{SteamId, ffi::structs::SteamNetworkingIdentity};
+use crate::{
+    SteamId,
+    ffi::structs::SteamNetworkingIdentity,
+};
 
 /// `k_ESteamNetworkingIdentityType_SteamID`.
 const STEAM_ID: i32 = 16;

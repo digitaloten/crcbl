@@ -56,10 +56,25 @@
 //! [`Features::MESH_SHADER`]: crcbl_hal::Features::MESH_SHADER
 //! [`Features::TASK_SHADER`]: crcbl_hal::Features::TASK_SHADER
 
-use crate::harness::{Headless, POISON, poisoned};
+use crate::harness::{
+    Headless,
+    POISON,
+    poisoned,
+};
 use crcbl_hal::{
-    Barriers, BufferDesc, BufferImageCopy, BufferUsage, CommandEncoderDesc, Extent3d, Features,
-    Format, ImageAspect, ImageSubresourceLayers, MemoryLocation, PresentInfo, ResourceState,
+    Barriers,
+    BufferDesc,
+    BufferImageCopy,
+    BufferUsage,
+    CommandEncoderDesc,
+    Extent3d,
+    Features,
+    Format,
+    ImageAspect,
+    ImageSubresourceLayers,
+    MemoryLocation,
+    PresentInfo,
+    ResourceState,
     SubmitInfo,
 };
 
@@ -1109,7 +1124,10 @@ fn generated_dispatch(
     camera: &crcbl_render::Camera,
 ) -> GeneratedDispatch {
     use crcbl_shaders::draw_gen::{
-        DRAW_INDEXED_ARGS_BYTES, DrawIndexedArgs, MESH_ARGS_BYTES, MeshTasksArgs,
+        DRAW_INDEXED_ARGS_BYTES,
+        DrawIndexedArgs,
+        MESH_ARGS_BYTES,
+        MeshTasksArgs,
     };
 
     let _ = render_mesh(headless, renderer, pool, camera);

@@ -37,7 +37,10 @@
 //! [`__crcbl_hud_error_ptr`], [`__crcbl_hud_error_len`],
 //! [`__crcbl_hud_log_take`], [`__crcbl_hud_log_ptr`].
 
-use crate::app::{Loop, PendingLoop};
+use crate::app::{
+    Loop,
+    PendingLoop,
+};
 use crate::args::Options;
 
 // ---------------------------------------------------------------------------

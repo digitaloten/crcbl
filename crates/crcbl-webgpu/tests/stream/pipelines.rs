@@ -1,13 +1,40 @@
 //! Encoding tests for shader modules, pipeline layouts, compute, and graphics pipelines.
 
 use crcbl_hal::{
-    BindGroupLayoutHandle, BlendFactor, BlendOp, BlendState, ColorTargetState, ColorWrites,
-    CompareOp, ComputePipelineDesc, CullMode, DepthBias, DepthStencilState, Format, FrontFace,
-    GraphicsPipelineDesc, MultisampleState, PipelineLayoutDesc, PolygonMode, PrimitiveState,
-    PrimitiveTopology, PushConstantRange, ShaderEntry, ShaderModuleDesc, ShaderStages,
-    StencilFaceState, StencilOp, StencilState,
+    BindGroupLayoutHandle,
+    BlendFactor,
+    BlendOp,
+    BlendState,
+    ColorTargetState,
+    ColorWrites,
+    CompareOp,
+    ComputePipelineDesc,
+    CullMode,
+    DepthBias,
+    DepthStencilState,
+    Format,
+    FrontFace,
+    GraphicsPipelineDesc,
+    MultisampleState,
+    PipelineLayoutDesc,
+    PolygonMode,
+    PrimitiveState,
+    PrimitiveTopology,
+    PushConstantRange,
+    ShaderEntry,
+    ShaderModuleDesc,
+    ShaderStages,
+    StencilFaceState,
+    StencilOp,
+    StencilState,
 };
-use crcbl_webgpu::{Command, DecodeError, StreamWriter, decode_stream, tag};
+use crcbl_webgpu::{
+    Command,
+    DecodeError,
+    StreamWriter,
+    decode_stream,
+    tag,
+};
 
 use crate::corpus::handle;
 

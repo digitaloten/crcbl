@@ -59,7 +59,10 @@ fn an_on_screen_control_can_pause_and_resume_the_loop() {
 /// displays nobody develops on.
 #[test]
 fn every_contact_reaches_the_game_normalised_to_the_surface() {
-    use crcbl_core::input::{ContactId, TouchPhase};
+    use crcbl_core::input::{
+        ContactId,
+        TouchPhase,
+    };
     let mut engine = hosted(None);
     let window = engine.window();
     // The fixture's framebuffer, which is what the normalisation divides by.
@@ -120,7 +123,10 @@ fn every_contact_reaches_the_game_normalised_to_the_surface() {
 /// whatever the camera happened to be pointing at.
 #[test]
 fn a_contact_held_when_focus_is_lost_is_cancelled_where_it_was_last_seen() {
-    use crcbl_core::input::{ContactId, TouchPhase};
+    use crcbl_core::input::{
+        ContactId,
+        TouchPhase,
+    };
     let mut engine = hosted(None);
     let window = engine.window();
 
@@ -242,7 +248,10 @@ fn primary_tap(
 /// value it had, and it is still live afterwards.
 #[test]
 fn a_second_contact_presses_a_menu_while_the_first_holds_a_control() {
-    use crcbl_core::input::{ContactId, TouchPhase};
+    use crcbl_core::input::{
+        ContactId,
+        TouchPhase,
+    };
     let mut engine = with_a_menu();
 
     // The thumb, on the field and down for the rest of this test. It is the
@@ -431,7 +440,10 @@ fn a_contact_on_the_panels_background_leaves_the_buttons_pressable() {
 /// frame, and the game owes a cancel for each finger where it was last seen.
 #[test]
 fn focus_loss_with_several_contacts_held_cancels_them_all_and_drops_the_menus_press() {
-    use crcbl_core::input::{ContactId, TouchPhase};
+    use crcbl_core::input::{
+        ContactId,
+        TouchPhase,
+    };
     let mut engine = with_a_menu();
     let window = engine.window();
     let extent = engine.gpu().extent();

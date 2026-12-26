@@ -23,10 +23,17 @@
 //! capsule whose core has entered a box, the depth of the core's point that
 //! the search for the nearest landed on.
 
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
 use super::{
-    box_box, closest_between_segments, closest_on_segment, closest_on_segment_to_box, triangle,
+    box_box,
+    closest_between_segments,
+    closest_on_segment,
+    closest_on_segment_to_box,
+    triangle,
 };
 use crate::contact::shape::ContactShape;
 
@@ -46,7 +53,13 @@ pub(crate) fn gap(a: &ContactShape, b: &ContactShape) -> (f64, DVec3) {
 
 /// [`gap`] for a pair whose `a` does not rank above `b`.
 fn ordered(a: &ContactShape, b: &ContactShape) -> (f64, DVec3) {
-    use ContactShape::{Box, Capsule, Plane, Sphere, Triangle};
+    use ContactShape::{
+        Box,
+        Capsule,
+        Plane,
+        Sphere,
+        Triangle,
+    };
     match (*a, *b) {
         (
             Sphere {

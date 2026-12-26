@@ -329,28 +329,67 @@ pub use appkit::session_support;
 #[cfg(feature = "accesskit")]
 pub use accesskit;
 
-pub use backend::{BACKEND_ENV_VAR, ShellBackend, open, open_backend};
+pub use backend::{
+    BACKEND_ENV_VAR,
+    ShellBackend,
+    open,
+    open_backend,
+};
 pub use caps::ShellCaps;
 pub use clipboard::{
-    ClipboardContent, ClipboardOffer, ClipboardRequestId, MimeType, ReceivedMime, parse_uri_list,
+    ClipboardContent,
+    ClipboardOffer,
+    ClipboardRequestId,
+    MimeType,
+    ReceivedMime,
+    parse_uri_list,
 };
-pub use cursor::{CursorIcon, PointerMode};
+pub use cursor::{
+    CursorIcon,
+    PointerMode,
+};
 pub use error::ShellError;
 pub use event::ShellEvent;
 pub use geom::{
-    AspectRatio, LogicalPoint, LogicalRect, LogicalSize, PhysicalPoint, PhysicalRect, PhysicalSize,
+    AspectRatio,
+    LogicalPoint,
+    LogicalRect,
+    LogicalSize,
+    PhysicalPoint,
+    PhysicalRect,
+    PhysicalSize,
 };
 pub use headless::HeadlessShell;
-pub use monitor::{MonitorId, MonitorInfo};
+pub use monitor::{
+    MonitorId,
+    MonitorInfo,
+};
 pub use present_hook::PresentHook;
 pub use role::{
-    Margins, PanelAnchor, PanelDesc, PanelKeyboard, PanelLayer, PopupDesc, PopupInput,
-    PopupPlacement, Reserve, WindowRole,
+    Margins,
+    PanelAnchor,
+    PanelDesc,
+    PanelKeyboard,
+    PanelLayer,
+    PopupDesc,
+    PopupInput,
+    PopupPlacement,
+    Reserve,
+    WindowRole,
 };
-pub use url::{WebUrl, WebUrlError};
+pub use url::{
+    WebUrl,
+    WebUrlError,
+};
 pub use waker::ShellWaker;
 pub use window::{
-    CloseReply, DisplayMode, SizeConstraints, Window, WindowConfiguration, WindowDesc, WindowId,
+    CloseReply,
+    DisplayMode,
+    SizeConstraints,
+    Window,
+    WindowConfiguration,
+    WindowDesc,
+    WindowId,
     WindowState,
 };
 
@@ -362,10 +401,21 @@ pub use crcbl_core::input::TextPurpose;
 ///
 /// See the [crate docs](self) for why these live in `crcbl-core`.
 pub use crcbl_core::input::{
-    ButtonState, ContactId, DeviceId, Keysym, Modifiers, PointerButton, Scancode, ScrollDelta,
+    ButtonState,
+    ContactId,
+    DeviceId,
+    Keysym,
+    Modifiers,
+    PointerButton,
+    Scancode,
+    ScrollDelta,
     TouchPhase,
 };
-pub use crcbl_core::{EventTime, KeyCode, SurfaceTarget};
+pub use crcbl_core::{
+    EventTime,
+    KeyCode,
+    SurfaceTarget,
+};
 
 use core::time::Duration;
 

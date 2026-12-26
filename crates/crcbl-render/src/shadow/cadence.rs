@@ -46,7 +46,12 @@
 //! of date — and a frame nobody has touched the console on is the frame every
 //! golden was blessed at.
 
-use super::{CASCADES, LIGHT_SLOTS, TILE_LEVELS, TILES};
+use super::{
+    CASCADES,
+    LIGHT_SLOTS,
+    TILE_LEVELS,
+    TILES,
+};
 
 /// Groups the shadow atlas is drawn in: one per cascade and one per light slot.
 ///

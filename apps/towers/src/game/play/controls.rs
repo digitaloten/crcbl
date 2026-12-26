@@ -22,16 +22,44 @@
 //! [`readout`] in the world it plays in — a system holding the same stage,
 //! with no entities — and the status and the refusals are read through it.
 
-use std::sync::{Arc, Mutex};
+use std::sync::{
+    Arc,
+    Mutex,
+};
 
-use crcbl::ecs::{Access, DebugCtx, Entity, System, SystemTrait, World};
-use crcbl::registry::{ParamKind, PlayAction, PlayArg, PlayControls};
+use crcbl::ecs::{
+    Access,
+    DebugCtx,
+    Entity,
+    System,
+    SystemTrait,
+    World,
+};
+use crcbl::registry::{
+    ParamKind,
+    PlayAction,
+    PlayArg,
+    PlayControls,
+};
 
-use super::{TURRETS, Turret};
-use crate::game::{Controls, Intent, PLOT_NONE, Stage, lock, stats_of};
+use super::{
+    TURRETS,
+    Turret,
+};
+use crate::game::{
+    Controls,
+    Intent,
+    PLOT_NONE,
+    Stage,
+    lock,
+    stats_of,
+};
 use crate::scene::PLOTS;
 use crate::tower;
-use crate::wave::{STARTING_LIVES, WAVES};
+use crate::wave::{
+    STARTING_LIVES,
+    WAVES,
+};
 
 /// This game's controls, registered under its module's system.
 pub(super) const CONTROLS: PlayControls = PlayControls {
@@ -268,7 +296,11 @@ impl SystemTrait for FieldReadout {
 mod tests {
     use super::*;
 
-    use crate::game::{DEFAULT_TICK_HZ, Game, Refusal};
+    use crate::game::{
+        DEFAULT_TICK_HZ,
+        Game,
+        Refusal,
+    };
     use crate::map::Map;
 
     /// What solo's client sends on its next tick for `controls`: the frame
@@ -482,7 +514,10 @@ mod tests {
     #[test]
     fn untold_refusals_stay_bounded_when_nobody_takes_them() {
         use crcbl::core::TickId;
-        use crcbl::ecs::{ClientInputs, GameModule};
+        use crcbl::ecs::{
+            ClientInputs,
+            GameModule,
+        };
 
         let mut module = super::super::FieldPlay::new(Map::built_in());
         let mut world = World::new();

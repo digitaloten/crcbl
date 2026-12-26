@@ -1,6 +1,9 @@
 //! The test catalogue every unit test in the crate is written against.
 
-use crate::catalog::{Catalog, ItemId};
+use crate::catalog::{
+    Catalog,
+    ItemId,
+};
 
 /// Four items covering the shapes the grid rules turn on: a `1×1` that
 /// stacks, the `1×2` the plan's pocket is sized for, a filtered `2×2`, and

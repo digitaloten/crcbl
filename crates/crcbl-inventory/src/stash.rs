@@ -67,13 +67,32 @@ use std::path::Path;
 
 use crcbl_core::PlayerId;
 use crcbl_store::crc32::crc32;
-use crcbl_store::{StorageError, StorageSource};
+use crcbl_store::{
+    StorageError,
+    StorageSource,
+};
 
-use crate::catalog::{Catalog, ItemId};
-use crate::command::{Access, ContainerId};
-use crate::grid::{Grid, Stack, StackId};
-use crate::inventory::{Container, Inventory};
-use crate::shape::{Cell, Rotation};
+use crate::catalog::{
+    Catalog,
+    ItemId,
+};
+use crate::command::{
+    Access,
+    ContainerId,
+};
+use crate::grid::{
+    Grid,
+    Stack,
+    StackId,
+};
+use crate::inventory::{
+    Container,
+    Inventory,
+};
+use crate::shape::{
+    Cell,
+    Rotation,
+};
 
 /// The stash format version [`encode`] writes. Bump it on any change to the
 /// layout in the module docs, and add the migration step from the version

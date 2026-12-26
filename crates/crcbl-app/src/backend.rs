@@ -122,9 +122,16 @@
 
 use core::future::Future;
 use core::pin::Pin;
-use core::task::{Context, Poll, Waker};
+use core::task::{
+    Context,
+    Poll,
+    Waker,
+};
 
-use crcbl_hal::{HalError, Instance};
+use crcbl_hal::{
+    HalError,
+    Instance,
+};
 
 /// Which backend is behind the [`Instance`] seam.
 ///
@@ -1117,7 +1124,11 @@ mod tests {
     #[test]
     fn d3d12_and_vulkan_agree_on_which_adapter_drives_the_display() {
         use core::ffi::c_void;
-        use core::ptr::{NonNull, null, null_mut};
+        use core::ptr::{
+            NonNull,
+            null,
+            null_mut,
+        };
 
         /// `WS_POPUP`.
         const WS_POPUP: u32 = 0x8000_0000;

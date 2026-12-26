@@ -32,15 +32,35 @@
 //! see.
 
 use crcbl::core::input::KeyCode;
-use crcbl::engine::{Booted, Clock, FrameInfo, HostedGame, RunSummary, wait_for_configure};
+use crcbl::engine::{
+    Booted,
+    Clock,
+    FrameInfo,
+    HostedGame,
+    RunSummary,
+    wait_for_configure,
+};
 use crcbl::math::Vec2;
 use crcbl::prelude::*;
-use crcbl::shell::{DisplayMode, WindowId};
+use crcbl::shell::{
+    DisplayMode,
+    WindowId,
+};
 use crcbl::ui::draw_list::DrawList;
 
-use crate::game::{self, Game, GameState, RenderState};
+use crate::game::{
+    self,
+    Game,
+    GameState,
+    RenderState,
+};
 use crate::gpu::Gpu;
-use crate::menu::{self, Fire, MenuKind, Menus};
+use crate::menu::{
+    self,
+    Fire,
+    MenuKind,
+    Menus,
+};
 
 pub use crate::args::Options;
 
@@ -495,13 +515,29 @@ fn draw_hud(dl: &mut DrawList, hud: &HudStrings) {
 #[cfg(test)]
 mod tests {
     use crcbl::args::Common;
-    use crcbl::engine::{CONSOLE_KEY, ExitReason, Flow, MENU_ACTIVATE_KEY, PAUSE_KEY};
+    use crcbl::engine::{
+        CONSOLE_KEY,
+        ExitReason,
+        Flow,
+        MENU_ACTIVATE_KEY,
+        PAUSE_KEY,
+    };
 
     use super::*;
     use crcbl::core::input::PointerButton;
-    use crcbl::shell::{ButtonState as PointerState, HeadlessShell, PhysicalPoint, ShellBackend};
+    use crcbl::shell::{
+        ButtonState as PointerState,
+        HeadlessShell,
+        PhysicalPoint,
+        ShellBackend,
+    };
     use crcbl::ui::draw_list::DrawCommand;
-    use crcbl_sample_test::{headless_common, row_value, ui_images, ui_text};
+    use crcbl_sample_test::{
+        headless_common,
+        row_value,
+        ui_images,
+        ui_text,
+    };
 
     /// Options every test in this module builds its loop from.
     ///

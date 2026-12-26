@@ -27,7 +27,13 @@
 
 use crate::harness::Headless;
 use crcbl_hal::{
-    BufferDesc, BufferUsage, CommandEncoderDesc, Instance, MemoryLocation, PresentInfo, SubmitInfo,
+    BufferDesc,
+    BufferUsage,
+    CommandEncoderDesc,
+    Instance,
+    MemoryLocation,
+    PresentInfo,
+    SubmitInfo,
 };
 
 /// The other half of the validation gate: prove the messenger is **wired**, not

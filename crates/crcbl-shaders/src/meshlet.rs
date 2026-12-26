@@ -1557,7 +1557,10 @@ mod tests {
     /// answers themselves are stated.
     #[test]
     fn the_amplification_stage_skips_the_cone_for_a_double_sided_instance() {
-        use crate::mesh::{GpuInstance, GpuMaterial};
+        use crate::mesh::{
+            GpuInstance,
+            GpuMaterial,
+        };
 
         let source = include_str!("../shaders/mesh_cluster.slang");
         for (name, value) in [

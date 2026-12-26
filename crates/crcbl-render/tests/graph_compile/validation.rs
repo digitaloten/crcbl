@@ -1,7 +1,16 @@
 //! Compile-time rejection of malformed graphs and pass declarations.
 
-use super::{EXTENT, Harness, scene_color, scene_depth};
-use crcbl_hal::{ImageAspect, ImageSubresourceRange, ResourceState};
+use super::{
+    EXTENT,
+    Harness,
+    scene_color,
+    scene_depth,
+};
+use crcbl_hal::{
+    ImageAspect,
+    ImageSubresourceRange,
+    ResourceState,
+};
 use crcbl_render::graph::GraphError;
 use crcbl_render::transient::TransientPool;
 

@@ -51,12 +51,23 @@ use std::path::Path;
 use std::time::Duration;
 
 use crate::client::Client;
-use crate::net::{EditNotice, FetchedScene, Transport};
+use crate::net::{
+    EditNotice,
+    FetchedScene,
+    Transport,
+};
 use crate::registry::Registry;
-use crate::scene::edit::{EditOp, Gesture, decode_op};
+use crate::scene::edit::{
+    EditOp,
+    Gesture,
+    decode_op,
+};
 use crate::scene::scn::SceneEntityId;
 
-use super::{Document, memory_source};
+use super::{
+    Document,
+    memory_source,
+};
 
 /// The most notices a [`SceneFollower`] holds while it waits for a fetch;
 /// past that the copy refetches once the fetch lands.

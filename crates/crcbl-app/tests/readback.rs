@@ -15,11 +15,24 @@
 
 use crcbl_app::adapter::ADAPTER_ENV_VAR;
 use crcbl_app::backend::GpuBackend;
-use crcbl_app::present::{Presenter, PresenterDesc};
+use crcbl_app::present::{
+    Presenter,
+    PresenterDesc,
+};
 use crcbl_app::readback::Rgba8Frame;
 use crcbl_hal::{
-    Barriers, ClearValue, ColorAttachment, CommandEncoderDesc, Features, ImageBarrier,
-    ImageSubresourceRange, LoadOp, Rect2d, RenderPassDesc, ResourceState, StoreOp,
+    Barriers,
+    ClearValue,
+    ColorAttachment,
+    CommandEncoderDesc,
+    Features,
+    ImageBarrier,
+    ImageSubresourceRange,
+    LoadOp,
+    Rect2d,
+    RenderPassDesc,
+    ResourceState,
+    StoreOp,
 };
 
 /// The frame size: wide enough that a row is not already a multiple of the

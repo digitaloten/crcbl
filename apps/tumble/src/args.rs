@@ -18,7 +18,10 @@
 //! the browser gate can both hold to. A flag that changed the start would be a
 //! run whose hash nobody pinned.
 
-use crcbl::args::{Common, Consumed};
+use crcbl::args::{
+    Common,
+    Consumed,
+};
 
 /// The `--help` text.
 ///

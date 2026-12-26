@@ -3,7 +3,12 @@
 use crcbl_hal::QueueHandle;
 // Only the debug arm of `provoke_validation` records anything.
 #[cfg(debug_assertions)]
-use crcbl_hal::{BufferDesc, CommandEncoderDesc, Device, MemoryLocation};
+use crcbl_hal::{
+    BufferDesc,
+    CommandEncoderDesc,
+    Device,
+    MemoryLocation,
+};
 
 use crate::debug;
 

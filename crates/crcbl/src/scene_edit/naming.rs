@@ -8,9 +8,15 @@
 
 use std::collections::BTreeMap;
 
-use crate::scene::scn::{EntityName, SceneEntityId};
+use crate::scene::scn::{
+    EntityName,
+    SceneEntityId,
+};
 
-use super::{Document, EditError};
+use super::{
+    Document,
+    EditError,
+};
 use crate::scene::edit::EditCommand;
 
 impl Document {

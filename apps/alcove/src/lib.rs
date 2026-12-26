@@ -74,13 +74,45 @@ pub mod occlusion;
 #[cfg(target_arch = "wasm32")]
 pub mod web;
 
-pub use app::{Alcove, AlcoveError, Loop, PendingLoop, Summary, run, start, with_shell};
+pub use app::{
+    Alcove,
+    AlcoveError,
+    Loop,
+    PendingLoop,
+    Summary,
+    run,
+    start,
+    with_shell,
+};
 pub use args::{
-    DEFAULT_TICK_HZ, Invocation, Options, USAGE, parse, seam_from_name, technique_from_name,
+    DEFAULT_TICK_HZ,
+    Invocation,
+    Options,
+    USAGE,
+    parse,
+    seam_from_name,
+    technique_from_name,
 };
 /// Re-exported rather than defined here: the free-fly camera lives in
 /// `crcbl-render` so every sample flies the same one.
-pub use crcbl::render::{Flyer, SPEED, TURN};
-pub use gpu::{Gpu, GpuError, OcclusionCost, Paths};
-pub use menu::{AlcoveAction, CameraMode, Menus, action_for, menus, pause_menu, toggled_effect};
+pub use crcbl::render::{
+    Flyer,
+    SPEED,
+    TURN,
+};
+pub use gpu::{
+    Gpu,
+    GpuError,
+    OcclusionCost,
+    Paths,
+};
+pub use menu::{
+    AlcoveAction,
+    CameraMode,
+    Menus,
+    action_for,
+    menus,
+    pause_menu,
+    toggled_effect,
+};
 pub use occlusion::Knobs;

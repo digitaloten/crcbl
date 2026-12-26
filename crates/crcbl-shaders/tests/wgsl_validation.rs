@@ -29,7 +29,10 @@
 //! what lets a backend that has not been written yet depend on this crate for
 //! bytes. See `Cargo.toml`.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 /// Parses and validates one WGSL module, or renders what naga refused.
 ///

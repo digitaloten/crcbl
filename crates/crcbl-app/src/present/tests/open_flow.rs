@@ -222,7 +222,10 @@ fn start_device_error(
 #[test]
 fn the_adapter_walk_passes_over_one_that_cannot_present() {
     use crcbl_hal::AdapterId;
-    use crcbl_hal::null::{NullInstance, Recorder};
+    use crcbl_hal::null::{
+        NullInstance,
+        Recorder,
+    };
 
     let logs = crcbl_core::log::capture();
     let recorder = Recorder::new();
@@ -292,8 +295,15 @@ fn the_adapter_walk_passes_over_one_that_cannot_present() {
 /// present to this surface" — reach the log at all.
 #[test]
 fn an_exhausted_adapter_walk_and_an_empty_one_fail_differently() {
-    use crcbl_hal::null::{NullInstance, ObjectKind, Recorder};
-    use crcbl_hal::{AdapterId, BackendKind};
+    use crcbl_hal::null::{
+        NullInstance,
+        ObjectKind,
+        Recorder,
+    };
+    use crcbl_hal::{
+        AdapterId,
+        BackendKind,
+    };
 
     let logs = crcbl_core::log::capture();
     let recorder = Recorder::new();
@@ -373,7 +383,10 @@ fn fake_adapter(index: u32, device_type: crcbl_hal::DeviceType) -> crcbl_hal::Ad
 /// present.
 #[test]
 fn a_pin_narrows_the_adapter_walk_to_the_class_it_names() {
-    use crcbl_hal::{AdapterId, DeviceType};
+    use crcbl_hal::{
+        AdapterId,
+        DeviceType,
+    };
 
     let adapters = [
         fake_adapter(0, DeviceType::Discrete),
@@ -455,7 +468,11 @@ fn the_adapter_line_says_whether_the_adapter_was_pinned() {
 #[test]
 fn a_pinned_adapter_that_cannot_present_is_refused_naming_the_pin() {
     use crcbl_hal::AdapterId;
-    use crcbl_hal::null::{NullInstance, ObjectKind, Recorder};
+    use crcbl_hal::null::{
+        NullInstance,
+        ObjectKind,
+        Recorder,
+    };
 
     let recorder = Recorder::new();
     recorder.refuse_surface_on(AdapterId(0));
@@ -616,7 +633,10 @@ impl Instance for ClassedInstance {
 #[test]
 fn the_context_opens_on_the_adapter_the_pin_names() {
     use crcbl_hal::null::NullInstance;
-    use crcbl_hal::{AdapterId, DeviceType};
+    use crcbl_hal::{
+        AdapterId,
+        DeviceType,
+    };
 
     for (pin, want) in [
         (Some("cpu"), (AdapterId(1), DeviceType::Cpu)),
@@ -665,7 +685,10 @@ fn open_on(
     display: Option<crcbl_hal::AdapterId>,
 ) -> Result<crcbl_hal::AdapterId, PresentError> {
     use crcbl_hal::DeviceType;
-    use crcbl_hal::null::{NullInstance, Recorder};
+    use crcbl_hal::null::{
+        NullInstance,
+        Recorder,
+    };
 
     let (shell, window) = shell();
     let target = shell
@@ -745,7 +768,10 @@ fn the_presenter_asks_which_adapter_drives_the_display() {
 #[test]
 fn adapters_are_probed_in_rank_order_and_only_until_one_serves() {
     use crcbl_hal::null::NullInstance;
-    use crcbl_hal::{AdapterId, DeviceType};
+    use crcbl_hal::{
+        AdapterId,
+        DeviceType,
+    };
 
     let (shell, window) = shell();
     let target = shell
@@ -796,7 +822,10 @@ fn adapters_are_probed_in_rank_order_and_only_until_one_serves() {
 /// past, and the variable's pin still wins over a pick.
 #[test]
 fn a_program_pick_opens_its_adapter_or_refuses() {
-    use crcbl_hal::{AdapterId, DeviceType};
+    use crcbl_hal::{
+        AdapterId,
+        DeviceType,
+    };
 
     let pick = PresenterDesc {
         adapter_pick: Some(AdapterPick::Class(DeviceType::Discrete)),

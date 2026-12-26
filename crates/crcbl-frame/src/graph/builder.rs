@@ -3,17 +3,44 @@
 use core::fmt;
 
 use crcbl_hal::{
-    ClearValue, Format, ImageSubresourceRange, ImageUsage, LoadOp, QueueHandle, ResourceState,
-    StoreOp, depth,
+    ClearValue,
+    Format,
+    ImageSubresourceRange,
+    ImageUsage,
+    LoadOp,
+    QueueHandle,
+    ResourceState,
+    StoreOp,
+    depth,
 };
 
-use crate::transient::{TransientBufferDesc, TransientImageDesc, TransientPool};
+use crate::transient::{
+    TransientBufferDesc,
+    TransientImageDesc,
+    TransientPool,
+};
 
 use super::compile::compile;
-use super::error::{buffer_import_conflict, image_import_conflict};
+use super::error::{
+    buffer_import_conflict,
+    image_import_conflict,
+};
 use super::{
-    Attachment, BufferAccess, BufferId, BufferNode, BufferSource, CompiledGraph, GraphError,
-    ImageAccess, ImageId, ImageNode, ImageSource, ImportedBuffer, ImportedImage, Pass, PassContext,
+    Attachment,
+    BufferAccess,
+    BufferId,
+    BufferNode,
+    BufferSource,
+    CompiledGraph,
+    GraphError,
+    ImageAccess,
+    ImageId,
+    ImageNode,
+    ImageSource,
+    ImportedBuffer,
+    ImportedImage,
+    Pass,
+    PassContext,
     PassKind,
 };
 

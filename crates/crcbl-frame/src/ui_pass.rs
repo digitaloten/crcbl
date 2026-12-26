@@ -158,19 +158,36 @@
 //! create the module.
 
 use crcbl_hal::{
-    BindGroupEntry, BindGroupHandle, BindGroupLayoutHandle, BindingResource, BufferHandle, Format,
-    GraphicsPipelineHandle, ImageViewHandle, PipelineLayoutHandle, SamplerHandle,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutHandle,
+    BindingResource,
+    BufferHandle,
+    Format,
+    GraphicsPipelineHandle,
+    ImageViewHandle,
+    PipelineLayoutHandle,
+    SamplerHandle,
 };
 
-use crcbl_ui::draw_list::{OpacityRun, TextureRun};
+use crcbl_ui::draw_list::{
+    OpacityRun,
+    TextureRun,
+};
 use crcbl_ui::font::atlas::GlyphAtlas;
 use crcbl_ui::font::color::ColorGlyphCache;
-use crcbl_ui::image::{ImageAtlas, TexelRect};
+use crcbl_ui::image::{
+    ImageAtlas,
+    TexelRect,
+};
 
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 
-use crate::texture::{PendingUpload, UploadedTexture};
+use crate::texture::{
+    PendingUpload,
+    UploadedTexture,
+};
 
 mod build;
 mod opacity;

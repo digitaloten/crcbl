@@ -5,7 +5,11 @@
 //! `+Y`, its footprint is the diamond `|x| + |z| ≤ √2`, its faces' normals
 //! `(±1, 0, ±1) / √2`, each face 1 from the centre.
 
-use core::f64::consts::{FRAC_1_SQRT_2, FRAC_PI_4, SQRT_2};
+use core::f64::consts::{
+    FRAC_1_SQRT_2,
+    FRAC_PI_4,
+    SQRT_2,
+};
 
 use super::*;
 

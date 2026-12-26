@@ -3,11 +3,20 @@
 
 use glam::Vec2;
 
-use super::tests::{frame, idle};
+use super::tests::{
+    frame,
+    idle,
+};
 use super::*;
-use crate::draw_list::{DrawCommand, DrawList};
+use crate::draw_list::{
+    DrawCommand,
+    DrawList,
+};
 use crate::style::Declaration;
-use crate::text::{GLYPH_ADVANCE, LINE_HEIGHT};
+use crate::text::{
+    GLYPH_ADVANCE,
+    LINE_HEIGHT,
+};
 
 /// One frame of a root paragraph `width` pixels wide — unconstrained for
 /// `None` — whose runs `build` adds, under `css`, with the pointer at
@@ -78,9 +87,14 @@ fn a_bitmap_paragraph_wraps_its_runs_together() {
 #[cfg(feature = "parsed-font")]
 mod parsed {
     use super::*;
-    use crate::font::{Font, FontMetrics};
+    use crate::font::{
+        Font,
+        FontMetrics,
+    };
     use crate::tree::emit::{
-        FALLBACK_UNDERLINE_OFFSET_EM, FALLBACK_UNDERLINE_THICKNESS_EM, MIN_UNDERLINE_THICKNESS,
+        FALLBACK_UNDERLINE_OFFSET_EM,
+        FALLBACK_UNDERLINE_THICKNESS_EM,
+        MIN_UNDERLINE_THICKNESS,
     };
     use crcbl_core::input::CursorIcon;
 

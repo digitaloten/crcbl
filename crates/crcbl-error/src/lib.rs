@@ -11,7 +11,10 @@
 //! runtime half to depend on beside it.
 
 use proc_macro::TokenStream;
-use syn::{DeriveInput, parse_macro_input};
+use syn::{
+    DeriveInput,
+    parse_macro_input,
+};
 
 mod attrs;
 mod expand;

@@ -7,7 +7,15 @@
 //! the pool is not overrun, and that the refusals are counted rather than
 //! silently dropped.
 
-use crcbl_vfx::{AddError, EffectDesc, EffectError, Modifiers, ParticleSystem, Shape, Spawn};
+use crcbl_vfx::{
+    AddError,
+    EffectDesc,
+    EffectError,
+    Modifiers,
+    ParticleSystem,
+    Shape,
+    Spawn,
+};
 use glam::Vec3;
 
 const DT: f32 = 1.0 / 64.0;

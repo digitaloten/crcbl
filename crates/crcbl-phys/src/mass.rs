@@ -11,7 +11,10 @@
 //! holds them: a box's axes and a capsule's Y axis are the body's own, and a
 //! compound's parts are turned as its shape turns them.
 
-use glam::{DMat3, DVec3};
+use glam::{
+    DMat3,
+    DVec3,
+};
 
 use crate::components::ColliderComponent;
 

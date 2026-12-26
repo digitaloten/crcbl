@@ -16,8 +16,15 @@
 //! out the moment it is next in order, what stays here always sits behind an
 //! incomplete one, whose missing fragment the sender has not seen acked.
 
-use super::endpoint::{MAX_RELIABLE_BYTES_IN_FLIGHT, RELIABLE_WINDOW, ReceiveError};
-use super::packet::{Fragment, MAX_FRAGMENT_BYTES};
+use super::endpoint::{
+    MAX_RELIABLE_BYTES_IN_FLIGHT,
+    RELIABLE_WINDOW,
+    ReceiveError,
+};
+use super::packet::{
+    Fragment,
+    MAX_FRAGMENT_BYTES,
+};
 use super::sequence::HALF_RANGE;
 
 /// The `index`-th piece a payload is sent as: consecutive

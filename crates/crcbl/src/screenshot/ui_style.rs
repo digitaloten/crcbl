@@ -37,7 +37,11 @@ use glam::Vec2;
 use crate::ui::draw_list::DrawList;
 use crate::ui::style::StyleStats;
 use crate::ui::text::FontAtlas;
-use crate::ui::tree::{AvailableSpace, NodeKey, Ui};
+use crate::ui::tree::{
+    AvailableSpace,
+    NodeKey,
+    Ui,
+};
 use crate::ui::widget::PointerInput;
 
 /// The panel's fill, as the stylesheet writes it: sRGB bytes.

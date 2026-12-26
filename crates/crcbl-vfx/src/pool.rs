@@ -30,7 +30,10 @@
 //!
 //! `atlas frame` has no array because there are no flipbooks in this slice.
 
-use glam::{Vec3, Vec4};
+use glam::{
+    Vec3,
+    Vec4,
+};
 
 /// The alive particles of one effect, as parallel slices.
 ///

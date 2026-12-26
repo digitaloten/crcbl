@@ -152,26 +152,57 @@ use std::collections::BTreeMap;
 use std::fmt;
 use std::path::Path;
 
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 
 use crcbl_assets::AssetSource;
-use crcbl_ecs::{ComponentHash, Entity, GameModule, System, World};
+use crcbl_ecs::{
+    ComponentHash,
+    Entity,
+    GameModule,
+    System,
+    World,
+};
 use crcbl_reflect::Reflect;
-use crcbl_scene::scn::{IdMap, ScnError, SystemChunk, chunk_ruled, row_text};
+use crcbl_scene::scn::{
+    IdMap,
+    ScnError,
+    SystemChunk,
+    chunk_ruled,
+    row_text,
+};
 
 mod play;
 mod rotation;
 mod validate;
 
 pub use play::{
-    ParamKind, PlayAction, PlayArg, PlayControls, PlayEncoder, PlayRefusals, PlayStatus,
+    ParamKind,
+    PlayAction,
+    PlayArg,
+    PlayControls,
+    PlayEncoder,
+    PlayRefusals,
+    PlayStatus,
 };
-pub use rotation::{ROTATION_TOLERANCE, Rotation, RotationError};
-pub use validate::{FieldError, Validate};
+pub use rotation::{
+    ROTATION_TOLERANCE,
+    Rotation,
+    RotationError,
+};
+pub use validate::{
+    FieldError,
+    Validate,
+};
 
-use validate::{Validated, check_row};
+use validate::{
+    Validated,
+    check_row,
+};
 
 // ---------------------------------------------------------------------------
 // Placement

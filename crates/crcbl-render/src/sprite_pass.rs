@@ -75,28 +75,78 @@
 
 use core::ops::Range;
 
-use crcbl_frame::{grown, shader_entry};
-use crcbl_hal::{
-    BindGroupDesc, BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource, BlendState, BufferDesc,
-    BufferHandle, BufferUsage, ColorTargetState, ColorWrites, DepthStencilState, Device,
-    FilterMode, Format, GraphicsPipelineDesc, GraphicsPipelineHandle, HalError, ImageViewType,
-    LoadOp, MemoryLocation, PipelineLayoutDesc, PipelineLayoutHandle, PrimitiveState, QueueHandle,
-    SampleType, SamplerAddressMode, SamplerDesc, SamplerHandle, ShaderEntry, ShaderModuleDesc,
-    ShaderStages, StoreOp, check_portable_storage_buffers,
+use crcbl_frame::{
+    grown,
+    shader_entry,
 };
-use crcbl_shaders::{SPRITE, Stage};
+use crcbl_hal::{
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    BlendState,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    ColorTargetState,
+    ColorWrites,
+    DepthStencilState,
+    Device,
+    FilterMode,
+    Format,
+    GraphicsPipelineDesc,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageViewType,
+    LoadOp,
+    MemoryLocation,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    PrimitiveState,
+    QueueHandle,
+    SampleType,
+    SamplerAddressMode,
+    SamplerDesc,
+    SamplerHandle,
+    ShaderEntry,
+    ShaderModuleDesc,
+    ShaderStages,
+    StoreOp,
+    check_portable_storage_buffers,
+};
+use crcbl_shaders::{
+    SPRITE,
+    Stage,
+};
 use crcbl_sprite::SampleMode;
 use glam::Mat4;
 
 use crate::counters::FrameCounters;
-use crate::graph::{ImageId, RenderGraph};
+use crate::graph::{
+    ImageId,
+    RenderGraph,
+};
 use crate::partial::Partial;
-use crate::texture::{UploadedTexture, upload_texture};
+use crate::texture::{
+    UploadedTexture,
+    upload_texture,
+};
 
 pub mod atlas;
 
-pub use atlas::{ATLAS_FORMAT, ATLAS_FORMATS, AtlasDesc, AtlasSlot, SheetError, SlotCopy};
+pub use atlas::{
+    ATLAS_FORMAT,
+    ATLAS_FORMATS,
+    AtlasDesc,
+    AtlasSlot,
+    SheetError,
+    SlotCopy,
+};
 
 // ---------------------------------------------------------------------------
 // The shader ABI

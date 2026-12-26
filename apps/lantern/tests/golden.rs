@@ -32,13 +32,32 @@
 
 #![cfg(feature = "golden-e2e")]
 
-use crcbl::hal::{AdapterInfo, Features, Format, GeometryPath};
+use crcbl::hal::{
+    AdapterInfo,
+    Features,
+    Format,
+    GeometryPath,
+};
 use crcbl::math::Vec3;
-use crcbl::render::{Camera, EffectOverride, EffectRequest, Fog, ForwardRenderer, RenderEffects};
-use crcbl::screenshot::{ForwardScene, OffscreenSetup};
+use crcbl::render::{
+    Camera,
+    EffectOverride,
+    EffectRequest,
+    Fog,
+    ForwardRenderer,
+    RenderEffects,
+};
+use crcbl::screenshot::{
+    ForwardScene,
+    OffscreenSetup,
+};
 use crcbl::shaders::probe::GpuProbe;
 use crcbl::shaders::tonemap::TonemapCurve;
-use crcbl_golden::{ChannelOrder, Golden, Image};
+use crcbl_golden::{
+    ChannelOrder,
+    Golden,
+    Image,
+};
 use crcbl_lantern::room;
 
 /// The extent the checked-in golden is blessed at.

@@ -2,12 +2,25 @@
 //! box in every font a span can draw in, what the rule leaves alone, and the
 //! text read back being the text drawn.
 
-use super::ellipsis::{ELLIPSIS, ELLIPSIS_FALLBACK};
-use super::tests::{frame, idle};
+use super::ellipsis::{
+    ELLIPSIS,
+    ELLIPSIS_FALLBACK,
+};
+use super::tests::{
+    frame,
+    idle,
+};
 use super::*;
-use crate::draw_list::{DrawCommand, DrawList};
+use crate::draw_list::{
+    DrawCommand,
+    DrawList,
+};
 use crate::font::layout::TextLayout;
-use crate::font::{Font, FontMetrics, GlyphId};
+use crate::font::{
+    Font,
+    FontMetrics,
+    GlyphId,
+};
 use crate::style::Declaration;
 
 /// What EW's interaction card shows: longer than any of the widths below.
@@ -748,7 +761,10 @@ const CUT_TEXTS: [&str; 11] = [
 /// keeps the text and layout [`binary_searched`] does. Returns how many of
 /// them were cut.
 fn assert_cuts_match(font: &Font, size: f32) -> usize {
-    use super::ellipsis::{Measure, cut};
+    use super::ellipsis::{
+        Measure,
+        cut,
+    };
     let measure = Measure::Parsed {
         font,
         size,

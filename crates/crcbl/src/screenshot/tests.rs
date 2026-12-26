@@ -221,7 +221,12 @@ const LAPS: usize = RING_IMAGES as usize + 1;
 /// hand-back is what makes it true, and lap three is where the two differ.
 #[test]
 fn every_readback_barrier_declares_the_state_the_image_is_actually_in() {
-    use crate::hal::null::{Command, Event, NullInstance, Recorder};
+    use crate::hal::null::{
+        Command,
+        Event,
+        NullInstance,
+        Recorder,
+    };
 
     let recorder = Recorder::new();
     let instance = NullInstance::gpu_driven().with_recorder(recorder.clone());
@@ -338,7 +343,10 @@ fn every_readback_barrier_declares_the_state_the_image_is_actually_in() {
 #[test]
 fn builtin_geometry_selection_survives_pending_open_and_preserves_preference() {
     use crate::hal::GeometryPath;
-    use crate::hal::null::{NullInstance, Recorder};
+    use crate::hal::null::{
+        NullInstance,
+        Recorder,
+    };
 
     let _process_video = crate::settings::process_video_test_guard();
     // Include the two builtin arms that delegate to public scene fixtures.
@@ -399,7 +407,10 @@ fn builtin_geometry_selection_survives_pending_open_and_preserves_preference() {
 /// wait loop through more than one poll.
 #[test]
 fn a_probe_reports_what_an_opened_setup_does_and_leaves_nothing_alive() {
-    use crate::hal::null::{NullInstance, Recorder};
+    use crate::hal::null::{
+        NullInstance,
+        Recorder,
+    };
 
     /// Polls the null device request answers `Pending` before it is ready.
     const DEVICE_LATENCY: u32 = 3;
@@ -437,7 +448,10 @@ fn a_probe_reports_what_an_opened_setup_does_and_leaves_nothing_alive() {
 #[test]
 fn a_probe_steps_past_an_adapter_that_will_not_open() {
     use crate::hal::AdapterId;
-    use crate::hal::null::{NullInstance, Recorder};
+    use crate::hal::null::{
+        NullInstance,
+        Recorder,
+    };
 
     let recorder = Recorder::new();
     recorder.refuse_device_on(AdapterId(0));
@@ -459,7 +473,10 @@ fn a_probe_steps_past_an_adapter_that_will_not_open() {
 /// as it fails [`OffscreenSetup::finish`] — and is still given back.
 #[test]
 fn a_probe_fails_on_what_the_device_reported() {
-    use crate::hal::null::{NullInstance, Recorder};
+    use crate::hal::null::{
+        NullInstance,
+        Recorder,
+    };
 
     let recorder = Recorder::new();
     recorder.report_device_error("raised while probed");
@@ -480,7 +497,10 @@ fn a_probe_fails_on_what_the_device_reported() {
 #[test]
 fn builtin_geometry_selection_rejects_unsupported_tail_and_cleans_pending_open() {
     use crate::hal::GeometryPath;
-    use crate::hal::null::{NullInstance, Recorder};
+    use crate::hal::null::{
+        NullInstance,
+        Recorder,
+    };
 
     let recorder = Recorder::new();
     let instance = NullInstance::gpu_driven().with_recorder(recorder.clone());
@@ -557,7 +577,11 @@ fn builtin_geometry_selection_rejects_sprite_and_ui_before_backend_open() {
 /// [`OffscreenSetup::finish`] giving back everything the setup took.
 #[test]
 fn every_scene_records_the_passes_it_names_and_gives_back_every_object_at_finish() {
-    use crate::hal::null::{Event, NullInstance, Recorder};
+    use crate::hal::null::{
+        Event,
+        NullInstance,
+        Recorder,
+    };
 
     // **The expected list names passes a console variable decides**, so this
     // holds the lock the tests that move those variables hold. Measured

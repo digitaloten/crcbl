@@ -32,12 +32,28 @@ mod transients;
 #[path = "graph_compile/validation.rs"]
 mod validation;
 
-use crcbl_hal::null::{Command, NullInstance, Recorder};
-use crcbl_hal::{
-    BufferHandle, CommandEncoderDesc, Device, DeviceDesc, Format, ImageUsage, Instance,
-    QueueHandle, QueueKind, ResourceState,
+use crcbl_hal::null::{
+    Command,
+    NullInstance,
+    Recorder,
 };
-use crcbl_render::graph::{ImportedImage, InitialClaim, RenderGraph};
+use crcbl_hal::{
+    BufferHandle,
+    CommandEncoderDesc,
+    Device,
+    DeviceDesc,
+    Format,
+    ImageUsage,
+    Instance,
+    QueueHandle,
+    QueueKind,
+    ResourceState,
+};
+use crcbl_render::graph::{
+    ImportedImage,
+    InitialClaim,
+    RenderGraph,
+};
 use crcbl_render::transient::TransientImageDesc;
 
 const EXTENT: (u32, u32) = (256, 192);

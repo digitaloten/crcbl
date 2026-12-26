@@ -861,7 +861,11 @@ fn word_at(bytes: &[u8], index: usize) -> u32 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::volumetric::tests::{one_declaration, one_function, shader_scalar};
+    use crate::volumetric::tests::{
+        one_declaration,
+        one_function,
+        shader_scalar,
+    };
 
     /// The grass pass's source, hash-pinned by `spirv/manifest.txt`.
     const GRASS: &str = include_str!("../shaders/grass.slang");

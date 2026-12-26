@@ -65,13 +65,21 @@
 //! trying to avoid.
 
 #[cfg(desktop_unix)]
-use std::io::{BufRead, Write};
+use std::io::{
+    BufRead,
+    Write,
+};
 use std::process::ExitCode;
 
 #[cfg(desktop_unix)]
 use crcbl_shell::wayland_test_support::VirtualInput;
 #[cfg(desktop_unix)]
-use crcbl_shell::{LogicalSize, ShellBackend, WindowDesc, open_backend};
+use crcbl_shell::{
+    LogicalSize,
+    ShellBackend,
+    WindowDesc,
+    open_backend,
+};
 
 #[cfg(not(desktop_unix))]
 fn main() -> ExitCode {

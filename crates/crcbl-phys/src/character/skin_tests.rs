@@ -1,4 +1,7 @@
-use super::{CharacterConfig, CharacterController};
+use super::{
+    CharacterConfig,
+    CharacterController,
+};
 use crate::collider::BoxCollider;
 use crate::world::PhysicsWorld;
 use glam::DVec3;
@@ -142,7 +145,11 @@ fn short_moves_into_a_corner_keep_both_clearances_with_bounded_slides() {
 
 #[test]
 fn lying_short_moves_keep_wall_clearance_and_record_the_same_motion() {
-    use super::lying_move_tests::{floor, lying_at, prone_config};
+    use super::lying_move_tests::{
+        floor,
+        lying_at,
+        prone_config,
+    };
 
     let config = prone_config();
     let fixture = || {
@@ -176,7 +183,10 @@ fn lying_short_moves_keep_wall_clearance_and_record_the_same_motion() {
 
 #[test]
 fn touching_mesh_floor_does_not_hide_incoming_wall_clearance() {
-    use crate::{Transform, TriangleMesh};
+    use crate::{
+        Transform,
+        TriangleMesh,
+    };
 
     let config = CharacterConfig::default();
     let wall_z = -(config.radius + config.skin_width);
@@ -229,7 +239,11 @@ fn touching_mesh_floor_does_not_hide_incoming_wall_clearance() {
 
 #[test]
 fn sub_skin_moves_climb_steps_and_follow_walkable_slopes() {
-    use super::tests::{dome_world, on_dome, stepped_world};
+    use super::tests::{
+        dome_world,
+        on_dome,
+        stepped_world,
+    };
 
     let config = CharacterConfig::default();
     let step = config.skin_width * 0.5;

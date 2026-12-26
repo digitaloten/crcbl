@@ -75,18 +75,61 @@
 
 #![cfg(all(target_os = "windows", feature = "win32-e2e"))]
 
-use std::io::{BufRead, BufReader, Write};
+use std::io::{
+    BufRead,
+    BufReader,
+    Write,
+};
 use std::path::PathBuf;
-use std::process::{Child, ChildStdin, Stdio};
-use std::sync::{Arc, Mutex};
-use std::time::{Duration, Instant};
+use std::process::{
+    Child,
+    ChildStdin,
+    Stdio,
+};
+use std::sync::{
+    Arc,
+    Mutex,
+};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use crcbl_shell::{
-    ButtonState, ClipboardContent, ClipboardOffer, ContactId, CursorIcon, DeviceId, DisplayMode,
-    KeyCode, Keysym, LogicalPoint, LogicalRect, LogicalSize, MimeType, PanelAnchor, PanelDesc,
-    PhysicalPoint, PhysicalRect, PointerButton, PointerMode, PopupDesc, PopupInput, PopupPlacement,
-    ScrollDelta, Shell, ShellBackend, ShellCaps, ShellError, ShellEvent, SurfaceTarget, TouchPhase,
-    WindowDesc, WindowId, WindowRole, parse_uri_list,
+    ButtonState,
+    ClipboardContent,
+    ClipboardOffer,
+    ContactId,
+    CursorIcon,
+    DeviceId,
+    DisplayMode,
+    KeyCode,
+    Keysym,
+    LogicalPoint,
+    LogicalRect,
+    LogicalSize,
+    MimeType,
+    PanelAnchor,
+    PanelDesc,
+    PhysicalPoint,
+    PhysicalRect,
+    PointerButton,
+    PointerMode,
+    PopupDesc,
+    PopupInput,
+    PopupPlacement,
+    ScrollDelta,
+    Shell,
+    ShellBackend,
+    ShellCaps,
+    ShellError,
+    ShellEvent,
+    SurfaceTarget,
+    TouchPhase,
+    WindowDesc,
+    WindowId,
+    WindowRole,
+    parse_uri_list,
 };
 
 /// PS/2 set 1 scan codes, spelled as the sender takes them and as
@@ -989,9 +1032,18 @@ mod sdk_witness;
 mod sdk_layout {
     #[cfg(feature = "win32-ime-e2e")]
     use super::desktop::CompositionForm;
-    use super::desktop::{Point, Rect};
-    use super::sdk_witness::{Witnessed, witness};
-    use windows::Win32::Foundation::{POINT, RECT};
+    use super::desktop::{
+        Point,
+        Rect,
+    };
+    use super::sdk_witness::{
+        Witnessed,
+        witness,
+    };
+    use windows::Win32::Foundation::{
+        POINT,
+        RECT,
+    };
     #[cfg(feature = "win32-ime-e2e")]
     use windows::Win32::UI::Input::Ime::COMPOSITIONFORM;
 
@@ -3918,7 +3970,10 @@ fn load(
     span: Duration,
     every: Option<Duration>,
 ) -> Option<Duration> {
-    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::atomic::{
+        AtomicBool,
+        Ordering,
+    };
 
     /// How often the observer asks, and how finely the load is sliced.
     const TURN: Duration = Duration::from_millis(20);

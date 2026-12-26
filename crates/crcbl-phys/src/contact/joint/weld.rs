@@ -3,12 +3,27 @@
 //! point constraint, each rigid at the joint's own stiffness or a spring of
 //! its own.
 
-use glam::{DMat3, DQuat, DVec3};
+use glam::{
+    DMat3,
+    DQuat,
+    DVec3,
+};
 
-use super::math::{self, make_soft};
-use super::{Common, Prepared as Joint, Velocities, motion};
+use super::math::{
+    self,
+    make_soft,
+};
+use super::{
+    Common,
+    Prepared as Joint,
+    Velocities,
+    motion,
+};
 use crate::components::RigidBody;
-use crate::contact::solver::{Softness, SolverBody};
+use crate::contact::solver::{
+    Softness,
+    SolverBody,
+};
 use crate::joint::WeldJoint;
 
 #[derive(Clone, Copy, Debug)]

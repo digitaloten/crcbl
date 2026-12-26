@@ -4,11 +4,25 @@
 
 use glam::Vec2;
 
-use super::tests::{frame, idle};
+use super::tests::{
+    frame,
+    idle,
+};
 use super::*;
-use crate::draw_list::{DrawCommand, DrawList};
-use crate::font::face::{SYNTHETIC_BOLD_EM, Synthesis};
-use crate::font::{Font, FontMetrics, GlyphId, ReservedFamilyName};
+use crate::draw_list::{
+    DrawCommand,
+    DrawList,
+};
+use crate::font::face::{
+    SYNTHETIC_BOLD_EM,
+    Synthesis,
+};
+use crate::font::{
+    Font,
+    FontMetrics,
+    GlyphId,
+    ReservedFamilyName,
+};
 use crate::style::Declaration;
 
 /// A font whose every Latin-1 glyph is `advance` thousandths of an em wide, on

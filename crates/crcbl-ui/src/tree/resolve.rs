@@ -24,15 +24,30 @@
 //! stored beside the style, so a node that takes its stored style hashes
 //! nothing either.
 
-use std::hash::{DefaultHasher, Hash, Hasher};
+use std::hash::{
+    DefaultHasher,
+    Hash,
+    Hasher,
+};
 use std::path::Path;
 use std::time::Duration;
 
 use super::focus::InputMode;
 use super::store::StoredCandidates;
-use super::{FrameNode, NodeStyle, Ui};
+use super::{
+    FrameNode,
+    NodeStyle,
+    Ui,
+};
 use crate::style::{
-    Declaration, Diagnostic, Element, InheritedId, NodeSelector, PseudoClasses, SheetId, StyleStats,
+    Declaration,
+    Diagnostic,
+    Element,
+    InheritedId,
+    NodeSelector,
+    PseudoClasses,
+    SheetId,
+    StyleStats,
 };
 
 /// What resolving one node produced.

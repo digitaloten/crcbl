@@ -73,7 +73,10 @@
 
 use crcbl_core::input::ButtonState;
 
-use super::ffi::{NSPoint, NSUInteger};
+use super::ffi::{
+    NSPoint,
+    NSUInteger,
+};
 
 /// One thing the window delegate or the view saw.
 #[derive(Clone, Copy, Debug, PartialEq)]

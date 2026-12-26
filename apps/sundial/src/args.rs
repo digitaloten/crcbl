@@ -18,7 +18,12 @@
 //! tick is where the simulation has got to rather than a setting a console line
 //! could change under it.
 
-use crcbl::args::{Common, Consumed, binding_from_name, geometry_from_name};
+use crcbl::args::{
+    Common,
+    Consumed,
+    binding_from_name,
+    geometry_from_name,
+};
 use crcbl::render::RenderEffects;
 
 use crate::filter;
@@ -304,7 +309,10 @@ pub fn parse(args: impl Iterator<Item = String>) -> Invocation {
 
 #[cfg(test)]
 mod tests {
-    use crcbl::hal::{BindingModel, GeometryPath};
+    use crcbl::hal::{
+        BindingModel,
+        GeometryPath,
+    };
 
     use super::*;
 

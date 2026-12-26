@@ -16,7 +16,10 @@
 //! corners through the matrix the frame is drawn with.
 
 use crcbl::math::Vec3;
-use crcbl::render::{Camera, Projection};
+use crcbl::render::{
+    Camera,
+    Projection,
+};
 
 /// Where the camera stands, in metres: high above the near edge of the field,
 /// looking back at its centre.
@@ -52,7 +55,10 @@ pub fn camera() -> Camera {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::map::{HALF_DEPTH, HALF_WIDTH};
+    use crate::map::{
+        HALF_DEPTH,
+        HALF_WIDTH,
+    };
 
     /// The aspect of the default window — see `crcbl::args::Common`'s
     /// `--size`, whose default this sample inherits.

@@ -107,10 +107,18 @@
 use std::cell::RefCell;
 use std::future::Future;
 use std::pin::Pin;
-use std::task::{Context, Poll, Waker};
+use std::task::{
+    Context,
+    Poll,
+    Waker,
+};
 
 use crcbl::hal::Format;
-use crcbl::screenshot::{OffscreenError, OffscreenSetup, Scene};
+use crcbl::screenshot::{
+    OffscreenError,
+    OffscreenSetup,
+    Scene,
+};
 
 /// The frame every golden was blessed at — the same `256x192` the native
 /// `crcbl/tests/render_e2e.rs` suite and `crcbl-vk`'s mesh suite use, so a
@@ -379,7 +387,10 @@ impl Harness {
 /// a `&'static str`'s bytes, the error string's, or the frame's — valid until
 /// the next call that mutates the harness.
 pub mod shim {
-    use super::{SCENES, with_harness};
+    use super::{
+        SCENES,
+        with_harness,
+    };
 
     /// How many scenes there are to drive.
     #[cfg_attr(target_arch = "wasm32", unsafe(no_mangle))]
@@ -504,11 +515,22 @@ pub mod shim {
 
 #[cfg(test)]
 mod tests {
-    use super::{ORDER_BGRA, ORDER_RGBA, SCENES, State, order_name, yield_now};
+    use super::{
+        ORDER_BGRA,
+        ORDER_RGBA,
+        SCENES,
+        State,
+        order_name,
+        yield_now,
+    };
     use crcbl::hal::Format;
     use std::future::Future;
     use std::pin::pin;
-    use std::task::{Context, Poll, Waker};
+    use std::task::{
+        Context,
+        Poll,
+        Waker,
+    };
 
     /// The wire codes are what JS switches on, and `web/harness/main.js` carries
     /// its own copy of them. Nothing but this pins the two together.

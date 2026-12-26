@@ -30,15 +30,35 @@
 
 use crcbl::core::input::KeyCode;
 use crcbl::engine::{
-    Booted, Clock, FrameInfo, HostedGame, PauseControl, PointerUpdate, RunSummary, TouchUpdate,
+    Booted,
+    Clock,
+    FrameInfo,
+    HostedGame,
+    PauseControl,
+    PointerUpdate,
+    RunSummary,
+    TouchUpdate,
     wait_for_configure,
 };
 use crcbl::prelude::*;
-use crcbl::shell::{DisplayMode, WindowId};
+use crcbl::shell::{
+    DisplayMode,
+    WindowId,
+};
 
-use crate::game::{self, Game, GameState, RenderState};
+use crate::game::{
+    self,
+    Game,
+    GameState,
+    RenderState,
+};
 use crate::gpu::Gpu;
-use crate::menu::{self, Flap, MenuKind, Menus};
+use crate::menu::{
+    self,
+    Flap,
+    MenuKind,
+    Menus,
+};
 
 pub use crate::args::Options;
 
@@ -543,16 +563,29 @@ fn draw_hud(dl: &mut crcbl::ui::draw_list::DrawList, hud: &HudStrings) {
 mod tests {
     use crcbl::args::Common;
     use crcbl::engine::{
-        DEBUG_OVERLAY_KEY, ExitReason, FULLSCREEN_KEY, MENU_ACTIVATE_KEY, MENU_DOWN_KEY, PAUSE_KEY,
+        DEBUG_OVERLAY_KEY,
+        ExitReason,
+        FULLSCREEN_KEY,
+        MENU_ACTIVATE_KEY,
+        MENU_DOWN_KEY,
+        PAUSE_KEY,
     };
 
     use super::*;
     use core::time::Duration;
-    use crcbl_sample_test::{headless_common, row_value, ui_images, ui_text};
+    use crcbl_sample_test::{
+        headless_common,
+        row_value,
+        ui_images,
+        ui_text,
+    };
 
     use crcbl::core::input::KeyCode;
     use crcbl::engine::Flow;
-    use crcbl::shell::{HeadlessShell, ShellBackend as Backend};
+    use crcbl::shell::{
+        HeadlessShell,
+        ShellBackend as Backend,
+    };
 
     fn scripted(options: &Options) -> Loop<HeadlessShell> {
         with_shell(Box::new(HeadlessShell::new()), options).expect("headless always starts")
@@ -865,7 +898,10 @@ mod tests {
     /// [`Gpu::set_world`] and that nothing but the HUD is left in the draw list.
     #[test]
     fn the_frame_hands_the_course_to_the_sprite_pass_and_the_hud_to_the_ui_pass() {
-        use crcbl::ui::draw_list::{DrawCommand, DrawList};
+        use crcbl::ui::draw_list::{
+            DrawCommand,
+            DrawList,
+        };
 
         let mut engine = start(&headless(4)).expect("headless runs everywhere");
         engine.frame().expect("a frame");
@@ -1129,7 +1165,10 @@ mod tests {
     #[test]
     fn a_focusing_click_off_every_button_leaves_the_game_paused() {
         use crcbl::core::input::PointerButton;
-        use crcbl::shell::{ButtonState as PointerState, PhysicalPoint};
+        use crcbl::shell::{
+            ButtonState as PointerState,
+            PhysicalPoint,
+        };
 
         /// Matches `FOCUS_CLICK_INSET` in `web/tools/browser-e2e.mjs`.
         const INSET: f32 = 8.0;
@@ -1214,7 +1253,10 @@ mod tests {
     #[test]
     fn a_tap_during_play_flaps_the_bird() {
         use crcbl::core::input::PointerButton;
-        use crcbl::shell::{ButtonState as PointerState, PhysicalPoint};
+        use crcbl::shell::{
+            ButtonState as PointerState,
+            PhysicalPoint,
+        };
 
         let mut engine = scripted(&headless(120));
         let window = engine.window();
@@ -1271,7 +1313,10 @@ mod tests {
     #[test]
     fn a_tap_that_opens_and_closes_in_one_frame_still_flaps_the_next_time() {
         use crcbl::core::input::PointerButton;
-        use crcbl::shell::{ButtonState as PointerState, PhysicalPoint};
+        use crcbl::shell::{
+            ButtonState as PointerState,
+            PhysicalPoint,
+        };
 
         let mut engine = scripted(&headless(200));
         let window = engine.window();
@@ -1323,8 +1368,15 @@ mod tests {
     /// phone is.
     #[test]
     fn a_finger_on_the_pause_button_pauses_the_run_without_flapping() {
-        use crcbl::core::input::{ContactId, PointerButton, TouchPhase};
-        use crcbl::shell::{ButtonState as PointerState, PhysicalPoint};
+        use crcbl::core::input::{
+            ContactId,
+            PointerButton,
+            TouchPhase,
+        };
+        use crcbl::shell::{
+            ButtonState as PointerState,
+            PhysicalPoint,
+        };
 
         let mut engine = scripted(&headless(120));
         let window = engine.window();
@@ -1448,7 +1500,10 @@ mod tests {
     #[test]
     fn a_tap_held_across_a_focus_loss_still_flaps_afterwards() {
         use crcbl::core::input::PointerButton;
-        use crcbl::shell::{ButtonState as PointerState, PhysicalPoint};
+        use crcbl::shell::{
+            ButtonState as PointerState,
+            PhysicalPoint,
+        };
 
         let mut engine = scripted(&headless(200));
         let window = engine.window();
@@ -1688,7 +1743,10 @@ mod tests {
     #[test]
     fn a_click_on_resume_resumes_the_game() {
         use crcbl::core::input::PointerButton;
-        use crcbl::shell::{ButtonState as PointerState, PhysicalPoint};
+        use crcbl::shell::{
+            ButtonState as PointerState,
+            PhysicalPoint,
+        };
 
         let mut engine = scripted(&headless(60));
         let window = engine.window();

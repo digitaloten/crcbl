@@ -7,7 +7,11 @@
 //! picture.
 
 use crate::harness::Headless;
-use crcbl::render::{PassStats, PassTimers, TransientPool};
+use crcbl::render::{
+    PassStats,
+    PassTimers,
+    TransientPool,
+};
 
 /// The passes the price is read off. The forward pass is beside the water's so
 /// the figures have something in the same frame on the same device to be read
@@ -32,7 +36,13 @@ struct Priced {
 /// the interleaving: a software rasteriser's "GPU" time is CPU time, so the two
 /// configurations take their turns in the same contention.
 fn water_prices(extent: (u32, u32), frames: usize) -> Option<[Priced; 2]> {
-    use crcbl::hal::{CommandEncoderDesc, Features, PresentInfo, ResourceState, SubmitInfo};
+    use crcbl::hal::{
+        CommandEncoderDesc,
+        Features,
+        PresentInfo,
+        ResourceState,
+        SubmitInfo,
+    };
 
     let headless = Headless::open_at(
         extent,

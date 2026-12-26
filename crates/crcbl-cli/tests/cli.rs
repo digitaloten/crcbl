@@ -23,7 +23,10 @@
 //! tested without a GUI, it's built wrong". These are the tests that make that
 //! claim checkable.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::process::Output;
 
 #[path = "cli/bench.rs"]

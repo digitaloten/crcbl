@@ -13,10 +13,22 @@
 //! The forward frame → `ui`. The UI loads the target rather than clearing it,
 //! so it has to be declared after the frame it composites over.
 
-use crcbl::engine::{FrameOutcome, GpuContext, GpuContextDesc, GpuError, GpuOptions};
+use crcbl::engine::{
+    FrameOutcome,
+    GpuContext,
+    GpuContextDesc,
+    GpuError,
+    GpuOptions,
+};
 use crcbl::hal::CommandEncoderDesc;
 use crcbl::render::{
-    Camera, ForwardRenderer, MAX_TIMED_PASSES, PassTimers, RenderGraph, TransientPool, UiRenderer,
+    Camera,
+    ForwardRenderer,
+    MAX_TIMED_PASSES,
+    PassTimers,
+    RenderGraph,
+    TransientPool,
+    UiRenderer,
 };
 use crcbl::ui::draw_list::DrawList;
 use crcbl::ui::menu::MenuSkin;

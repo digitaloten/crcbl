@@ -12,7 +12,10 @@
 //! example of the derive has to name the trait it implements.
 
 use proc_macro::TokenStream;
-use syn::{DeriveInput, parse_macro_input};
+use syn::{
+    DeriveInput,
+    parse_macro_input,
+};
 
 mod attrs;
 mod expand;

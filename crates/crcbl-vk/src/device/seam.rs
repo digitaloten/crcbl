@@ -5,22 +5,67 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use crcbl_hal::{
-    AcquiredFrame, BackendKind, BindGroupDesc, BindGroupEntry, BindGroupHandle,
-    BindGroupLayoutDesc, BindGroupLayoutHandle, BufferDesc, BufferHandle, Capability,
-    CommandBufferHandle, CommandEncoder, CommandEncoderDesc, ComputePipelineDesc,
-    ComputePipelineHandle, Device, DeviceCaps, DisplayTiming, GraphicsPipelineDesc,
-    GraphicsPipelineHandle, HalError, ImageDesc, ImageHandle, ImageViewDesc, ImageViewHandle,
-    PipelineLayoutDesc, PipelineLayoutHandle, PresentInfo, QuerySetDesc, QuerySetHandle,
-    QueueHandle, QueueKind, ReadbackDesc, ReadbackHandle, ReadbackState, SamplerDesc,
-    SamplerHandle, SemaphoreDesc, SemaphoreHandle, SemaphoreWait, ShaderModuleDesc,
-    ShaderModuleHandle, SubmitInfo, Support, SurfaceError, SwapchainDesc, SwapchainHandle,
+    AcquiredFrame,
+    BackendKind,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutHandle,
+    BufferDesc,
+    BufferHandle,
+    Capability,
+    CommandBufferHandle,
+    CommandEncoder,
+    CommandEncoderDesc,
+    ComputePipelineDesc,
+    ComputePipelineHandle,
+    Device,
+    DeviceCaps,
+    DisplayTiming,
+    GraphicsPipelineDesc,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageDesc,
+    ImageHandle,
+    ImageViewDesc,
+    ImageViewHandle,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    PresentInfo,
+    QuerySetDesc,
+    QuerySetHandle,
+    QueueHandle,
+    QueueKind,
+    ReadbackDesc,
+    ReadbackHandle,
+    ReadbackState,
+    SamplerDesc,
+    SamplerHandle,
+    SemaphoreDesc,
+    SemaphoreHandle,
+    SemaphoreWait,
+    ShaderModuleDesc,
+    ShaderModuleHandle,
+    SubmitInfo,
+    Support,
+    SurfaceError,
+    SwapchainDesc,
+    SwapchainHandle,
 };
 
 use crate::command::VkCommandEncoder;
 use crate::debug::VALIDATION_LAYER;
-use crate::handle::{queue_handle, queue_index, take_owned};
+use crate::handle::{
+    queue_handle,
+    queue_index,
+    take_owned,
+};
 
-use super::{Trash, VkDevice};
+use super::{
+    Trash,
+    VkDevice,
+};
 
 impl Device for VkDevice {
     fn backend(&self) -> BackendKind {

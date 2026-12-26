@@ -39,16 +39,64 @@ mod settle;
 mod tether;
 
 pub use anatomy::{
-    BIND_SLACK, HEAD_FROM_HEIGHT, HEAD_REACH, Humanoid, SHOULDER_SHORT_OF_OVERHEAD, SOFT_FRACTION,
+    BIND_SLACK,
+    HEAD_FROM_HEIGHT,
+    HEAD_REACH,
+    Humanoid,
+    SHOULDER_SHORT_OF_OVERHEAD,
+    SOFT_FRACTION,
     ZONE,
 };
-pub use debug::{CIRCLE_SEGMENTS, DebugLine, JOINT_AXIS_LENGTH, TWIST_RADIUS, divergence_lines};
-pub use desc::{BodyDesc, DescError, JointDesc, JointKindDesc, RagdollDesc, ShapeDesc};
+pub use debug::{
+    CIRCLE_SEGMENTS,
+    DebugLine,
+    JOINT_AXIS_LENGTH,
+    TWIST_RADIUS,
+    divergence_lines,
+};
+pub use desc::{
+    BodyDesc,
+    DescError,
+    JointDesc,
+    JointKindDesc,
+    RagdollDesc,
+    ShapeDesc,
+};
 pub use frames::REST_CLEARANCE;
-pub use generate::{GenerateError, GenerateSettings};
-pub use instance::{Handoff, PreviousPose, Ragdoll, SpawnError, StrikeError};
-pub use limits::{SoftRange, SoftSwing, SwingTwist};
-pub use rig::{BodyShape, RagdollRig, RigBody, RigError, RigJoint, RigJointKind};
-pub use rise::{RiseError, RiseQuery};
-pub use settle::{SettleBudget, SettleError, SettledPose};
-pub use tether::{Tether, TetherError};
+pub use generate::{
+    GenerateError,
+    GenerateSettings,
+};
+pub use instance::{
+    Handoff,
+    PreviousPose,
+    Ragdoll,
+    SpawnError,
+    StrikeError,
+};
+pub use limits::{
+    SoftRange,
+    SoftSwing,
+    SwingTwist,
+};
+pub use rig::{
+    BodyShape,
+    RagdollRig,
+    RigBody,
+    RigError,
+    RigJoint,
+    RigJointKind,
+};
+pub use rise::{
+    RiseError,
+    RiseQuery,
+};
+pub use settle::{
+    SettleBudget,
+    SettleError,
+    SettledPose,
+};
+pub use tether::{
+    Tether,
+    TetherError,
+};

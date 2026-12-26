@@ -45,12 +45,22 @@
 //!
 //! [`Document::write_recovery`]: crate::scene_edit::Document::write_recovery
 
-use std::fs::{File, OpenOptions, TryLockError};
+use std::fs::{
+    File,
+    OpenOptions,
+    TryLockError,
+};
 use std::io::Write as _;
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::time::Duration;
 
-use crate::scene_edit::{EditError, ownership};
+use crate::scene_edit::{
+    EditError,
+    ownership,
+};
 
 /// How old a copy is let get before start-up removes it: two weeks, long
 /// enough to come back to a scene after a holiday, short enough that the

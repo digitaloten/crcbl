@@ -183,13 +183,25 @@
 //! `web/tools/stream-transport.mjs` drives it against a synthetic
 //! `WebAssembly.Memory` holding the committed fixtures.
 
-use std::cell::{Cell, RefCell};
+use std::cell::{
+    Cell,
+    RefCell,
+};
 use std::collections::BTreeSet;
-use std::rc::{Rc, Weak};
+use std::rc::{
+    Rc,
+    Weak,
+};
 
 use crate::bytes::DecodeError;
-use crate::reply::{Reply, ReplyReader};
-use crate::{StreamWriter, tag};
+use crate::reply::{
+    Reply,
+    ReplyReader,
+};
+use crate::{
+    StreamWriter,
+    tag,
+};
 
 /// The buffer wasm encodes into and JS drains, once a frame.
 ///
@@ -698,7 +710,14 @@ fn with_channel<R>(absent: R, f: impl FnOnce(&StreamChannel, R) -> R) -> R {
 /// none dereferences a pointer the caller supplied. One *returns* an address, and
 /// what JS may do with it is the module docs' buffer-ownership section.
 pub mod shim {
-    use super::{tag, with_channel, with_replies, with_replies_mut, with_stream, with_stream_mut};
+    use super::{
+        tag,
+        with_channel,
+        with_replies,
+        with_replies_mut,
+        with_stream,
+        with_stream_mut,
+    };
 
     /// Bytes of encoded stream waiting, header included.
     ///
@@ -830,9 +849,17 @@ pub mod shim {
 #[cfg(test)]
 mod tests {
     use super::shim::{
-        __crcbl_web_gpu_stream_ended, __crcbl_web_gpu_stream_len, __crcbl_web_gpu_stream_release,
+        __crcbl_web_gpu_stream_ended,
+        __crcbl_web_gpu_stream_len,
+        __crcbl_web_gpu_stream_release,
     };
-    use super::{StreamChannel, install, is_installed, retain, uninstall};
+    use super::{
+        StreamChannel,
+        install,
+        is_installed,
+        retain,
+        uninstall,
+    };
     use crate::tag;
 
     use std::rc::Rc;

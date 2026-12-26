@@ -14,8 +14,15 @@
 //! name a different main device; reading that is not built.
 
 use super::fd;
-use super::protocol::linux_dmabuf::{zwp_linux_dmabuf_feedback_v1, zwp_linux_dmabuf_v1};
-use super::{ObjectKind, RawEvent, WaylandShell};
+use super::protocol::linux_dmabuf::{
+    zwp_linux_dmabuf_feedback_v1,
+    zwp_linux_dmabuf_v1,
+};
+use super::{
+    ObjectKind,
+    RawEvent,
+    WaylandShell,
+};
 
 /// `get_default_feedback` arrived in version 4, and version 6 stops sending
 /// `main_device` in favour of tranche flags; 4 is the one this module reads.

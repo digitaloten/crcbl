@@ -2,8 +2,14 @@
 //! and extent, bind-group buffer bindings, and buffer ranges.
 
 use crcbl_hal::{
-    BindGroupDesc, BindingKind, BindingResource, BufferHandle, HalError, MemoryLocation,
-    SurfaceError, SwapchainDesc,
+    BindGroupDesc,
+    BindingKind,
+    BindingResource,
+    BufferHandle,
+    HalError,
+    MemoryLocation,
+    SurfaceError,
+    SwapchainDesc,
 };
 
 use super::device::WebGpuDevice;

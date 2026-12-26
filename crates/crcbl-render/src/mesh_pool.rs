@@ -143,15 +143,38 @@ mod free_list;
 
 use core::time::Duration;
 
-use crcbl_core::{Handle, Pool};
+use crcbl_core::{
+    Handle,
+    Pool,
+};
 use crcbl_hal::{
-    Barriers, BufferBarrier, BufferCopy, BufferDesc, BufferHandle, BufferUsage,
-    CommandBufferHandle, CommandEncoderDesc, Device, Features, HalError, MemoryLocation,
-    QueueHandle, ResourceState, SemaphoreDesc, SemaphoreHandle, SemaphoreKind, SemaphoreSignal,
-    SemaphoreWait, SubmitInfo,
+    Barriers,
+    BufferBarrier,
+    BufferCopy,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    CommandBufferHandle,
+    CommandEncoderDesc,
+    Device,
+    Features,
+    HalError,
+    MemoryLocation,
+    QueueHandle,
+    ResourceState,
+    SemaphoreDesc,
+    SemaphoreHandle,
+    SemaphoreKind,
+    SemaphoreSignal,
+    SemaphoreWait,
+    SubmitInfo,
 };
 use crcbl_shaders::mesh::{
-    ATTRIBUTE_STRIDE, GpuMesh, MESH_ENTRY_STRIDE, POSITION_STRIDE, VERTEX_STRIDE,
+    ATTRIBUTE_STRIDE,
+    GpuMesh,
+    MESH_ENTRY_STRIDE,
+    POSITION_STRIDE,
+    VERTEX_STRIDE,
 };
 use crcbl_shaders::vertex::UvRange;
 use glam::Vec3;

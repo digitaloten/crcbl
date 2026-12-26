@@ -36,11 +36,20 @@
 
 use core::ffi::CStr;
 
-use crcbl_core::input::{PointerButton, ScrollDelta};
+use crcbl_core::input::{
+    PointerButton,
+    ScrollDelta,
+};
 
-use crate::{CursorIcon, PhysicalPoint};
+use crate::{
+    CursorIcon,
+    PhysicalPoint,
+};
 
-use super::ffi::{NSPoint, NSSize};
+use super::ffi::{
+    NSPoint,
+    NSSize,
+};
 
 /// The pointer button an `NSEvent`'s `buttonNumber` names.
 ///

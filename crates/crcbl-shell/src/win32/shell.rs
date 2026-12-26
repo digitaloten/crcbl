@@ -2,35 +2,88 @@
 //! implementation.
 
 use core::ffi::c_void;
-use core::ptr::{self, NonNull};
+use core::ptr::{
+    self,
+    NonNull,
+};
 use core::time::Duration;
 use std::collections::VecDeque;
 use std::rc::Rc;
 
-use crcbl_core::{EventTime, Pool, SurfaceTarget};
+use crcbl_core::{
+    EventTime,
+    Pool,
+    SurfaceTarget,
+};
 
 use crate::preedit::Composing;
 use crate::{
-    ClipboardContent, ClipboardOffer, ClipboardRequestId, CloseReply, CursorIcon, DisplayMode,
-    LogicalSize, MimeType, MonitorId, MonitorInfo, PhysicalPoint, PhysicalRect, PhysicalSize,
-    PointerMode, ReceivedMime, Shell, ShellBackend, ShellCaps, ShellError, ShellEvent,
-    SizeConstraints, TextPurpose, WebUrl, WindowConfiguration, WindowDesc, WindowId, WindowState,
+    ClipboardContent,
+    ClipboardOffer,
+    ClipboardRequestId,
+    CloseReply,
+    CursorIcon,
+    DisplayMode,
+    LogicalSize,
+    MimeType,
+    MonitorId,
+    MonitorInfo,
+    PhysicalPoint,
+    PhysicalRect,
+    PhysicalSize,
+    PointerMode,
+    ReceivedMime,
+    Shell,
+    ShellBackend,
+    ShellCaps,
+    ShellError,
+    ShellEvent,
+    SizeConstraints,
+    TextPurpose,
+    WebUrl,
+    WindowConfiguration,
+    WindowDesc,
+    WindowId,
+    WindowState,
 };
 
 use super::TimeBase;
 use super::browser;
-use super::clipboard::{self, Clipboard, Opened};
-use super::devices::{Attribution, DeviceTable};
+use super::clipboard::{
+    self,
+    Clipboard,
+    Opened,
+};
+use super::devices::{
+    Attribution,
+    DeviceTable,
+};
 use super::events::RawEvent;
-use super::ffi::{self, Handle, Msg, WindowPlacement, value};
+use super::ffi::{
+    self,
+    Handle,
+    Msg,
+    WindowPlacement,
+    value,
+};
 use super::geometry;
 use super::icon;
 use super::input;
 use super::input::Contact;
-use super::keys::{Consumed, Utf16, result_text};
+use super::keys::{
+    Consumed,
+    Utf16,
+    result_text,
+};
 use super::panel::Panel;
-use super::pointer::{RawMotion, Visibility};
-use super::proc::{self, Shared};
+use super::pointer::{
+    RawMotion,
+    Visibility,
+};
+use super::proc::{
+    self,
+    Shared,
+};
 use super::window;
 
 /// Why [`Win32Shell::wait`] came back.

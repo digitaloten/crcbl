@@ -37,7 +37,12 @@
 
 use core::f32::consts::FRAC_PI_4;
 
-use glam::{Mat4, Vec2, Vec3, Vec4};
+use glam::{
+    Mat4,
+    Vec2,
+    Vec3,
+    Vec4,
+};
 
 /// A second clip-space depth, in front of [`crcbl_hal::depth::NEAR`], that
 /// [`Camera::ray_through`] unprojects to get a ray's direction.
@@ -929,7 +934,12 @@ mod tests {
     /// matrix, so the agreement is worth pinning in one place.
     #[test]
     fn the_projection_agrees_with_the_seams_depth_defaults() {
-        use crcbl_hal::{ClearValue, CompareOp, DepthStencilState, Format};
+        use crcbl_hal::{
+            ClearValue,
+            CompareOp,
+            DepthStencilState,
+            Format,
+        };
 
         let state = DepthStencilState::default();
         assert_eq!(state.depth_compare, CompareOp::Greater);

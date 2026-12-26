@@ -1,15 +1,32 @@
-use std::f64::consts::{FRAC_PI_2, PI};
+use std::f64::consts::{
+    FRAC_PI_2,
+    PI,
+};
 
 use crcbl_ecs::Entity;
 use glam::DVec3;
 
-use crate::collider::{Aabb, BoxCollider, LyingCapsule, Sphere};
-use crate::components::{ColliderComponent, Transform};
+use crate::collider::{
+    Aabb,
+    BoxCollider,
+    LyingCapsule,
+    Sphere,
+};
+use crate::components::{
+    ColliderComponent,
+    Transform,
+};
 use crate::compound_shape::CompoundShape;
 use crate::system::PhysicsSystem;
-use crate::world::{ColliderId, PhysicsWorld};
+use crate::world::{
+    ColliderId,
+    PhysicsWorld,
+};
 
-use super::{CharacterConfig, CharacterController};
+use super::{
+    CharacterConfig,
+    CharacterController,
+};
 
 /// How far behind the actor's origin a prone body's feet lie.
 const BODY: f64 = 1.6;

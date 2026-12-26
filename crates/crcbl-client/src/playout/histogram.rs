@@ -16,7 +16,10 @@
 
 use std::time::Duration;
 
-use super::{DELAY_FORGET_FACTOR, DELAY_START_FORGET_WEIGHT};
+use super::{
+    DELAY_FORGET_FACTOR,
+    DELAY_START_FORGET_WEIGHT,
+};
 
 /// How many buckets of `width` cover delays up to `longest`: one more delay
 /// lands in the last bucket.

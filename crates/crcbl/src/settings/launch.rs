@@ -15,7 +15,10 @@
 //! [`Common`](crate::args::Common) — passes them to
 //! [`SettingsSource::open_with`] instead, and no global is involved.
 
-use std::sync::{PoisonError, RwLock};
+use std::sync::{
+    PoisonError,
+    RwLock,
+};
 
 use crcbl_store::settings::LaunchLayers;
 

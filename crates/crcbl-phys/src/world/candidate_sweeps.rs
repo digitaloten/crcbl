@@ -15,8 +15,14 @@ use crate::collider::Capsule;
 use crate::query::ShapeHit;
 
 use super::{
-    ColliderId, OverlapQueries, PhysicsWorld, QueryFilter, QueryScratch, sweep_capsule_hits,
-    sweep_order, sweep_sphere_hits,
+    ColliderId,
+    OverlapQueries,
+    PhysicsWorld,
+    QueryFilter,
+    QueryScratch,
+    sweep_capsule_hits,
+    sweep_order,
+    sweep_sphere_hits,
 };
 
 impl PhysicsWorld {

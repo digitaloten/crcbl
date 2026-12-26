@@ -3,17 +3,28 @@
 //! [`ConditionSimulator`] delays and jitters on a [`ManualClock`], so every
 //! run is the same run.
 
-use std::sync::{Arc, Mutex};
+use std::sync::{
+    Arc,
+    Mutex,
+};
 
 use crcbl_client::Client;
 use crcbl_client::input_lead::INPUT_LEAD_MARGIN_TICKS;
 use crcbl_ecs::System;
 use crcbl_net::reliable::EndpointStats;
 use crcbl_net::{
-    ConditionSimulator, InMemoryTransport, ManualClock, Message, SimConditions, TransportError,
+    ConditionSimulator,
+    InMemoryTransport,
+    ManualClock,
+    Message,
+    SimConditions,
+    TransportError,
 };
 
-use super::tests::{COMPATIBILITY, TICK_HZ};
+use super::tests::{
+    COMPATIBILITY,
+    TICK_HZ,
+};
 use super::*;
 
 /// How often both ends are updated: a display frame finer than a tick, so

@@ -32,13 +32,29 @@
 //! box, which is rung 2.
 
 use crcbl::ecs::SystemTrait as _;
-use crcbl::math::{DQuat, DVec3};
+use crcbl::math::{
+    DQuat,
+    DVec3,
+};
 use crcbl::phys::{
-    ColliderComponent, ContactSettings, MassProperties, PhysicsDebugLine, PhysicsSystem, RigidBody,
-    SurfaceMaterial, Transform,
+    ColliderComponent,
+    ContactSettings,
+    MassProperties,
+    PhysicsDebugLine,
+    PhysicsSystem,
+    RigidBody,
+    SurfaceMaterial,
+    Transform,
 };
 
-use crate::scene::{GRAVITY, Room, Shape, Tally, Tint, entity};
+use crate::scene::{
+    GRAVITY,
+    Room,
+    Shape,
+    Tally,
+    Tint,
+    entity,
+};
 
 /// The T-handle's bar: half-extents, and where its centre sits above the stem's
 /// before the pair is moved onto their shared centre of mass.

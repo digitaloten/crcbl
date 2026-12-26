@@ -15,7 +15,10 @@
 //! once would hang in the air, and there is no canned pose to swap in, so
 //! the cap settles the ragdolls that have had longest to fall instead.
 
-use crcbl_phys::{PhysicsSystem, Transform};
+use crcbl_phys::{
+    PhysicsSystem,
+    Transform,
+};
 
 use crate::Ragdoll;
 

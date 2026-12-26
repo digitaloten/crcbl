@@ -1,13 +1,37 @@
 //! Round-trip encoding tests for buffers, surfaces, images, views, and samplers.
 
 use crcbl_hal::{
-    BufferDesc, BufferUsage, CompareOp, Extent3d, FilterMode, Format, ImageAspect, ImageDesc,
-    ImageSubresourceRange, ImageType, ImageUsage, ImageViewDesc, ImageViewType, MemoryLocation,
-    SamplerAddressMode, SamplerDesc, ShaderStages,
+    BufferDesc,
+    BufferUsage,
+    CompareOp,
+    Extent3d,
+    FilterMode,
+    Format,
+    ImageAspect,
+    ImageDesc,
+    ImageSubresourceRange,
+    ImageType,
+    ImageUsage,
+    ImageViewDesc,
+    ImageViewType,
+    MemoryLocation,
+    SamplerAddressMode,
+    SamplerDesc,
+    ShaderStages,
 };
-use crcbl_webgpu::{Command, DecodeError, StreamReader, StreamWriter, decode_stream, tag};
+use crcbl_webgpu::{
+    Command,
+    DecodeError,
+    StreamReader,
+    StreamWriter,
+    decode_stream,
+    tag,
+};
 
-use crate::corpus::{encode_all, handle};
+use crate::corpus::{
+    encode_all,
+    handle,
+};
 
 // ── Round trips ───────────────────────────────────────────────────────────────
 

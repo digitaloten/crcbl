@@ -2,15 +2,28 @@
 //! names it answers to, and its weight, style and width.
 
 use std::fs::File;
-use std::io::{self, BufReader};
-use std::path::{Path, PathBuf};
+use std::io::{
+    self,
+    BufReader,
+};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 use skrifa::attribute::Style;
 use skrifa::string::StringId;
-use skrifa::{FontRef, MetadataProvider};
+use skrifa::{
+    FontRef,
+    MetadataProvider,
+};
 
 use crate::matching::Attributes;
-use crate::{FontMatch, FontStyle, sfnt};
+use crate::{
+    FontMatch,
+    FontStyle,
+    sfnt,
+};
 
 /// A face of a font file on disk.
 #[derive(Clone, Debug, PartialEq)]
@@ -138,7 +151,11 @@ pub(crate) fn describe(font: &FontRef<'_>) -> Option<(Vec<String>, String, Attri
 pub(crate) mod tests {
     use super::*;
     use crate::matching::NORMAL_STRETCH;
-    use crate::sfnt::tests::{EMOJI_TEXT, SANS, collection};
+    use crate::sfnt::tests::{
+        EMOJI_TEXT,
+        SANS,
+        collection,
+    };
 
     /// `font` with its `OS/2` weight class and style bits replaced: a face
     /// of another weight or style without a font file of its own.

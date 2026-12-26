@@ -33,7 +33,10 @@
 //! so in [the backend docs](super).
 
 use crcbl_core::KeyCode;
-use crcbl_core::input::{PointerButton, ScrollDelta};
+use crcbl_core::input::{
+    PointerButton,
+    ScrollDelta,
+};
 
 use crate::linux::keymap;
 use crate::linux::xkb::EVDEV_OFFSET;
@@ -354,7 +357,12 @@ pub const fn net_wm_state_message(action: WmStateAction, first: u32, second: u32
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{AspectRatio, LogicalSize, PhysicalSize, SizeConstraints};
+    use crate::{
+        AspectRatio,
+        LogicalSize,
+        PhysicalSize,
+        SizeConstraints,
+    };
 
     #[test]
     fn x11_keycodes_are_evdev_plus_eight_and_the_low_ones_name_nothing() {

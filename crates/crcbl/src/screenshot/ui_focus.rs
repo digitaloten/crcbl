@@ -42,7 +42,15 @@ use glam::Vec2;
 
 use crate::ui::draw_list::DrawList;
 use crate::ui::text::FontAtlas;
-use crate::ui::tree::{AvailableSpace, Behavior, Direction, NavInput, NodeKey, Response, Ui};
+use crate::ui::tree::{
+    AvailableSpace,
+    Behavior,
+    Direction,
+    NavInput,
+    NodeKey,
+    Response,
+    Ui,
+};
 use crate::ui::widget::PointerInput;
 
 /// The page's fill, as the stylesheet writes it: sRGB bytes.
@@ -326,7 +334,12 @@ mod tests {
     #[test]
     fn the_script_is_what_the_keyboard_produces_through_the_ui_context() {
         use crate::core::input::KeyCode;
-        use crate::input::{ActionMap, REPEAT_DELAY, REPEAT_INTERVAL, ui};
+        use crate::input::{
+            ActionMap,
+            REPEAT_DELAY,
+            REPEAT_INTERVAL,
+            ui,
+        };
 
         const FRAME: f32 = 1.0 / 60.0;
         // Longer than the schedule's own steps, so each frame is past its due

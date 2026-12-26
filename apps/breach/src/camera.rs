@@ -53,9 +53,16 @@
 //! is what holds this module's arithmetic to the matrix the frame is drawn with
 //! rather than to this paragraph.
 
-use crcbl::math::{DVec3, Vec2, Vec3};
+use crcbl::math::{
+    DVec3,
+    Vec2,
+    Vec3,
+};
 use crcbl::render::orbit::PITCH_MAX_RADIANS;
-use crcbl::render::{Camera, Projection};
+use crcbl::render::{
+    Camera,
+    Projection,
+};
 
 /// How far above the character's **feet** the eye sits, in metres.
 ///

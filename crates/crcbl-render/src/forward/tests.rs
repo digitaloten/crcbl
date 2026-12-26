@@ -26,10 +26,30 @@ mod upload_waits;
 mod view_pipelines;
 
 use super::*;
-use crate::effects::{Antialiasing, EffectOverride};
-use crate::scene::{
-    DEMO_CUBE, DEMO_DUNES, DEMO_OPEN_BOX, DEMO_PYRAMID, DEMO_TEXTURED, DEMO_TINTED, DEMO_UNTINTED,
+use crate::effects::{
+    Antialiasing,
+    EffectOverride,
 };
-use crcbl_hal::null::{Event, NullInstance, ObjectKind, Recorder};
-use crcbl_hal::{DeviceDesc, DrawIndirect, Features, Instance, QueueKind};
+use crate::scene::{
+    DEMO_CUBE,
+    DEMO_DUNES,
+    DEMO_OPEN_BOX,
+    DEMO_PYRAMID,
+    DEMO_TEXTURED,
+    DEMO_TINTED,
+    DEMO_UNTINTED,
+};
+use crcbl_hal::null::{
+    Event,
+    NullInstance,
+    ObjectKind,
+    Recorder,
+};
+use crcbl_hal::{
+    DeviceDesc,
+    DrawIndirect,
+    Features,
+    Instance,
+    QueueKind,
+};
 pub(super) use harness::*;

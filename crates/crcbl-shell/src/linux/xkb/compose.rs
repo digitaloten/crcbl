@@ -2,11 +2,20 @@
 //! by [`Keymap::text`](super::Keymap::text). What it does is in the [parent
 //! module's docs](super#compose); this is the binding.
 
-use core::ffi::{c_char, c_int, c_void};
+use core::ffi::{
+    c_char,
+    c_int,
+    c_void,
+};
 
 use crcbl_core::input::Keysym;
 
-use super::{Lib, XkbContext, dlsym, printable};
+use super::{
+    Lib,
+    XkbContext,
+    dlsym,
+    printable,
+};
 
 /// Opaque `struct xkb_compose_table`.
 #[repr(C)]
@@ -33,7 +42,13 @@ const COMPOSE_CANCELLED: c_int = 3;
 /// copied from `xkbcommon/xkbcommon-compose.h`. It lives in libxkbcommon itself
 /// and has since 0.5.
 mod compose_prototype {
-    use super::{XkbComposeState, XkbComposeTable, XkbContext, c_char, c_int};
+    use super::{
+        XkbComposeState,
+        XkbComposeTable,
+        XkbContext,
+        c_char,
+        c_int,
+    };
 
     /// `struct xkb_compose_table *xkb_compose_table_new_from_locale(struct
     /// xkb_context *, const char *locale, enum xkb_compose_compile_flags)`

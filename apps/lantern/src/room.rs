@@ -88,10 +88,26 @@
 //! `POST_MIN` corner post, and [`SPOT_LIT`] and [`SPOT_SHADOWED`] are the pair
 //! of points on one wall its shadow divides.
 
-use crcbl::math::{Mat4, Vec3};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
 use crcbl::render::{
-    Camera, Capacities, DirectionalLight, ForwardRenderer, InstanceDesc, InstancePoolError, Light,
-    MeshDesc, PageDesc, PageKind, PointLight, Projection, RenderEffects, SceneDesc, SpotLight,
+    Camera,
+    Capacities,
+    DirectionalLight,
+    ForwardRenderer,
+    InstanceDesc,
+    InstancePoolError,
+    Light,
+    MeshDesc,
+    PageDesc,
+    PageKind,
+    PointLight,
+    Projection,
+    RenderEffects,
+    SceneDesc,
+    SpotLight,
 };
 use crcbl::scene::QuadMesh;
 use crcbl::shaders::mesh::GpuMaterial;
@@ -1442,7 +1458,10 @@ pub fn fixed_camera() -> Camera {
 #[cfg(test)]
 mod tests {
     use crcbl::render::Geometry;
-    use crcbl::shaders::mesh::{self, MeshVertex};
+    use crcbl::shaders::mesh::{
+        self,
+        MeshVertex,
+    };
 
     use super::*;
 
@@ -2108,7 +2127,12 @@ mod tests {
     #[test]
     fn the_shadow_atlas_holds_both_punctual_lights_on_every_frame_of_the_orbit() {
         use crcbl::render::shadow::{
-            LIGHT_TILES, POINT_FACES, Selection, TILE, light_tile, tile_span,
+            LIGHT_TILES,
+            POINT_FACES,
+            Selection,
+            TILE,
+            light_tile,
+            tile_span,
         };
 
         const {

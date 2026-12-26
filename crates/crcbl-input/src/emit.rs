@@ -29,7 +29,11 @@
 //! A disabled emitted action, or one in a context that is not active, is not
 //! pressed: the emission obeys the same rules its bindings do.
 
-use crate::{ActionKind, ActionMap, ActionMapError};
+use crate::{
+    ActionKind,
+    ActionMap,
+    ActionMapError,
+};
 
 /// One of the patterns [`ActionMap::set_emits`] can make emit an action.
 ///
@@ -130,7 +134,15 @@ impl ActionMap {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{ActionDecl, ActionValue, Binding, ButtonState, Hold, InputTickState, Tap};
+    use crate::{
+        ActionDecl,
+        ActionValue,
+        Binding,
+        ButtonState,
+        Hold,
+        InputTickState,
+        Tap,
+    };
     use crcbl_core::input::KeyCode;
 
     /// Sixteen ticks a second, exact in binary, as `patterns.rs`'s tests use.

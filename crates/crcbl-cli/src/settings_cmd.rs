@@ -64,22 +64,49 @@
 //! player had, so the file is loaded through [`StorageSettingsFile::load`]
 //! directly and a parse error is [`Failure`].
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 use crcbl::console::Value as ConsoleValue;
 use crcbl::render::RenderEffects;
-use crcbl::settings::presets::{self, QualityPreset, QualityValues};
+use crcbl::settings::presets::{
+    self,
+    QualityPreset,
+    QualityValues,
+};
 use crcbl::settings::{
-    ANTIALIASING_KEY, Applied, RENDER_SCALE_KEY, Stage, VIDEO_KEYS, VIDEO_NAMESPACE,
+    ANTIALIASING_KEY,
+    Applied,
+    RENDER_SCALE_KEY,
+    Stage,
+    VIDEO_KEYS,
+    VIDEO_NAMESPACE,
 };
 use crcbl_store::settings::{
-    LayerKind, SETTINGS_FILE, SettingsLayer, SettingsStack, StorageSettingsFile,
+    LayerKind,
+    SETTINGS_FILE,
+    SettingsLayer,
+    SettingsStack,
+    StorageSettingsFile,
 };
-use crcbl_store::{MemoryStorage, NativeStorage, StorageError, StorageSource};
+use crcbl_store::{
+    MemoryStorage,
+    NativeStorage,
+    StorageError,
+    StorageSource,
+};
 
-use crate::args::{SettingsAction, SettingsArgs};
+use crate::args::{
+    SettingsAction,
+    SettingsArgs,
+};
 use crate::json::Json;
-use crate::report::{Failure, Outcome};
+use crate::report::{
+    Failure,
+    Outcome,
+};
 
 /// Runs `crcbl settings`.
 ///

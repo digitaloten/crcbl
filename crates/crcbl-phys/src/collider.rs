@@ -9,8 +9,15 @@
 //! deterministic tick loop. Downcasting to `f32` happens only at the render
 //! boundary (camera-relative transforms).
 
-use crcbl_core::bounds::{max_lanes_d, min_lanes_d};
-use glam::{DMat3, DQuat, DVec3};
+use crcbl_core::bounds::{
+    max_lanes_d,
+    min_lanes_d,
+};
+use glam::{
+    DMat3,
+    DQuat,
+    DVec3,
+};
 
 // ---------------------------------------------------------------------------
 // Aabb
@@ -880,7 +887,10 @@ mod tests {
     /// `-X`, `+Z`, then `+X` — with the feet the length behind the head.
     #[test]
     fn a_lying_capsules_feet_lie_behind_its_head_at_each_quarter_turn() {
-        use std::f64::consts::{FRAC_PI_2, PI};
+        use std::f64::consts::{
+            FRAC_PI_2,
+            PI,
+        };
         let head = DVec3::new(1.0, 2.0, 3.0);
         for (yaw, facing) in [
             (0.0, DVec3::NEG_Z),

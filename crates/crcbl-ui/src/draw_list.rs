@@ -65,10 +65,20 @@
 //! layout was made in. At a scale of one nothing is converted at all.
 
 use crate::font::Font;
-use crate::font::atlas::{GlyphAtlas, SUBPIXEL_BINS};
+use crate::font::atlas::{
+    GlyphAtlas,
+    SUBPIXEL_BINS,
+};
 use crate::font::color::ColorGlyphCache;
 use crate::font::layout::PositionedGlyph;
-use crate::image::{AtlasImage, ImageAtlas, NineSliceImage, TextureId, slice_bands, slice_cuts};
+use crate::image::{
+    AtlasImage,
+    ImageAtlas,
+    NineSliceImage,
+    TextureId,
+    slice_bands,
+    slice_cuts,
+};
 use crate::text::FontAtlas;
 use crate::text::GLYPH_HEIGHT;
 use crate::widget::SkinInsets;

@@ -13,8 +13,15 @@
 //! readback finds at the very texel the shader sampled — not of itself.
 
 use super::harness::{
-    BOX_AT, CUBE_AT, ShadowFrame, ShadowScene, difference, overhead_camera, render_scene,
-    render_scenes, sun,
+    BOX_AT,
+    CUBE_AT,
+    ShadowFrame,
+    ShadowScene,
+    difference,
+    overhead_camera,
+    render_scene,
+    render_scenes,
+    sun,
 };
 use crate::mesh_scene::MESH_EXTENT;
 use crcbl::hal::Format;
@@ -182,7 +189,11 @@ fn atlas_texel_under(at: (u32, u32)) -> (u32, u32) {
 /// [`crcbl_golden::srgb_encode`], and the field on [`ShadowFrame`] that
 /// says which of the two happened.
 fn expected_level(depth: f32, format: Format) -> f32 {
-    use crcbl::shaders::atlas_view::{DEPTH_CLEAR, EMPTY_GREY, OCCUPIED_FLOOR};
+    use crcbl::shaders::atlas_view::{
+        DEPTH_CLEAR,
+        EMPTY_GREY,
+        OCCUPIED_FLOOR,
+    };
     let grey = if depth > DEPTH_CLEAR {
         OCCUPIED_FLOOR + depth * (1.0 - OCCUPIED_FLOOR)
     } else {

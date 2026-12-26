@@ -23,19 +23,49 @@ mod wire;
 use std::collections::BTreeMap;
 use std::io;
 use std::os::unix::net::UnixStream;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{
+    AtomicBool,
+    Ordering,
+};
 use std::sync::mpsc;
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+    PoisonError,
+};
 use std::thread::JoinHandle;
 use std::time::Duration;
 
-use graph::{CardInfo, Graph, Node};
-use pod::{Builder, Object, Value};
-use wire::{Message, Reader, Writer};
+use graph::{
+    CardInfo,
+    Graph,
+    Node,
+};
+use pod::{
+    Builder,
+    Object,
+    Value,
+};
+use wire::{
+    Message,
+    Reader,
+    Writer,
+};
 
-use crate::model::{CardId, Direction, MixerState};
+use crate::model::{
+    CardId,
+    Direction,
+    MixerState,
+};
 use crate::visible::Visible;
-use crate::{Action, Interest, MixerError, Target, level};
+use crate::{
+    Action,
+    Interest,
+    MixerError,
+    Target,
+    level,
+};
 
 /// How long [`PipeWire::open`] waits for the server's first full picture.
 const OPEN_TIMEOUT: Duration = Duration::from_secs(5);

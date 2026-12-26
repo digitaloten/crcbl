@@ -36,15 +36,38 @@
 //! before the pass existed. [`crate::forward`] is what writes both.
 
 use crcbl_hal::{
-    BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource, BufferDesc, BufferHandle,
-    BufferUsage, ComputePipelineHandle, Device, HalError, ImageViewHandle, ImageViewType,
-    MemoryLocation, PipelineLayoutDesc, PipelineLayoutHandle, ResourceState, SampleType,
-    ShaderStages, check_portable_storage_buffers,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    ComputePipelineHandle,
+    Device,
+    HalError,
+    ImageViewHandle,
+    ImageViewType,
+    MemoryLocation,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    ResourceState,
+    SampleType,
+    ShaderStages,
+    check_portable_storage_buffers,
 };
 use crcbl_shaders::EXPOSURE;
 use crcbl_shaders::exposure::{
-    BIN_COUNT, BIN_STRIDE, ExposureParams, HISTOGRAM_TILE_SIDE, MEASURED_BYTES, PARAMS_BYTES,
+    BIN_COUNT,
+    BIN_STRIDE,
+    ExposureParams,
+    HISTOGRAM_TILE_SIDE,
+    MEASURED_BYTES,
+    PARAMS_BYTES,
     WORKGROUP_SIZE,
 };
 
@@ -52,10 +75,19 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use crate::draw_gen::{
-    UINT_STRIDE, bound, compute_pipeline_entry, compute_pipeline_entry_with_workgroup, storage,
+    UINT_STRIDE,
+    bound,
+    compute_pipeline_entry,
+    compute_pipeline_entry_with_workgroup,
+    storage,
     uniform,
 };
-use crate::graph::{BufferId, ImageId, ImportedBuffer, RenderGraph};
+use crate::graph::{
+    BufferId,
+    ImageId,
+    ImportedBuffer,
+    RenderGraph,
+};
 use crate::partial::Partial;
 use crate::ssao::cached_group;
 use crate::texture::UploadBatch;
@@ -670,9 +702,19 @@ mod tests {
     use super::*;
     use crate::TransientPool;
     use crcbl_hal::{
-        ClearValue, CommandEncoderDesc, DeviceDesc, Features, Instance, Limits, LoadOp, QueueKind,
+        ClearValue,
+        CommandEncoderDesc,
+        DeviceDesc,
+        Features,
+        Instance,
+        Limits,
+        LoadOp,
+        QueueKind,
         StoreOp,
-        null::{Command, NullInstance},
+        null::{
+            Command,
+            NullInstance,
+        },
     };
 
     #[test]

@@ -64,21 +64,64 @@
 //! the pixel it belongs to has nothing to drop.
 
 use crcbl_hal::{
-    BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource, BufferDesc, BufferHandle,
-    BufferUsage, ClearValue, ColorTargetState, ComputePipelineHandle, Device, Format,
-    GraphicsPipelineHandle, HalError, ImageViewHandle, ImageViewType, LoadOp, MemoryLocation,
-    PipelineLayoutDesc, PipelineLayoutHandle, ResourceState, SampleType, ShaderStages, StoreOp,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    ClearValue,
+    ColorTargetState,
+    ComputePipelineHandle,
+    Device,
+    Format,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageViewHandle,
+    ImageViewType,
+    LoadOp,
+    MemoryLocation,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    ResourceState,
+    SampleType,
+    ShaderStages,
+    StoreOp,
     check_portable_storage_buffers,
 };
-use crcbl_shaders::cmaa2::{ACCUM_WORDS, Cmaa2Params, PARAMS_BYTES, WORD_BYTES, WORKGROUP_SIZE};
-use crcbl_shaders::{CMAA2_APPLY, CMAA2_EDGES, CMAA2_SHAPES};
+use crcbl_shaders::cmaa2::{
+    ACCUM_WORDS,
+    Cmaa2Params,
+    PARAMS_BYTES,
+    WORD_BYTES,
+    WORKGROUP_SIZE,
+};
+use crcbl_shaders::{
+    CMAA2_APPLY,
+    CMAA2_EDGES,
+    CMAA2_SHAPES,
+};
 
 use std::cell::Cell;
 use std::rc::Rc;
 
-use crate::draw_gen::{UINT_STRIDE, bound, compute_pipeline_entry, storage, uniform};
-use crate::graph::{BufferId, ImageId, RenderGraph};
+use crate::draw_gen::{
+    UINT_STRIDE,
+    bound,
+    compute_pipeline_entry,
+    storage,
+    uniform,
+};
+use crate::graph::{
+    BufferId,
+    ImageId,
+    RenderGraph,
+};
 use crate::partial::Partial;
 use crate::transient::TransientBufferDesc;
 
@@ -693,7 +736,12 @@ mod tests {
 
     #[test]
     fn all_buffers_and_source_invalidate_and_failed_creation_retries() {
-        use crcbl_hal::null::{Event, NullInstance, ObjectKind, Recorder};
+        use crcbl_hal::null::{
+            Event,
+            NullInstance,
+            ObjectKind,
+            Recorder,
+        };
         use crcbl_hal::*;
 
         let recorder = Recorder::new();

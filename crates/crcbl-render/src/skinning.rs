@@ -112,22 +112,57 @@
 
 mod cpu;
 
-pub use cpu::{blend, normal_basis, skin_vertex};
+pub use cpu::{
+    blend,
+    normal_basis,
+    skin_vertex,
+};
 
 use crcbl_hal::{
-    BindGroupDesc, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutHandle, BufferDesc,
-    BufferHandle, BufferUsage, ComputePipelineHandle, Device, HalError, MemoryLocation,
-    PipelineLayoutDesc, PipelineLayoutHandle, ResourceState, ShaderStages,
+    BindGroupDesc,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutHandle,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    ComputePipelineHandle,
+    Device,
+    HalError,
+    MemoryLocation,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    ResourceState,
+    ShaderStages,
     check_portable_storage_buffers,
 };
 use crcbl_shaders::skinning::{
-    JOINT_STRIDE, PARAMS_BYTES, Params, SKIN_BINDING_STRIDE, SkinBinding, WORKGROUP_SIZE,
+    JOINT_STRIDE,
+    PARAMS_BYTES,
+    Params,
+    SKIN_BINDING_STRIDE,
+    SkinBinding,
+    WORKGROUP_SIZE,
 };
 use glam::Mat4;
 
-use crate::draw_gen::{UINT_STRIDE, bound, compute_pipeline, storage, uniform};
-use crate::graph::{BufferId, ImportedBuffer, RenderGraph};
-use crate::mesh_pool::{MeshHandle, MeshPool, MeshPoolError};
+use crate::draw_gen::{
+    UINT_STRIDE,
+    bound,
+    compute_pipeline,
+    storage,
+    uniform,
+};
+use crate::graph::{
+    BufferId,
+    ImportedBuffer,
+    RenderGraph,
+};
+use crate::mesh_pool::{
+    MeshHandle,
+    MeshPool,
+    MeshPoolError,
+};
 use crate::partial::Partial;
 
 /// A skinned mesh's transient region of the vertex pool: two runs of the same

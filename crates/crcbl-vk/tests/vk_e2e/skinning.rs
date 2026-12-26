@@ -47,19 +47,56 @@
 //! [`TOLERANCE`] is where the comparison's give is, and why.
 
 use crcbl_hal::{
-    Barriers, BufferBarrier, BufferCopy, BufferDesc, BufferHandle, BufferUsage, CommandEncoderDesc,
-    Device, MemoryLocation, ResourceState, SubmitInfo,
+    Barriers,
+    BufferBarrier,
+    BufferCopy,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    CommandEncoderDesc,
+    Device,
+    MemoryLocation,
+    ResourceState,
+    SubmitInfo,
 };
-use crcbl_render::skinning::{SkinRange, SkinnedRegion, Skinning, SkinningDesc};
-use crcbl_render::{MeshPool, MeshPoolDesc, RenderGraph, TransientPool};
-use crcbl_shaders::mesh::{ATTRIBUTE_STRIDE, MeshVertex, POSITION_STRIDE, VERTEX_STRIDE};
+use crcbl_render::skinning::{
+    SkinRange,
+    SkinnedRegion,
+    Skinning,
+    SkinningDesc,
+};
+use crcbl_render::{
+    MeshPool,
+    MeshPoolDesc,
+    RenderGraph,
+    TransientPool,
+};
+use crcbl_shaders::mesh::{
+    ATTRIBUTE_STRIDE,
+    MeshVertex,
+    POSITION_STRIDE,
+    VERTEX_STRIDE,
+};
 use crcbl_shaders::skinning::{
-    JOINT_STRIDE, PARAMS_BYTES, Params, SKIN_BINDING_STRIDE, SkinBinding, WORKGROUP_SIZE,
+    JOINT_STRIDE,
+    PARAMS_BYTES,
+    Params,
+    SKIN_BINDING_STRIDE,
+    SkinBinding,
+    WORKGROUP_SIZE,
 };
 use crcbl_shaders::vertex::UvRange;
-use glam::{Mat3, Mat4, Quat, Vec3};
+use glam::{
+    Mat3,
+    Mat4,
+    Quat,
+    Vec3,
+};
 
-use crate::harness::{Headless, poisoned};
+use crate::harness::{
+    Headless,
+    poisoned,
+};
 
 /// First vertex of the bind-pose run, as an index into the pool.
 ///

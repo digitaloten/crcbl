@@ -25,7 +25,11 @@ use std::collections::HashMap;
 use crcbl_render::scene::Geometry;
 use crcbl_shaders::mesh::MeshVertex;
 use crcbl_shaders::meshlet::{
-    ClusterBounds, MAX_CLUSTER_TRIANGLES, MAX_CLUSTER_VERTICES, MeshClusters, Meshlet,
+    ClusterBounds,
+    MAX_CLUSTER_TRIANGLES,
+    MAX_CLUSTER_VERTICES,
+    MeshClusters,
+    Meshlet,
 };
 use crcbl_shaders::vertex::UvRange;
 use glam::Vec3;

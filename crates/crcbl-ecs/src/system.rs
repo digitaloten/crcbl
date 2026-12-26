@@ -390,7 +390,10 @@ impl<T> fmt::Debug for System<T> {
 #[cfg(test)]
 mod tests {
     use std::sync::Arc;
-    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::atomic::{
+        AtomicBool,
+        Ordering,
+    };
 
     use super::*;
 
@@ -616,7 +619,10 @@ mod tests {
 
     #[test]
     fn a_reflected_system_lends_the_entitys_own_row_and_nothing_for_others() {
-        use crcbl_reflect::{Value, get_path};
+        use crcbl_reflect::{
+            Value,
+            get_path,
+        };
 
         let (held, other, absent) = (e(1), e(2), e(3));
         let mut sys = System::<Health>::reflected("health");

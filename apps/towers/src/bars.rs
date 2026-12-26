@@ -35,7 +35,11 @@
 //! field, not a way to play, so `crate::app` draws no bars in it. The overhead
 //! view and the fly camera — both looking down on the field — draw them.
 
-use crcbl::math::{DVec3, Vec2, Vec3};
+use crcbl::math::{
+    DVec3,
+    Vec2,
+    Vec3,
+};
 use crcbl::render::Camera;
 use crcbl::ui::draw_list::DrawList;
 

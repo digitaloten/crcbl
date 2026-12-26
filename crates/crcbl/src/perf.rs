@@ -58,7 +58,11 @@
 
 use std::time::Duration;
 
-use crcbl_core::trace::{RecordKind, Snapshot, ThreadTrace};
+use crcbl_core::trace::{
+    RecordKind,
+    Snapshot,
+    ThreadTrace,
+};
 use crcbl_render::FrameCounters;
 
 /// The frame itself: the outermost span, one per [`Loop::frame`](crate::engine::Loop::frame).
@@ -208,7 +212,10 @@ fn track_cpu_time(track: &ThreadTrace) -> Option<Duration> {
 
 #[cfg(test)]
 mod tests {
-    use crcbl_core::trace::{Record, ThreadTrack};
+    use crcbl_core::trace::{
+        Record,
+        ThreadTrack,
+    };
 
     use super::*;
 

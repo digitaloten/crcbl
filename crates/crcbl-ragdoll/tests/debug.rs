@@ -3,12 +3,30 @@
 
 mod common;
 
-use common::{LEG, entities, model, names, skeleton, world};
+use common::{
+    LEG,
+    entities,
+    model,
+    names,
+    skeleton,
+    world,
+};
 use crcbl_anim::Pose;
-use crcbl_phys::{PhysicsSystem, Transform};
+use crcbl_phys::{
+    PhysicsSystem,
+    Transform,
+};
 use crcbl_ragdoll::{
-    BodyShape, DebugLine, Handoff, JOINT_AXIS_LENGTH, Ragdoll, RagdollDesc, RagdollRig,
-    RigJointKind, TWIST_RADIUS, divergence_lines,
+    BodyShape,
+    DebugLine,
+    Handoff,
+    JOINT_AXIS_LENGTH,
+    Ragdoll,
+    RagdollDesc,
+    RagdollRig,
+    RigJointKind,
+    TWIST_RADIUS,
+    divergence_lines,
 };
 use glam::DVec3;
 

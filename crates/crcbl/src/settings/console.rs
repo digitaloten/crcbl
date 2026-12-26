@@ -2,40 +2,107 @@
 //! `writeconfig` and `dump` commands, and one [`Binding`] per catalogue key.
 
 use std::any::Any;
-use std::cell::{Ref, RefCell, RefMut};
+use std::cell::{
+    Ref,
+    RefCell,
+    RefMut,
+};
 use std::rc::Rc;
 
 use crcbl_audio::mixer::Bus;
-use crcbl_console::{Binding, Fault, Flags, Kind, Value};
-use crcbl_render::{MIN_RENDER_SCALE, MIN_SSR_RESOLUTION};
+use crcbl_console::{
+    Binding,
+    Fault,
+    Flags,
+    Kind,
+    Value,
+};
+use crcbl_render::{
+    MIN_RENDER_SCALE,
+    MIN_SSR_RESOLUTION,
+};
 use crcbl_store::settings::SettingsStack;
 
-use super::engine_audio::{AUDIO_NAMESPACE, audio_gains};
+use super::engine_audio::{
+    AUDIO_NAMESPACE,
+    audio_gains,
+};
 use super::engine_display::{
-    DISPLAY_MODE_KEY, DISPLAY_MODE_NAMES, PRESENT_MODE_KEY, PRESENT_MODE_NAMES, display_mode,
-    display_mode_name, present_mode,
+    DISPLAY_MODE_KEY,
+    DISPLAY_MODE_NAMES,
+    PRESENT_MODE_KEY,
+    PRESENT_MODE_NAMES,
+    display_mode,
+    display_mode_name,
+    present_mode,
 };
 use super::engine_video::{
-    ANISOTROPIC_FILTERING_KEY, ANTIALIASING_KEY, ANTIALIASING_NAMES, FRAME_LIMIT_CEILING,
-    FRAME_LIMIT_KEY, MAX_ANISOTROPIC_FILTERING, MAX_UI_SCALE, MIN_UI_SCALE, RENDER_SCALE_KEY,
-    SHADOW_FILTER_KEY, SHADOW_FILTER_NAMES, SSAO_BENT_NORMALS_KEY, SSAO_BENT_NORMALS_KIND,
-    SSAO_BLUR_PASSES_KEY, SSAO_BLUR_PASSES_KIND, SSAO_SLICES_KEY, SSAO_SLICES_KIND,
-    SSR_RESOLUTION_KEY, TIER_VIDEO_KEYS, UI_SCALE_KEY, VIDEO_KEYS, VIDEO_NAMESPACE,
-    anisotropic_filtering, antialiasing_or_default, effect_keys, frame_limit, render_scale,
-    shadow_filter, ssao_bent_normals, ssao_blur_passes, ssao_slices, ssr_resolution, ui_scale,
+    ANISOTROPIC_FILTERING_KEY,
+    ANTIALIASING_KEY,
+    ANTIALIASING_NAMES,
+    FRAME_LIMIT_CEILING,
+    FRAME_LIMIT_KEY,
+    MAX_ANISOTROPIC_FILTERING,
+    MAX_UI_SCALE,
+    MIN_UI_SCALE,
+    RENDER_SCALE_KEY,
+    SHADOW_FILTER_KEY,
+    SHADOW_FILTER_NAMES,
+    SSAO_BENT_NORMALS_KEY,
+    SSAO_BENT_NORMALS_KIND,
+    SSAO_BLUR_PASSES_KEY,
+    SSAO_BLUR_PASSES_KIND,
+    SSAO_SLICES_KEY,
+    SSAO_SLICES_KIND,
+    SSR_RESOLUTION_KEY,
+    TIER_VIDEO_KEYS,
+    UI_SCALE_KEY,
+    VIDEO_KEYS,
+    VIDEO_NAMESPACE,
+    anisotropic_filtering,
+    antialiasing_or_default,
+    effect_keys,
+    frame_limit,
+    render_scale,
+    shadow_filter,
+    ssao_bent_normals,
+    ssao_blur_passes,
+    ssao_slices,
+    ssr_resolution,
+    ui_scale,
     video_effects,
 };
 use super::key_catalogue::{
-    ANISOTROPIC_FILTERING_HELP, ANTIALIASING_HELP, DISPLAY_MODE_HELP, EFFECT_HELP,
-    FRAME_LIMIT_HELP, GAIN_HELP, GAIN_KIND, NAMED_FLAGS, NAMED_HELP, NAMED_VIDEO_KEYS,
-    PRESENT_MODE_HELP, RENDER_SCALE_HELP, SHADOW_FILTER_HELP, SSAO_BENT_NORMALS_HELP,
-    SSAO_BLUR_PASSES_HELP, SSAO_SLICES_HELP, SSR_RESOLUTION_HELP, UI_SCALE_HELP,
+    ANISOTROPIC_FILTERING_HELP,
+    ANTIALIASING_HELP,
+    DISPLAY_MODE_HELP,
+    EFFECT_HELP,
+    FRAME_LIMIT_HELP,
+    GAIN_HELP,
+    GAIN_KIND,
+    NAMED_FLAGS,
+    NAMED_HELP,
+    NAMED_VIDEO_KEYS,
+    PRESENT_MODE_HELP,
+    RENDER_SCALE_HELP,
+    SHADOW_FILTER_HELP,
+    SSAO_BENT_NORMALS_HELP,
+    SSAO_BLUR_PASSES_HELP,
+    SSAO_SLICES_HELP,
+    SSR_RESOLUTION_HELP,
+    UI_SCALE_HELP,
 };
-use super::stage::{Deferred, apply};
+use super::stage::{
+    Deferred,
+    apply,
+};
 
 use super::key_catalogue::CatalogueKey;
 #[cfg(doc)]
-use super::key_catalogue::{KeyStatus, catalogue};
+use super::key_catalogue::{
+    KeyStatus,
+    catalogue,
+};
 
 /// One run's settings, held by everything that edits them.
 ///
@@ -486,8 +553,18 @@ mod tests {
 
     use crcbl_render::shadow::Filter;
 
-    use crate::settings::tests::{Recorder, round_trip, stack_from};
-    use crate::settings::{Applied, KeyStatus, Stage, catalogue, set_ui_scale};
+    use crate::settings::tests::{
+        Recorder,
+        round_trip,
+        stack_from,
+    };
+    use crate::settings::{
+        Applied,
+        KeyStatus,
+        Stage,
+        catalogue,
+        set_ui_scale,
+    };
 
     /// **The UI multiplier is stored clamped, refuses a non-number, and a write
     /// through [`apply`] lands in the file and reaches the host that draws the

@@ -1,29 +1,74 @@
 //! [`AppKitShell`] — the shell itself, the event pump, and the [`Shell`]
 //! implementation.
 
-use core::ptr::{self, NonNull};
+use core::ptr::{
+    self,
+    NonNull,
+};
 use core::time::Duration;
 use std::collections::VecDeque;
 use std::rc::Rc;
 
-use crcbl_core::{Pool, SurfaceTarget};
+use crcbl_core::{
+    Pool,
+    SurfaceTarget,
+};
 
 use crate::preedit::Composing;
 use crate::{
-    ClipboardContent, ClipboardOffer, ClipboardRequestId, CloseReply, CursorIcon, DisplayMode,
-    LogicalSize, MimeType, MonitorId, MonitorInfo, PhysicalPoint, PhysicalRect, PointerMode,
-    ReceivedMime, Shell, ShellBackend, ShellCaps, ShellError, ShellEvent, SizeConstraints,
-    TextPurpose, WindowConfiguration, WindowDesc, WindowId, WindowState,
+    ClipboardContent,
+    ClipboardOffer,
+    ClipboardRequestId,
+    CloseReply,
+    CursorIcon,
+    DisplayMode,
+    LogicalSize,
+    MimeType,
+    MonitorId,
+    MonitorInfo,
+    PhysicalPoint,
+    PhysicalRect,
+    PointerMode,
+    ReceivedMime,
+    Shell,
+    ShellBackend,
+    ShellCaps,
+    ShellError,
+    ShellEvent,
+    SizeConstraints,
+    TextPurpose,
+    WindowConfiguration,
+    WindowDesc,
+    WindowId,
+    WindowState,
 };
 
 use super::TimeBase;
-use super::app::{self, Delegate, Shared};
+use super::app::{
+    self,
+    Delegate,
+    Shared,
+};
 use super::events::RawEvent;
-use super::ffi::{self, Id, NSRect, Pool as AutoreleasePool, Sel, value};
+use super::ffi::{
+    self,
+    Id,
+    NSRect,
+    Pool as AutoreleasePool,
+    Sel,
+    value,
+};
 use super::geometry;
 use super::input;
-use super::keys::{self, Secure, SecureInput};
-use super::monitors::{self, Screen};
+use super::keys::{
+    self,
+    Secure,
+    SecureInput,
+};
+use super::monitors::{
+    self,
+    Screen,
+};
 use super::panel::Panel;
 use super::pasteboard;
 use super::pointer::Visibility;
@@ -2110,7 +2155,12 @@ impl Drop for AppKitShell {
 /// cannot say anything about, and it is fully reachable here.
 #[cfg(all(test, target_os = "macos"))]
 mod tests {
-    use super::super::ffi::{Imp, NSPoint, NSSize, ObjcBool};
+    use super::super::ffi::{
+        Imp,
+        NSPoint,
+        NSSize,
+        ObjcBool,
+    };
     use super::*;
     use core::ffi::CStr;
 

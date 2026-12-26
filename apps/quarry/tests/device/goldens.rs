@@ -37,10 +37,20 @@
 //! measurements.
 
 use crcbl::hal::GeometryPath;
-use crcbl::render::{DebugView, DirectionalLight};
+use crcbl::render::{
+    DebugView,
+    DirectionalLight,
+};
 
 use crate::harness::{
-    COARSE_BUDGET, DEFAULT_BUDGET, DOLLY_END, DOLLY_START, EXTENT, Levels, MIXING_BUDGET, Quarry,
+    COARSE_BUDGET,
+    DEFAULT_BUDGET,
+    DOLLY_END,
+    DOLLY_START,
+    EXTENT,
+    Levels,
+    MIXING_BUDGET,
+    Quarry,
     backend,
 };
 

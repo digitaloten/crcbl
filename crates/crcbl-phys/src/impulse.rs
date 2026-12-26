@@ -3,9 +3,17 @@
 use std::fmt;
 
 use crcbl_ecs::Entity;
-use glam::{DMat3, DQuat, DVec3};
+use glam::{
+    DMat3,
+    DQuat,
+    DVec3,
+};
 
-use crate::{PhysicsSystem, RigidBody, Transform};
+use crate::{
+    PhysicsSystem,
+    RigidBody,
+    Transform,
+};
 
 /// Why a point impulse was refused without changing the body.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

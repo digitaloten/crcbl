@@ -222,7 +222,11 @@ pub fn atan2(y: f64, x: f64) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use core::f64::consts::{FRAC_PI_2, FRAC_PI_4, PI as CORE_PI};
+    use core::f64::consts::{
+        FRAC_PI_2,
+        FRAC_PI_4,
+        PI as CORE_PI,
+    };
 
     /// The distance between two finite `f64`s of the same sign in units of
     /// the last place, as the count of `f64`s between them.

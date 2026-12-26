@@ -25,7 +25,12 @@
 //! The XML is reached across the workspace on purpose — these tests must pin
 //! the files the build actually generates from, not a copy that can drift.
 
-use crcbl_wl_scanner::{Options, Source, emit, parse_protocol};
+use crcbl_wl_scanner::{
+    Options,
+    Source,
+    emit,
+    parse_protocol,
+};
 
 /// Every XML the shell's `build.rs` feeds the generator outside the
 /// `wayland-e2e` feature, in the same order — so this test pins the file the

@@ -47,9 +47,19 @@
 //! in the other kind. Every other switch — to or from fixed — starts at zero
 //! limits, which every kind allows: a joint locked until it is opened.
 
-use crcbl::ragdoll::{JointKindDesc, RagdollDesc, RigJointKind, ShapeDesc, SwingTwist};
+use crcbl::ragdoll::{
+    JointKindDesc,
+    RagdollDesc,
+    RigJointKind,
+    ShapeDesc,
+    SwingTwist,
+};
 use crcbl::reflect::Reflect;
-use crcbl::ui::tree::{InspectorOptions, NodeKey, Ui};
+use crcbl::ui::tree::{
+    InspectorOptions,
+    NodeKey,
+    Ui,
+};
 
 /// The whole rig's rows.
 #[derive(Clone, Copy, Debug, PartialEq, Reflect)]

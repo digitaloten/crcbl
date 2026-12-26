@@ -13,11 +13,26 @@
 //! run says which one it took.
 
 use crate::harness::Headless;
-use crate::mesh::{MESH_EXTENT, mesh_camera, place_cube};
+use crate::mesh::{
+    MESH_EXTENT,
+    mesh_camera,
+    place_cube,
+};
 use crcbl_hal::{
-    CommandEncoderDesc, ComputePassDesc, Device, Features, PassTimestampWrites, PresentInfo,
-    QueryKind, QuerySetDesc, QuerySetHandle, QueueHandle, SemaphoreDesc, SemaphoreKind,
-    SemaphoreWait, SubmitInfo,
+    CommandEncoderDesc,
+    ComputePassDesc,
+    Device,
+    Features,
+    PassTimestampWrites,
+    PresentInfo,
+    QueryKind,
+    QuerySetDesc,
+    QuerySetHandle,
+    QueueHandle,
+    SemaphoreDesc,
+    SemaphoreKind,
+    SemaphoreWait,
+    SubmitInfo,
 };
 use glam::Vec3;
 

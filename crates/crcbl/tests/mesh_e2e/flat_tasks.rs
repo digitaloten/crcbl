@@ -27,21 +27,58 @@
 
 use crate::SUITE;
 use crate::harness::Headless;
-use crate::mesh_scene::{place, render_mesh};
-use crate::occlusion_cull::{Readable, read_back};
-use crcbl::hal::{Features, GeometryPath, ResourceState};
-use crcbl::math::{Mat4, Vec3};
-use crcbl::render::scene::{DEMO_CUBE, DEMO_OPEN_BOX, DEMO_PYRAMID, DEMO_UNTINTED, SceneDesc};
+use crate::mesh_scene::{
+    place,
+    render_mesh,
+};
+use crate::occlusion_cull::{
+    Readable,
+    read_back,
+};
+use crcbl::hal::{
+    Features,
+    GeometryPath,
+    ResourceState,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
+use crcbl::render::scene::{
+    DEMO_CUBE,
+    DEMO_OPEN_BOX,
+    DEMO_PYRAMID,
+    DEMO_UNTINTED,
+    SceneDesc,
+};
 use crcbl::render::{
-    Camera, DrawGen, ForwardRenderer, Light, OcclusionCulling, PointLight, Projection,
+    Camera,
+    DrawGen,
+    ForwardRenderer,
+    Light,
+    OcclusionCulling,
+    PointLight,
+    Projection,
     TransientPool,
 };
 use crcbl::shaders::draw_gen::{
-    DRAW_ARGS_WORDS, DrawMode, EARLY_REGION, FACE_REGION_BASE, FLAT_SEGMENTS, LATE_REGION,
-    chunk_start_word, flat_args_word, flat_segments,
+    DRAW_ARGS_WORDS,
+    DrawMode,
+    EARLY_REGION,
+    FACE_REGION_BASE,
+    FLAT_SEGMENTS,
+    LATE_REGION,
+    chunk_start_word,
+    flat_args_word,
+    flat_segments,
 };
 use crcbl::shaders::mesh::GpuMaterial;
-use crcbl::shaders::meshlet::{TASK_LANES, chunk_starts, task_chunks, task_dispatch};
+use crcbl::shaders::meshlet::{
+    TASK_LANES,
+    chunk_starts,
+    task_chunks,
+    task_dispatch,
+};
 
 /// The field's meshes, cycled through in bucket order within each mode.
 const SHAPES: [usize; 3] = [DEMO_CUBE, DEMO_PYRAMID, DEMO_OPEN_BOX];

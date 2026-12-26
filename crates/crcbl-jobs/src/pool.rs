@@ -98,13 +98,35 @@
 
 use core::fmt;
 use core::ptr::NonNull;
-use core::sync::atomic::{AtomicPtr, AtomicU64, AtomicUsize, Ordering};
+use core::sync::atomic::{
+    AtomicPtr,
+    AtomicU64,
+    AtomicUsize,
+    Ordering,
+};
 use std::any::Any;
-use std::panic::{AssertUnwindSafe, catch_unwind, resume_unwind};
-use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError, TryLockError};
+use std::panic::{
+    AssertUnwindSafe,
+    catch_unwind,
+    resume_unwind,
+};
+use std::sync::{
+    Arc,
+    Condvar,
+    Mutex,
+    MutexGuard,
+    PoisonError,
+    TryLockError,
+};
 
-use crate::deque::{self, Steal};
-use crate::spawn::{Spawn, SpawnError};
+use crate::deque::{
+    self,
+    Steal,
+};
+use crate::spawn::{
+    Spawn,
+    SpawnError,
+};
 
 /// Slots in the pool's deque, and therefore the most chunks one `par_for` can
 /// queue at once.
@@ -962,10 +984,16 @@ mod tests {
     use super::*;
     use crate::spawn::Inline;
     use std::sync::atomic::AtomicBool;
-    use std::time::{Duration, Instant};
+    use std::time::{
+        Duration,
+        Instant,
+    };
 
     #[cfg(not(target_arch = "wasm32"))]
-    use crate::spawn::{Threads, Work};
+    use crate::spawn::{
+        Threads,
+        Work,
+    };
 
     /// Long enough that a slow machine never sees it, short enough that a pool
     /// which stopped handing out work fails rather than hangs.

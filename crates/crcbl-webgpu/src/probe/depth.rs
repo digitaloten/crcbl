@@ -1,14 +1,44 @@
 //! Depth-plane clear and readback probe: state codes, fixtures, [`Probe`] methods, and wasm exports.
 
 use crcbl_hal::{
-    BufferDesc, BufferHandle, BufferImageCopy, BufferUsage, ClearValue, CommandBufferHandle,
-    CommandEncoderDesc, DepthStencilAttachment, Extent3d, Format, ImageAspect, ImageDesc,
-    ImageHandle, ImageSubresourceLayers, ImageSubresourceRange, ImageType, ImageUsage,
-    ImageViewDesc, ImageViewHandle, ImageViewType, LoadOp, MemoryLocation, Offset3d, QueueHandle,
-    ReadbackDesc, ReadbackHandle, Rect2d, RenderPassDesc, StoreOp, SubmitInfo,
+    BufferDesc,
+    BufferHandle,
+    BufferImageCopy,
+    BufferUsage,
+    ClearValue,
+    CommandBufferHandle,
+    CommandEncoderDesc,
+    DepthStencilAttachment,
+    Extent3d,
+    Format,
+    ImageAspect,
+    ImageDesc,
+    ImageHandle,
+    ImageSubresourceLayers,
+    ImageSubresourceRange,
+    ImageType,
+    ImageUsage,
+    ImageViewDesc,
+    ImageViewHandle,
+    ImageViewType,
+    LoadOp,
+    MemoryLocation,
+    Offset3d,
+    QueueHandle,
+    ReadbackDesc,
+    ReadbackHandle,
+    Rect2d,
+    RenderPassDesc,
+    StoreOp,
+    SubmitInfo,
 };
 
-use super::{PROBE_READBACK_SIZE, Probe, ReadbackState, probe_handle};
+use super::{
+    PROBE_READBACK_SIZE,
+    Probe,
+    ReadbackState,
+    probe_handle,
+};
 
 /// Nothing has been asked, or there is no channel to ask through.
 pub const DEPTH_UNASKED: u32 = 0;

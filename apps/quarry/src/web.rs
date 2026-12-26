@@ -66,7 +66,10 @@
 use crcbl::engine::Clock;
 use crcbl::shell::Shell;
 
-use crate::app::{Loop, QuarryError};
+use crate::app::{
+    Loop,
+    QuarryError,
+};
 use crate::args::Options;
 use crate::menu::CameraMode;
 

@@ -31,11 +31,29 @@ mod stream;
 #[cfg(test)]
 pub(super) mod tests;
 
-use entropy::{Band, Corrupt, Huffman, dezigzag};
-use stream::{NO_MARKER, Stream};
+use entropy::{
+    Band,
+    Corrupt,
+    Huffman,
+    dezigzag,
+};
+use stream::{
+    NO_MARKER,
+    Stream,
+};
 
-use super::{Frame, Work, malformed, read_frame, unsupported};
-use crate::{ImageError, Limits, Rgba8Image};
+use super::{
+    Frame,
+    Work,
+    malformed,
+    read_frame,
+    unsupported,
+};
+use crate::{
+    ImageError,
+    Limits,
+    Rgba8Image,
+};
 
 /// The colour markers `load_jpeg_image` converts by, as stb_image leaves
 /// them at the end of the file: whether a JFIF `APP0` was read, and the

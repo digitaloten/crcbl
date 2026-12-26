@@ -8,29 +8,67 @@
 //! `WM_GETOBJECT`s and the invoke come from UI Automation itself.
 
 use core::ffi::c_void;
-use std::thread::{self, JoinHandle};
-use std::time::{Duration, Instant};
+use std::thread::{
+    self,
+    JoinHandle,
+};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use accesskit::{
-    Action, ActionRequest, Node, NodeId, Role, TextPosition, TextSelection, TreeId, TreeInfo,
+    Action,
+    ActionRequest,
+    Node,
+    NodeId,
+    Role,
+    TextPosition,
+    TextSelection,
+    TreeId,
+    TreeInfo,
     TreeUpdate,
 };
 use windows::Win32::Foundation::HWND;
 use windows::Win32::System::Com::{
-    CLSCTX_INPROC_SERVER, COINIT_MULTITHREADED, CoCreateInstance, CoInitializeEx, CoUninitialize,
+    CLSCTX_INPROC_SERVER,
+    COINIT_MULTITHREADED,
+    CoCreateInstance,
+    CoInitializeEx,
+    CoUninitialize,
 };
 use windows::Win32::System::Variant::VARIANT;
 use windows::Win32::UI::Accessibility::{
-    CUIAutomation, IUIAutomation, IUIAutomationElement, IUIAutomationInvokePattern,
-    IUIAutomationTextPattern, IUIAutomationValuePattern, TextPatternRangeEndpoint_End,
-    TextPatternRangeEndpoint_Start, TreeScope_Descendants, UIA_InvokePatternId, UIA_NamePropertyId,
-    UIA_TextPatternId, UIA_ValuePatternId,
+    CUIAutomation,
+    IUIAutomation,
+    IUIAutomationElement,
+    IUIAutomationInvokePattern,
+    IUIAutomationTextPattern,
+    IUIAutomationValuePattern,
+    TextPatternRangeEndpoint_End,
+    TextPatternRangeEndpoint_Start,
+    TreeScope_Descendants,
+    UIA_InvokePatternId,
+    UIA_NamePropertyId,
+    UIA_TextPatternId,
+    UIA_ValuePatternId,
 };
 
 use super::Win32Shell;
-use super::desktop::{DesktopShell, shell};
-use super::{hwnd_of, window};
-use crate::{Shell, ShellCaps, ShellEvent, WindowId};
+use super::desktop::{
+    DesktopShell,
+    shell,
+};
+use super::{
+    hwnd_of,
+    window,
+};
+use crate::{
+    Shell,
+    ShellCaps,
+    ShellEvent,
+    WindowId,
+};
 
 /// The tree's root, the window itself.
 const ROOT: NodeId = NodeId(1);

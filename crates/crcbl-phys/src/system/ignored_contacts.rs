@@ -3,7 +3,10 @@
 
 use crcbl_ecs::Entity;
 
-use super::{BodyId, PhysicsSystem};
+use super::{
+    BodyId,
+    PhysicsSystem,
+};
 
 /// Why [`PhysicsSystem::ignore_contacts`] or
 /// [`PhysicsSystem::restore_contacts`] refused a pair.

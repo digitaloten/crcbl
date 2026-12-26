@@ -1,12 +1,31 @@
 //! Shared fixture, scene builders, readback and image-comparison helpers for
 //! the shadow checks.
 
-use crate::harness::{Headless, poisoned};
+use crate::harness::{
+    Headless,
+    poisoned,
+};
 use crate::mesh_scene::MESH_EXTENT;
 use crcbl::hal::{
-    Barriers, BufferDesc, BufferImageCopy, BufferUsage, Capability, CommandEncoderDesc, Extent3d,
-    Features, Format, HalError, ImageAspect, ImageBarrier, ImageSubresourceLayers,
-    ImageSubresourceRange, MemoryLocation, PresentInfo, ResourceState, SubmitInfo, Support,
+    Barriers,
+    BufferDesc,
+    BufferImageCopy,
+    BufferUsage,
+    Capability,
+    CommandEncoderDesc,
+    Extent3d,
+    Features,
+    Format,
+    HalError,
+    ImageAspect,
+    ImageBarrier,
+    ImageSubresourceLayers,
+    ImageSubresourceRange,
+    MemoryLocation,
+    PresentInfo,
+    ResourceState,
+    SubmitInfo,
+    Support,
 };
 
 /// Where the open box sits: at the origin, so the camera below looks straight

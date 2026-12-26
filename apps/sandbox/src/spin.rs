@@ -19,7 +19,10 @@
 //! sandbox's own scene. Both are native only, as `crate::lan`'s session is:
 //! a web build has no networking.
 
-use crcbl::console::{Registry, Table};
+use crcbl::console::{
+    Registry,
+    Table,
+};
 
 crcbl::console::convar! {
     /// Seconds of spin the cube turns through per second of simulation.
@@ -43,16 +46,30 @@ pub fn sim_registry() -> Registry {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-pub use hosted::{HostedSpin, SpinModule, hosted_seconds, replicated_seconds};
+pub use hosted::{
+    HostedSpin,
+    SpinModule,
+    hosted_seconds,
+    replicated_seconds,
+};
 
 #[cfg(not(target_arch = "wasm32"))]
 mod hosted {
     use std::hash::Hasher;
 
     use crcbl::client::Client;
-    use crcbl::ecs::{Access, DebugCtx, Entity, SystemTrait, World};
+    use crcbl::ecs::{
+        Access,
+        DebugCtx,
+        Entity,
+        SystemTrait,
+        World,
+    };
     use crcbl::net::Transport;
-    use crcbl::server::{HostModule, PeerInputs};
+    use crcbl::server::{
+        HostModule,
+        PeerInputs,
+    };
 
     use super::sv_spin_rate;
 

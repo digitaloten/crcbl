@@ -8,7 +8,10 @@
 //! stable for the lifetime of a Rust version and deterministic within a process.
 
 use std::collections::hash_map::DefaultHasher;
-use std::hash::{Hash, Hasher};
+use std::hash::{
+    Hash,
+    Hasher,
+};
 
 use crcbl_core::TickId;
 use crcbl_ecs::World;
@@ -28,11 +31,17 @@ pub fn hash_world(world: &World, tick: TickId) -> u64 {
 #[cfg(test)]
 pub(crate) mod tests {
     use core::time::Duration;
-    use std::sync::{Mutex, PoisonError};
+    use std::sync::{
+        Mutex,
+        PoisonError,
+    };
 
     use super::*;
     use crcbl_core::time::TimeSource;
-    use crcbl_ecs::{Inspector, System};
+    use crcbl_ecs::{
+        Inspector,
+        System,
+    };
 
     /// A clock that moves on by [`StepClock::STEP`] every time it is read, so
     /// a schedule timed on it measures every tick as taking exactly that

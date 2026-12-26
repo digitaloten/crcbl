@@ -4,11 +4,25 @@
 //! frame reports — with what undoing one takes — and the variant drop-down's
 //! switch.
 
-use crcbl_reflect::{Kind, Reflect, Value, get_path, set_path};
+use crcbl_reflect::{
+    Kind,
+    Reflect,
+    Value,
+    get_path,
+    set_path,
+};
 
 use super::*;
-use crate::tree::widgets::inspector::{FieldEdit, Inspection, Overrides, VARIANT_LABEL};
-use crate::tree::{Content, NodeKey};
+use crate::tree::widgets::inspector::{
+    FieldEdit,
+    Inspection,
+    Overrides,
+    VARIANT_LABEL,
+};
+use crate::tree::{
+    Content,
+    NodeKey,
+};
 
 #[path = "inspector/composition.rs"]
 mod composition;
@@ -810,7 +824,10 @@ fn open_list(ui: &mut Ui, value: &mut Surface) {
 /// restoring its `before` puts back the variant and its radius, bit for bit.
 #[test]
 fn a_pick_in_the_variant_drop_down_reports_one_switch_with_the_enum_before_and_after() {
-    use crcbl_reflect::{Snapshot, restore_path};
+    use crcbl_reflect::{
+        Snapshot,
+        restore_path,
+    };
 
     let mut ui = Ui::new();
     let mut value = surface();

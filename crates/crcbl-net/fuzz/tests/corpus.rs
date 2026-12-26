@@ -23,7 +23,11 @@
 //! Every delta seed is decoded at [`Trust::Untrusted`], which is the level they
 //! were written to exercise.
 
-use crcbl_net::{DeltaDecodeError, Trust, decode_delta};
+use crcbl_net::{
+    DeltaDecodeError,
+    Trust,
+    decode_delta,
+};
 
 /// The corpus is decoded at the hostile-input trust level, which is what the
 /// seeds were written to exercise.
@@ -91,7 +95,12 @@ fn oversized_seed_crosses_the_decoder_limit() {
 fn named_replay_spool_seeds_reach_their_intended_paths() {
     use crcbl_net::PlayerId;
     use crcbl_store::replay::{
-        FileTransport, RosterChangeKind, SpoolEnd, SpoolRecovery, recover_spool, spool,
+        FileTransport,
+        RosterChangeKind,
+        SpoolEnd,
+        SpoolRecovery,
+        recover_spool,
+        spool,
     };
 
     let recover = |seed: &[u8]| -> (SpoolRecovery, Vec<u8>) {
@@ -149,9 +158,16 @@ fn named_replay_file_seeds_reach_their_intended_paths() {
     use crcbl_net::PlayerId;
     use crcbl_net::transport::Transport;
     use crcbl_store::replay::{
-        FileTransport, REPLAY_FORMAT_VERSION, RecordedRosterChange, ReplayWriter, RosterChangeKind,
+        FileTransport,
+        REPLAY_FORMAT_VERSION,
+        RecordedRosterChange,
+        ReplayWriter,
+        RosterChangeKind,
     };
-    use crcbl_store::{MemoryStorage, StorageSource};
+    use crcbl_store::{
+        MemoryStorage,
+        StorageSource,
+    };
 
     let read = |seed: &[u8]| FileTransport::decode(seed).expect("the seed reads");
     // What every seed holds before its peer track: one entry, one set and
@@ -236,8 +252,16 @@ fn named_replay_file_seeds_reach_their_intended_paths() {
 fn named_save_seeds_reach_their_intended_paths() {
     use crcbl_net::types::SectorId;
     use crcbl_net_fuzz::open_save;
-    use crcbl_store::save::{SAVE_FORMAT_VERSION, SaveData, SaveWriter, SceneRef};
-    use crcbl_store::{MemoryStorage, StorageSource};
+    use crcbl_store::save::{
+        SAVE_FORMAT_VERSION,
+        SaveData,
+        SaveWriter,
+        SceneRef,
+    };
+    use crcbl_store::{
+        MemoryStorage,
+        StorageSource,
+    };
 
     let seed = include_bytes!("../corpus/decoder/save");
     let whole = open_save(seed);
@@ -351,14 +375,34 @@ fn named_save_seeds_reach_their_intended_paths() {
 #[test]
 fn named_edit_seeds_reach_their_intended_paths() {
     use crcbl_net::{
-        DecodeError, EditGesture, EditNotice, EditOutcome, EditRefusal, EditReply, EditRequest,
-        decode_edit_notice, decode_edit_reply, decode_edit_request, encode_edit_notice,
-        encode_edit_reply, encode_edit_request,
+        DecodeError,
+        EditGesture,
+        EditNotice,
+        EditOutcome,
+        EditRefusal,
+        EditReply,
+        EditRequest,
+        decode_edit_notice,
+        decode_edit_reply,
+        decode_edit_request,
+        encode_edit_notice,
+        encode_edit_reply,
+        encode_edit_request,
     };
     use crcbl_scene::edit::{
-        EditCommand, EditOp, OpDecodeError, Snapshot, SystemRow, Value, decode_op, encode_op,
+        EditCommand,
+        EditOp,
+        OpDecodeError,
+        Snapshot,
+        SystemRow,
+        Value,
+        decode_op,
+        encode_op,
     };
-    use crcbl_scene::scn::{EntityName, SceneEntityId};
+    use crcbl_scene::scn::{
+        EntityName,
+        SceneEntityId,
+    };
 
     let delete = encode_op(&EditOp::Apply(EditCommand::Delete {
         entity: SceneEntityId(3),
@@ -526,8 +570,17 @@ fn named_scene_fetch_seeds_reach_their_intended_paths() {
 
     use crcbl_net::edit::decode_scene_files;
     use crcbl_net::{
-        DecodeError, EditRefusal, SceneAssembly, SceneOutcome, SceneReply, decode_scene_fetch,
-        decode_scene_reply, encode_scene_fetch, encode_scene_files, encode_scene_reply, scene_part,
+        DecodeError,
+        EditRefusal,
+        SceneAssembly,
+        SceneOutcome,
+        SceneReply,
+        decode_scene_fetch,
+        decode_scene_reply,
+        encode_scene_fetch,
+        encode_scene_files,
+        encode_scene_reply,
+        scene_part,
     };
 
     let seed = include_bytes!("../corpus/decoder/scene-fetch");
@@ -590,7 +643,13 @@ fn named_scene_fetch_seeds_reach_their_intended_paths() {
 /// the first.
 #[test]
 fn named_hello_seeds_reach_their_intended_paths() {
-    use crcbl_net::{DecodeError, Hello, PlayerId, decode_hello, encode_hello};
+    use crcbl_net::{
+        DecodeError,
+        Hello,
+        PlayerId,
+        decode_hello,
+        encode_hello,
+    };
 
     let seed = include_bytes!("../corpus/decoder/hello-minimal");
     let hello = Hello {

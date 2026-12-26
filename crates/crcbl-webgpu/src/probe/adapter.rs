@@ -68,7 +68,10 @@ impl Probe {
 
 pub(super) mod shim {
     use super::super::PROBE;
-    use super::super::limits::{LIMIT_COUNT, granted_limits};
+    use super::super::limits::{
+        LIMIT_COUNT,
+        granted_limits,
+    };
     use super::ADAPTER_UNASKED;
 
     /// Ask the browser what it will grant.

@@ -1,15 +1,30 @@
 use crcbl_hal::DeviceCaps;
 
 use super::shim::{
-    __crcbl_web_gpu_probe_pass_span, __crcbl_web_gpu_probe_pass_span_len,
-    __crcbl_web_gpu_probe_pass_span_ptr, __crcbl_web_gpu_probe_pass_span_state,
+    __crcbl_web_gpu_probe_pass_span,
+    __crcbl_web_gpu_probe_pass_span_len,
+    __crcbl_web_gpu_probe_pass_span_ptr,
+    __crcbl_web_gpu_probe_pass_span_state,
     __crcbl_web_gpu_probe_pass_span_supported,
 };
 use super::*;
 use crate::probe::DEVICE_OPENED;
-use crate::probe::shim::{__crcbl_web_gpu_probe_device, __crcbl_web_gpu_probe_device_state};
-use crate::probe::tests::{deliver, device_caps, grant, granted, open_device, take_frame};
-use crate::{Command, ReplyWriter};
+use crate::probe::shim::{
+    __crcbl_web_gpu_probe_device,
+    __crcbl_web_gpu_probe_device_state,
+};
+use crate::probe::tests::{
+    deliver,
+    device_caps,
+    grant,
+    granted,
+    open_device,
+    take_frame,
+};
+use crate::{
+    Command,
+    ReplyWriter,
+};
 
 /// **The shader writes the loop it is timed for.** The WGSL is a string, so
 /// nothing but this holds it to the constants above — and a loop a compiler

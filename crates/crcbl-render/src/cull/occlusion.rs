@@ -38,14 +38,31 @@
 //! rests on, and it is [`occluded`] here exactly as it is for the first.
 
 use crcbl_shaders::cull::{
-    ENTRY_FACE_SHIFT, ENTRY_OCCLUDED, ENTRY_RESCUED, FACE_COUNT, FACE_PLANES,
-    OCCLUSION_DEPTH_SLACK, OCCLUSION_GUARD_TEXELS, PROJECTION_LIMIT,
+    ENTRY_FACE_SHIFT,
+    ENTRY_OCCLUDED,
+    ENTRY_RESCUED,
+    FACE_COUNT,
+    FACE_PLANES,
+    OCCLUSION_DEPTH_SLACK,
+    OCCLUSION_GUARD_TEXELS,
+    PROJECTION_LIMIT,
 };
-use crcbl_shaders::mesh::{GpuInstance, GpuMesh};
-use glam::{Mat3, Mat4, Vec3, Vec4};
+use crcbl_shaders::mesh::{
+    GpuInstance,
+    GpuMesh,
+};
+use glam::{
+    Mat3,
+    Mat4,
+    Vec3,
+    Vec4,
+};
 
 use super::Frustum;
-use crate::occlusion_cull::{level_extent, levels_for};
+use crate::occlusion_cull::{
+    level_extent,
+    levels_for,
+};
 
 /// Which bound of a block a [`DepthPyramid`] level keeps.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

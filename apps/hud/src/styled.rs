@@ -32,11 +32,26 @@ use crcbl::assets::AssetSource;
 use crcbl::math::Vec2;
 use crcbl::ui::draw_list::DrawList;
 use crcbl::ui::style::Declaration;
-use crcbl::ui::text::{FontAtlas, LINE_HEIGHT};
-use crcbl::ui::tree::{AvailableSpace, LengthAuto, NodeKey, Ui};
-use crcbl::ui::widget::{NATURAL_FONT_SIZE, PointerInput};
+use crcbl::ui::text::{
+    FontAtlas,
+    LINE_HEIGHT,
+};
+use crcbl::ui::tree::{
+    AvailableSpace,
+    LengthAuto,
+    NodeKey,
+    Ui,
+};
+use crcbl::ui::widget::{
+    NATURAL_FONT_SIZE,
+    PointerInput,
+};
 
-use crate::game::{HEALTH_MAX, MANA_MAX, RenderState};
+use crate::game::{
+    HEALTH_MAX,
+    MANA_MAX,
+    RenderState,
+};
 use crate::sheet::LiveSheet;
 
 /// The gap between the bottom of the vitals panel and the sheet's error under
@@ -198,7 +213,11 @@ fn draw_error(dl: &mut DrawList, atlas: &FontAtlas, origin: Vec2, error: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::sheet::{BUILT_IN_CSS, SHEET_KEY, built_in_source};
+    use crate::sheet::{
+        BUILT_IN_CSS,
+        SHEET_KEY,
+        built_in_source,
+    };
     use crcbl::ui::draw_list::DrawCommand;
     use crcbl::ui::style::STYLESHEET_POLL_INTERVAL;
 

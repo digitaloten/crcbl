@@ -66,8 +66,15 @@ use crcbl::ui::image::AtlasImage;
 use crcbl::ui::text::FontAtlas;
 use crcbl::ui::widget::NATURAL_FONT_SIZE;
 
-use crate::art::{Art, CHROME_SCALE, TEXEL_PX};
-use crate::game::{Phase, RenderState};
+use crate::art::{
+    Art,
+    CHROME_SCALE,
+    TEXEL_PX,
+};
+use crate::game::{
+    Phase,
+    RenderState,
+};
 
 // ---- palette -----------------------------------------------------------------
 
@@ -577,7 +584,10 @@ mod tests {
     use crcbl::ui::draw_list::DrawCommand;
     use crcbl::ui::image::ImageAtlas;
 
-    use crate::game::{PLANET_RADIUS, TARGET_APOAPSIS};
+    use crate::game::{
+        PLANET_RADIUS,
+        TARGET_APOAPSIS,
+    };
 
     /// The extent the page is drawn at: the window every sample opens.
     const EXTENT: (u32, u32) = (960, 720);

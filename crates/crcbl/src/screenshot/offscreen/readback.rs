@@ -46,8 +46,17 @@ impl OffscreenSetup {
         bytes: u64,
     ) -> Result<Vec<u8>, OffscreenError> {
         use crate::hal::{
-            Barriers, BufferBarrier, BufferCopy, BufferDesc, BufferUsage, CommandEncoderDesc,
-            MemoryLocation, ReadbackDesc, ReadbackState, ResourceState, SubmitInfo,
+            Barriers,
+            BufferBarrier,
+            BufferCopy,
+            BufferDesc,
+            BufferUsage,
+            CommandEncoderDesc,
+            MemoryLocation,
+            ReadbackDesc,
+            ReadbackState,
+            ResourceState,
+            SubmitInfo,
         };
 
         let device = self.device.as_ref();

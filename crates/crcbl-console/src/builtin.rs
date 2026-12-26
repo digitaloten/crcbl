@@ -12,10 +12,20 @@
 
 use std::any::Any;
 
-use crate::registry::{Entry, Registry, describe};
+use crate::registry::{
+    Entry,
+    Registry,
+    describe,
+};
 use crate::table::Table;
-use crate::value::{Fault, Value};
-use crate::var::{Flags, Var};
+use crate::value::{
+    Fault,
+    Value,
+};
+use crate::var::{
+    Flags,
+    Var,
+};
 
 crate::concommand! {
     /// List every variable and command, or only those a prefix names.

@@ -255,7 +255,10 @@ impl BindingMask {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::bind_cache::{BindCache, ResourceId};
+    use crate::bind_cache::{
+        BindCache,
+        ResourceId,
+    };
 
     /// The bitmask has to be wider than the widest table, or a slot near the
     /// top of it has no bit and [`BindingMask::uses`] would answer for the

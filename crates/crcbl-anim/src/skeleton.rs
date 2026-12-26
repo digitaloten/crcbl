@@ -1,7 +1,10 @@
 //! The joint hierarchy a clip is sampled onto and a palette is computed from.
 
 use std::fmt;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{
+    AtomicU64,
+    Ordering,
+};
 
 use glam::Mat4;
 
@@ -215,7 +218,11 @@ impl Skeleton {
 
 #[cfg(test)]
 mod tests {
-    use super::{Joint, Skeleton, SkeletonError};
+    use super::{
+        Joint,
+        Skeleton,
+        SkeletonError,
+    };
     use crate::Trs;
     use glam::Mat4;
 

@@ -53,7 +53,12 @@
 //! size.
 
 use crcbl_hal::{
-    BackendKind, DeviceCaps, Features, HalError, PipelineLayoutHandle, PushConstantRange,
+    BackendKind,
+    DeviceCaps,
+    Features,
+    HalError,
+    PipelineLayoutHandle,
+    PushConstantRange,
     ShaderStages,
 };
 

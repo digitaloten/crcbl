@@ -76,7 +76,10 @@ fn a_paused_loop_keeps_presenting_and_stops_ticking() {
 /// `frame_body`.
 #[test]
 fn a_tool_applications_wheel_button_and_motion_all_reach_the_game() {
-    use crcbl_core::input::{PointerButton, ScrollDelta};
+    use crcbl_core::input::{
+        PointerButton,
+        ScrollDelta,
+    };
     let mut engine = hosted(None);
     let window = engine.window();
     engine.frame().expect("the fake never fails");

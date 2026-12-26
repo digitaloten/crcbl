@@ -9,13 +9,31 @@
 use std::collections::HashMap;
 
 use glam::Vec2;
-use taffy::{Cache, Layout};
+use taffy::{
+    Cache,
+    Layout,
+};
 
-use super::focus::{Behavior, Engagement, NavStep};
-use super::style::{NavId, NodeStyle};
-use super::widgets::{WidgetKind, WidgetState};
+use super::focus::{
+    Behavior,
+    Engagement,
+    NavStep,
+};
+use super::style::{
+    NavId,
+    NodeStyle,
+};
+use super::widgets::{
+    WidgetKind,
+    WidgetState,
+};
 use crate::draw_list::ClipRect;
-use crate::style::{Candidates, Declaration, InheritedId, PseudoClasses};
+use crate::style::{
+    Candidates,
+    Declaration,
+    InheritedId,
+    PseudoClasses,
+};
 
 /// A node's identity across rebuilds.
 ///

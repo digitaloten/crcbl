@@ -35,14 +35,32 @@
 use std::ptr::NonNull;
 
 use crcbl_hal::{
-    AdapterId, AdapterInfo, BackendKind, DeviceCaps, DeviceType, Features, Limits, QueryKind,
+    AdapterId,
+    AdapterInfo,
+    BackendKind,
+    DeviceCaps,
+    DeviceType,
+    Features,
+    Limits,
+    QueryKind,
 };
 use objc2::rc::Retained;
 use objc2::runtime::ProtocolObject;
-use objc2_foundation::{NSInteger, NSOperatingSystemVersion, NSProcessInfo, NSUInteger};
+use objc2_foundation::{
+    NSInteger,
+    NSOperatingSystemVersion,
+    NSProcessInfo,
+    NSUInteger,
+};
 use objc2_metal::{
-    MTLCommonCounterSetStatistic, MTLCommonCounterSetTimestamp, MTLCounterSamplingPoint,
-    MTLCounterSet, MTLDevice, MTLDeviceLocation, MTLGPUFamily, MTLTimestamp,
+    MTLCommonCounterSetStatistic,
+    MTLCommonCounterSetTimestamp,
+    MTLCounterSamplingPoint,
+    MTLCounterSet,
+    MTLDevice,
+    MTLDeviceLocation,
+    MTLGPUFamily,
+    MTLTimestamp,
 };
 
 /// The `MTLCounterSamplingPoint` this backend's timestamps are taken at.
@@ -711,7 +729,10 @@ fn to_u64(value: NSUInteger) -> u64 {
 
 #[cfg(test)]
 mod tests {
-    use std::time::{Duration, Instant};
+    use std::time::{
+        Duration,
+        Instant,
+    };
 
     /// **The floor is macOS 11**: 10.15 is refused and 11.0 and the runner's
     /// own system are not.
@@ -731,8 +752,11 @@ mod tests {
 
     use crcbl_hal::MemoryLocation;
     use objc2_metal::{
-        MTLCommonCounterSetStageUtilization, MTLCounter, MTLIndirectCommandBuffer,
-        MTLIndirectCommandBufferDescriptor, MTLIndirectCommandType,
+        MTLCommonCounterSetStageUtilization,
+        MTLCounter,
+        MTLIndirectCommandBuffer,
+        MTLIndirectCommandBufferDescriptor,
+        MTLIndirectCommandType,
     };
 
     use super::*;

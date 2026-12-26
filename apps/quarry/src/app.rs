@@ -37,19 +37,41 @@
 
 use crcbl::core::input::KeyCode;
 use crcbl::engine::{
-    Booted, Clock, FrameInfo, HostedGame, PointerUpdate, RunSummary, open_window,
+    Booted,
+    Clock,
+    FrameInfo,
+    HostedGame,
+    PointerUpdate,
+    RunSummary,
+    open_window,
     wait_for_configure,
 };
 use crcbl::math::Vec3;
 use crcbl::prelude::*;
-use crcbl::render::{CullStats, DebugView, Flyer};
-use crcbl::shell::{PointerMode, WindowDesc, WindowId};
+use crcbl::render::{
+    CullStats,
+    DebugView,
+    Flyer,
+};
+use crcbl::shell::{
+    PointerMode,
+    WindowDesc,
+    WindowId,
+};
 use crcbl::ui::draw_list::DrawList;
 
 use crate::args::Options;
 use crate::camera;
-use crate::gpu::{Gpu, Paths};
-use crate::menu::{self, CameraMode, Menus, QuarryAction};
+use crate::gpu::{
+    Gpu,
+    Paths,
+};
+use crate::menu::{
+    self,
+    CameraMode,
+    Menus,
+    QuarryAction,
+};
 
 /// How often [`Quarry::log_heartbeat`] logs, in ticks.
 ///
@@ -841,7 +863,13 @@ crcbl::impl_pending_loop!(
 
 #[cfg(test)]
 mod tests {
-    use crcbl::engine::{ExitReason, Flow, MENU_ACTIVATE_KEY, MENU_DOWN_KEY, PAUSE_KEY};
+    use crcbl::engine::{
+        ExitReason,
+        Flow,
+        MENU_ACTIVATE_KEY,
+        MENU_DOWN_KEY,
+        PAUSE_KEY,
+    };
     use crcbl::render::ClusterCull;
     use crcbl::shell::HeadlessShell;
 
@@ -951,7 +979,11 @@ mod tests {
     /// a loop-driven panel can only ever show the "no stage" wording. Setting it
     /// here is what lets the numbers themselves be asserted.
     fn cull_rows(cull: Option<CullStats>) -> Vec<(String, String)> {
-        use crcbl::hal::{BindingModel, GeometryPath, LightingPath};
+        use crcbl::hal::{
+            BindingModel,
+            GeometryPath,
+            LightingPath,
+        };
 
         let mut quarry = Quarry::new(
             CameraMode::Dolly,
@@ -1111,7 +1143,11 @@ mod tests {
     /// single hit.
     #[test]
     fn the_heartbeat_beats_once_a_cadence_of_ticks() {
-        use crcbl::hal::{BindingModel, GeometryPath, LightingPath};
+        use crcbl::hal::{
+            BindingModel,
+            GeometryPath,
+            LightingPath,
+        };
 
         let _view = crcbl::debug_view::for_test();
         let mut quarry = Quarry::new(

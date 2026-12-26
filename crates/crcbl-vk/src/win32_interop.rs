@@ -16,7 +16,10 @@ use crcbl_hal::HalError;
 use crate::adapter::has_device_extension;
 use crate::conv;
 use crate::device::DeviceInner;
-use crate::mem::{self, MemoryRequest};
+use crate::mem::{
+    self,
+    MemoryRequest,
+};
 
 /// The device extensions that import a D3D11 texture and a D3D fence.
 pub(crate) const EXTENSIONS: [&std::ffi::CStr; 2] = [
@@ -195,7 +198,10 @@ mod tests {
     use std::sync::Arc;
 
     use ash::vk;
-    use crcbl_hal::{DeviceDesc, Format};
+    use crcbl_hal::{
+        DeviceDesc,
+        Format,
+    };
 
     use crate::device::VkDevice;
 

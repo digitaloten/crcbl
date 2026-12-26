@@ -31,13 +31,30 @@
 //! applies the command — unlike [`Document::record_edits`], whose panel
 //! writes into the world itself.
 
-use crate::reflect::{Reflect, Value, get_path, set_path};
-use crate::scene::scn::{Env, EnvCamera};
+use crate::reflect::{
+    Reflect,
+    Value,
+    get_path,
+    set_path,
+};
+use crate::scene::scn::{
+    Env,
+    EnvCamera,
+};
 use crate::ui::tree::FieldEdit;
 
-use super::field::{text_of, value_of};
-use super::{Document, EditError};
-use crate::scene::edit::{EditCommand, Gesture};
+use super::field::{
+    text_of,
+    value_of,
+};
+use super::{
+    Document,
+    EditError,
+};
+use crate::scene::edit::{
+    EditCommand,
+    Gesture,
+};
 
 /// `env.ron`, as the inspector draws it and a command's path names it.
 #[derive(Clone, Copy, Debug, PartialEq, Reflect)]

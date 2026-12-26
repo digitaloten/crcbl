@@ -57,10 +57,21 @@
 //!
 //! [`PageDesc::empty`]: crcbl::render::scene::PageDesc::empty
 
-use crcbl::math::{Mat4, Vec3};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
 use crcbl::render::{
-    Camera, Capacities, DirectionalLight, ForwardRenderer, InstanceDesc, InstancePoolError,
-    MeshDesc, PageDesc, Projection, SceneDesc,
+    Camera,
+    Capacities,
+    DirectionalLight,
+    ForwardRenderer,
+    InstanceDesc,
+    InstancePoolError,
+    MeshDesc,
+    PageDesc,
+    Projection,
+    SceneDesc,
 };
 use crcbl::scene::QuadMesh;
 use crcbl::shaders::mesh::GpuMaterial;
@@ -898,7 +909,10 @@ pub fn fixed_camera() -> Camera {
 #[cfg(test)]
 mod tests {
     use crcbl::render::Geometry;
-    use crcbl::shaders::mesh::{self, MeshVertex};
+    use crcbl::shaders::mesh::{
+        self,
+        MeshVertex,
+    };
 
     use super::*;
 

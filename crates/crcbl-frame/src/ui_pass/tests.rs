@@ -1,11 +1,25 @@
 use super::*;
 use crcbl_hal::null::NullInstance;
 use crcbl_hal::{
-    Device, DeviceDesc, Extent3d, Features, HalError, Instance, Offset3d, QueueHandle, QueueKind,
+    Device,
+    DeviceDesc,
+    Extent3d,
+    Features,
+    HalError,
+    Instance,
+    Offset3d,
+    QueueHandle,
+    QueueKind,
     ResourceState,
 };
-use crcbl_ui::draw_list::{DrawList, Vertex2d};
-use crcbl_ui::font::atlas::{GLYPH_MAX_PAGES, GLYPH_PAGE_SIZE};
+use crcbl_ui::draw_list::{
+    DrawList,
+    Vertex2d,
+};
+use crcbl_ui::font::atlas::{
+    GLYPH_MAX_PAGES,
+    GLYPH_PAGE_SIZE,
+};
 use crcbl_ui::image::PAGE_SIZE;
 use crcbl_ui::text::FontAtlas;
 
@@ -126,7 +140,10 @@ fn ui_renderer_submits_its_textures_once() {
 /// Every buffer the start-up submission's copies and clears read: the
 /// staging and zero buffers its [`PendingUpload`] owns.
 fn startup_upload_buffers(recorder: &crcbl_hal::null::Recorder) -> Vec<BufferHandle> {
-    use crcbl_hal::null::{Command, Event};
+    use crcbl_hal::null::{
+        Command,
+        Event,
+    };
 
     let events = recorder.events();
     let submitted: Vec<_> = events
@@ -170,7 +187,10 @@ fn startup_upload_buffers(recorder: &crcbl_hal::null::Recorder) -> Vec<BufferHan
 /// asserts on liveness and order rather than on `assert_valid` alone.
 #[test]
 fn the_start_up_upload_is_not_waited_for_and_its_staging_outlives_the_build() {
-    use crcbl_hal::null::{Event, ObjectKind};
+    use crcbl_hal::null::{
+        Event,
+        ObjectKind,
+    };
 
     let (recorder, device, queue) = open_recorded();
     let before = recorder.total_live_objects();
@@ -283,7 +303,10 @@ fn without_timeline_semaphores_the_start_up_upload_waits() {
 /// destroyed — the order [`UiRenderer::destroy`] and the build's rollback
 /// promise, because those images are what the upload's copies write.
 fn waited_before_an_image_went(recorder: &crcbl_hal::null::Recorder) -> Option<bool> {
-    use crcbl_hal::null::{Event, ObjectKind};
+    use crcbl_hal::null::{
+        Event,
+        ObjectKind,
+    };
 
     let events = recorder.events();
     events
@@ -416,8 +439,15 @@ fn a_ui_renderer_on_another_queue_is_refused() {
 /// [`crate::texture`]'s own tests, against Tier B's 256-byte alignment.
 #[test]
 fn the_glyph_atlas_is_still_an_r8_upload_at_the_same_pitch() {
-    use crcbl_hal::null::{Command, Event};
-    use crcbl_hal::{Extent3d, Offset3d, ResourceState};
+    use crcbl_hal::null::{
+        Command,
+        Event,
+    };
+    use crcbl_hal::{
+        Extent3d,
+        Offset3d,
+        ResourceState,
+    };
 
     let recorder = crcbl_hal::null::Recorder::new();
     let instance = NullInstance::gpu_driven().with_recorder(recorder.clone());
@@ -846,7 +876,10 @@ fn the_portable_renderer_leaks_nothing() {
 
 /// A pause menu, laid out for `extent`, as `apps/*/src/menu.rs` builds one.
 fn pause_menu() -> crcbl_ui::menu::Menu {
-    use crcbl_ui::menu::{Menu, MenuItem};
+    use crcbl_ui::menu::{
+        Menu,
+        MenuItem,
+    };
     Menu::new(
         "PAUSED",
         vec![
@@ -864,7 +897,11 @@ const TEST_ART_SIDE: u32 = 8;
 /// draws whatever a caller registered.
 fn test_skin(images: &mut ImageAtlas) -> crcbl_ui::menu::MenuSkin {
     use crcbl_ui::menu::MenuSkin;
-    use crcbl_ui::{ButtonSkin, NineSliceImage, SkinInsets};
+    use crcbl_ui::{
+        ButtonSkin,
+        NineSliceImage,
+        SkinInsets,
+    };
 
     let pixels = vec![0xff; (TEST_ART_SIDE * TEST_ART_SIDE * 4) as usize];
     let mut register = || {
@@ -932,10 +969,23 @@ fn paused_list(skin: &crcbl_ui::menu::MenuSkin, extent: (u32, u32), atlas: &Font
 /// about the glyph layout.
 #[test]
 fn a_paused_frame_draws_both_halves_of_one_upload_with_the_menu_art_above_the_cut() {
-    use crate::graph::{CompiledPass, RenderGraph};
-    use crate::transient::{TransientImageDesc, TransientPool};
-    use crcbl_hal::null::{Command, Event};
-    use crcbl_hal::{CommandEncoderDesc, Format as HalFormat, ImageUsage};
+    use crate::graph::{
+        CompiledPass,
+        RenderGraph,
+    };
+    use crate::transient::{
+        TransientImageDesc,
+        TransientPool,
+    };
+    use crcbl_hal::null::{
+        Command,
+        Event,
+    };
+    use crcbl_hal::{
+        CommandEncoderDesc,
+        Format as HalFormat,
+        ImageUsage,
+    };
 
     const EXTENT: (u32, u32) = (128, 96);
 
@@ -1054,9 +1104,18 @@ fn a_paused_frame_draws_both_halves_of_one_upload_with_the_menu_art_above_the_cu
 /// reason every existing `contains("ui-composite")` assertion still holds.
 #[test]
 fn an_uncut_draw_list_is_still_one_ui_composite_pass() {
-    use crate::graph::{CompiledPass, RenderGraph};
-    use crate::transient::{TransientImageDesc, TransientPool};
-    use crcbl_hal::{Format as HalFormat, ImageUsage};
+    use crate::graph::{
+        CompiledPass,
+        RenderGraph,
+    };
+    use crate::transient::{
+        TransientImageDesc,
+        TransientPool,
+    };
+    use crcbl_hal::{
+        Format as HalFormat,
+        ImageUsage,
+    };
 
     const EXTENT: (u32, u32) = (128, 96);
 
@@ -1152,9 +1211,15 @@ fn record_frame(
     pool: &mut crate::transient::TransientPool,
     list: &DrawList,
 ) -> Vec<String> {
-    use crate::graph::{CompiledPass, RenderGraph};
+    use crate::graph::{
+        CompiledPass,
+        RenderGraph,
+    };
     use crate::transient::TransientImageDesc;
-    use crcbl_hal::{CommandEncoderDesc, ImageUsage};
+    use crcbl_hal::{
+        CommandEncoderDesc,
+        ImageUsage,
+    };
 
     const EXTENT: (u32, u32) = (64, 48);
     ui.begin_frame(device, list, &FontAtlas::built_in(), 1.0)

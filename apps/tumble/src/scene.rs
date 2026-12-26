@@ -32,15 +32,40 @@ use std::hash::Hasher;
 
 use crcbl::core::input::KeyCode;
 use crcbl::ecs::Entity;
-use crcbl::math::{DQuat, DVec3};
-use crcbl::phys::{ContactCounters, PhysicsDebugLine, StageTimes};
+use crcbl::math::{
+    DQuat,
+    DVec3,
+};
+use crcbl::phys::{
+    ContactCounters,
+    PhysicsDebugLine,
+    StageTimes,
+};
 
-use crate::bridge::{Bridge, BridgeReading};
-use crate::bullets::{Bullets, BulletsReading};
-use crate::pit::{Pit, PitReading};
-use crate::spin::{Spin, SpinReading};
-use crate::tower::{Tower, TowerReading};
-use crate::wall::{Wall, WallReading};
+use crate::bridge::{
+    Bridge,
+    BridgeReading,
+};
+use crate::bullets::{
+    Bullets,
+    BulletsReading,
+};
+use crate::pit::{
+    Pit,
+    PitReading,
+};
+use crate::spin::{
+    Spin,
+    SpinReading,
+};
+use crate::tower::{
+    Tower,
+    TowerReading,
+};
+use crate::wall::{
+    Wall,
+    WallReading,
+};
 
 #[cfg(test)]
 std::thread_local! {

@@ -33,10 +33,19 @@
 //! reposition.
 
 use crate::{
-    LogicalSize, PhysicalPoint, PhysicalRect, PopupDesc, PopupInput, ShellError, WindowId,
+    LogicalSize,
+    PhysicalPoint,
+    PhysicalRect,
+    PopupDesc,
+    PopupInput,
+    ShellError,
+    WindowId,
 };
 
-use super::{X11Shell, ffi};
+use super::{
+    X11Shell,
+    ffi,
+};
 
 /// The area a popup is kept in when no monitor is known: the whole
 /// coordinate space, so nothing is flipped or slid.

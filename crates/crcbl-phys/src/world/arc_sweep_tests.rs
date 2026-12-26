@@ -6,16 +6,32 @@
 //! pasted: `gap = speed t + ½ acceleration t²` along the axis the surface
 //! faces, by [`reach_time`].
 
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
 use crate::broadphase::Segment;
 use crate::character::CharacterConfig;
-use crate::collider::{Aabb, BoxCollider, Capsule, Sphere};
+use crate::collider::{
+    Aabb,
+    BoxCollider,
+    Capsule,
+    Sphere,
+};
 use crate::components::Transform;
 use crate::mesh::TriangleMesh;
-use crate::query::{ARC_TIME_TOLERANCE, AcceleratedPath, ArcHit};
+use crate::query::{
+    ARC_TIME_TOLERANCE,
+    AcceleratedPath,
+    ArcHit,
+};
 
-use super::{ColliderId, PhysicsWorld, QueryFilter};
+use super::{
+    ColliderId,
+    PhysicsWorld,
+    QueryFilter,
+};
 
 /// How closely a value worked out by hand has to agree with the query's when
 /// only rounding separates them: a flat face is met in one exact step.

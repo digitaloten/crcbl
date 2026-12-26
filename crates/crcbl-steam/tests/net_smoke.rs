@@ -20,11 +20,25 @@
     any(target_os = "linux", target_os = "windows", target_os = "macos")
 ))]
 
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
-use crcbl_net::{Message, Transport, TransportError};
+use crcbl_net::{
+    Message,
+    Transport,
+    TransportError,
+};
 use crcbl_steam::{
-    AppId, CallState, EndReason, LobbyId, LobbyKind, Steam, SteamListener, SteamTransport,
+    AppId,
+    CallState,
+    EndReason,
+    LobbyId,
+    LobbyKind,
+    Steam,
+    SteamListener,
+    SteamTransport,
     VirtualPort,
 };
 

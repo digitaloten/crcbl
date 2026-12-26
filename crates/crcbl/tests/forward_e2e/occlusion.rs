@@ -87,12 +87,35 @@ mod reconstruction;
 
 use crate::harness::Headless;
 use crcbl::hal::Features;
-use crcbl::math::{Mat4, Vec4};
+use crcbl::math::{
+    Mat4,
+    Vec4,
+};
 use crcbl::render::Projection;
 use harness::{
-    BENT_OPEN_COLUMN, Chain, EXTENT, FOV_Y, HALO_LINE_Y, Knobs, LINE_Y, MESSAGE_SAMPLES, MIN_SWING,
-    NEAR, OCCLUSION_EXTENT, PLATE_COLUMNS, PLATE_LIFT, RADIUS, SILHOUETTE_SKIP, UNOCCLUDED, WALL_Z,
-    WINDOW, depth_image, depth_of, lifted_depth, plateaus, run_passes,
+    BENT_OPEN_COLUMN,
+    Chain,
+    EXTENT,
+    FOV_Y,
+    HALO_LINE_Y,
+    Knobs,
+    LINE_Y,
+    MESSAGE_SAMPLES,
+    MIN_SWING,
+    NEAR,
+    OCCLUSION_EXTENT,
+    PLATE_COLUMNS,
+    PLATE_LIFT,
+    RADIUS,
+    SILHOUETTE_SKIP,
+    UNOCCLUDED,
+    WALL_Z,
+    WINDOW,
+    depth_image,
+    depth_of,
+    lifted_depth,
+    plateaus,
+    run_passes,
 };
 
 /// `ssao.slang`'s `SLICE_STEPS`, for the failure message's arithmetic.

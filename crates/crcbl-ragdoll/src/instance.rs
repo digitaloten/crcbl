@@ -4,18 +4,38 @@
 //! What stays with the caller: choosing the entities, deciding the death,
 //! picking which contact is the killing one, and what a settled corpse is for.
 
-use crcbl_anim::ragdoll::{BodyJoint, RagdollBinding, RagdollError};
-use crcbl_anim::{Pose, Skeleton};
+use crcbl_anim::ragdoll::{
+    BodyJoint,
+    RagdollBinding,
+    RagdollError,
+};
+use crcbl_anim::{
+    Pose,
+    Skeleton,
+};
 use crcbl_ecs::Entity;
 use crcbl_phys::contact::manifold::collide;
 use crcbl_phys::contact::shape::ContactShape;
 use crcbl_phys::{
-    ImpulseError, Joint, JointError, JointId, KineticContact, MassProperties, PhysicsSystem,
-    RigidBody, Transform,
+    ImpulseError,
+    Joint,
+    JointError,
+    JointId,
+    KineticContact,
+    MassProperties,
+    PhysicsSystem,
+    RigidBody,
+    Transform,
 };
-use glam::{DVec3, Mat4};
+use glam::{
+    DVec3,
+    Mat4,
+};
 
-use crate::frames::{body_worlds, rigid_frames};
+use crate::frames::{
+    body_worlds,
+    rigid_frames,
+};
 use crate::rig::RagdollRig;
 
 /// A pose sampled shortly before the handoff, from which the bodies' initial

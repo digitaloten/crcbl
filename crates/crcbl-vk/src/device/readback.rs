@@ -1,14 +1,22 @@
 //! Writes into mapped buffers, and reads back out of them.
 
 use crcbl_hal::{
-    BackendKind, BufferHandle, HalError, MemoryLocation, ReadbackDesc, ReadbackHandle,
+    BackendKind,
+    BufferHandle,
+    HalError,
+    MemoryLocation,
+    ReadbackDesc,
+    ReadbackHandle,
     ReadbackState,
 };
 
 use crate::conv;
 use crate::handle::lookup;
 
-use super::{ReadbackEntry, VkDevice};
+use super::{
+    ReadbackEntry,
+    VkDevice,
+};
 
 impl VkDevice {
     pub(super) fn write_buffer_impl(

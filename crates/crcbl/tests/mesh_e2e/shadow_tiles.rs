@@ -35,14 +35,35 @@
 //! stipple in. So this file opens its own ring at [`EXTENT`] — the extent
 //! `apps/lantern`'s review frames already run at on both measurable tiers.
 
-use crate::area_light::{price_frame, price_run, timed};
+use crate::area_light::{
+    price_frame,
+    price_run,
+    timed,
+};
 use crate::harness::Headless;
-use crate::mesh_scene::{place, render_mesh_lit};
+use crate::mesh_scene::{
+    place,
+    render_mesh_lit,
+};
 use crcbl::hal::Features;
-use crcbl::math::{Mat4, Vec3};
-use crcbl::render::shadow::{Cadence, MIN_TILE, TILE, light_tile};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
+use crcbl::render::shadow::{
+    Cadence,
+    MIN_TILE,
+    TILE,
+    light_tile,
+};
 use crcbl::render::{
-    Camera, DirectionalLight, ForwardRenderer, Light, Projection, SpotLight, TransientPool,
+    Camera,
+    DirectionalLight,
+    ForwardRenderer,
+    Light,
+    Projection,
+    SpotLight,
+    TransientPool,
 };
 
 /// The frame this file renders at.
@@ -618,7 +639,12 @@ fn shadow_pass_prices(
     arms: [PriceArm; 2],
     stirred: bool,
 ) -> PricedShadowPass {
-    use crcbl::hal::{CommandEncoderDesc, PresentInfo, ResourceState, SubmitInfo};
+    use crcbl::hal::{
+        CommandEncoderDesc,
+        PresentInfo,
+        ResourceState,
+        SubmitInfo,
+    };
     use crcbl::shaders::dunes::DUNES_EXTENT;
 
     let headless = Headless::open_at(

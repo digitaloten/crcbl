@@ -12,12 +12,26 @@
 //! so the physics joint's zero is the neutral.
 
 use crcbl_phys::{
-    ColliderComponent, JointKind, RevoluteJoint, SphericalJoint, Transform, WeldJoint,
+    ColliderComponent,
+    JointKind,
+    RevoluteJoint,
+    SphericalJoint,
+    Transform,
+    WeldJoint,
     rotation_from_scaled_axis,
 };
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
-use crate::limits::{SoftRange, SoftSwing, SwingTwist, angle, both_or_neither_zero};
+use crate::limits::{
+    SoftRange,
+    SoftSwing,
+    SwingTwist,
+    angle,
+    both_or_neither_zero,
+};
 
 /// A body's collision shape, centred on the body.
 #[derive(Clone, Copy, Debug, PartialEq)]

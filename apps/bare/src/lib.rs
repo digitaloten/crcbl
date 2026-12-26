@@ -33,16 +33,49 @@
 
 use core::time::Duration;
 
-use crcbl::args::{Common, Consumed};
+use crcbl::args::{
+    Common,
+    Consumed,
+};
 use crcbl::engine::{
-    Clock, ExitReason, Flow, FrameBudget, FrameOutcome, GpuContext, GpuContextDesc, GpuError,
-    LoopError, ModeRequest, Pending, RunSummary, accept_close, open_window, run_ticks,
+    Clock,
+    ExitReason,
+    Flow,
+    FrameBudget,
+    FrameOutcome,
+    GpuContext,
+    GpuContextDesc,
+    GpuError,
+    LoopError,
+    ModeRequest,
+    Pending,
+    RunSummary,
+    accept_close,
+    open_window,
+    run_ticks,
     wait_for_configure,
 };
-use crcbl::hal::{CommandEncoderDesc, Format, ResourceState};
+use crcbl::hal::{
+    CommandEncoderDesc,
+    Format,
+    ResourceState,
+};
 use crcbl::prelude::*;
-use crcbl::render::{ImportedImage, InitialClaim, RenderGraph, TransientPool};
-use crcbl::shell::{DisplayMode, Shell, ShellBackend, WindowDesc, WindowId, open, open_backend};
+use crcbl::render::{
+    ImportedImage,
+    InitialClaim,
+    RenderGraph,
+    TransientPool,
+};
+use crcbl::shell::{
+    DisplayMode,
+    Shell,
+    ShellBackend,
+    WindowDesc,
+    WindowId,
+    open,
+    open_backend,
+};
 
 /// What a completed run did.
 #[derive(Clone, Debug, PartialEq, Eq)]

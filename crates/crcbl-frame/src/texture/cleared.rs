@@ -1,13 +1,29 @@
 //! Cleared-texture uploads: GPU-zeroed pages with host-staged patches.
 
 use crcbl_hal::{
-    BufferDesc, BufferUsage, Device, Extent3d, Format, HalError, ImageViewType, MemoryLocation,
-    Offset3d, QueueHandle,
+    BufferDesc,
+    BufferUsage,
+    Device,
+    Extent3d,
+    Format,
+    HalError,
+    ImageViewType,
+    MemoryLocation,
+    Offset3d,
+    QueueHandle,
 };
 
 use super::{
-    CopySource, StagedRegion, TexturePatch, UploadArgs, UploadBatch, UploadedTexture,
-    create_staging, image_texel, padded_row_pitch, stage_rows,
+    CopySource,
+    StagedRegion,
+    TexturePatch,
+    UploadArgs,
+    UploadBatch,
+    UploadedTexture,
+    create_staging,
+    image_texel,
+    padded_row_pitch,
+    stage_rows,
 };
 
 /// The image [`upload_cleared_texture`] creates, and what goes on it.

@@ -37,16 +37,43 @@
 //! [`GpuContext::open_offscreen`]: crcbl::engine::GpuContext::open_offscreen
 //! [`ForwardRenderer`]: crcbl::render::ForwardRenderer
 
-use crcbl::adapter::{ADAPTER_ENV_VAR, device_type_from_name};
+use crcbl::adapter::{
+    ADAPTER_ENV_VAR,
+    device_type_from_name,
+};
 use crcbl::backend::GpuBackend;
-use crcbl::engine::{GpuContext, GpuContextDesc, SettingsSource};
+use crcbl::engine::{
+    GpuContext,
+    GpuContextDesc,
+    SettingsSource,
+};
 use crcbl::hal::{
-    BufferDesc, BufferImageCopy, BufferUsage, Extent3d, Features, GeometryPath, ImageAspect,
-    ImageSubresourceLayers, MemoryLocation, ReadbackDesc, ReadbackState, ResourceState,
+    BufferDesc,
+    BufferImageCopy,
+    BufferUsage,
+    Extent3d,
+    Features,
+    GeometryPath,
+    ImageAspect,
+    ImageSubresourceLayers,
+    MemoryLocation,
+    ReadbackDesc,
+    ReadbackState,
+    ResourceState,
 };
 use crcbl::render::scene::InstanceDesc;
-use crcbl::render::{ForwardRenderer, ImportedImage, InitialClaim, RenderGraph, TransientPool};
-use crcbl_quarry::{dag, face, scene};
+use crcbl::render::{
+    ForwardRenderer,
+    ImportedImage,
+    InitialClaim,
+    RenderGraph,
+    TransientPool,
+};
+use crcbl_quarry::{
+    dag,
+    face,
+    scene,
+};
 
 /// Quads per side. Smaller than the binary's 256: these assert that the scene
 /// is *acceptable* and that it draws, neither of which a face four times the
@@ -174,7 +201,11 @@ pub(crate) struct Uniform {
 /// the committed one, and two copies of a camera is exactly how that happens —
 /// so `crcbl_quarry::camera` owns them and this re-exports them under the names
 /// every module in this suite already reaches for.
-pub(crate) use crcbl_quarry::camera::{DOLLY_END, DOLLY_START, dolly};
+pub(crate) use crcbl_quarry::camera::{
+    DOLLY_END,
+    DOLLY_START,
+    dolly,
+};
 
 /// Which description of the same face to make resident.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -681,7 +712,10 @@ pub(crate) fn read_the_cut(quarry: &Quarry) -> Option<Vec<usize>> {
 /// `None` on the mesh path, where a mesh is one bucket and the level is chosen
 /// per cluster — see [`read_the_cut`], which is that path's observable.
 fn read_the_uniform_cut(quarry: &Quarry) -> Option<Uniform> {
-    use crcbl::shaders::draw_gen::{DRAW_INDEXED_ARGS_BYTES, DrawIndexedArgs};
+    use crcbl::shaders::draw_gen::{
+        DRAW_INDEXED_ARGS_BYTES,
+        DrawIndexedArgs,
+    };
 
     let buckets = quarry.renderer.level_buckets(0);
     if buckets.is_empty() {

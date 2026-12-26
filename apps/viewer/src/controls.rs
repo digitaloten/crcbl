@@ -56,7 +56,10 @@
 //! negates twice and a mapping that negates neither agree about the sign of a
 //! stored number and disagree about where the eye ends up.
 
-use crcbl::core::input::{PointerButton, ScrollDelta};
+use crcbl::core::input::{
+    PointerButton,
+    ScrollDelta,
+};
 use crcbl::engine::PointerUpdate;
 use crcbl::math::Vec2;
 use crcbl::render::OrbitCamera;
@@ -212,7 +215,10 @@ fn detents(delta: ScrollDelta) -> f32 {
 mod tests {
     use super::*;
     use crcbl::math::Vec3;
-    use crcbl::render::{Camera, Projection};
+    use crcbl::render::{
+        Camera,
+        Projection,
+    };
 
     /// The window every gesture below is played into.
     const EXTENT: (u32, u32) = (800, 600);

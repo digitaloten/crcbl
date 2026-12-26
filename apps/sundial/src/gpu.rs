@@ -41,18 +41,40 @@
 //! `forward` row across two runs at two settings of `r_shadow_filter`, and this
 //! is the row those two runs read.
 
-pub use crcbl::engine::{FrameOutcome, GpuError};
+pub use crcbl::engine::{
+    FrameOutcome,
+    GpuError,
+};
 
 use crcbl::engine::{
-    DevicePathRows, ForcedPaths, GpuContext, GpuContextDesc, GpuOptions, Pacing, PendingGpuContext,
+    DevicePathRows,
+    ForcedPaths,
+    GpuContext,
+    GpuContextDesc,
+    GpuOptions,
+    Pacing,
+    PendingGpuContext,
 };
 use crcbl::hal::{
-    BindingModel, CommandEncoderDesc, DeviceCaps, GeometryPath, LightingPath, downgrades,
+    BindingModel,
+    CommandEncoderDesc,
+    DeviceCaps,
+    GeometryPath,
+    LightingPath,
+    downgrades,
 };
 use crcbl::prelude::*;
 use crcbl::render::{
-    Antialiasing, EffectOverride, EffectRequest, ForwardRenderer, MAX_TIMED_PASSES, PassTimers,
-    RenderEffects, RenderGraph, TransientPool, UiRenderer,
+    Antialiasing,
+    EffectOverride,
+    EffectRequest,
+    ForwardRenderer,
+    MAX_TIMED_PASSES,
+    PassTimers,
+    RenderEffects,
+    RenderGraph,
+    TransientPool,
+    UiRenderer,
 };
 use crcbl::shell::WindowId;
 use crcbl::ui::draw_list::DrawList;
@@ -775,7 +797,10 @@ mod tests {
         );
         assert_eq!(paths.geometry, GeometryPath::IndirectPerBatch);
         assert_eq!(paths.binding, BindingModel::ArrayPages);
-        use crcbl::ui::{DebugModule, DebugSection};
+        use crcbl::ui::{
+            DebugModule,
+            DebugSection,
+        };
         let mut section = DebugSection::new("");
         paths.debug_section(&mut section);
         assert_eq!(

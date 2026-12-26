@@ -1,6 +1,9 @@
 //! The item table: what an item is, and the file it is written in.
 
-use serde::{Deserialize, Serialize};
+use serde::{
+    Deserialize,
+    Serialize,
+};
 
 use crate::shape::Shape;
 

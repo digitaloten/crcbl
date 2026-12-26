@@ -1,14 +1,28 @@
 //! The heads and modes `zwlr_output_manager_v1` reports.
 
-use core::ffi::{c_int, c_void};
+use core::ffi::{
+    c_int,
+    c_void,
+};
 use core::ptr;
 
 use crcbl_wayland::Display;
-use crcbl_wayland::ffi::{self, Lib, WlArgument, WlMessage, WlProxy};
+use crcbl_wayland::ffi::{
+    self,
+    Lib,
+    WlArgument,
+    WlMessage,
+    WlProxy,
+};
 
-use crate::protocol::wayland::{wl_display, wl_registry};
+use crate::protocol::wayland::{
+    wl_display,
+    wl_registry,
+};
 use crate::protocol::wlr_output_management::{
-    zwlr_output_head_v1, zwlr_output_manager_v1, zwlr_output_mode_v1,
+    zwlr_output_head_v1,
+    zwlr_output_manager_v1,
+    zwlr_output_mode_v1,
 };
 
 /// The newest `zwlr_output_manager_v1` this probe speaks: the version of the

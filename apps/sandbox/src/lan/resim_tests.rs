@@ -10,21 +10,46 @@
 //! The sandbox's players send no input, so its recordings carry no frames:
 //! what a re-simulation must reproduce is the roster and the set.
 
-use std::net::{Ipv4Addr, SocketAddr};
+use std::net::{
+    Ipv4Addr,
+    SocketAddr,
+};
 use std::path::Path;
 use std::time::Duration;
 
 use crcbl::client::Client;
-use crcbl::core::{FrameClock, TickId};
+use crcbl::core::{
+    FrameClock,
+    TickId,
+};
 use crcbl::ecs::World;
-use crcbl::net::{ConsoleSet, InMemoryTransport, SessionConfig};
-use crcbl::replay_record::{resimulate, tick_inputs};
+use crcbl::net::{
+    ConsoleSet,
+    InMemoryTransport,
+    SessionConfig,
+};
+use crcbl::replay_record::{
+    resimulate,
+    tick_inputs,
+};
 use crcbl::server::sim_hash::hash_world;
-use crcbl::server::{Host, HostConfig, ResimError, RosterChange, TickInputs};
+use crcbl::server::{
+    Host,
+    HostConfig,
+    ResimError,
+    RosterChange,
+    TickInputs,
+};
 use crcbl::store::NativeStorage;
 use crcbl::store::replay::FileTransport;
 
-use super::imp::{COMPATIBILITY, LanHost, MAX_PLAYERS, serve, world};
+use super::imp::{
+    COMPATIBILITY,
+    LanHost,
+    MAX_PLAYERS,
+    serve,
+    world,
+};
 use super::players::seated;
 
 const TICK_HZ: u32 = 60;

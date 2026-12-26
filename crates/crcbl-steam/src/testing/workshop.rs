@@ -2,13 +2,27 @@
 //! recorded as one line — its name, then its arguments, `|`-separated — in
 //! order, for the tests to read back.
 
-use std::ffi::{CStr, c_char, c_void};
+use std::ffi::{
+    CStr,
+    c_char,
+    c_void,
+};
 
-use super::{accessor, script};
+use super::{
+    accessor,
+    script,
+};
 use crate::ffi::{
-    ISteamUgc, PublishedFileId, SteamApiCall, UgcQueryHandle, UgcUpdateHandle,
+    ISteamUgc,
+    PublishedFileId,
+    SteamApiCall,
+    UgcQueryHandle,
+    UgcUpdateHandle,
     manifest::UgcFns,
-    structs::{SteamParamStringArray, SteamUgcDetails},
+    structs::{
+        SteamParamStringArray,
+        SteamUgcDetails,
+    },
 };
 
 /// What the fake Workshop answers, and what it has seen.

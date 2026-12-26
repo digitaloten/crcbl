@@ -15,7 +15,11 @@
 
 use std::process::ExitCode;
 
-use crcbl_towers::{USAGE, parse, run};
+use crcbl_towers::{
+    USAGE,
+    parse,
+    run,
+};
 
 fn main() -> ExitCode {
     let invocation = parse(std::env::args().skip(1));

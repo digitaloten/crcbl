@@ -12,12 +12,24 @@
 //! has.
 
 use std::cell::RefCell;
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use crcbl::core::stats::Window;
-use crcbl::jobs::{Pool, SpawnError, default_spawner};
+use crcbl::jobs::{
+    Pool,
+    SpawnError,
+    default_spawner,
+};
 use crcbl::math::DVec3;
-use crcbl::phys::{ColliderId, PhysicsWorld, QueryScratch, Sphere};
+use crcbl::phys::{
+    ColliderId,
+    PhysicsWorld,
+    QueryScratch,
+    Sphere,
+};
 
 use super::Stress;
 

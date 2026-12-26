@@ -57,10 +57,19 @@
 
 #[cfg(target_arch = "wasm32")]
 mod gate {
-    use core::sync::atomic::{AtomicU32, Ordering};
-    use std::cell::{Cell, RefCell};
+    use core::sync::atomic::{
+        AtomicU32,
+        Ordering,
+    };
+    use std::cell::{
+        Cell,
+        RefCell,
+    };
 
-    use crcbl_jobs::{Pool, default_spawner};
+    use crcbl_jobs::{
+        Pool,
+        default_spawner,
+    };
 
     /// Items in the buffer one `gate_run` covers.
     const ITEMS: usize = 64;

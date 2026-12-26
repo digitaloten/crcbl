@@ -7,7 +7,12 @@
 //! runs too, rather than a stub only this target compiles.
 
 use crate::scan::Catalog;
-use crate::{Defaults, FontMatch, FontQuery, Source};
+use crate::{
+    Defaults,
+    FontMatch,
+    FontQuery,
+    Source,
+};
 
 /// No families for anything.
 const DEFAULTS: Defaults = Defaults {

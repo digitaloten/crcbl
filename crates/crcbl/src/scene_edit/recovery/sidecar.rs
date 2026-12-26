@@ -30,7 +30,10 @@
 //! all. A path that is not text, or holds a control character such as the
 //! line break the format splits on, is not recorded.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 /// What the sidecar is called, beside the copy's `scene.ron`.
 pub const SIDECAR: &str = "origin.txt";

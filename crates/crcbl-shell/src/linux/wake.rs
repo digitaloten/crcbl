@@ -24,9 +24,21 @@
 //!
 //! [`Arc`]: std::sync::Arc
 
-use std::io::{self, PipeReader, PipeWriter, Read as _, Write as _};
-use std::os::fd::{AsRawFd as _, RawFd};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::io::{
+    self,
+    PipeReader,
+    PipeWriter,
+    Read as _,
+    Write as _,
+};
+use std::os::fd::{
+    AsRawFd as _,
+    RawFd,
+};
+use std::sync::atomic::{
+    AtomicBool,
+    Ordering,
+};
 
 use crate::waker::WakeSignal;
 

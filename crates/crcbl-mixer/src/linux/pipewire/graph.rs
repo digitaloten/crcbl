@@ -14,7 +14,15 @@ use super::pod::Object;
 use super::spa;
 use crate::level;
 use crate::model::{
-    Card, CardId, Choice, Device, DeviceId, Direction, MixerState, Stream, StreamId,
+    Card,
+    CardId,
+    Choice,
+    Device,
+    DeviceId,
+    Direction,
+    MixerState,
+    Stream,
+    StreamId,
 };
 
 /// A node the mixer follows: a device or a stream.
@@ -400,7 +408,10 @@ pub(crate) fn json_name(value: &str) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::linux::pipewire::pod::{Property, Value};
+    use crate::linux::pipewire::pod::{
+        Property,
+        Value,
+    };
 
     fn props(pairs: &[(&str, &str)]) -> BTreeMap<String, String> {
         pairs

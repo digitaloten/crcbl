@@ -19,7 +19,11 @@
 //! places things that are not in the list — a 3D view's viewport, an icon
 //! rendered to a rectangle of its own — and those scale by the same factor.
 
-use crcbl_shell::{LogicalSize, Shell, WindowId};
+use crcbl_shell::{
+    LogicalSize,
+    Shell,
+    WindowId,
+};
 
 /// How many window pixels one logical pixel covers for a UI laid out for
 /// `reference` and drawn into a swapchain of `extent` pixels: the smaller of

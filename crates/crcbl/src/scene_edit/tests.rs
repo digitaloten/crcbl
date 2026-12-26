@@ -5,11 +5,17 @@
 
 use std::hash::Hasher;
 
-use serde::{Deserialize, Serialize};
+use serde::{
+    Deserialize,
+    Serialize,
+};
 
 use super::*;
 use crate::ecs::ComponentHash;
-use crate::registry::{Placement, Validate};
+use crate::registry::{
+    Placement,
+    Validate,
+};
 
 /// The one system [`vocabulary`] registers.
 pub(super) const BLOCKS: &str = "blocks";

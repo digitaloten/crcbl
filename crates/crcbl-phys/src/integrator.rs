@@ -6,9 +6,16 @@
 //! to be deterministic across all targets.
 
 use crcbl_core::trig;
-use glam::{DMat3, DQuat, DVec3};
+use glam::{
+    DMat3,
+    DQuat,
+    DVec3,
+};
 
-use crate::components::{RigidBody, Transform};
+use crate::components::{
+    RigidBody,
+    Transform,
+};
 
 // ---------------------------------------------------------------------------
 // Integrator trait

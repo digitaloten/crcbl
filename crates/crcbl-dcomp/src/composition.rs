@@ -56,12 +56,21 @@
 //! of the two, because its alpha edges would move.
 
 use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{
+    AtomicBool,
+    Ordering,
+};
 
 use crcbl_hal::HalError;
-use windows::Win32::Foundation::{DCOMPOSITION_ERROR_WINDOW_ALREADY_COMPOSED, HWND};
+use windows::Win32::Foundation::{
+    DCOMPOSITION_ERROR_WINDOW_ALREADY_COMPOSED,
+    HWND,
+};
 use windows::Win32::Graphics::DirectComposition::{
-    DCompositionCreateDevice2, IDCompositionDevice, IDCompositionTarget, IDCompositionVisual,
+    DCompositionCreateDevice2,
+    IDCompositionDevice,
+    IDCompositionTarget,
+    IDCompositionVisual,
 };
 use windows::Win32::Graphics::Dxgi::IDXGISwapChain1;
 use windows::core::IUnknown;

@@ -381,7 +381,10 @@ fn quantise(value: f32) -> u8 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl_hal::{Extent3d, ImageType};
+    use crcbl_hal::{
+        Extent3d,
+        ImageType,
+    };
 
     /// A 2×2 of red, green, blue and yellow, opaque.
     const QUAD: [u8; 16] = [

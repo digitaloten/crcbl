@@ -196,7 +196,10 @@ mod text_input;
 /// Re-exported under this module's own namespace so that everything below
 /// spells them `keymap::` and `xkb::` the way it always did; see
 /// [`crate::linux`] for why they live one level up.
-pub(crate) use crate::linux::{keymap, xkb};
+pub(crate) use crate::linux::{
+    keymap,
+    xkb,
+};
 
 /// Test-only: maps a window's surface with a stand-in buffer, and drives real
 /// input through virtual devices.
@@ -207,44 +210,141 @@ pub(crate) use crate::linux::{keymap, xkb};
 #[cfg(feature = "wayland-e2e")]
 pub mod e2e;
 
-use core::ffi::{CStr, c_int, c_void};
-use core::ptr::{self, NonNull};
+use core::ffi::{
+    CStr,
+    c_int,
+    c_void,
+};
+use core::ptr::{
+    self,
+    NonNull,
+};
 use core::time::Duration;
 use std::collections::VecDeque;
 use std::ffi::CString;
 use std::os::fd::AsRawFd as _;
 use std::sync::Arc;
 
-use crcbl_core::input::{DeviceId, Keysym, Modifiers, ScrollDelta};
-use crcbl_core::{EventTime, KeyCode, Pool, SurfaceTarget};
+use crcbl_core::input::{
+    DeviceId,
+    Keysym,
+    Modifiers,
+    ScrollDelta,
+};
+use crcbl_core::{
+    EventTime,
+    KeyCode,
+    Pool,
+    SurfaceTarget,
+};
 
 use crate::{
-    ClipboardContent, ClipboardOffer, ClipboardRequestId, CloseReply, CursorIcon, DisplayMode,
-    LogicalSize, MimeType, MonitorId, MonitorInfo, PhysicalPoint, PhysicalRect, PointerMode,
-    ReceivedMime, Shell, ShellBackend, ShellCaps, ShellError, ShellEvent, SizeConstraints,
-    TextPurpose, WindowConfiguration, WindowDesc, WindowId, WindowRole, WindowState,
+    ClipboardContent,
+    ClipboardOffer,
+    ClipboardRequestId,
+    CloseReply,
+    CursorIcon,
+    DisplayMode,
+    LogicalSize,
+    MimeType,
+    MonitorId,
+    MonitorInfo,
+    PhysicalPoint,
+    PhysicalRect,
+    PointerMode,
+    ReceivedMime,
+    Shell,
+    ShellBackend,
+    ShellCaps,
+    ShellError,
+    ShellEvent,
+    SizeConstraints,
+    TextPurpose,
+    WindowConfiguration,
+    WindowDesc,
+    WindowId,
+    WindowRole,
+    WindowState,
 };
 
-use crcbl_wayland::{Disconnected, Display};
-use data::{Delivery, HeldRead, Resolution, Transfer};
-use ffi::{Lib, WlArgument, WlMessage, WlProxy};
-use protocol::cursor_shape::{wp_cursor_shape_device_v1, wp_cursor_shape_manager_v1};
-use protocol::fractional_scale::{wp_fractional_scale_manager_v1, wp_fractional_scale_v1};
-use protocol::layer_shell::{zwlr_layer_shell_v1, zwlr_layer_surface_v1};
-use protocol::linux_dmabuf::{zwp_linux_dmabuf_feedback_v1, zwp_linux_dmabuf_v1};
-use protocol::pointer_constraints::{zwp_locked_pointer_v1, zwp_pointer_constraints_v1};
-use protocol::relative_pointer::{zwp_relative_pointer_manager_v1, zwp_relative_pointer_v1};
+use crcbl_wayland::{
+    Disconnected,
+    Display,
+};
+use data::{
+    Delivery,
+    HeldRead,
+    Resolution,
+    Transfer,
+};
+use ffi::{
+    Lib,
+    WlArgument,
+    WlMessage,
+    WlProxy,
+};
+use protocol::cursor_shape::{
+    wp_cursor_shape_device_v1,
+    wp_cursor_shape_manager_v1,
+};
+use protocol::fractional_scale::{
+    wp_fractional_scale_manager_v1,
+    wp_fractional_scale_v1,
+};
+use protocol::layer_shell::{
+    zwlr_layer_shell_v1,
+    zwlr_layer_surface_v1,
+};
+use protocol::linux_dmabuf::{
+    zwp_linux_dmabuf_feedback_v1,
+    zwp_linux_dmabuf_v1,
+};
+use protocol::pointer_constraints::{
+    zwp_locked_pointer_v1,
+    zwp_pointer_constraints_v1,
+};
+use protocol::relative_pointer::{
+    zwp_relative_pointer_manager_v1,
+    zwp_relative_pointer_v1,
+};
 use protocol::text_input::zwp_text_input_manager_v3;
-use protocol::viewporter::{wp_viewport, wp_viewporter};
+use protocol::viewporter::{
+    wp_viewport,
+    wp_viewporter,
+};
 use protocol::wayland::{
-    wl_callback, wl_compositor, wl_data_device, wl_data_device_manager, wl_data_offer,
-    wl_data_source, wl_keyboard, wl_output, wl_pointer, wl_region, wl_registry, wl_seat,
+    wl_callback,
+    wl_compositor,
+    wl_data_device,
+    wl_data_device_manager,
+    wl_data_offer,
+    wl_data_source,
+    wl_keyboard,
+    wl_output,
+    wl_pointer,
+    wl_region,
+    wl_registry,
+    wl_seat,
     wl_surface,
 };
-use protocol::xdg_activation::{xdg_activation_token_v1, xdg_activation_v1};
-use protocol::xdg_decoration::{zxdg_decoration_manager_v1, zxdg_toplevel_decoration_v1};
-use protocol::xdg_output::{zxdg_output_manager_v1, zxdg_output_v1};
-use protocol::xdg_shell::{xdg_popup, xdg_surface, xdg_toplevel, xdg_wm_base};
+use protocol::xdg_activation::{
+    xdg_activation_token_v1,
+    xdg_activation_v1,
+};
+use protocol::xdg_decoration::{
+    zxdg_decoration_manager_v1,
+    zxdg_toplevel_decoration_v1,
+};
+use protocol::xdg_output::{
+    zxdg_output_manager_v1,
+    zxdg_output_v1,
+};
+use protocol::xdg_shell::{
+    xdg_popup,
+    xdg_surface,
+    xdg_toplevel,
+    xdg_wm_base,
+};
 
 /// Versions this backend binds globals at.
 ///

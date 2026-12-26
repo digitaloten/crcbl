@@ -24,8 +24,16 @@
 //! does.
 
 use crcbl_hal::{
-    BindGroupHandle, BindGroupLayoutHandle, BufferHandle, ComputePipelineHandle, Device,
-    GraphicsPipelineHandle, ImageHandle, ImageViewHandle, PipelineLayoutHandle, SamplerHandle,
+    BindGroupHandle,
+    BindGroupLayoutHandle,
+    BufferHandle,
+    ComputePipelineHandle,
+    Device,
+    GraphicsPipelineHandle,
+    ImageHandle,
+    ImageViewHandle,
+    PipelineLayoutHandle,
+    SamplerHandle,
 };
 
 /// One handle a [`Partial`] holds, tagged with the `destroy_*` it needs.

@@ -1,10 +1,23 @@
 //! Velocities at animation-to-physics handoff.
 
 use crcbl_core::trig::atan2;
-use glam::{DQuat, DVec3, Mat4};
+use glam::{
+    DQuat,
+    DVec3,
+    Mat4,
+};
 
-use super::{RagdollBinding, RagdollError, affine_inverse, rigid_inverse, validate_pose};
-use crate::{Palette, Pose};
+use super::{
+    RagdollBinding,
+    RagdollError,
+    affine_inverse,
+    rigid_inverse,
+    validate_pose,
+};
+use crate::{
+    Palette,
+    Pose,
+};
 
 /// A body's initial world pose and velocity, in physics units.
 #[derive(Clone, Copy, Debug, PartialEq)]

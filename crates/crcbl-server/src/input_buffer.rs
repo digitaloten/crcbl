@@ -34,7 +34,11 @@ use std::collections::BTreeMap;
 use std::time::Duration;
 
 use crcbl_core::TickId;
-use crcbl_net::{InputTiming, MAX_CLIENT_INPUTS_PER_TICK, MAX_INPUT_LEAD};
+use crcbl_net::{
+    InputTiming,
+    MAX_CLIENT_INPUTS_PER_TICK,
+    MAX_INPUT_LEAD,
+};
 
 /// The ticks [`MAX_INPUT_LEAD`] spans at a tick length of `tick_dt`, rounded
 /// up: the furthest ahead of the server's tick a frame is held.

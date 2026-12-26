@@ -11,8 +11,14 @@ mod retention;
 
 use super::*;
 use crate::tree::{
-    LIST_OVERSCAN, OutlinerBuilder, OutlinerId, OutlinerOptions, OutlinerRow, OutlinerState,
-    Response, SelectMode,
+    LIST_OVERSCAN,
+    OutlinerBuilder,
+    OutlinerId,
+    OutlinerOptions,
+    OutlinerRow,
+    OutlinerState,
+    Response,
+    SelectMode,
 };
 
 /// A row's height, in pixels.
@@ -659,7 +665,10 @@ fn setting_the_offset_brings_a_row_outside_the_window_into_it() {
 /// are not.
 #[test]
 fn a_second_click_on_a_row_soon_enough_is_a_double_click() {
-    use crate::tree::{DOUBLE_CLICK_TIME, TextInput};
+    use crate::tree::{
+        DOUBLE_CLICK_TIME,
+        TextInput,
+    };
 
     let mut ui = Ui::new();
     sheet(&mut ui);

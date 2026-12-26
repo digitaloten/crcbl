@@ -7,8 +7,16 @@
 //! wrapping are what decide the bytes.
 
 use super::Colour;
-use crate::jpeg::{Component, Frame, malformed};
-use crate::{ImageError, Limits, Rgba8Image};
+use crate::jpeg::{
+    Component,
+    Frame,
+    malformed,
+};
+use crate::{
+    ImageError,
+    Limits,
+    Rgba8Image,
+};
 
 /// The decoded frame as RGBA8, as stb_image's `load_jpeg_image` converts
 /// it for three requested components, with alpha 255. Every component's

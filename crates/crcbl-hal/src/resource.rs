@@ -20,7 +20,11 @@
 
 use crcbl_core::Handle;
 
-use crate::{Format, HalError, Limits};
+use crate::{
+    Format,
+    HalError,
+    Limits,
+};
 
 /// Marker type for buffer handles. Uninhabited; only ever a type parameter.
 #[derive(Debug)]

@@ -92,19 +92,40 @@
 use core::time::Duration;
 
 use crcbl_core::input::ContactId;
-use glam::{UVec2, Vec2};
+use glam::{
+    UVec2,
+    Vec2,
+};
 
-use crate::tree::{Direction, InputMode, NavInput};
-use crate::widget::{ButtonState, PointerInput, UiState, WidgetId};
+use crate::tree::{
+    Direction,
+    InputMode,
+    NavInput,
+};
+use crate::widget::{
+    ButtonState,
+    PointerInput,
+    UiState,
+    WidgetId,
+};
 
 #[cfg(test)]
 mod device_tests;
 mod nav;
 mod touch;
 
-use nav::{GridLink, GridShape};
-pub use touch::{LONG_PRESS, LONG_PRESS_SLOP};
-use touch::{Touch, TouchEnd};
+use nav::{
+    GridLink,
+    GridShape,
+};
+pub use touch::{
+    LONG_PRESS,
+    LONG_PRESS_SLOP,
+};
+use touch::{
+    Touch,
+    TouchEnd,
+};
 
 /// Where a grid of equal cells is on screen, and the widget ids its cells
 /// answer to.

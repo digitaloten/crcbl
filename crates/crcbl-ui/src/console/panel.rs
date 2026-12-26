@@ -33,19 +33,47 @@
 use glam::Vec2;
 
 use crate::draw_list::DrawList;
-use crate::edit::{Edit, Motion};
+use crate::edit::{
+    Edit,
+    Motion,
+};
 use crate::font::Font;
 use crate::menu::MenuStyle;
-use crate::style::{Declaration, SheetId, Sides};
+use crate::style::{
+    Declaration,
+    SheetId,
+    Sides,
+};
 use crate::text::FontAtlas;
 use crate::tree::{
-    AvailableSpace, Behavior, ClipboardRequest, Length, LengthAuto, NodeKey, Position, TextInput,
-    TextInputOptions, Ui,
+    AvailableSpace,
+    Behavior,
+    ClipboardRequest,
+    Length,
+    LengthAuto,
+    NodeKey,
+    Position,
+    TextInput,
+    TextInputOptions,
+    Ui,
 };
-use crate::widget::{ButtonState, NATURAL_FONT_SIZE, PointerInput, UiState, WidgetId};
+use crate::widget::{
+    ButtonState,
+    NATURAL_FONT_SIZE,
+    PointerInput,
+    UiState,
+    WidgetId,
+};
 
-use super::keyboard::{KeyCap, KeyboardLayout, TouchKeyboard};
-use super::{ConsoleStyle, LogView};
+use super::keyboard::{
+    KeyCap,
+    KeyboardLayout,
+    TouchKeyboard,
+};
+use super::{
+    ConsoleStyle,
+    LogView,
+};
 
 /// The share of the frame's height the console drops down over.
 ///

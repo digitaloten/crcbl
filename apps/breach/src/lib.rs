@@ -163,15 +163,47 @@ pub mod panel;
 #[cfg(target_arch = "wasm32")]
 pub mod web;
 
-pub use app::{Breach, BreachError, Loop, PendingLoop, Summary, run, start, with_shell};
-pub use args::request_map;
-pub use args::{Invocation, Options, USAGE, parse};
-pub use camera::{Eye, forward, walk_direction};
-pub use game::{
-    Aim, ArenaStats, Controls, DEFAULT_TICK_HZ, Game, GameError, RenderState, Scene, Stats,
+pub use app::{
+    Breach,
+    BreachError,
+    Loop,
+    PendingLoop,
+    Summary,
+    run,
+    start,
+    with_shell,
 };
-pub use gpu::{Gpu, Paths};
+pub use args::request_map;
+pub use args::{
+    Invocation,
+    Options,
+    USAGE,
+    parse,
+};
+pub use camera::{
+    Eye,
+    forward,
+    walk_direction,
+};
+pub use game::{
+    Aim,
+    ArenaStats,
+    Controls,
+    DEFAULT_TICK_HZ,
+    Game,
+    GameError,
+    RenderState,
+    Scene,
+    Stats,
+};
+pub use gpu::{
+    Gpu,
+    Paths,
+};
 pub use map::MapChoice;
-pub use menu::{MenuKind, Menus};
+pub use menu::{
+    MenuKind,
+    Menus,
+};
 pub use page::PageStats;
 pub use panel::PanelStats;

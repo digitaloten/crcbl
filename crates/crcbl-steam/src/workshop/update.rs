@@ -2,17 +2,29 @@
 //! handle, then submitted — after which the handle only reports progress.
 
 use core::ffi::c_char;
-use std::{ffi::CString, marker::PhantomData, path::Path, sync::Arc};
+use std::{
+    ffi::CString,
+    marker::PhantomData,
+    path::Path,
+    sync::Arc,
+};
 
 use super::{
-    ItemId, MAX_ITEM_DESCRIPTION_LENGTH, MAX_ITEM_METADATA_LENGTH, MAX_ITEM_TAG_LENGTH,
-    MAX_ITEM_TITLE_LENGTH, Visibility,
+    ItemId,
+    MAX_ITEM_DESCRIPTION_LENGTH,
+    MAX_ITEM_METADATA_LENGTH,
+    MAX_ITEM_TAG_LENGTH,
+    MAX_ITEM_TITLE_LENGTH,
+    Visibility,
 };
 use crate::{
     SteamError,
     client::Client,
     error::c_string,
-    ffi::{UgcUpdateHandle, structs::SteamParamStringArray},
+    ffi::{
+        UgcUpdateHandle,
+        structs::SteamParamStringArray,
+    },
 };
 
 /// Changes to one item, staged (`UGCUpdateHandle_t`), from

@@ -1,7 +1,10 @@
 use super::shim::{
-    __crcbl_web_gpu_probe_parity, __crcbl_web_gpu_probe_parity_checked,
-    __crcbl_web_gpu_probe_parity_failures_len, __crcbl_web_gpu_probe_parity_failures_ptr,
-    __crcbl_web_gpu_probe_parity_held, __crcbl_web_gpu_probe_parity_report_len,
+    __crcbl_web_gpu_probe_parity,
+    __crcbl_web_gpu_probe_parity_checked,
+    __crcbl_web_gpu_probe_parity_failures_len,
+    __crcbl_web_gpu_probe_parity_failures_ptr,
+    __crcbl_web_gpu_probe_parity_held,
+    __crcbl_web_gpu_probe_parity_report_len,
     __crcbl_web_gpu_probe_parity_report_ptr,
 };
 use super::*;

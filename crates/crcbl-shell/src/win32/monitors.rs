@@ -51,9 +51,21 @@
 
 use core::ptr;
 
-use crate::{MonitorId, MonitorInfo};
+use crate::{
+    MonitorId,
+    MonitorInfo,
+};
 
-use super::ffi::{self, Bool32, DevModeW, Handle, Lparam, MonitorInfoExW, Rect, value};
+use super::ffi::{
+    self,
+    Bool32,
+    DevModeW,
+    Handle,
+    Lparam,
+    MonitorInfoExW,
+    Rect,
+    value,
+};
 use super::geometry;
 use super::shell::Win32Shell;
 

@@ -37,7 +37,10 @@
 //! SOI transition and a sector crossing at once.
 
 use crcbl_core::WorldPos;
-use glam::{DVec3, I64Vec3};
+use glam::{
+    DVec3,
+    I64Vec3,
+};
 
 /// A frame's handle in a [`Frames`] hierarchy.
 ///

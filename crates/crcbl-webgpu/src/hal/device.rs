@@ -34,28 +34,88 @@
 //! is a [`HalError`] rather than the writer's assert.
 
 use std::collections::HashMap;
-use std::sync::{Arc, Mutex};
+use std::sync::{
+    Arc,
+    Mutex,
+};
 
 use crcbl_hal::{
-    AcquiredFrame, BackendKind, BindGroupDesc, BindGroupEntry, BindGroupHandle,
-    BindGroupLayoutDesc, BindGroupLayoutHandle, BindingKind, BufferDesc, BufferHandle, Capability,
-    CommandBufferHandle, CommandEncoder, CommandEncoderDesc, ComputePipelineDesc,
-    ComputePipelineHandle, Device, DeviceCaps, DisplayTiming, Features, GraphicsPipelineDesc,
-    GraphicsPipelineHandle, HalError, ImageDesc, ImageHandle, ImageType, ImageViewDesc,
-    ImageViewHandle, MeshPipelineDesc, NO_OCCLUSION_QUERY_VERB, PipelineLayoutDesc,
-    PipelineLayoutHandle, PresentInfo, QueryKind, QuerySetDesc, QuerySetHandle, QueueHandle,
-    QueueKind, ReadbackDesc, ReadbackHandle, ReadbackState, SamplerDesc, SamplerHandle,
-    SemaphoreDesc, SemaphoreHandle, SemaphoreKind, SemaphoreWait, ShaderModuleDesc,
-    ShaderModuleHandle, ShaderSources, SubmitInfo, Support, SurfaceError, SwapchainDesc,
+    AcquiredFrame,
+    BackendKind,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutHandle,
+    BindingKind,
+    BufferDesc,
+    BufferHandle,
+    Capability,
+    CommandBufferHandle,
+    CommandEncoder,
+    CommandEncoderDesc,
+    ComputePipelineDesc,
+    ComputePipelineHandle,
+    Device,
+    DeviceCaps,
+    DisplayTiming,
+    Features,
+    GraphicsPipelineDesc,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageDesc,
+    ImageHandle,
+    ImageType,
+    ImageViewDesc,
+    ImageViewHandle,
+    MeshPipelineDesc,
+    NO_OCCLUSION_QUERY_VERB,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    PresentInfo,
+    QueryKind,
+    QuerySetDesc,
+    QuerySetHandle,
+    QueueHandle,
+    QueueKind,
+    ReadbackDesc,
+    ReadbackHandle,
+    ReadbackState,
+    SamplerDesc,
+    SamplerHandle,
+    SemaphoreDesc,
+    SemaphoreHandle,
+    SemaphoreKind,
+    SemaphoreWait,
+    ShaderModuleDesc,
+    ShaderModuleHandle,
+    ShaderSources,
+    SubmitInfo,
+    Support,
+    SurfaceError,
+    SwapchainDesc,
     SwapchainHandle,
 };
 
-use super::channel::{HandlePool, SharedChannel, refused_replies};
-use super::encoder::{NO_COUNT_BUFFER_DRAW, NO_MESH_STAGE, WebGpuCommandEncoder};
+use super::channel::{
+    HandlePool,
+    SharedChannel,
+    refused_replies,
+};
+use super::encoder::{
+    NO_COUNT_BUFFER_DRAW,
+    NO_MESH_STAGE,
+    WebGpuCommandEncoder,
+};
 use super::instance::SurfaceTable;
 pub use super::pending::WebGpuPendingDevice;
 use super::tracking::{
-    BufferState, ErrorQueue, ImageState, QueryReadQueue, ReadbackTracker, SwapchainState,
+    BufferState,
+    ErrorQueue,
+    ImageState,
+    QueryReadQueue,
+    ReadbackTracker,
+    SwapchainState,
 };
 
 /// Why a [`QueryKind::Timestamp`] set is refused on a device that has no

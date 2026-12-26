@@ -33,10 +33,31 @@
 //! context. `screenshot::ui_focus`'s tests hold the tree's scripted pad to what
 //! the keyboard produces through this.
 
-use crate::input::list::{FIRST, LAST, PAGE_DOWN, PAGE_UP};
-use crate::input::ui::{ACCEPT, BACK, MENU, MOVE, NEXT, PREV};
-use crate::input::{ActionMap, Cardinal, Device};
-use crate::ui::tree::{Direction, InputMode, Jump, NavInput};
+use crate::input::list::{
+    FIRST,
+    LAST,
+    PAGE_DOWN,
+    PAGE_UP,
+};
+use crate::input::ui::{
+    ACCEPT,
+    BACK,
+    MENU,
+    MOVE,
+    NEXT,
+    PREV,
+};
+use crate::input::{
+    ActionMap,
+    Cardinal,
+    Device,
+};
+use crate::ui::tree::{
+    Direction,
+    InputMode,
+    Jump,
+    NavInput,
+};
 
 /// The frame's navigation input from `actions`' reserved `ui` actions.
 ///
@@ -109,7 +130,15 @@ const fn direction(cardinal: Cardinal) -> Direction {
 mod tests {
     use super::*;
     use crate::core::input::KeyCode;
-    use crate::input::{ActionDecl, ActionKind, Binding, REPEAT_DELAY, REPEAT_INTERVAL, list, ui};
+    use crate::input::{
+        ActionDecl,
+        ActionKind,
+        Binding,
+        REPEAT_DELAY,
+        REPEAT_INTERVAL,
+        list,
+        ui,
+    };
 
     const FRAME: f32 = 1.0 / 60.0;
 

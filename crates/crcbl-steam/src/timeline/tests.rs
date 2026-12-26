@@ -2,9 +2,14 @@
 
 use super::*;
 use crate::{
-    AppId, CallState,
+    AppId,
+    CallState,
     client::init_on,
-    testing::{self, FakeTimeline, completion},
+    testing::{
+        self,
+        FakeTimeline,
+        completion,
+    },
 };
 
 fn steam() -> Steam {

@@ -18,7 +18,10 @@ fn sans_text_uses_its_own_overflow_clip() {
 #[cfg(feature = "parsed-font")]
 #[test]
 fn registered_text_uses_its_own_overflow_clip() {
-    use crate::font::{Font, FontMetrics};
+    use crate::font::{
+        Font,
+        FontMetrics,
+    };
 
     let mut ui = Ui::new();
     let font = Font::fixed_pitch(

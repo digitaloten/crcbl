@@ -109,14 +109,23 @@ fn decode(units: &[u16]) -> PathBuf {
 }
 
 #[cfg(target_os = "windows")]
-pub(super) use system::{accept_files, query_files, take_drop};
+pub(super) use system::{
+    accept_files,
+    query_files,
+    take_drop,
+};
 
 /// The half that calls `shell32`.
 #[cfg(target_os = "windows")]
 mod system {
     use std::path::PathBuf;
 
-    use super::super::ffi::{self, Handle, Point, value};
+    use super::super::ffi::{
+        self,
+        Handle,
+        Point,
+        value,
+    };
     use super::path_from_wide;
 
     /// Turns a window's file drops on or off.

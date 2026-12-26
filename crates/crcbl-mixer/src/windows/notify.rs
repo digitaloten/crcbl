@@ -17,16 +17,36 @@ use std::sync::mpsc::Sender;
 use windows::Win32::Devices::FunctionDiscovery::PKEY_Device_FriendlyName;
 use windows::Win32::Foundation::PROPERTYKEY;
 use windows::Win32::Media::Audio::Endpoints::{
-    IAudioEndpointVolume, IAudioEndpointVolumeCallback, IAudioEndpointVolumeCallback_Impl,
+    IAudioEndpointVolume,
+    IAudioEndpointVolumeCallback,
+    IAudioEndpointVolumeCallback_Impl,
 };
 use windows::Win32::Media::Audio::{
-    AUDIO_VOLUME_NOTIFICATION_DATA, AudioSessionDisconnectReason, AudioSessionState, DEVICE_STATE,
-    DisconnectReasonServerShutdown, EDataFlow, ERole, IAudioSessionControl, IAudioSessionEvents,
-    IAudioSessionEvents_Impl, IAudioSessionManager2, IAudioSessionNotification,
-    IAudioSessionNotification_Impl, IMMDeviceEnumerator, IMMNotificationClient,
-    IMMNotificationClient_Impl, eConsole,
+    AUDIO_VOLUME_NOTIFICATION_DATA,
+    AudioSessionDisconnectReason,
+    AudioSessionState,
+    DEVICE_STATE,
+    DisconnectReasonServerShutdown,
+    EDataFlow,
+    ERole,
+    IAudioSessionControl,
+    IAudioSessionEvents,
+    IAudioSessionEvents_Impl,
+    IAudioSessionManager2,
+    IAudioSessionNotification,
+    IAudioSessionNotification_Impl,
+    IMMDeviceEnumerator,
+    IMMNotificationClient,
+    IMMNotificationClient_Impl,
+    eConsole,
 };
-use windows::core::{BOOL, GUID, PCWSTR, Ref, Result};
+use windows::core::{
+    BOOL,
+    GUID,
+    PCWSTR,
+    Ref,
+    Result,
+};
 use windows_core::implement;
 
 use super::Message;

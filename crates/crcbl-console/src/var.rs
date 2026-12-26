@@ -11,9 +11,19 @@
 use std::any::Any;
 use std::fmt;
 use std::ops::BitOr;
-use std::sync::atomic::{AtomicBool, AtomicI64, AtomicU32, AtomicUsize, Ordering};
+use std::sync::atomic::{
+    AtomicBool,
+    AtomicI64,
+    AtomicU32,
+    AtomicUsize,
+    Ordering,
+};
 
-use crate::value::{Fault, Kind, Value};
+use crate::value::{
+    Fault,
+    Kind,
+    Value,
+};
 
 /// How the engine treats a variable, as a set of bits.
 ///

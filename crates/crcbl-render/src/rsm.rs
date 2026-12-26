@@ -58,8 +58,14 @@
 //! and [`crcbl_shaders::probe_gather::PUNCTUAL_RSM_SIDE`] are where the reasons
 //! and the sweeps live.
 
-use crcbl_hal::{Format, ImageUsage};
-use crcbl_shaders::probe_gather::{PUNCTUAL_RSM_SIDE, RSM_SIDE};
+use crcbl_hal::{
+    Format,
+    ImageUsage,
+};
+use crcbl_shaders::probe_gather::{
+    PUNCTUAL_RSM_SIDE,
+    RSM_SIDE,
+};
 
 use crate::shadow;
 use crate::transient::TransientImageDesc;
@@ -323,7 +329,10 @@ mod tests {
     #[test]
     fn a_spot_s_map_is_a_perspective_of_its_own_outer_angle() {
         use crate::light::SpotLight;
-        use glam::{Vec3, Vec4};
+        use glam::{
+            Vec3,
+            Vec4,
+        };
 
         let spot = SpotLight {
             position: Vec3::new(1.0, 2.0, -0.5),

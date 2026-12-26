@@ -1,6 +1,15 @@
-use crate::jpeg::tests::{ORIENTED, first_difference};
-use crate::jpeg::{decode_as_stb_image, decode_stored};
-use crate::{ImageError, Limits};
+use crate::jpeg::tests::{
+    ORIENTED,
+    first_difference,
+};
+use crate::jpeg::{
+    decode_as_stb_image,
+    decode_stored,
+};
+use crate::{
+    ImageError,
+    Limits,
+};
 
 /// Each file beside stb_image's decode of it: v2.30, as vendored in
 /// llama.cpp at 57291f2 (`llama.cpp/vendor/stb/stb_image.h`), built as

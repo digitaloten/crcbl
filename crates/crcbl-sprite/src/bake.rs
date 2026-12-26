@@ -35,7 +35,10 @@
 //! [`CrpixArt::needs_metadata`]: crate::crpix::CrpixArt::needs_metadata
 
 use crate::crpix::CrpixArt;
-use crate::{Direction, Sheet};
+use crate::{
+    Direction,
+    Sheet,
+};
 use core::fmt;
 use std::path::Path;
 

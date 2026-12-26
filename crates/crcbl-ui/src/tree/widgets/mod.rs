@@ -104,29 +104,66 @@ use glam::Vec2;
 #[cfg(doc)]
 use super::Response;
 use super::Ui;
-use super::store::{Interaction, NodeKey};
+use super::store::{
+    Interaction,
+    NodeKey,
+};
 use super::style::LengthAuto;
 use crate::style::NodeSelector;
 
-pub use context_menu::{CONTEXT_ARROW, ContextItem, ContextMenuResponse};
-pub use dock::{DockLayout, DockSide};
+pub use context_menu::{
+    CONTEXT_ARROW,
+    ContextItem,
+    ContextMenuResponse,
+};
+pub use dock::{
+    DockLayout,
+    DockSide,
+};
 pub use inspector::{
-    AXES, FieldEdit, FieldRow, INSPECTOR_STEP, Inspection, InspectorOptions, Overrides, RowBuilder,
-    VARIANT_LABEL, VariantEdit, WHOLE_STEP,
+    AXES,
+    FieldEdit,
+    FieldRow,
+    INSPECTOR_STEP,
+    Inspection,
+    InspectorOptions,
+    Overrides,
+    RowBuilder,
+    VARIANT_LABEL,
+    VariantEdit,
+    WHOLE_STEP,
 };
 pub use list::LIST_OVERSCAN;
 pub use outliner::{
-    OUTLINER_INDENT, OUTLINER_ROW_HEIGHT, OutlinerBuilder, OutlinerId, OutlinerOptions,
-    OutlinerRow, OutlinerState, SelectMode,
+    OUTLINER_INDENT,
+    OUTLINER_ROW_HEIGHT,
+    OutlinerBuilder,
+    OutlinerId,
+    OutlinerOptions,
+    OutlinerRow,
+    OutlinerState,
+    SelectMode,
 };
 pub use scrollbar::MIN_SCROLL_HANDLE;
 pub use select::SELECT_CARET;
-pub use split::{SPLIT_NAV_STEP, SplitAxis};
+pub use split::{
+    SPLIT_NAV_STEP,
+    SplitAxis,
+};
 pub use text_input::{
-    ClipboardAnswer, ClipboardReply, ClipboardRequest, DOUBLE_CLICK_TIME, MASK, Preedit, TextInput,
+    ClipboardAnswer,
+    ClipboardReply,
+    ClipboardRequest,
+    DOUBLE_CLICK_TIME,
+    MASK,
+    Preedit,
+    TextInput,
     TextInputOptions,
 };
-pub(crate) use text_input::{EditState, TextFit};
+pub(crate) use text_input::{
+    EditState,
+    TextFit,
+};
 pub use value::DragNumber;
 
 /// What a widget keeps on one node between frames; see the module docs.

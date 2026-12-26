@@ -8,7 +8,10 @@
 
 use std::collections::HashSet;
 
-use crcbl_vfx::{RangeAllocator, SlotRange};
+use crcbl_vfx::{
+    RangeAllocator,
+    SlotRange,
+};
 use proptest::prelude::*;
 
 /// Small enough that a random walk fills and empties it many times over.

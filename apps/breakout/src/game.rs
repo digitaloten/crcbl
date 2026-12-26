@@ -67,18 +67,49 @@
 //! unkeyed client drops what it is asked to send, so without it the first tick
 //! the player sees would be one the server never heard about.
 
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+};
 use std::time::Duration;
 
-use crcbl::core::input::{KeyCode, PointerButton};
-use crcbl::ecs::{ClientInputs, Entity, GameModule, World};
-use crcbl::input::{ActionDecl, ActionKind, ActionMap, ActionValue, Binding, PointerAxis};
+use crcbl::core::input::{
+    KeyCode,
+    PointerButton,
+};
+use crcbl::ecs::{
+    ClientInputs,
+    Entity,
+    GameModule,
+    World,
+};
+use crcbl::input::{
+    ActionDecl,
+    ActionKind,
+    ActionMap,
+    ActionValue,
+    Binding,
+    PointerAxis,
+};
 use crcbl::math::DVec3;
-use crcbl::net::{InMemoryTransport, ProtocolCompatibility, Transport};
-use crcbl::phys::{ColliderComponent, PhysicsSystem, RigidBody, Transform};
+use crcbl::net::{
+    InMemoryTransport,
+    ProtocolCompatibility,
+    Transport,
+};
+use crcbl::phys::{
+    ColliderComponent,
+    PhysicsSystem,
+    RigidBody,
+    Transform,
+};
 use crcbl::session::Loopback;
 
-use crate::scene::{Board, Brick};
+use crate::scene::{
+    Board,
+    Brick,
+};
 
 const COMPATIBILITY: ProtocolCompatibility = ProtocolCompatibility {
     protocol_version: 3,
@@ -1510,8 +1541,15 @@ mod tests {
 
     use super::*;
     use crcbl::core::TickId;
-    use crcbl::core::time::{ManualTime, TimeSource as _};
-    use crcbl::net::{ConditionSimulator, ManualClock, SimConditions};
+    use crcbl::core::time::{
+        ManualTime,
+        TimeSource as _,
+    };
+    use crcbl::net::{
+        ConditionSimulator,
+        ManualClock,
+        SimConditions,
+    };
 
     /// **The beat `web/tools/browser-e2e.mjs` divides by is this sample's
     /// heartbeat**: [`HEARTBEAT_TICKS`] at [`DEFAULT_TICK_HZ`], in milliseconds.

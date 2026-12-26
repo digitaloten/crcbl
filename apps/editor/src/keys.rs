@@ -53,9 +53,21 @@
 //! `a_pushed_context_takes_the_editors_keys_away_from_it` holds on its own,
 //! with `editing` false throughout.
 
-use crcbl::core::input::{KeyCode, Modifiers};
+use crcbl::core::input::{
+    KeyCode,
+    Modifiers,
+};
 use crcbl::input::{
-    ActionDecl, ActionKind, ActionMap, Binding, Cardinal, Modifier, Repeat, list, text, ui,
+    ActionDecl,
+    ActionKind,
+    ActionMap,
+    Binding,
+    Cardinal,
+    Modifier,
+    Repeat,
+    list,
+    text,
+    ui,
 };
 
 use crate::panel::RecoveryAnswer;
@@ -697,7 +709,14 @@ pub fn recovery(map: &ActionMap, editing: bool) -> Option<RecoveryAnswer> {
 mod tests {
     use super::*;
 
-    use crcbl::shell::{ButtonState, HeadlessShell, Shell, ShellEvent, WindowDesc, WindowId};
+    use crcbl::shell::{
+        ButtonState,
+        HeadlessShell,
+        Shell,
+        ShellEvent,
+        WindowDesc,
+        WindowId,
+    };
 
     /// A frame's length, at the editor's own rate.
     const FRAME_SECONDS: f32 = 1.0 / crate::args::DEFAULT_TICK_HZ as f32;

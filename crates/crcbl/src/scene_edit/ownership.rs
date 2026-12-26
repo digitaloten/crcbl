@@ -28,11 +28,18 @@
 //! directory holding only files the scene never writes takes the copy beside
 //! them.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{
+    BTreeMap,
+    BTreeSet,
+};
 use std::io;
 use std::path::Path;
 
-use crate::store::{NativeStorage, StorageError, StorageSource};
+use crate::store::{
+    NativeStorage,
+    StorageError,
+    StorageSource,
+};
 
 use super::EditError;
 

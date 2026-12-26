@@ -66,7 +66,13 @@ use crate::dfg::axis_value;
 #[cfg(test)]
 use fit::average_terms;
 
-pub use fit::{LTC_FIT_STEPS, LTC_MIN_ROUGHNESS, LTC_SAMPLES, bake, bake_bytes};
+pub use fit::{
+    LTC_FIT_STEPS,
+    LTC_MIN_ROUGHNESS,
+    LTC_SAMPLES,
+    bake,
+    bake_bytes,
+};
 
 /// Texels along each axis of the table — [`crate::dfg::DFG_SIZE`], because the
 /// two tables share a grid and the module header says why.

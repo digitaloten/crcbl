@@ -47,9 +47,17 @@
 use glam::Vec2;
 
 use crate::draw_list::DrawList;
-use crate::style::{Declaration, Sides};
+use crate::style::{
+    Declaration,
+    Sides,
+};
 use crate::text::FontAtlas;
-use crate::tree::{AvailableSpace, Length, LengthAuto, Ui};
+use crate::tree::{
+    AvailableSpace,
+    Length,
+    LengthAuto,
+    Ui,
+};
 #[cfg(any(doc, test))]
 use crate::widget::NATURAL_FONT_SIZE;
 use crate::widget::PointerInput;

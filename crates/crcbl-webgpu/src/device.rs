@@ -129,7 +129,11 @@
 //! # Ok::<(), crcbl_webgpu::DecodeError>(())
 //! ```
 
-use crcbl_hal::{DeviceCaps, DeviceDesc, Features};
+use crcbl_hal::{
+    DeviceCaps,
+    DeviceDesc,
+    Features,
+};
 
 use crate::reply::Reply;
 use crate::web::StreamChannel;
@@ -294,10 +298,16 @@ impl DeviceRequest {
 mod tests {
     use std::rc::Rc;
 
-    use crcbl_hal::{AdapterId, Limits};
+    use crcbl_hal::{
+        AdapterId,
+        Limits,
+    };
 
     use super::*;
-    use crate::{Command, decode_stream};
+    use crate::{
+        Command,
+        decode_stream,
+    };
 
     fn channel() -> Rc<StreamChannel> {
         Rc::new(StreamChannel::new())

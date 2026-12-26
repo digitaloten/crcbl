@@ -51,7 +51,12 @@
 use std::sync::Arc;
 
 use crcbl::audio::AudioStream;
-use crcbl::audio::mixer::{Mixer, SoundBank, VoiceId, VoiceMix};
+use crcbl::audio::mixer::{
+    Mixer,
+    SoundBank,
+    VoiceId,
+    VoiceMix,
+};
 use crcbl::audio::spatial::Listener;
 use crcbl::audio::synth;
 use crcbl::math::DVec3;

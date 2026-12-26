@@ -69,7 +69,10 @@
 //! `apps/horde`'s `Gpu::scene_stats` already documents the same lag for the same
 //! reason.
 
-use crcbl_ui::debug::{DebugModule, DebugSection};
+use crcbl_ui::debug::{
+    DebugModule,
+    DebugSection,
+};
 
 /// Draw calls, instances and triangles one frame recorded.
 ///

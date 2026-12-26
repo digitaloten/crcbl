@@ -30,7 +30,12 @@
 
 use std::process::ExitCode;
 
-use crcbl_shaders::ltc::{self, LTC_BYTES, LTC_SAMPLES, LTC_SIZE};
+use crcbl_shaders::ltc::{
+    self,
+    LTC_BYTES,
+    LTC_SAMPLES,
+    LTC_SIZE,
+};
 
 #[path = "cook_table.rs"]
 mod cook_table;

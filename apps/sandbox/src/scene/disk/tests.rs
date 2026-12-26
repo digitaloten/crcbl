@@ -5,8 +5,14 @@
 use std::collections::BTreeMap;
 
 use crcbl::assets::watch::POLL_INTERVAL;
-use crcbl::render::{Camera, DirectionalLight};
-use crcbl::scene::scn::{Env, EnvCamera};
+use crcbl::render::{
+    Camera,
+    DirectionalLight,
+};
+use crcbl::scene::scn::{
+    Env,
+    EnvCamera,
+};
 
 use super::*;
 use crate::scene::Scene;

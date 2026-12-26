@@ -58,18 +58,43 @@
 
 use crcbl::core::input::KeyCode;
 use crcbl::engine::{
-    Booted, Clock, FrameInfo, HostedGame, RunSummary, TouchUpdate, wait_for_configure,
+    Booted,
+    Clock,
+    FrameInfo,
+    HostedGame,
+    RunSummary,
+    TouchUpdate,
+    wait_for_configure,
 };
 use crcbl::prelude::*;
-use crcbl::shell::{DisplayMode, WindowId};
+use crcbl::shell::{
+    DisplayMode,
+    WindowId,
+};
 use crcbl::ui::draw_list::DrawList;
 
 use crate::art::SceneStats;
 use crate::controls::Controls;
-use crate::game::{self, Game, GameState, RenderState, UPGRADE_CHOICES, Upgrade};
+use crate::game::{
+    self,
+    Game,
+    GameState,
+    RenderState,
+    UPGRADE_CHOICES,
+    Upgrade,
+};
 use crate::gpu::Gpu;
-use crate::hud::{HudStrings, draw_hud};
-use crate::menu::{self, HordeAction, LevelUpOffer, MenuKind, Menus};
+use crate::hud::{
+    HudStrings,
+    draw_hud,
+};
+use crate::menu::{
+    self,
+    HordeAction,
+    LevelUpOffer,
+    MenuKind,
+    Menus,
+};
 
 pub use crate::args::Options;
 
@@ -566,13 +591,34 @@ crcbl::impl_pending_loop!(
 #[cfg(test)]
 mod tests {
     use crcbl::args::Common;
-    use crcbl::engine::{DEBUG_OVERLAY_KEY, ExitReason, Flow, PAUSE_KEY};
+    use crcbl::engine::{
+        DEBUG_OVERLAY_KEY,
+        ExitReason,
+        Flow,
+        PAUSE_KEY,
+    };
 
     use super::*;
-    use crcbl::core::input::{ContactId, PointerButton, TouchPhase};
-    use crcbl::math::{DVec3, Vec2};
-    use crcbl::shell::{ButtonState as PointerState, HeadlessShell, PhysicalPoint, ShellBackend};
-    use crcbl_sample_test::{headless_common, ui_images, ui_text};
+    use crcbl::core::input::{
+        ContactId,
+        PointerButton,
+        TouchPhase,
+    };
+    use crcbl::math::{
+        DVec3,
+        Vec2,
+    };
+    use crcbl::shell::{
+        ButtonState as PointerState,
+        HeadlessShell,
+        PhysicalPoint,
+        ShellBackend,
+    };
+    use crcbl_sample_test::{
+        headless_common,
+        ui_images,
+        ui_text,
+    };
 
     /// Options every test in this module builds its loop from.
     ///
@@ -733,7 +779,13 @@ mod tests {
     /// line the frame drew.
     #[test]
     fn the_control_hint_follows_the_player_from_the_keys_to_the_pad() {
-        use crcbl::input::{GamepadEvent, GamepadId, GamepadSnapshot, PadAxis, PadKind};
+        use crcbl::input::{
+            GamepadEvent,
+            GamepadId,
+            GamepadSnapshot,
+            PadAxis,
+            PadKind,
+        };
 
         let mut engine = playing(64);
         let pads = crcbl_sample_test::ScriptedPads::default();
@@ -1700,7 +1752,11 @@ mod tests {
     /// trace says where a played key went: `W` into `move`, `Q` nowhere.
     #[test]
     fn the_debug_panel_carries_the_input_section() {
-        use crcbl::input_inspector::{CONTEXTS_ROW, INPUT_SECTION, LAST_DEVICE_ROW};
+        use crcbl::input_inspector::{
+            CONTEXTS_ROW,
+            INPUT_SECTION,
+            LAST_DEVICE_ROW,
+        };
 
         let mut engine = scripted(&headless_with(8, |common| {
             common.debug_overlay = Some(true)

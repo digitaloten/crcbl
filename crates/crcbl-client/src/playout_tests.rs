@@ -7,14 +7,29 @@ use std::time::Duration;
 
 use crcbl_net::auth::SessionCrypto;
 use crcbl_net::{
-    ConditionSimulator, IN_MEMORY_CHANNEL_CAPACITY, InMemoryTransport, ManualClock, Message,
+    ConditionSimulator,
+    IN_MEMORY_CHANNEL_CAPACITY,
+    InMemoryTransport,
+    ManualClock,
+    Message,
     SimConditions,
 };
 
 use super::*;
-use crate::playout::{MAX_PLAYOUT_DELAY, MAX_PLAYOUT_RATE_DEVIATION, PLAYOUT_MARGIN, PlayoutStats};
+use crate::playout::{
+    MAX_PLAYOUT_DELAY,
+    MAX_PLAYOUT_RATE_DEVIATION,
+    PLAYOUT_MARGIN,
+    PlayoutStats,
+};
 use crate::tests::{
-    COMPATIBILITY, TICK, client, connect, keyframe_snapshot, physics, transform_blob,
+    COMPATIBILITY,
+    TICK,
+    client,
+    connect,
+    keyframe_snapshot,
+    physics,
+    transform_blob,
 };
 
 /// The entity every snapshot carries.

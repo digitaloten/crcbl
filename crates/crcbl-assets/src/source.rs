@@ -52,10 +52,20 @@
 //! to `NativeStorage` and adds nothing but the key check.
 
 use std::fmt;
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
-use crcbl_store::web::{canonical_dir, canonical_key};
-use crcbl_store::{NativeStorage, StorageError, StorageSource};
+use crcbl_store::web::{
+    canonical_dir,
+    canonical_key,
+};
+use crcbl_store::{
+    NativeStorage,
+    StorageError,
+    StorageSource,
+};
 
 /// A read-only source of asset bytes that never blocks.
 ///

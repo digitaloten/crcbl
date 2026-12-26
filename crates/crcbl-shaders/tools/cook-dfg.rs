@@ -29,7 +29,12 @@
 
 use std::process::ExitCode;
 
-use crcbl_shaders::dfg::{self, DFG_BYTES, DFG_SAMPLES, DFG_SIZE};
+use crcbl_shaders::dfg::{
+    self,
+    DFG_BYTES,
+    DFG_SAMPLES,
+    DFG_SIZE,
+};
 
 #[path = "cook_table.rs"]
 mod cook_table;

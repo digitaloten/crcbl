@@ -21,11 +21,17 @@
 
 use std::{
     ffi::c_void,
-    path::{Path, PathBuf},
+    path::{
+        Path,
+        PathBuf,
+    },
     sync::OnceLock,
 };
 
-use super::{Fns, Lib};
+use super::{
+    Fns,
+    Lib,
+};
 use crate::error::InitError;
 
 /// The library's file name.
@@ -160,7 +166,11 @@ struct Module(*mut c_void);
 
 #[cfg(unix)]
 mod os {
-    use std::ffi::{c_char, c_int, c_void};
+    use std::ffi::{
+        c_char,
+        c_int,
+        c_void,
+    };
 
     // The dynamic loader, from libc — which `std` already links on every Unix
     // target — declared the way `crcbl-shell`'s X11 backend declares it.
@@ -184,7 +194,10 @@ mod os {
 #[cfg(unix)]
 impl Module {
     fn open(path: &Path) -> Result<Self, String> {
-        use std::{ffi::CString, os::unix::ffi::OsStrExt};
+        use std::{
+            ffi::CString,
+            os::unix::ffi::OsStrExt,
+        };
 
         let path = CString::new(path.as_os_str().as_bytes())
             .map_err(|_| "the path contains a NUL byte".to_owned())?;
@@ -229,7 +242,10 @@ fn last_dl_error() -> String {
 
 #[cfg(windows)]
 mod os {
-    use std::ffi::{c_char, c_void};
+    use std::ffi::{
+        c_char,
+        c_void,
+    };
 
     #[link(name = "kernel32")]
     unsafe extern "system" {

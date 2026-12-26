@@ -6,9 +6,15 @@
 //! caller keeps its own stream (a seeded `crcbl_rand::Rng`, a replay's
 //! recorded draws) and this stays a pure function.
 
-use core::f64::consts::{FRAC_PI_2, TAU};
+use core::f64::consts::{
+    FRAC_PI_2,
+    TAU,
+};
 
-use crcbl_core::trig::{cos, sin};
+use crcbl_core::trig::{
+    cos,
+    sin,
+};
 use glam::DVec3;
 
 use crate::contact::manifold::orthonormal_basis;

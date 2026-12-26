@@ -44,10 +44,17 @@
 //! line is that label.
 
 use crcbl::ui::draw_list::DrawList;
-use crcbl::ui::readout::{ReadoutPanel, ReadoutRow};
+use crcbl::ui::readout::{
+    ReadoutPanel,
+    ReadoutRow,
+};
 use crcbl::ui::text::FontAtlas;
 
-use crate::scene::{Reading, Tally, View};
+use crate::scene::{
+    Reading,
+    Tally,
+    View,
+};
 
 const PANEL_BG: [f32; 4] = [0.06, 0.07, 0.11, 0.80];
 const BORDER: [f32; 4] = [0.34, 0.38, 0.48, 1.0];

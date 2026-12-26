@@ -1,7 +1,10 @@
 //! The fake on-screen keyboards (`ISteamUtils`): what each call was given,
 //! and the text a dismissal hands back.
 
-use std::ffi::{CStr, c_char};
+use std::ffi::{
+    CStr,
+    c_char,
+};
 
 use super::script;
 use crate::ffi::ISteamUtils;

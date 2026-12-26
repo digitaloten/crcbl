@@ -6,7 +6,12 @@
 //! answers [`NotificationError::Unsupported`]. Every other method is a `match`
 //! on nothing.
 
-use crate::{Listing, NotificationCaps, NotificationError, NotificationId};
+use crate::{
+    Listing,
+    NotificationCaps,
+    NotificationError,
+    NotificationId,
+};
 
 /// No backend: uninhabited.
 #[derive(Debug)]

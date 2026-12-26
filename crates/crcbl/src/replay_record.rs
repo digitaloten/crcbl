@@ -73,20 +73,42 @@
 //!
 //! It writes through `std::fs`, which a browser does not have.
 
-use std::fs::{File, OpenOptions};
-use std::io::{self, BufWriter};
+use std::fs::{
+    File,
+    OpenOptions,
+};
+use std::io::{
+    self,
+    BufWriter,
+};
 use std::iter::Peekable;
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 use crate::args::Consumed;
 use crate::core::TickId;
 use crate::net::ConsoleSet;
 use crate::server::sim_hash::hash_world;
-use crate::server::{Host, PeerFrames, PeerId, ResimError, RosterChange, TickInputs};
+use crate::server::{
+    Host,
+    PeerFrames,
+    PeerId,
+    ResimError,
+    RosterChange,
+    TickInputs,
+};
 use crate::store::StorageError;
 use crate::store::replay::{
-    FileTransport, RecordedPeerFrames, RecordedPeerTick, RecordedRosterChange, ReplayStream,
-    RosterChangeKind, SpoolRecovery, recover_spool,
+    FileTransport,
+    RecordedPeerFrames,
+    RecordedPeerTick,
+    RecordedRosterChange,
+    ReplayStream,
+    RosterChangeKind,
+    SpoolRecovery,
+    recover_spool,
 };
 
 /// What the spool beside a recording is named: the recording's path with this

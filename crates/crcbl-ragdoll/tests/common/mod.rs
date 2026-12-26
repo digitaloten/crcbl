@@ -7,10 +7,25 @@
     reason = "each test binary uses its own part of the fixture"
 )]
 
-use crcbl_anim::{Joint, Palette, Pose, Skeleton, Trs};
+use crcbl_anim::{
+    Joint,
+    Palette,
+    Pose,
+    Skeleton,
+    Trs,
+};
 use crcbl_ecs::Entity;
-use crcbl_phys::{ContactSettings, GravityForce, PhysicsSystem, SurfaceMaterial};
-use glam::{DVec3, Mat4, Vec3};
+use crcbl_phys::{
+    ContactSettings,
+    GravityForce,
+    PhysicsSystem,
+    SurfaceMaterial,
+};
+use glam::{
+    DVec3,
+    Mat4,
+    Vec3,
+};
 
 /// Each joint's name, parent and offset from its parent at rest, in
 /// centimetres. Palette order, parents first.

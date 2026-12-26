@@ -86,15 +86,27 @@
 //! escape onto the desktop the way a clip can. It stays with the shell, where
 //! the count has one owner. See [`pointer::Visibility`].
 
-use core::cell::{Cell, RefCell};
+use core::cell::{
+    Cell,
+    RefCell,
+};
 use std::collections::VecDeque;
 use std::path::PathBuf;
 
 use crate::AspectRatio;
 
-use super::events::{RawEvent, enqueue};
-use super::ffi::{Handle, Rect};
-use super::geometry::{Frame, Track};
+use super::events::{
+    RawEvent,
+    enqueue,
+};
+use super::ffi::{
+    Handle,
+    Rect,
+};
+use super::geometry::{
+    Frame,
+    Track,
+};
 
 // The procedure itself is the only part of this module that calls into the
 // system, so everything above it — the shared queue, the cached limits and the
@@ -103,13 +115,29 @@ use super::geometry::{Frame, Track};
 #[cfg(target_os = "windows")]
 use super::dnd;
 #[cfg(target_os = "windows")]
-use super::ffi::{self, CreateStructW, Lparam, Lresult, MinMaxInfo, Point, Wparam, msg, value};
+use super::ffi::{
+    self,
+    CreateStructW,
+    Lparam,
+    Lresult,
+    MinMaxInfo,
+    Point,
+    Wparam,
+    msg,
+    value,
+};
 #[cfg(target_os = "windows")]
 use super::geometry;
 #[cfg(target_os = "windows")]
-use super::input::{self, RawReport};
+use super::input::{
+    self,
+    RawReport,
+};
 #[cfg(target_os = "windows")]
-use super::{keys, pointer};
+use super::{
+    keys,
+    pointer,
+};
 #[cfg(target_os = "windows")]
 use crate::PhysicalSize;
 #[cfg(target_os = "windows")]
@@ -1424,7 +1452,10 @@ mod tests {
         shared.forget(0x10);
         assert_eq!(*shared.passthrough.borrow(), [0x20]);
     }
-    use crate::{LogicalSize, SizeConstraints};
+    use crate::{
+        LogicalSize,
+        SizeConstraints,
+    };
 
     const FRAME: Frame = Frame {
         width: 16,

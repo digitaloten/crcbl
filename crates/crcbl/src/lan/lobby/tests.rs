@@ -4,14 +4,21 @@
 //! Loopback delivery is asynchronous, so each poll is followed by a short
 //! pause, and every wait is bounded by [`MAX_POLLS`].
 
-use std::net::{Ipv4Addr, SocketAddr};
+use std::net::{
+    Ipv4Addr,
+    SocketAddr,
+};
 use std::num::NonZeroU16;
 use std::thread;
 use std::time::Duration;
 
 use super::*;
 use crate::net::SystemClock;
-use crate::net::udp::discovery::{Announcement, Announcer, BrowserConfig};
+use crate::net::udp::discovery::{
+    Announcement,
+    Announcer,
+    BrowserConfig,
+};
 
 /// The most polls any wait here runs.
 const MAX_POLLS: usize = 600;

@@ -5,7 +5,12 @@ use std::time::Duration;
 
 use glam::Vec2;
 
-use super::{OutlinerBuilder, OutlinerId, OutlinerRow, SelectMode};
+use super::{
+    OutlinerBuilder,
+    OutlinerId,
+    OutlinerRow,
+    SelectMode,
+};
 
 /// An outliner's expansion, selection and flattened rows: the application's to
 /// keep, and the thing a saved outliner is saved from. See the module docs.

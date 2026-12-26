@@ -24,7 +24,10 @@
 use core::ffi::c_void;
 use core::ptr;
 
-use super::ffi::{self, Handle};
+use super::ffi::{
+    self,
+    Handle,
+};
 
 /// The longest ID Windows accepts, in characters.
 const MAX_LEN: usize = 128;

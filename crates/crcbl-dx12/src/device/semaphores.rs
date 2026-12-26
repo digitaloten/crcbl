@@ -1,12 +1,35 @@
 //! Semaphores, and the CPU-side reads and waits on them.
 
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
-use crcbl_hal::{BackendKind, Features, HalError, SemaphoreDesc, SemaphoreHandle, SemaphoreKind};
-use windows::Win32::Graphics::Direct3D12::{D3D12_FENCE_FLAG_NONE, ID3D12Fence};
+use crcbl_hal::{
+    BackendKind,
+    Features,
+    HalError,
+    SemaphoreDesc,
+    SemaphoreHandle,
+    SemaphoreKind,
+};
+use windows::Win32::Graphics::Direct3D12::{
+    D3D12_FENCE_FLAG_NONE,
+    ID3D12Fence,
+};
 
-use super::{DeviceInner, Dx12Device, Retired, SemaphoreEntry, label_object};
-use crate::{debug, handle, sync};
+use super::{
+    DeviceInner,
+    Dx12Device,
+    Retired,
+    SemaphoreEntry,
+    label_object,
+};
+use crate::{
+    debug,
+    handle,
+    sync,
+};
 
 impl SemaphoreEntry {
     /// Whether this is a timeline, which is the half with a CPU-visible value.

@@ -82,17 +82,43 @@
 //! `a_run_that_selects_nothing_is_on_no_tier_and_asks_for_nothing` is the
 //! assertion.
 
-use crcbl_console::{Fault, Value};
+use crcbl_console::{
+    Fault,
+    Value,
+};
 use crcbl_hal::DeviceType;
-use crcbl_render::{Antialiasing, RenderEffects, shadow::Filter};
+use crcbl_render::{
+    Antialiasing,
+    RenderEffects,
+    shadow::Filter,
+};
 use crcbl_store::settings::SettingsStack;
 
 use super::{
-    ANISOTROPIC_FILTERING_KEY, ANTIALIASING_KEY, Applied, ConsoleHost, RENDER_SCALE_KEY,
-    SHADOW_FILTER_KEY, SSAO_BENT_NORMALS_KEY, SSAO_BLUR_PASSES_KEY, SSAO_SLICES_KEY,
-    SSR_RESOLUTION_KEY, Stage, TIER_VIDEO_KEYS, VIDEO_KEYS, VIDEO_NAMESPACE, anisotropic_filtering,
-    antialiasing_or_default, apply, render_scale, shadow_filter, ssao_bent_normals,
-    ssao_blur_passes, ssao_slices, ssr_resolution, video_effects,
+    ANISOTROPIC_FILTERING_KEY,
+    ANTIALIASING_KEY,
+    Applied,
+    ConsoleHost,
+    RENDER_SCALE_KEY,
+    SHADOW_FILTER_KEY,
+    SSAO_BENT_NORMALS_KEY,
+    SSAO_BLUR_PASSES_KEY,
+    SSAO_SLICES_KEY,
+    SSR_RESOLUTION_KEY,
+    Stage,
+    TIER_VIDEO_KEYS,
+    VIDEO_KEYS,
+    VIDEO_NAMESPACE,
+    anisotropic_filtering,
+    antialiasing_or_default,
+    apply,
+    render_scale,
+    shadow_filter,
+    ssao_bent_normals,
+    ssao_blur_passes,
+    ssao_slices,
+    ssr_resolution,
+    video_effects,
 };
 
 /// The word [`selected`] has no tier for.
@@ -499,8 +525,15 @@ mod tests {
     use super::*;
 
     use crate::settings::tests::stack_from;
-    use crate::settings::{Deferred, VideoSettings, video};
-    use crcbl_console::{Context, Registry};
+    use crate::settings::{
+        Deferred,
+        VideoSettings,
+        video,
+    };
+    use crcbl_console::{
+        Context,
+        Registry,
+    };
 
     /// A stack nothing has written, and a stage that records what a write
     /// reached.

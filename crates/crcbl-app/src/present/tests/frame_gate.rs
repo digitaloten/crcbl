@@ -5,7 +5,11 @@
 use super::*;
 
 use crcbl_hal::CommandEncoderDesc;
-use crcbl_hal::null::{Event, NullInstance, Recorder};
+use crcbl_hal::null::{
+    Event,
+    NullInstance,
+    Recorder,
+};
 use crcbl_shell::ShellCaps;
 
 /// A headless shell reporting `caps`, one window on it, and a presenter on

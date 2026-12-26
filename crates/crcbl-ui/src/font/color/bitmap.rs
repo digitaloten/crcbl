@@ -25,12 +25,27 @@
 //! either way, is not a colour glyph here: the caller draws its outline. So
 //! is an uncompressed BGRA CBDT bitmap, which this module does not read.
 
-use crcbl_image::resize::{nearest_size, resize};
-use crcbl_image::{Limits, png};
+use crcbl_image::resize::{
+    nearest_size,
+    resize,
+};
+use crcbl_image::{
+    Limits,
+    png,
+};
 use skrifa::FontRef;
-use skrifa::bitmap::{BitmapData, BitmapFormat, BitmapGlyph, BitmapStrikes, Origin};
+use skrifa::bitmap::{
+    BitmapData,
+    BitmapFormat,
+    BitmapGlyph,
+    BitmapStrikes,
+    Origin,
+};
 
-use super::{ColorBitmap, MAX_COLOR_GLYPH_SIDE};
+use super::{
+    ColorBitmap,
+    MAX_COLOR_GLYPH_SIDE,
+};
 
 /// The limits a strike's PNG is decoded and scaled under.
 const LIMITS: Limits = Limits {

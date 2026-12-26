@@ -229,7 +229,10 @@ impl crcbl::ecs::SystemTrait for Declaring {
 /// nothing more.
 #[test]
 fn a_system_that_must_run_after_others_names_them_in_its_row() {
-    use crcbl::ecs::{Access, Shared};
+    use crcbl::ecs::{
+        Access,
+        Shared,
+    };
 
     let mut scene = scene();
     let world = scene.world_mut();

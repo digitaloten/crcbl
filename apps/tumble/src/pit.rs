@@ -24,14 +24,30 @@
 //! [`BALLS`].
 
 use crcbl::core::rand::hash_unit;
-use crcbl::ecs::{Entity, SystemTrait as _};
+use crcbl::ecs::{
+    Entity,
+    SystemTrait as _,
+};
 use crcbl::math::DVec3;
 use crcbl::phys::{
-    ColliderComponent, ContactSettings, GravityForce, MassProperties, PhysicsDebugLine,
-    PhysicsSystem, RigidBody, SurfaceMaterial, Transform,
+    ColliderComponent,
+    ContactSettings,
+    GravityForce,
+    MassProperties,
+    PhysicsDebugLine,
+    PhysicsSystem,
+    RigidBody,
+    SurfaceMaterial,
+    Transform,
 };
 
-use crate::scene::{Room, Shape, Tally, Tint, entity};
+use crate::scene::{
+    Room,
+    Shape,
+    Tally,
+    Tint,
+    entity,
+};
 
 /// Where the pit stands: the middle of its floor.
 pub const PIT_AT: DVec3 = DVec3::new(26.0, 0.0, 0.0);

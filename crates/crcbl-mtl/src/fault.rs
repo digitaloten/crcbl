@@ -89,12 +89,26 @@
 //! would silently keep passing.
 
 use objc2::rc::Retained;
-use objc2::runtime::{AnyObject, AnyProtocol, ProtocolObject};
-use objc2_foundation::{NSArray, NSError, NSString};
+use objc2::runtime::{
+    AnyObject,
+    AnyProtocol,
+    ProtocolObject,
+};
+use objc2_foundation::{
+    NSArray,
+    NSError,
+    NSString,
+};
 use objc2_metal::{
-    MTLCommandBuffer, MTLCommandBufferDescriptor, MTLCommandBufferEncoderInfo,
-    MTLCommandBufferEncoderInfoErrorKey, MTLCommandBufferErrorOption, MTLCommandBufferStatus,
-    MTLCommandEncoderErrorState, MTLCommandQueue, MTLDevice,
+    MTLCommandBuffer,
+    MTLCommandBufferDescriptor,
+    MTLCommandBufferEncoderInfo,
+    MTLCommandBufferEncoderInfoErrorKey,
+    MTLCommandBufferErrorOption,
+    MTLCommandBufferStatus,
+    MTLCommandEncoderErrorState,
+    MTLCommandQueue,
+    MTLDevice,
 };
 
 /// Metal's API-validation switch. **Read here, never set here** — Metal reads

@@ -2,7 +2,13 @@
 //! symbols.
 
 #[cfg(doc)]
-use super::{App, WebPending, log_ptr, log_take, set_log_level};
+use super::{
+    App,
+    WebPending,
+    log_ptr,
+    log_take,
+    set_log_level,
+};
 
 // ---------------------------------------------------------------------------
 // The exports

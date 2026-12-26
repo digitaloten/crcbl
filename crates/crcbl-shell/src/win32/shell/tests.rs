@@ -5,13 +5,31 @@
 // e2e binary and fails a run that executed none.
 
 use super::*;
-use crate::{AspectRatio, LogicalSize, MimeType, TextPurpose};
+use crate::{
+    AspectRatio,
+    LogicalSize,
+    MimeType,
+    TextPurpose,
+};
 use crcbl_core::KeyCode;
-use crcbl_core::input::{ButtonState, Keysym, PointerButton, Scancode, ScrollDelta};
+use crcbl_core::input::{
+    ButtonState,
+    Keysym,
+    PointerButton,
+    Scancode,
+    ScrollDelta,
+};
 use std::path::PathBuf;
 use std::time::Instant;
 
-use super::super::ffi::{DropFiles, Lparam, MinMaxInfo, Point, Rect, msg};
+use super::super::ffi::{
+    DropFiles,
+    Lparam,
+    MinMaxInfo,
+    Point,
+    Rect,
+    msg,
+};
 
 /// `VK_W`, which is the letter's virtual key on every layout that has one.
 const VK_W: usize = 0x57;
@@ -110,7 +128,12 @@ fn send_leave(hwnd: Handle) {
 /// granted 3 of 3.
 fn make_foreground(hwnd: Handle) -> bool {
     use windows::Win32::UI::Input::KeyboardAndMouse::{
-        INPUT, INPUT_0, INPUT_MOUSE, MOUSEEVENTF_MOVE, MOUSEINPUT, SendInput,
+        INPUT,
+        INPUT_0,
+        INPUT_MOUSE,
+        MOUSEEVENTF_MOVE,
+        MOUSEINPUT,
+        SendInput,
     };
     let nudge = INPUT {
         r#type: INPUT_MOUSE,
@@ -2207,7 +2230,8 @@ fn app_user_model_id(hwnd: Handle) -> Option<String> {
     use windows::Win32::Foundation::HWND;
     use windows::Win32::Storage::EnhancedStorage::PKEY_AppUserModel_ID;
     use windows::Win32::UI::Shell::PropertiesSystem::{
-        IPropertyStore, SHGetPropertyStoreForWindow,
+        IPropertyStore,
+        SHGetPropertyStoreForWindow,
     };
     // SAFETY: a live window of this thread; the store is released when the
     // `IPropertyStore` drops.

@@ -45,7 +45,10 @@
 
 use crate::draw_list::DrawList;
 use crate::widget::Style;
-use crcbl_core::input::{ContactId, TouchPhase};
+use crcbl_core::input::{
+    ContactId,
+    TouchPhase,
+};
 use glam::Vec2;
 
 /// The palette an on-screen control is drawn in.

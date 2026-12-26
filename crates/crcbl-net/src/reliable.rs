@@ -83,15 +83,46 @@ mod stats_tests;
 pub(crate) mod tests;
 
 pub use endpoint::{
-    Channel, DISCONNECT_REDUNDANCY, Delivery, Endpoint, EndpointState, EndpointStats,
-    KEEPALIVE_INTERVAL, MAX_DELIVERED_BYTES, MAX_DELIVERED_MESSAGES, MAX_QUEUED_UNRELIABLE,
-    MAX_RELIABLE_BYTES_IN_FLIGHT, PEER_TIMEOUT, RELIABLE_WINDOW, ReceiveError,
+    Channel,
+    DISCONNECT_REDUNDANCY,
+    Delivery,
+    Endpoint,
+    EndpointState,
+    EndpointStats,
+    KEEPALIVE_INTERVAL,
+    MAX_DELIVERED_BYTES,
+    MAX_DELIVERED_MESSAGES,
+    MAX_QUEUED_UNRELIABLE,
+    MAX_RELIABLE_BYTES_IN_FLIGHT,
+    PEER_TIMEOUT,
+    RELIABLE_WINDOW,
+    ReceiveError,
 };
 pub use packet::{
-    Fragment, HEADER_BYTES, MAX_DATAGRAM_BYTES, MAX_FRAGMENT_BYTES, MAX_FRAGMENTS_PER_MESSAGE,
-    MAX_PACKET_BYTES, MAX_RELIABLE_MESSAGE_BYTES, MAX_UNRELIABLE_PAYLOAD, PacketAcks, PacketBody,
-    PacketDecodeError, PacketHeader, SEAL_RESERVE, decode_packet, encode_packet,
+    Fragment,
+    HEADER_BYTES,
+    MAX_DATAGRAM_BYTES,
+    MAX_FRAGMENT_BYTES,
+    MAX_FRAGMENTS_PER_MESSAGE,
+    MAX_PACKET_BYTES,
+    MAX_RELIABLE_MESSAGE_BYTES,
+    MAX_UNRELIABLE_PAYLOAD,
+    PacketAcks,
+    PacketBody,
+    PacketDecodeError,
+    PacketHeader,
+    SEAL_RESERVE,
+    decode_packet,
+    encode_packet,
 };
 pub use rtt::RttEstimator;
-pub use sequence::{sequence_greater_than, sequence_less_than};
-pub use window::{STATS_BUCKET, STATS_BUCKETS, STATS_WINDOW, WindowCounts};
+pub use sequence::{
+    sequence_greater_than,
+    sequence_less_than,
+};
+pub use window::{
+    STATS_BUCKET,
+    STATS_BUCKETS,
+    STATS_WINDOW,
+    WindowCounts,
+};

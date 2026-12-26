@@ -48,12 +48,31 @@
 //! of our windows has keyboard focus and dropped when none does — the same
 //! behaviour Wayland gets from the protocol, reconstructed.
 
-use crcbl_core::input::{ButtonState, Keysym, Modifiers, Scancode};
+use crcbl_core::input::{
+    ButtonState,
+    Keysym,
+    Modifiers,
+    Scancode,
+};
 
 use super::{
-    Conn, DisplayMode, KEYBOARD_DEVICE, KeyCode, LOCK_RECENTRE_FRACTION, POINTER_DEVICE,
-    PhysicalPoint, PhysicalSize, PointerMode, ShellEvent, WindowConfiguration, WindowId, X11Shell,
-    ffi, keys, read_wire, xkb,
+    Conn,
+    DisplayMode,
+    KEYBOARD_DEVICE,
+    KeyCode,
+    LOCK_RECENTRE_FRACTION,
+    POINTER_DEVICE,
+    PhysicalPoint,
+    PhysicalSize,
+    PointerMode,
+    ShellEvent,
+    WindowConfiguration,
+    WindowId,
+    X11Shell,
+    ffi,
+    keys,
+    read_wire,
+    xkb,
 };
 
 /// `NotifyGrab` and `NotifyUngrab`, the two `FocusIn`/`FocusOut` modes that are

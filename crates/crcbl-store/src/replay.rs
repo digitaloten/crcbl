@@ -115,9 +115,17 @@ use std::path::Path;
 
 use crcbl_core::TickId;
 use crcbl_net::ConsoleSet;
-use crcbl_net::transport::{Message, MessageKind, Transport, TransportError};
+use crcbl_net::transport::{
+    Message,
+    MessageKind,
+    Transport,
+    TransportError,
+};
 
-use crate::{StorageError, StorageSource};
+use crate::{
+    StorageError,
+    StorageSource,
+};
 
 mod input;
 mod migrate;
@@ -126,10 +134,20 @@ mod stream;
 
 use input::InputSection;
 pub use input::{
-    InputSectionError, RecordedPeerFrames, RecordedPeerTick, RecordedRosterChange, RecordedSimSet,
-    RecordedStateHash, RosterChangeKind,
+    InputSectionError,
+    RecordedPeerFrames,
+    RecordedPeerTick,
+    RecordedRosterChange,
+    RecordedSimSet,
+    RecordedStateHash,
+    RosterChangeKind,
 };
-pub use spool::{SpoolEnd, SpoolError, SpoolRecovery, recover_spool};
+pub use spool::{
+    SpoolEnd,
+    SpoolError,
+    SpoolRecovery,
+    recover_spool,
+};
 pub use stream::ReplayStream;
 
 // ── Constants ──────────────────────────────────────────────────────────────

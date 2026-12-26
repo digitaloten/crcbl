@@ -13,7 +13,11 @@
 //! [`HmacSha256`].
 
 use hmac::digest::zeroize::Zeroizing;
-use hmac::{Hmac, KeyInit, Mac};
+use hmac::{
+    Hmac,
+    KeyInit,
+    Mac,
+};
 use sha2::Sha256;
 
 /// HMAC keyed with SHA-256 (RFC 2104).

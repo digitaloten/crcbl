@@ -1,8 +1,16 @@
 //! Whole-buffer bind-group entries and compute-pipeline constructors.
 
 use crcbl_hal::{
-    BindGroupEntry, BindingResource, BufferHandle, ComputePipelineDesc, ComputePipelineHandle,
-    Device, HalError, PipelineLayoutHandle, ShaderEntry, ShaderModuleDesc,
+    BindGroupEntry,
+    BindingResource,
+    BufferHandle,
+    ComputePipelineDesc,
+    ComputePipelineHandle,
+    Device,
+    HalError,
+    PipelineLayoutHandle,
+    ShaderEntry,
+    ShaderModuleDesc,
 };
 use crcbl_shaders::Stage;
 

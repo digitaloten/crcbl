@@ -29,7 +29,10 @@
 //!
 //! [`bind_index_buffer`]: https://docs.rs/crcbl-hal
 
-use crate::vertex::{QTangent, UvRange};
+use crate::vertex::{
+    QTangent,
+    UvRange,
+};
 
 mod frame_uniforms;
 mod instance;
@@ -38,21 +41,65 @@ mod mesh_entry;
 mod shapes;
 
 pub use frame_uniforms::{
-    CASCADE_FADE_FRACTION, CASCADE_TINT_NONE, CASCADE_TINTS, DECLARED_BINDINGS,
-    FRAME_UNIFORMS_SIZE, FrameUniforms, MOTION_VIEW_SCALE, SHADOW_ATLAS_CLEAR_DEPTH,
-    SHADOW_ATLAS_COLUMNS, SHADOW_ATLAS_ROWS, SHADOW_ATLAS_TILES, SHADOW_CASCADES,
-    SHADOW_CASTER_REACH, SHADOW_FILTERS, SHADOW_LIGHT_TILES, SHADOW_POINT_FACES, SHADOW_TILE,
-    SKY_SH_R_OFFSET, SPECULAR_AA_KAPPA, SPECULAR_AA_SIGMA_PX,
+    CASCADE_FADE_FRACTION,
+    CASCADE_TINT_NONE,
+    CASCADE_TINTS,
+    DECLARED_BINDINGS,
+    FRAME_UNIFORMS_SIZE,
+    FrameUniforms,
+    MOTION_VIEW_SCALE,
+    SHADOW_ATLAS_CLEAR_DEPTH,
+    SHADOW_ATLAS_COLUMNS,
+    SHADOW_ATLAS_ROWS,
+    SHADOW_ATLAS_TILES,
+    SHADOW_CASCADES,
+    SHADOW_CASTER_REACH,
+    SHADOW_FILTERS,
+    SHADOW_LIGHT_TILES,
+    SHADOW_POINT_FACES,
+    SHADOW_TILE,
+    SKY_SH_R_OFFSET,
+    SPECULAR_AA_KAPPA,
+    SPECULAR_AA_SIGMA_PX,
 };
-pub use instance::{GpuInstance, INSTANCE_STRIDE};
-pub use material::{GpuMaterial, MATERIAL_STRIDE, MAX_PAGE_LAYER};
-pub use mesh_entry::{GpuMesh, MESH_ENTRY_STRIDE};
+pub use instance::{
+    GpuInstance,
+    INSTANCE_STRIDE,
+};
+pub use material::{
+    GpuMaterial,
+    MATERIAL_STRIDE,
+    MAX_PAGE_LAYER,
+};
+pub use mesh_entry::{
+    GpuMesh,
+    MESH_ENTRY_STRIDE,
+};
 pub use shapes::{
-    CUBE_INDEX_COUNT, CUBE_VERTEX_COUNT, FACES, Face, OPEN_BOX_FACES, OPEN_BOX_INDEX_COUNT,
-    OPEN_BOX_QUADS_PER_FACE, OPEN_BOX_SUBDIVISIONS, OPEN_BOX_VERTEX_COUNT, PYRAMID_BASE_COLOR,
-    PYRAMID_INDEX_COUNT, PYRAMID_SIDE_COLORS, PYRAMID_VERTEX_COUNT, cube_index_bytes, cube_indices,
-    cube_vertex_bytes, cube_vertices, demo_uv_range, open_box_indices, open_box_vertex_bytes,
-    open_box_vertices, pyramid_indices, pyramid_vertex_bytes, pyramid_vertices,
+    CUBE_INDEX_COUNT,
+    CUBE_VERTEX_COUNT,
+    FACES,
+    Face,
+    OPEN_BOX_FACES,
+    OPEN_BOX_INDEX_COUNT,
+    OPEN_BOX_QUADS_PER_FACE,
+    OPEN_BOX_SUBDIVISIONS,
+    OPEN_BOX_VERTEX_COUNT,
+    PYRAMID_BASE_COLOR,
+    PYRAMID_INDEX_COUNT,
+    PYRAMID_SIDE_COLORS,
+    PYRAMID_VERTEX_COUNT,
+    cube_index_bytes,
+    cube_indices,
+    cube_vertex_bytes,
+    cube_vertices,
+    demo_uv_range,
+    open_box_indices,
+    open_box_vertex_bytes,
+    open_box_vertices,
+    pyramid_indices,
+    pyramid_vertex_bytes,
+    pyramid_vertices,
 };
 
 /// Bytes one vertex spends in the **position** stream: a `float3`, no padding.

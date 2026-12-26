@@ -1,7 +1,10 @@
 mod skinned;
 
 use super::*;
-use crcbl_shaders::mesh::{GpuInstance, INSTANCE_STRIDE};
+use crcbl_shaders::mesh::{
+    GpuInstance,
+    INSTANCE_STRIDE,
+};
 
 fn buffer_writes(recorder: &Recorder) -> Vec<(BufferHandle, u64, usize)> {
     recorder

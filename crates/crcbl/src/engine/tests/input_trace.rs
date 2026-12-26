@@ -5,7 +5,12 @@
 
 use super::*;
 
-use crate::input::{Outcome, TraceEntry, TracedInput, TracedRead};
+use crate::input::{
+    Outcome,
+    TraceEntry,
+    TracedInput,
+    TracedRead,
+};
 
 /// The game map's trace, oldest first.
 fn trace(engine: &Hosted) -> Vec<TraceEntry> {

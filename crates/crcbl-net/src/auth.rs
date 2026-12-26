@@ -40,7 +40,10 @@
 
 use hmac::Mac;
 
-use crate::seal::kdf::{hmac_sha256, keyed};
+use crate::seal::kdf::{
+    hmac_sha256,
+    keyed,
+};
 use crate::types::ResumeToken;
 
 /// First byte of an authenticated envelope. Distinct from every message tag.

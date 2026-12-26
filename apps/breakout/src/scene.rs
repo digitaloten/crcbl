@@ -46,13 +46,33 @@
 
 use std::path::Path;
 
-use crcbl::assets::{AssetSource, DirSource, MemorySource};
-use crcbl::ecs::{ComponentHash, System, World};
+use crcbl::assets::{
+    AssetSource,
+    DirSource,
+    MemorySource,
+};
+use crcbl::ecs::{
+    ComponentHash,
+    System,
+    World,
+};
 use crcbl::math::DVec3;
 use crcbl::reflect::Reflect;
-use crcbl::registry::{FieldError, OrientedBox, Placement, Registry, Validate};
-use crcbl::scene::scn::{Scene, ScnError};
-use crcbl::serde::{Deserialize, Serialize};
+use crcbl::registry::{
+    FieldError,
+    OrientedBox,
+    Placement,
+    Registry,
+    Validate,
+};
+use crcbl::scene::scn::{
+    Scene,
+    ScnError,
+};
+use crcbl::serde::{
+    Deserialize,
+    Serialize,
+};
 
 /// The one system a breakout board is made of, and so the manifest entry, the
 /// chunk file's stem and the name the codec is registered under.
@@ -327,10 +347,25 @@ pub fn built_in_source() -> MemorySource {
 mod tests {
     use super::*;
 
-    use crcbl::reflect::{Kind, Range, Value, get_path, set_path};
-    use crcbl::scene::scn::{Env, EnvCamera, IdMap};
+    use crcbl::reflect::{
+        Kind,
+        Range,
+        Value,
+        get_path,
+        set_path,
+    };
+    use crcbl::scene::scn::{
+        Env,
+        EnvCamera,
+        IdMap,
+    };
 
-    use crate::game::{BRICK_COUNT, BRICK_HEIGHT, BRICK_WIDTH, brick_position};
+    use crate::game::{
+        BRICK_COUNT,
+        BRICK_HEIGHT,
+        BRICK_WIDTH,
+        brick_position,
+    };
 
     /// The environment the committed `env.ron` holds.
     ///

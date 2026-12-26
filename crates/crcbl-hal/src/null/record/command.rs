@@ -3,10 +3,23 @@
 use core::ops::Range;
 
 use crate::{
-    BindGroupHandle, BufferBarrier, BufferCopy, BufferHandle, BufferImageCopy,
-    ComputePipelineHandle, DepthStencilAttachment, DrawIndirect, DrawIndirectCount,
-    GraphicsPipelineHandle, ImageBarrier, ImageCopy, IndexFormat, QuerySetHandle, Rect2d,
-    ShaderStages, Viewport,
+    BindGroupHandle,
+    BufferBarrier,
+    BufferCopy,
+    BufferHandle,
+    BufferImageCopy,
+    ComputePipelineHandle,
+    DepthStencilAttachment,
+    DrawIndirect,
+    DrawIndirectCount,
+    GraphicsPipelineHandle,
+    ImageBarrier,
+    ImageCopy,
+    IndexFormat,
+    QuerySetHandle,
+    Rect2d,
+    ShaderStages,
+    Viewport,
 };
 
 /// One recorded command, with every borrowed field owned.

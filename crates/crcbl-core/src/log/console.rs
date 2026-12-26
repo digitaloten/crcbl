@@ -25,7 +25,11 @@
 
 use std::collections::VecDeque;
 use std::fmt;
-use std::sync::{Mutex, MutexGuard, PoisonError};
+use std::sync::{
+    Mutex,
+    MutexGuard,
+    PoisonError,
+};
 use std::time::Duration;
 
 use super::Level;

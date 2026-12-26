@@ -18,20 +18,51 @@
 //! [`Paths`] reports the renderer's actual geometry and binding.
 //!
 
-pub use crcbl::engine::{FrameOutcome, GpuError};
+pub use crcbl::engine::{
+    FrameOutcome,
+    GpuError,
+};
 
 use crcbl::engine::{
-    DevicePathRows, ForcedPaths, GpuContext, GpuContextDesc, GpuOptions, Pacing, PendingGpuContext,
+    DevicePathRows,
+    ForcedPaths,
+    GpuContext,
+    GpuContextDesc,
+    GpuOptions,
+    Pacing,
+    PendingGpuContext,
 };
 use crcbl::hal::{
-    BindingModel, CommandEncoderDesc, DeviceCaps, Extent3d, Format, GeometryPath, ImageAspect,
-    ImageCopy, ImageSubresourceLayers, ImageSubresourceRange, ImageUsage, LightingPath, Offset3d,
-    ResourceState, downgrades,
+    BindingModel,
+    CommandEncoderDesc,
+    DeviceCaps,
+    Extent3d,
+    Format,
+    GeometryPath,
+    ImageAspect,
+    ImageCopy,
+    ImageSubresourceLayers,
+    ImageSubresourceRange,
+    ImageUsage,
+    LightingPath,
+    Offset3d,
+    ResourceState,
+    downgrades,
 };
 use crcbl::prelude::*;
 use crcbl::render::{
-    Antialiasing, CameraStack, EffectOverride, EffectRequest, ForwardRenderer, ImportedImage,
-    MAX_TIMED_PASSES, PassTimers, RenderEffects, RenderGraph, TransientImageDesc, TransientPool,
+    Antialiasing,
+    CameraStack,
+    EffectOverride,
+    EffectRequest,
+    ForwardRenderer,
+    ImportedImage,
+    MAX_TIMED_PASSES,
+    PassTimers,
+    RenderEffects,
+    RenderGraph,
+    TransientImageDesc,
+    TransientPool,
     UiRenderer,
 };
 use crcbl::shell::WindowId;
@@ -1043,7 +1074,10 @@ mod tests {
         );
         assert_eq!(paths.geometry, GeometryPath::IndirectPerBatch);
         assert_eq!(paths.binding, BindingModel::ArrayPages);
-        use crcbl::ui::{DebugModule, DebugSection};
+        use crcbl::ui::{
+            DebugModule,
+            DebugSection,
+        };
         let mut section = DebugSection::new("");
         paths.debug_section(&mut section);
         assert_eq!(
@@ -1098,7 +1132,10 @@ mod tests {
     /// distinction rule 12's flag exists to make.
     #[test]
     fn the_panel_distinguishes_a_forced_path_from_a_devices_own() {
-        use crcbl::ui::{DebugModule, DebugSection};
+        use crcbl::ui::{
+            DebugModule,
+            DebugSection,
+        };
 
         let device_chose = Paths {
             geometry: GeometryPath::IndirectCount,
@@ -1158,7 +1195,10 @@ mod tests {
     /// exactly the state this test exists to rule out.
     #[test]
     fn the_panel_reports_each_views_own_effect_set() {
-        use crcbl::ui::{DebugModule, DebugSection};
+        use crcbl::ui::{
+            DebugModule,
+            DebugSection,
+        };
 
         let device = RenderEffects::all();
         let all = RenderEffects::all();
@@ -1249,8 +1289,15 @@ mod tests {
         settings: crcbl::engine::SettingsSource<'_>,
     ) -> (RenderEffects, RenderEffects) {
         use crcbl::backend::GpuBackend;
-        use crcbl::engine::{Clock, open_window, wait_for_configure};
-        use crcbl::shell::{HeadlessShell, WindowDesc};
+        use crcbl::engine::{
+            Clock,
+            open_window,
+            wait_for_configure,
+        };
+        use crcbl::shell::{
+            HeadlessShell,
+            WindowDesc,
+        };
 
         let mut shell = HeadlessShell::new();
         let clock = Clock::new(true);

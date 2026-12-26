@@ -43,19 +43,50 @@
 //! losing depth resolution costs less than losing screen resolution.
 
 use crcbl_hal::{
-    BindGroupDesc, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutHandle, BufferDesc,
-    BufferHandle, BufferUsage, ComputePipelineHandle, Device, HalError, MemoryLocation,
-    PipelineLayoutDesc, PipelineLayoutHandle, ResourceState, ShaderStages,
+    BindGroupDesc,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutHandle,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    ComputePipelineHandle,
+    Device,
+    HalError,
+    MemoryLocation,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    ResourceState,
+    ShaderStages,
     check_portable_storage_buffers,
 };
 use crcbl_shaders::light::{
-    self, CLUSTER_DEPTH_SLICES, CLUSTER_PARAMS_BYTES, CLUSTER_STRIDE, CLUSTER_TILE_PIXELS,
-    CLUSTER_WORKGROUP_SIZE, GpuLight, LIGHT_STRIDE,
+    self,
+    CLUSTER_DEPTH_SLICES,
+    CLUSTER_PARAMS_BYTES,
+    CLUSTER_STRIDE,
+    CLUSTER_TILE_PIXELS,
+    CLUSTER_WORKGROUP_SIZE,
+    GpuLight,
+    LIGHT_STRIDE,
 };
-use glam::{Mat4, Vec3};
+use glam::{
+    Mat4,
+    Vec3,
+};
 
-use crate::draw_gen::{UINT_STRIDE, bound, compute_pipeline, storage, uniform};
-use crate::graph::{BufferId, ImportedBuffer, RenderGraph};
+use crate::draw_gen::{
+    UINT_STRIDE,
+    bound,
+    compute_pipeline,
+    storage,
+    uniform,
+};
+use crate::graph::{
+    BufferId,
+    ImportedBuffer,
+    RenderGraph,
+};
 use crate::partial::Partial;
 
 /// Froxels the grid buffer holds, and the ceiling [`Grid::for_frame`] fits a
@@ -522,8 +553,14 @@ impl LightGrid {
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod tests {
     use super::*;
-    use crcbl_hal::null::{NullInstance, Recorder};
-    use crcbl_hal::{DeviceDesc, Instance};
+    use crcbl_hal::null::{
+        NullInstance,
+        Recorder,
+    };
+    use crcbl_hal::{
+        DeviceDesc,
+        Instance,
+    };
 
     /// The ordinary case: a 4K frame keeps the default tile size and every
     /// slice, which is what [`FROXEL_CAPACITY`] was chosen to buy.

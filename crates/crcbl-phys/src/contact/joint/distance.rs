@@ -7,9 +7,18 @@
 use glam::DVec3;
 
 use super::math::make_soft;
-use super::{Common, Prepared as Joint, Velocities, limit_bias, motion};
+use super::{
+    Common,
+    Prepared as Joint,
+    Velocities,
+    limit_bias,
+    motion,
+};
 use crate::components::RigidBody;
-use crate::contact::solver::{Softness, SolverBody};
+use crate::contact::solver::{
+    Softness,
+    SolverBody,
+};
 use crate::joint::DistanceJoint;
 
 #[derive(Clone, Copy, Debug)]

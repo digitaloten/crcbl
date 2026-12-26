@@ -38,8 +38,12 @@ use crcbl_sprite::load::decode_png;
 mod authored;
 
 use authored::{
-    DIRECTION_METRES_PER_TEXEL, DIRECTION_TEXELS, INTENSITY_METRES_PER_TEXEL, INTENSITY_TEXELS,
-    direction_texels, intensity_texels,
+    DIRECTION_METRES_PER_TEXEL,
+    DIRECTION_TEXELS,
+    INTENSITY_METRES_PER_TEXEL,
+    INTENSITY_TEXELS,
+    direction_texels,
+    intensity_texels,
 };
 
 /// One artifact this tool owns.

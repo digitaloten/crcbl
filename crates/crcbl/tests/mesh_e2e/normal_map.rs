@@ -44,20 +44,56 @@
 //! second term into the one being read.
 
 use crate::hdr::HdrTarget;
-use crate::mesh_scene::{MESH_EXTENT, render_mesh_lit};
-use crate::vertex_v2::{
-    QUAD_CORNERS, QUAD_HALF, QUAD_INDICES, flat_frame, pixel_at, quad_camera, quad_clusters,
+use crate::mesh_scene::{
+    MESH_EXTENT,
+    render_mesh_lit,
 };
-use crcbl::math::{Mat4, Vec3};
+use crate::vertex_v2::{
+    QUAD_CORNERS,
+    QUAD_HALF,
+    QUAD_INDICES,
+    flat_frame,
+    pixel_at,
+    quad_camera,
+    quad_clusters,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
 use crcbl::render::scene::{
-    Capacities, Geometry, MeshDesc, PAGE_EXTENT, PageDesc, PageKind, ProbeGrid, SceneDesc,
+    Capacities,
+    Geometry,
+    MeshDesc,
+    PAGE_EXTENT,
+    PageDesc,
+    PageKind,
+    ProbeGrid,
+    SceneDesc,
 };
 use crcbl::render::{
-    Antialiasing, Camera, DirectionalLight, EffectOverride, EffectRequest, ForwardRenderer,
-    InstanceDesc, Projection, RenderEffects, TransientPool, mip,
+    Antialiasing,
+    Camera,
+    DirectionalLight,
+    EffectOverride,
+    EffectRequest,
+    ForwardRenderer,
+    InstanceDesc,
+    Projection,
+    RenderEffects,
+    TransientPool,
+    mip,
 };
-use crcbl_shaders::mesh::{GpuMaterial, GpuMesh, MeshVertex, vertex_bytes};
-use crcbl_shaders::vertex::{TangentFrame, UvRange};
+use crcbl_shaders::mesh::{
+    GpuMaterial,
+    GpuMesh,
+    MeshVertex,
+    vertex_bytes,
+};
+use crcbl_shaders::vertex::{
+    TangentFrame,
+    UvRange,
+};
 use std::borrow::Cow;
 
 use crate::harness::Headless;

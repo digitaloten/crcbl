@@ -62,19 +62,68 @@
 //! [`CompareOp::Greater`]: crcbl_hal::CompareOp::Greater
 
 use crcbl_hal::{
-    BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource, BufferDesc, BufferHandle,
-    BufferUsage, ClearValue, ColorTargetState, CompareOp, DepthBias, DepthStencilState, Device,
-    Format, GraphicsPipelineDesc, GraphicsPipelineHandle, HalError, ImageViewHandle, ImageViewType,
-    IndexFormat, LoadOp, MemoryLocation, MultisampleState, PipelineLayoutDesc,
-    PipelineLayoutHandle, PrimitiveState, ResourceState, SampleType, SamplerHandle, ShaderEntry,
-    ShaderModuleDesc, ShaderStages, StoreOp, check_portable_storage_buffers,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    ClearValue,
+    ColorTargetState,
+    CompareOp,
+    DepthBias,
+    DepthStencilState,
+    Device,
+    Format,
+    GraphicsPipelineDesc,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageViewHandle,
+    ImageViewType,
+    IndexFormat,
+    LoadOp,
+    MemoryLocation,
+    MultisampleState,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    PrimitiveState,
+    ResourceState,
+    SampleType,
+    SamplerHandle,
+    ShaderEntry,
+    ShaderModuleDesc,
+    ShaderStages,
+    StoreOp,
+    check_portable_storage_buffers,
 };
-use crcbl_shaders::water::{MEDIUM_STRIDE, PARAMS_BYTES, VERTEX_STRIDE, WaterParams};
-use crcbl_shaders::{Stage, WATER, WATER_COPY};
+use crcbl_shaders::water::{
+    MEDIUM_STRIDE,
+    PARAMS_BYTES,
+    VERTEX_STRIDE,
+    WaterParams,
+};
+use crcbl_shaders::{
+    Stage,
+    WATER,
+    WATER_COPY,
+};
 
-use crate::graph::{BufferId, ImageId, ImportedBuffer, RenderGraph};
-use crate::layout_entry::{sampled, storage, uniform};
+use crate::graph::{
+    BufferId,
+    ImageId,
+    ImportedBuffer,
+    RenderGraph,
+};
+use crate::layout_entry::{
+    sampled,
+    storage,
+    uniform,
+};
 use crate::partial::Partial;
 use crate::ssao::cached_group;
 
@@ -82,7 +131,10 @@ mod bodies;
 
 #[cfg(all(test, not(target_arch = "wasm32")))]
 use bodies::SURFACE_SPACING;
-pub(crate) use bodies::{WaterBodies, WaterFrame};
+pub(crate) use bodies::{
+    WaterBodies,
+    WaterFrame,
+};
 
 /// Vertices in the over-sized full-screen triangle `water_copy.slang` generates.
 const FULLSCREEN_VERTICES: u32 = 3;
@@ -812,7 +864,10 @@ fn build_surface(
 // `Instance::create_device` is native-only: see the `crcbl_hal::device` module docs.
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod tests {
-    use crcbl_water::{WaterBody, surface_mesh};
+    use crcbl_water::{
+        WaterBody,
+        surface_mesh,
+    };
 
     use super::*;
 
@@ -986,7 +1041,10 @@ mod tests {
     #[test]
     fn a_slot_draws_what_it_uploaded_until_its_next_frame() {
         use crcbl_hal::null::NullInstance;
-        use crcbl_hal::{DeviceDesc, Instance};
+        use crcbl_hal::{
+            DeviceDesc,
+            Instance,
+        };
 
         let instance = NullInstance::gpu_driven();
         let adapter = instance.adapters().remove(0);

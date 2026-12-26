@@ -4,17 +4,32 @@ use std::sync::Arc;
 use std::sync::atomic::AtomicU32;
 
 use crcbl_hal::{
-    BindGroupDesc, BindGroupHandle, BufferDesc, BufferHandle, BufferUsage, Device, HalError,
-    MemoryLocation, ResourceState,
+    BindGroupDesc,
+    BindGroupHandle,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    Device,
+    HalError,
+    MemoryLocation,
+    ResourceState,
 };
 use crcbl_shaders::draw_gen::DrawMode;
-use crcbl_shaders::{clear_counters, cull as cull_shader, draw_gen};
+use crcbl_shaders::{
+    clear_counters,
+    cull as cull_shader,
+    draw_gen,
+};
 
 use crate::compute::bound;
 use crate::partial::Partial;
 use crate::texture::UploadBatch;
 
-use super::{DrawGen, DrawGenDesc, DrawGenPipelines};
+use super::{
+    DrawGen,
+    DrawGenDesc,
+    DrawGenPipelines,
+};
 
 impl DrawGen {
     /// Builds every bind group per frame and every buffer between the passes,

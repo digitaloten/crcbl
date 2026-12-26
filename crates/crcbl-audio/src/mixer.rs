@@ -4,15 +4,41 @@
 //! state (position, volume, looping flag). [`Mixer::fill`] advances every
 //! active voice each audio block, mixing the result into the output buffer.
 
-use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
-use std::sync::{Arc, Mutex};
+use std::sync::atomic::{
+    AtomicU64,
+    AtomicUsize,
+    Ordering,
+};
+use std::sync::{
+    Arc,
+    Mutex,
+};
 
-use crate::bus_ramp::{BusGains, BusRamp};
+use crate::bus_ramp::{
+    BusGains,
+    BusRamp,
+};
 use crate::itd::VoiceItd;
-use crate::mix_ramp::{MixParams, MixRamp};
-use crate::occlusion::{Occlusion, VoiceOcclusion};
-use crate::spatial::{CueGrammar, Listener, SpatialCue, compute_cue};
-use crate::{AudioSample, AudioSource, CHANNELS, INTERNAL_SAMPLE_RATE};
+use crate::mix_ramp::{
+    MixParams,
+    MixRamp,
+};
+use crate::occlusion::{
+    Occlusion,
+    VoiceOcclusion,
+};
+use crate::spatial::{
+    CueGrammar,
+    Listener,
+    SpatialCue,
+    compute_cue,
+};
+use crate::{
+    AudioSample,
+    AudioSource,
+    CHANNELS,
+    INTERNAL_SAMPLE_RATE,
+};
 
 /// Clamp a caller-supplied parameter, substituting `fallback` when it is NaN or
 /// infinite.
@@ -1185,7 +1211,10 @@ impl std::fmt::Debug for Mixer {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::itd::{ITD_RAMP_FRAMES, MAX_ITD_DELAY};
+    use crate::itd::{
+        ITD_RAMP_FRAMES,
+        MAX_ITD_DELAY,
+    };
 
     /// The bus and master gains of a voice mixed on its own: unity, settled.
     const UNITY_BUS: BusRamp = BusRamp::settled(1.0);
@@ -2421,7 +2450,10 @@ mod tests {
     /// is the test that says so.
     #[test]
     fn play_stop_and_set_mix_race_a_live_fill() {
-        use std::sync::{Arc, Barrier};
+        use std::sync::{
+            Arc,
+            Barrier,
+        };
 
         let mixer = Arc::new(Mixer::new());
         let start = Arc::new(Barrier::new(2));

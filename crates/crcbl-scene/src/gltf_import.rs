@@ -161,25 +161,46 @@
 //! [`GpuMaterial::specular_f90`]: crcbl_shaders::mesh::GpuMaterial::specular_f90
 
 use std::collections::BTreeSet;
-use std::path::{Path, PathBuf};
-use std::sync::{Mutex, PoisonError};
+use std::path::{
+    Path,
+    PathBuf,
+};
+use std::sync::{
+    Mutex,
+    PoisonError,
+};
 
-use crcbl_assets::{AssetSource, StorageError};
+use crcbl_assets::{
+    AssetSource,
+    StorageError,
+};
 use crcbl_shaders::mesh::GpuMaterial;
 use glam::Mat4;
 use gltf::json::validation::Checked;
 use gltf::material::AlphaMode;
 use gltf::mesh::Mode;
 
-use crate::gltf_check::{check_document, check_glb_header, malformed};
+use crate::gltf_check::{
+    check_document,
+    check_glb_header,
+    malformed,
+};
 
 mod animation;
 mod specular;
 
-pub use animation::{GltfChannel, GltfClip, GltfInterpolation, GltfSamples};
+pub use animation::{
+    GltfChannel,
+    GltfClip,
+    GltfInterpolation,
+    GltfSamples,
+};
 
 use animation::read_clips;
-use specular::{dielectric_specular, warn_specular_textures};
+use specular::{
+    dielectric_specular,
+    warn_specular_textures,
+};
 
 /// One glTF document, parsed.
 ///

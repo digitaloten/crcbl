@@ -2,8 +2,17 @@
 //! tile is.
 
 use super::{
-    AtlasAllocator, CASCADES, LIGHT_SLOTS, LIGHT_TILES, MAX_SPOT_HALF_ANGLE, TILE_LEVELS, TILES,
-    Tile, TileRect, light_tile, tile_span,
+    AtlasAllocator,
+    CASCADES,
+    LIGHT_SLOTS,
+    LIGHT_TILES,
+    MAX_SPOT_HALF_ANGLE,
+    TILE_LEVELS,
+    TILES,
+    Tile,
+    TileRect,
+    light_tile,
+    tile_span,
 };
 use crate::camera::Camera;
 use crate::light::Light;

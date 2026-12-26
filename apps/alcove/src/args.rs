@@ -14,8 +14,16 @@
 //! value. A flag that kept its own field would be one more writer that none of
 //! the others could see.
 
-use crcbl::args::{Common, Consumed, binding_from_name, geometry_from_name};
-use crcbl::render::{DebugView, RenderEffects};
+use crcbl::args::{
+    Common,
+    Consumed,
+    binding_from_name,
+    geometry_from_name,
+};
+use crcbl::render::{
+    DebugView,
+    RenderEffects,
+};
 
 use crate::menu::CameraMode;
 use crate::occlusion;
@@ -320,7 +328,10 @@ pub fn seam_from_name(name: &str) -> Option<f32> {
 
 #[cfg(test)]
 mod tests {
-    use crcbl::hal::{BindingModel, GeometryPath};
+    use crcbl::hal::{
+        BindingModel,
+        GeometryPath,
+    };
 
     use super::*;
 

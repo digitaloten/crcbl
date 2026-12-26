@@ -58,13 +58,37 @@ mod ring;
 mod snap;
 
 pub use drag::{
-    Drag, Group, MIN_HALF_EXTENT, Member, Pointer, TURN_DEAD_PX, Turn, Write, along, on_plane,
+    Drag,
+    Group,
+    MIN_HALF_EXTENT,
+    Member,
+    Pointer,
+    TURN_DEAD_PX,
+    Turn,
+    Write,
+    along,
+    on_plane,
     swept,
 };
-pub use ring::{RING_PX, RING_SEGMENTS, distance_to_ring, ring};
-pub use snap::{ANGLE_KEY, GRID_KEY, SCALE_KEY, Snap};
+pub use ring::{
+    RING_PX,
+    RING_SEGMENTS,
+    distance_to_ring,
+    ring,
+};
+pub use snap::{
+    ANGLE_KEY,
+    GRID_KEY,
+    SCALE_KEY,
+    Snap,
+};
 
-use crcbl::math::{DQuat, DVec3, Vec2, Vec3};
+use crcbl::math::{
+    DQuat,
+    DVec3,
+    Vec2,
+    Vec3,
+};
 use crcbl::render::Camera;
 use crcbl::ui::draw_list::DrawList;
 

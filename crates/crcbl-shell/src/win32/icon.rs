@@ -2,10 +2,16 @@
 //! and each top-level window's own, at its DPI.
 
 use core::ffi::c_void;
-use core::ptr::{self, NonNull};
+use core::ptr::{
+    self,
+    NonNull,
+};
 use std::rc::Rc;
 
-use super::ffi::{self, Handle};
+use super::ffi::{
+    self,
+    Handle,
+};
 
 /// The class's icon at the side the system metric `metric` gives at the
 /// system DPI, or null when the executable carries none, which leaves the
@@ -287,8 +293,16 @@ fn first_icon_group(module: Handle) -> Option<ResourceName> {
 pub(super) mod tests {
     use super::*;
 
-    use windows::Win32::Graphics::Gdi::{BITMAP, DeleteObject, GetObjectW};
-    use windows::Win32::UI::WindowsAndMessaging::{GetIconInfo, HICON, ICONINFO};
+    use windows::Win32::Graphics::Gdi::{
+        BITMAP,
+        DeleteObject,
+        GetObjectW,
+    };
+    use windows::Win32::UI::WindowsAndMessaging::{
+        GetIconInfo,
+        HICON,
+        ICONINFO,
+    };
 
     /// `shell32.dll`, mapped for its resources alone: the stand-in for an
     /// executable that embeds icons. The caller frees it.

@@ -6,7 +6,10 @@ use super::*;
 
 use std::path::PathBuf;
 
-use super::files::{chord, type_and_enter};
+use super::files::{
+    chord,
+    type_and_enter,
+};
 use crate::document::origin_tests::tree;
 use crate::keys::Unsaved;
 

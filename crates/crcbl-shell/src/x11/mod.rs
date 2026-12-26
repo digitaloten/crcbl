@@ -138,26 +138,68 @@ pub mod selection;
 #[cfg(feature = "x11-e2e")]
 pub mod e2e;
 
-use core::ffi::{c_int, c_void};
-use core::ptr::{self, NonNull};
+use core::ffi::{
+    c_int,
+    c_void,
+};
+use core::ptr::{
+    self,
+    NonNull,
+};
 use core::time::Duration;
 use std::collections::VecDeque;
 
 use crcbl_core::input::DeviceId;
-use crcbl_core::{EventTime, KeyCode, Pool};
+use crcbl_core::{
+    EventTime,
+    KeyCode,
+    Pool,
+};
 
 use crate::linux::xkb;
 use crate::{
-    ClipboardContent, ClipboardOffer, ClipboardRequestId, CloseReply, CursorIcon, DisplayMode,
-    LogicalSize, MimeType, MonitorId, MonitorInfo, PhysicalPoint, PhysicalRect, PhysicalSize,
-    PointerMode, ReceivedMime, Shell, ShellBackend, ShellCaps, ShellError, ShellEvent,
-    SizeConstraints, WindowConfiguration, WindowDesc, WindowId, WindowState,
+    ClipboardContent,
+    ClipboardOffer,
+    ClipboardRequestId,
+    CloseReply,
+    CursorIcon,
+    DisplayMode,
+    LogicalSize,
+    MimeType,
+    MonitorId,
+    MonitorInfo,
+    PhysicalPoint,
+    PhysicalRect,
+    PhysicalSize,
+    PointerMode,
+    ReceivedMime,
+    Shell,
+    ShellBackend,
+    ShellCaps,
+    ShellError,
+    ShellEvent,
+    SizeConstraints,
+    WindowConfiguration,
+    WindowDesc,
+    WindowId,
+    WindowState,
 };
 
 use atoms::Atoms;
-use ffi::{Connection, Lib};
-use keys::{SizeHints, WmStateAction};
-use selection::{Delivery, Read, Step, Write};
+use ffi::{
+    Connection,
+    Lib,
+};
+use keys::{
+    SizeHints,
+    WmStateAction,
+};
+use selection::{
+    Delivery,
+    Read,
+    Step,
+    Write,
+};
 use xdnd::Drag;
 
 /// Which keyboard and pointer an event came from.

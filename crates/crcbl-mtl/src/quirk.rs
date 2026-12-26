@@ -38,7 +38,13 @@
 //! `crate::present` is the crate's other module of that shape and its docs argue
 //! the split.
 
-use crcbl_hal::{BackendKind, Features, HalError, PolygonMode, PrimitiveState};
+use crcbl_hal::{
+    BackendKind,
+    Features,
+    HalError,
+    PolygonMode,
+    PrimitiveState,
+};
 
 /// Whether a device called `device_name` honours `MTLDepthClipMode::Clamp`.
 ///

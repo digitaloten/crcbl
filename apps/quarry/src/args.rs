@@ -5,8 +5,16 @@
 //! `--frames`, `--backend`, `--size` and the rest — so the flags this sample
 //! adds are the ones a *geometry* fixture has and nothing else.
 
-use crcbl::args::{Common, Consumed, binding_from_name, geometry_from_name};
-use crcbl::render::{DebugView, ForwardRenderer};
+use crcbl::args::{
+    Common,
+    Consumed,
+    binding_from_name,
+    geometry_from_name,
+};
+use crcbl::render::{
+    DebugView,
+    ForwardRenderer,
+};
 
 use crate::menu::CameraMode;
 use crcbl::engine::ForcedPaths;
@@ -275,7 +283,10 @@ fn budget_from_str(value: &str) -> Result<f32, String> {
 
 #[cfg(test)]
 mod tests {
-    use crcbl::hal::{BindingModel, GeometryPath};
+    use crcbl::hal::{
+        BindingModel,
+        GeometryPath,
+    };
 
     use super::*;
 

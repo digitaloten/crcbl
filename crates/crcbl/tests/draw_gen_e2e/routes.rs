@@ -14,24 +14,60 @@
 //! each draw mode, whose counting differs. **Every word** of the three written
 //! buffers is compared, the ones the pass must leave alone included.
 
-use crate::harness::{Headless, poisoned};
-use crate::starts::{EntryPipeline, UNREAD_BINDING_BYTES, bytes_for};
+use crate::harness::{
+    Headless,
+    poisoned,
+};
+use crate::starts::{
+    EntryPipeline,
+    UNREAD_BINDING_BYTES,
+    bytes_for,
+};
 use crcbl::hal::{
-    Barriers, BindGroupEntry, BindingResource, BufferBarrier, BufferCopy, BufferDesc, BufferHandle,
-    BufferUsage, CommandEncoderDesc, ComputePassDesc, Features, MemoryLocation, ResourceState,
+    Barriers,
+    BindGroupEntry,
+    BindingResource,
+    BufferBarrier,
+    BufferCopy,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    CommandEncoderDesc,
+    ComputePassDesc,
+    Features,
+    MemoryLocation,
+    ResourceState,
     SubmitInfo,
 };
 use crcbl::shaders::cull::{
-    ENTRY_FACE_SHIFT, ENTRY_INDEX_MASK, ENTRY_OCCLUDED, FACE_COUNT, INSTANCE_SURVIVOR_WORD,
+    ENTRY_FACE_SHIFT,
+    ENTRY_INDEX_MASK,
+    ENTRY_OCCLUDED,
+    FACE_COUNT,
+    INSTANCE_SURVIVOR_WORD,
     STATS_WORDS,
 };
 use crcbl::shaders::draw_gen::{
-    DRAW_ARGS_WORDS, DrawMode, EARLY_REGION, FACE_REGION_BASE, MATERIAL_MODES, MESH_ARGS_WORDS,
-    NO_BUCKET, Params, TableOffsets, WORKGROUP_SIZE, bucket_mesh_word, face_runs_at, pack_tables,
+    DRAW_ARGS_WORDS,
+    DrawMode,
+    EARLY_REGION,
+    FACE_REGION_BASE,
+    MATERIAL_MODES,
+    MESH_ARGS_WORDS,
+    NO_BUCKET,
+    Params,
+    TableOffsets,
+    WORKGROUP_SIZE,
+    bucket_mesh_word,
+    face_runs_at,
+    pack_tables,
     runs_words,
 };
 use crcbl::shaders::level_select::MeshLevels;
-use crcbl::shaders::mesh::{GpuInstance, GpuMesh};
+use crcbl::shaders::mesh::{
+    GpuInstance,
+    GpuMesh,
+};
 
 /// The probe's ring. Nothing is drawn; the fixture needs an extent.
 const EXTENT: (u32, u32) = (64, 48);

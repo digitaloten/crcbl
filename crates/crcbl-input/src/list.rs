@@ -31,7 +31,15 @@
 //! **No pad button is bound.** A pad has no Home, End or page keys every
 //! platform agrees on, and nothing to type with.
 
-use super::{ActionDecl, ActionKind, ActionMap, ActionMapError, Binding, Repeat, text};
+use super::{
+    ActionDecl,
+    ActionKind,
+    ActionMap,
+    ActionMapError,
+    Binding,
+    Repeat,
+    text,
+};
 use crcbl_core::input::KeyCode;
 
 /// The reserved context's name.

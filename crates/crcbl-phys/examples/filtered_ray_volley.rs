@@ -19,8 +19,17 @@
 use std::hint::black_box;
 
 use crcbl_core::rand::hash_unit;
-use crcbl_core::trig::{cos, sin};
-use crcbl_phys::{BoxCollider, Capsule, PhysicsWorld, QueryFilter, Ray};
+use crcbl_core::trig::{
+    cos,
+    sin,
+};
+use crcbl_phys::{
+    BoxCollider,
+    Capsule,
+    PhysicsWorld,
+    QueryFilter,
+    Ray,
+};
 use glam::DVec3;
 
 const LEVEL: u32 = 1 << 0;

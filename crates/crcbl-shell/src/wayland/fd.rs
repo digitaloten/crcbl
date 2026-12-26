@@ -70,8 +70,16 @@
 //! removed and an answer the caller never receives; see [`TIMEOUT`].
 
 use std::fs::File;
-use std::io::{ErrorKind, Read, Write};
-use std::os::fd::{AsRawFd, FromRawFd, RawFd};
+use std::io::{
+    ErrorKind,
+    Read,
+    Write,
+};
+use std::os::fd::{
+    AsRawFd,
+    FromRawFd,
+    RawFd,
+};
 
 use super::ffi;
 

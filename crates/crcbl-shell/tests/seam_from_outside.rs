@@ -27,14 +27,46 @@
 
 use std::time::Duration;
 
-use crcbl_core::time::{ManualTime, TimeSource};
-use crcbl_core::{EventTime, FrameClock, SurfaceTarget};
+use crcbl_core::time::{
+    ManualTime,
+    TimeSource,
+};
+use crcbl_core::{
+    EventTime,
+    FrameClock,
+    SurfaceTarget,
+};
 use crcbl_shell::{
-    AspectRatio, ButtonState, ClipboardContent, ClipboardOffer, ClipboardRequestId, CloseReply,
-    CursorIcon, DisplayMode, HeadlessShell, KeyCode, LogicalSize, MimeType, MonitorId, MonitorInfo,
-    PhysicalPoint, PhysicalSize, PointerButton, PointerMode, ReceivedMime, ScrollDelta, Shell,
-    ShellBackend, ShellCaps, ShellError, ShellEvent, SizeConstraints, WindowDesc, WindowId,
-    WindowRole, WindowState,
+    AspectRatio,
+    ButtonState,
+    ClipboardContent,
+    ClipboardOffer,
+    ClipboardRequestId,
+    CloseReply,
+    CursorIcon,
+    DisplayMode,
+    HeadlessShell,
+    KeyCode,
+    LogicalSize,
+    MimeType,
+    MonitorId,
+    MonitorInfo,
+    PhysicalPoint,
+    PhysicalSize,
+    PointerButton,
+    PointerMode,
+    ReceivedMime,
+    ScrollDelta,
+    Shell,
+    ShellBackend,
+    ShellCaps,
+    ShellError,
+    ShellEvent,
+    SizeConstraints,
+    WindowDesc,
+    WindowId,
+    WindowRole,
+    WindowState,
 };
 
 /// The window a sample or the sandbox would ask for.

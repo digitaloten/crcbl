@@ -1,12 +1,24 @@
 //! The fake `ISteamScreenshots` and `ISteamTimeline`: every call recorded,
 //! with what it was given, for the tests to read back.
 
-use std::ffi::{CStr, c_char, c_void};
+use std::ffi::{
+    CStr,
+    c_char,
+    c_void,
+};
 
-use super::{accessor, script};
+use super::{
+    accessor,
+    script,
+};
 use crate::ffi::{
-    ISteamScreenshots, ISteamTimeline, SteamApiCall,
-    manifest::{ScreenshotsFns, TimelineFns},
+    ISteamScreenshots,
+    ISteamTimeline,
+    SteamApiCall,
+    manifest::{
+        ScreenshotsFns,
+        TimelineFns,
+    },
 };
 
 /// What the fake screenshot library answers, and what it has seen.

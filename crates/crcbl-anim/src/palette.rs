@@ -5,7 +5,11 @@ use std::fmt;
 
 use glam::Mat4;
 
-use crate::{Pose, Skeleton, Trs};
+use crate::{
+    Pose,
+    Skeleton,
+    Trs,
+};
 
 /// One skinning matrix per joint, in palette order, and the global transforms
 /// they were built from.

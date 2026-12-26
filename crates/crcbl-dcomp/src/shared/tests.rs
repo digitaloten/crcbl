@@ -10,23 +10,48 @@
 //! `docs/backlog/gpu-vulkan-composed-window-test.md` records what is left.
 
 use std::sync::Arc;
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
-use crcbl_hal::{CompositeAlpha, Format, HalError};
-use windows::Win32::Foundation::{HANDLE, HWND};
+use crcbl_hal::{
+    CompositeAlpha,
+    Format,
+    HalError,
+};
+use windows::Win32::Foundation::{
+    HANDLE,
+    HWND,
+};
 use windows::Win32::Graphics::Direct3D11::{
-    ID3D11DeviceContext4, ID3D11Fence, ID3D11RenderTargetView, ID3D11Texture2D,
+    ID3D11DeviceContext4,
+    ID3D11Fence,
+    ID3D11RenderTargetView,
+    ID3D11Texture2D,
 };
 use windows::Win32::Graphics::Dxgi::{
-    CreateDXGIFactory2, DXGI_CREATE_FACTORY_FLAGS, IDXGIAdapter1, IDXGIFactory4,
+    CreateDXGIFactory2,
+    DXGI_CREATE_FACTORY_FLAGS,
+    IDXGIAdapter1,
+    IDXGIFactory4,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    CreateWindowExW, DestroyWindow, SW_SHOWNOACTIVATE, ShowWindow, WS_EX_NOREDIRECTIONBITMAP,
-    WS_EX_TOOLWINDOW, WS_POPUP,
+    CreateWindowExW,
+    DestroyWindow,
+    SW_SHOWNOACTIVATE,
+    ShowWindow,
+    WS_EX_NOREDIRECTIONBITMAP,
+    WS_EX_TOOLWINDOW,
+    WS_POPUP,
 };
 use windows::core::PCWSTR;
 
-use super::{Interop, SharedPresenter, open_device};
+use super::{
+    Interop,
+    SharedPresenter,
+    open_device,
+};
 use crate::Composition;
 
 /// The shared images' extent: 64 texels of four bytes is one 256-byte row, a

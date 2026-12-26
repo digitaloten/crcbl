@@ -7,8 +7,14 @@
 //! table is then required to publish. Here it is out of that scan, and the knob
 //! is driven through the public API a sample uses.
 
-use crcbl::console::{Table, Value};
-use crcbl::knob::{Knob, reset_all};
+use crcbl::console::{
+    Table,
+    Value,
+};
+use crcbl::knob::{
+    Knob,
+    reset_all,
+};
 
 crcbl_console::convar! {
     /// A float with a range of its own.

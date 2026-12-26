@@ -1,6 +1,11 @@
 //! Shadow filter ladder and split-seam console variable checks.
 
-use super::harness::{difference, difference_over, render_shadowed, sun};
+use super::harness::{
+    difference,
+    difference_over,
+    render_shadowed,
+    sun,
+};
 use crate::mesh_scene::MESH_EXTENT;
 
 /// Takes `r_shadow_filter` and `r_shadow_split` for the run and puts both back

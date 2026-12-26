@@ -4,7 +4,12 @@
 //! than inferred from what the encoder chose.
 
 use super::*;
-use crate::delta::{BaselineStore, decode_delta, encode_delta, encode_entity_entry};
+use crate::delta::{
+    BaselineStore,
+    decode_delta,
+    encode_delta,
+    encode_entity_entry,
+};
 use crate::messages::SystemSnapshot;
 use crate::reliable::MAX_UNRELIABLE_PAYLOAD;
 use crate::transport::MAX_IN_MEMORY_MESSAGE_BYTES;

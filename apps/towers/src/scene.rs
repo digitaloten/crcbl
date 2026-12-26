@@ -50,16 +50,44 @@
 
 use std::path::Path;
 
-use crcbl::assets::{AssetSource, DirSource, MemorySource};
-use crcbl::ecs::{ComponentHash, System, World};
+use crcbl::assets::{
+    AssetSource,
+    DirSource,
+    MemorySource,
+};
+use crcbl::ecs::{
+    ComponentHash,
+    System,
+    World,
+};
 use crcbl::math::DVec3;
 use crcbl::reflect::Reflect;
-use crcbl::registry::{FieldError, OrientedBox, Placement, Registry, Validate};
-use crcbl::scene::scn::{IdMap, Scene, ScnError};
-use crcbl::serde::{Deserialize, Serialize};
+use crcbl::registry::{
+    FieldError,
+    OrientedBox,
+    Placement,
+    Registry,
+    Validate,
+};
+use crcbl::scene::scn::{
+    IdMap,
+    Scene,
+    ScnError,
+};
+use crcbl::serde::{
+    Deserialize,
+    Serialize,
+};
 
 use crate::map::{
-    LANE_HEIGHT, LANE_WIDTH, MAX_LABEL_BYTES, Map, MapError, PAD_EDGE, PAD_HEIGHT, check_label,
+    LANE_HEIGHT,
+    LANE_WIDTH,
+    MAX_LABEL_BYTES,
+    Map,
+    MapError,
+    PAD_EDGE,
+    PAD_HEIGHT,
+    check_label,
     footing,
 };
 
@@ -419,8 +447,16 @@ pub fn built_in_source() -> MemorySource {
 mod tests {
     use super::*;
 
-    use crcbl::reflect::{Kind, Value, get_path, set_path};
-    use crcbl::scene::scn::{Env, EnvCamera};
+    use crcbl::reflect::{
+        Kind,
+        Value,
+        get_path,
+        set_path,
+    };
+    use crcbl::scene::scn::{
+        Env,
+        EnvCamera,
+    };
 
     /// The corners of the path, spawn first — the first map's table
     /// `crate::map` held as a constant before the map was a file, and so what

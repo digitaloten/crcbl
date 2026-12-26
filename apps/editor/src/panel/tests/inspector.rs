@@ -6,7 +6,10 @@ use super::*;
 use crcbl::reflect::Value;
 
 use crate::command::EditCommand;
-use crate::document::systems_tests::{SUN, two_systems};
+use crate::document::systems_tests::{
+    SUN,
+    two_systems,
+};
 use crate::scene::BLOCKS;
 
 /// The first step: a block and a sun.

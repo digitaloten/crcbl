@@ -17,17 +17,55 @@
 //! named anywhere below, exactly as a consumer would have it.
 
 #![cfg(all(desktop_unix, feature = "wayland-e2e"))]
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use crcbl_shell::wayland_test_support::{
-    DragSource, GlobalHotplug, InputMethod, MAX_PENDING_CLIPBOARD_WRITES, VirtualInput,
+    DragSource,
+    GlobalHotplug,
+    InputMethod,
+    MAX_PENDING_CLIPBOARD_WRITES,
+    VirtualInput,
 };
 use crcbl_shell::{
-    ButtonState, CloseReply, CursorIcon, DisplayMode, KeyCode, Keysym, LogicalPoint, LogicalRect,
-    LogicalSize, Margins, Modifiers, MonitorInfo, PanelAnchor, PanelDesc, PanelKeyboard,
-    PanelLayer, PhysicalRect, PhysicalSize, PointerButton, PointerMode, PopupDesc, PopupInput,
-    PopupPlacement, Reserve, ScrollDelta, Shell, ShellBackend, ShellCaps, ShellError, ShellEvent,
-    SizeConstraints, SurfaceTarget, TextPurpose, WindowDesc, WindowId, WindowRole,
+    ButtonState,
+    CloseReply,
+    CursorIcon,
+    DisplayMode,
+    KeyCode,
+    Keysym,
+    LogicalPoint,
+    LogicalRect,
+    LogicalSize,
+    Margins,
+    Modifiers,
+    MonitorInfo,
+    PanelAnchor,
+    PanelDesc,
+    PanelKeyboard,
+    PanelLayer,
+    PhysicalRect,
+    PhysicalSize,
+    PointerButton,
+    PointerMode,
+    PopupDesc,
+    PopupInput,
+    PopupPlacement,
+    Reserve,
+    ScrollDelta,
+    Shell,
+    ShellBackend,
+    ShellCaps,
+    ShellError,
+    ShellEvent,
+    SizeConstraints,
+    SurfaceTarget,
+    TextPurpose,
+    WindowDesc,
+    WindowId,
+    WindowRole,
 };
 
 /// evdev codes, from `linux/input-event-codes.h`. Spelled out rather than

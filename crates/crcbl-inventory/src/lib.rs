@@ -103,12 +103,39 @@ pub mod stash;
 #[cfg(test)]
 mod test_items;
 
-pub use catalog::{Catalog, CatalogError, ItemDef, ItemId, Tag};
-pub use command::{Access, Applied, Command, ContainerId, Held, Refusal};
-pub use grid::{Grid, Placement, SlotId, Stack, StackId};
+pub use catalog::{
+    Catalog,
+    CatalogError,
+    ItemDef,
+    ItemId,
+    Tag,
+};
+pub use command::{
+    Access,
+    Applied,
+    Command,
+    ContainerId,
+    Held,
+    Refusal,
+};
+pub use grid::{
+    Grid,
+    Placement,
+    SlotId,
+    Stack,
+    StackId,
+};
 pub use inventory::Inventory;
-pub use shape::{Cell, MAX_SHAPE, Rotation, Shape};
-pub use stash::{StashError, StashLayout};
+pub use shape::{
+    Cell,
+    MAX_SHAPE,
+    Rotation,
+    Shape,
+};
+pub use stash::{
+    StashError,
+    StashLayout,
+};
 
 /// Why a footprint, a placement or a stack operation was refused.
 ///

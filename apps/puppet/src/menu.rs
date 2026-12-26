@@ -23,9 +23,17 @@
 
 use crcbl::engine::pause_items;
 use crcbl::ui::WidgetId;
-use crcbl::ui::menu::{Menu, MenuItem, MenuSet};
+use crcbl::ui::menu::{
+    Menu,
+    MenuItem,
+    MenuSet,
+};
 
-use crate::bindings::{CONTROLS_ID, IDS, ROWS};
+use crate::bindings::{
+    CONTROLS_ID,
+    IDS,
+    ROWS,
+};
 
 /// Which menu a frame shows.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

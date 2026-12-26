@@ -90,40 +90,100 @@
 //! list is still running.
 
 use std::num::NonZeroU64;
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+};
 
 use crcbl_core::Pool;
 use crcbl_hal::{
-    BufferHandle, DeviceCaps, Extent3d, Format, HalError, ImageSubresourceRange, ImageType,
-    ImageUsage, MemoryLocation, SemaphoreHandle, SemaphoreKind,
+    BufferHandle,
+    DeviceCaps,
+    Extent3d,
+    Format,
+    HalError,
+    ImageSubresourceRange,
+    ImageType,
+    ImageUsage,
+    MemoryLocation,
+    SemaphoreHandle,
+    SemaphoreKind,
 };
 use windows::Win32::Foundation::E_OUTOFMEMORY;
 use windows::Win32::Graphics::Direct3D::D3D_PRIMITIVE_TOPOLOGY;
 use windows::Win32::Graphics::Direct3D12::{
-    D3D12_CPU_DESCRIPTOR_HANDLE, D3D12_CPU_PAGE_PROPERTY_UNKNOWN, D3D12_GPU_DESCRIPTOR_HANDLE,
-    D3D12_HEAP_PROPERTIES, D3D12_HEAP_TYPE, D3D12_MEMORY_POOL_UNKNOWN, D3D12_QUERY_TYPE,
-    D3D12_ROOT_PARAMETER_TYPE, ID3D12CommandAllocator, ID3D12CommandQueue, ID3D12CommandSignature,
-    ID3D12DescriptorHeap, ID3D12Device, ID3D12Fence, ID3D12GraphicsCommandList, ID3D12Object,
-    ID3D12PipelineState, ID3D12QueryHeap, ID3D12Resource, ID3D12RootSignature,
+    D3D12_CPU_DESCRIPTOR_HANDLE,
+    D3D12_CPU_PAGE_PROPERTY_UNKNOWN,
+    D3D12_GPU_DESCRIPTOR_HANDLE,
+    D3D12_HEAP_PROPERTIES,
+    D3D12_HEAP_TYPE,
+    D3D12_MEMORY_POOL_UNKNOWN,
+    D3D12_QUERY_TYPE,
+    D3D12_ROOT_PARAMETER_TYPE,
+    ID3D12CommandAllocator,
+    ID3D12CommandQueue,
+    ID3D12CommandSignature,
+    ID3D12DescriptorHeap,
+    ID3D12Device,
+    ID3D12Fence,
+    ID3D12GraphicsCommandList,
+    ID3D12Object,
+    ID3D12PipelineState,
+    ID3D12QueryHeap,
+    ID3D12Resource,
+    ID3D12RootSignature,
 };
 use windows::core::PCWSTR;
 
-use crate::binding::{BindGroupLayoutRecord, BindGroupRecord, VisibleHeaps};
-use crate::descriptor::{Descriptors, Slot};
+use crate::binding::{
+    BindGroupLayoutRecord,
+    BindGroupRecord,
+    VisibleHeaps,
+};
+use crate::descriptor::{
+    Descriptors,
+    Slot,
+};
 use crate::draw::IndirectKind;
-use crate::dxil::{Dxil, ShaderModuleEntry};
-use crate::handle::{Owned, Owner};
+use crate::dxil::{
+    Dxil,
+    ShaderModuleEntry,
+};
+use crate::handle::{
+    Owned,
+    Owner,
+};
 use crate::instance::InstanceInner;
-use crate::pipeline::{ComputePipelineEntry, GraphicsPipelineEntry, PipelineLayoutEntry};
+use crate::pipeline::{
+    ComputePipelineEntry,
+    GraphicsPipelineEntry,
+    PipelineLayoutEntry,
+};
 use crate::query::QueryLayout;
 use crate::retire::RetireQueue;
 use crate::swapchain::SwapchainEntry;
-use crate::{debug, resolve};
+use crate::{
+    debug,
+    resolve,
+};
 
 #[cfg(doc)]
-use crate::{adapter, buffer, conv, pipeline, query, sync};
+use crate::{
+    adapter,
+    buffer,
+    conv,
+    pipeline,
+    query,
+    sync,
+};
 #[cfg(doc)]
-use crcbl_hal::{Capability, Device, Features, ReadbackDesc};
+use crcbl_hal::{
+    Capability,
+    Device,
+    Features,
+    ReadbackDesc,
+};
 
 mod bindings;
 mod open;

@@ -15,10 +15,23 @@
 //! crowd of broadphase bodies, owned by [`Simulation`] rather than by the
 //! renderer.
 
-use crcbl::math::{Mat4, Quat, Vec3};
+use crcbl::math::{
+    Mat4,
+    Quat,
+    Vec3,
+};
 use crcbl::render::{
-    ForwardRenderer, InstanceDesc, InstanceHandle, Light, PointLight, RectLight, RenderEffects,
-    scene::{DEMO_CUBE, DEMO_UNTINTED},
+    ForwardRenderer,
+    InstanceDesc,
+    InstanceHandle,
+    Light,
+    PointLight,
+    RectLight,
+    RenderEffects,
+    scene::{
+        DEMO_CUBE,
+        DEMO_UNTINTED,
+    },
 };
 use crcbl::shaders::light::CLUSTER_LIGHT_CAPACITY;
 
@@ -35,7 +48,10 @@ const WITHIN_BUDGET_LIGHT_COUNT: usize = CLUSTER_LIGHT_CAPACITY as usize - 1;
 
 mod simulation;
 
-pub use simulation::{Simulation, SimulationTimings};
+pub use simulation::{
+    Simulation,
+    SimulationTimings,
+};
 
 /// A fixed renderer workload `--stress` can select.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -253,9 +269,22 @@ mod tests {
 
     use std::collections::HashSet;
 
-    use crcbl::hal::null::{Event, NullInstance, ObjectKind, Recorder};
-    use crcbl::hal::{DeviceDesc, Format, Instance, QueueKind};
-    use crcbl::render::{Camera, DirectionalLight};
+    use crcbl::hal::null::{
+        Event,
+        NullInstance,
+        ObjectKind,
+        Recorder,
+    };
+    use crcbl::hal::{
+        DeviceDesc,
+        Format,
+        Instance,
+        QueueKind,
+    };
+    use crcbl::render::{
+        Camera,
+        DirectionalLight,
+    };
     use crcbl::shaders::mesh::INSTANCE_STRIDE;
 
     #[test]

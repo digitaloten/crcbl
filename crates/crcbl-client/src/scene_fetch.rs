@@ -9,11 +9,21 @@
 use std::fmt;
 
 use crcbl_net::{
-    EditRefusal, FetchedScene, Message, SceneAssembly, SceneAssemblyError, SceneOutcome,
-    SceneReply, Transport,
+    EditRefusal,
+    FetchedScene,
+    Message,
+    SceneAssembly,
+    SceneAssemblyError,
+    SceneOutcome,
+    SceneReply,
+    Transport,
 };
 
-use crate::{Client, EditNotSent, hold};
+use crate::{
+    Client,
+    EditNotSent,
+    hold,
+};
 
 /// Why a scene fetch brought no scene.
 #[derive(Debug)]

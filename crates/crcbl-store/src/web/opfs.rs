@@ -226,12 +226,30 @@
 //! ```
 
 use std::cell::RefCell;
-use std::collections::{BTreeMap, VecDeque};
-use std::path::{Path, PathBuf};
-use std::rc::{Rc, Weak};
+use std::collections::{
+    BTreeMap,
+    VecDeque,
+};
+use std::path::{
+    Path,
+    PathBuf,
+};
+use std::rc::{
+    Rc,
+    Weak,
+};
 
-use super::{Inbox, KeyScratch, canonical_dir, canonical_key, direct_children};
-use crate::{StorageError, StorageSource};
+use super::{
+    Inbox,
+    KeyScratch,
+    canonical_dir,
+    canonical_key,
+    direct_children,
+};
+use crate::{
+    StorageError,
+    StorageSource,
+};
 
 // ---------------------------------------------------------------------------
 // Limits and constants
@@ -837,7 +855,13 @@ fn with_store<R>(absent: R, f: impl FnOnce(&OpfsStorage) -> R) -> R {
 /// `#[unsafe(no_mangle)]` only on `wasm32`. None of these functions is `unsafe`:
 /// none dereferences a pointer the caller supplied.
 pub mod shim {
-    use super::{MAX_VALUE_BYTES, OpfsEnvironment, RECORD_WRITE, physical_name, with_store};
+    use super::{
+        MAX_VALUE_BYTES,
+        OpfsEnvironment,
+        RECORD_WRITE,
+        physical_name,
+        with_store,
+    };
 
     /// The address of the name scratch buffer, or `0` when no store is
     /// installed. Stable for the store's life.

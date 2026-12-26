@@ -28,9 +28,17 @@
 //!  spam     ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬   never stops, never grows
 //! ```
 
-use crcbl::vfx::{EffectId, Live, ParticleSystem};
+use crcbl::vfx::{
+    EffectId,
+    Live,
+    ParticleSystem,
+};
 
-use crate::effects::{self, POOL, SPAM_SHARE};
+use crate::effects::{
+    self,
+    POOL,
+    SPAM_SHARE,
+};
 use crate::stage;
 
 /// How fast the simulation is stepped, in ticks a second.

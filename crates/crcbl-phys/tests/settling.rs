@@ -6,10 +6,20 @@
 //! `stacking.rs`, every bound was measured before it was written down, and
 //! each says what it was measured at.
 
-use crcbl_ecs::{Entity, SystemTrait as _};
+use crcbl_ecs::{
+    Entity,
+    SystemTrait as _,
+};
 use crcbl_phys::{
-    ColliderComponent, ContactSettings, GravityForce, MassProperties, PhysicsSystem, Ray,
-    RigidBody, SurfaceMaterial, Transform,
+    ColliderComponent,
+    ContactSettings,
+    GravityForce,
+    MassProperties,
+    PhysicsSystem,
+    Ray,
+    RigidBody,
+    SurfaceMaterial,
+    Transform,
 };
 use glam::DVec3;
 

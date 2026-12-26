@@ -6,8 +6,14 @@ use std::time::Duration;
 use glam::Vec2;
 
 use super::*;
-use crate::draw_list::{DrawCommand, DrawList};
-use crate::style::{Declaration, Sides};
+use crate::draw_list::{
+    DrawCommand,
+    DrawList,
+};
+use crate::style::{
+    Declaration,
+    Sides,
+};
 
 /// The viewport every page is laid out in.
 const VIEW: Vec2 = Vec2::new(400.0, 200.0);

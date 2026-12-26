@@ -49,14 +49,38 @@
 use core::ptr;
 
 use crate::{
-    LogicalSize, Margins, MonitorId, MonitorInfo, PanelAnchor, PanelDesc, PanelKeyboard,
-    PanelLayer, PhysicalRect, Reserve, Shell, ShellError, WindowDesc, WindowId,
+    LogicalSize,
+    Margins,
+    MonitorId,
+    MonitorInfo,
+    PanelAnchor,
+    PanelDesc,
+    PanelKeyboard,
+    PanelLayer,
+    PhysicalRect,
+    Reserve,
+    Shell,
+    ShellError,
+    WindowDesc,
+    WindowId,
 };
 
-use super::ffi::{self, AppBarData, Handle, Point, appbar, msg, style, value};
+use super::ffi::{
+    self,
+    AppBarData,
+    Handle,
+    Point,
+    appbar,
+    msg,
+    style,
+    value,
+};
 use super::geometry;
 use super::shell::Win32Shell;
-use super::window::{Created, class_name};
+use super::window::{
+    Created,
+    class_name,
+};
 use crate::role::Insets;
 
 /// What a panel was created with, kept so it can be placed again.

@@ -1,11 +1,21 @@
 //! Who each peer is: the [`PlayerId`] its hello carries, one session a
 //! player, and the denylist that refuses one at the handshake.
 
-use crcbl_client::{Client, Ended};
+use crcbl_client::{
+    Client,
+    Ended,
+};
 use crcbl_net::InMemoryTransport;
 
 use super::tests::{
-    COMPATIBILITY, TICK, TICK_HZ, next_player, reject_code, reply, say_hello_as, world,
+    COMPATIBILITY,
+    TICK,
+    TICK_HZ,
+    next_player,
+    reject_code,
+    reply,
+    say_hello_as,
+    world,
 };
 use super::*;
 

@@ -7,7 +7,18 @@
 use std::any::Any;
 
 use crcbl_console::{
-    Binding, Context, Entry, Fault, Flags, Kind, Registry, Table, Value, concommand, convar, table,
+    Binding,
+    Context,
+    Entry,
+    Fault,
+    Flags,
+    Kind,
+    Registry,
+    Table,
+    Value,
+    concommand,
+    convar,
+    table,
 };
 
 convar! {

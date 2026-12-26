@@ -29,7 +29,12 @@
 //! A [`Knob`] is a borrowed pointer at a cell the console owns. It holds no
 //! state, and two knobs named the same twice are the same cell.
 
-use crcbl_console::{ConVar, Kind, Table, Value};
+use crcbl_console::{
+    ConVar,
+    Kind,
+    Table,
+    Value,
+};
 
 use crate::log;
 

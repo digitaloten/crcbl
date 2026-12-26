@@ -26,8 +26,15 @@
 
 use crate::harness::Headless;
 use crate::sprite::{
-    FRAME_A, SPRITE_EXTENT, assert_the_camera_maps_a_world_unit_to_a_pixel, asymmetric_sheet,
-    background_rgb, close, register_sheet, render_sprites, rgb,
+    FRAME_A,
+    SPRITE_EXTENT,
+    assert_the_camera_maps_a_world_unit_to_a_pixel,
+    asymmetric_sheet,
+    background_rgb,
+    close,
+    register_sheet,
+    render_sprites,
+    rgb,
 };
 
 /// The same frame, mirrored left to right — `art::mirrored`'s swap, reproduced

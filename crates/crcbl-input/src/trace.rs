@@ -54,12 +54,29 @@
 use core::fmt;
 use std::collections::VecDeque;
 
-use crcbl_core::input::{KeyCode, PointerButton};
+use crcbl_core::input::{
+    KeyCode,
+    PointerButton,
+};
 
-use crate::binding_text::{stick_name, trigger_name};
+use crate::binding_text::{
+    stick_name,
+    trigger_name,
+};
 use crate::context::View;
-use crate::gamepad::{pad_trigger, radial_deadzone};
-use crate::{ActionKind, ActionMap, ActionSlot, Binding, PadButton, Stick, Trigger};
+use crate::gamepad::{
+    pad_trigger,
+    radial_deadzone,
+};
+use crate::{
+    ActionKind,
+    ActionMap,
+    ActionSlot,
+    Binding,
+    PadButton,
+    Stick,
+    Trigger,
+};
 
 /// The most entries [`ActionMap::trace`] holds: the inputs of the last few
 /// seconds of play, and as many rows as an inspector panel can show beside
@@ -322,7 +339,11 @@ impl ActionMap {
         binding: &Binding,
         input: &TracedInput,
     ) -> bool {
-        use ActionKind::{Axis1, Axis2, Button};
+        use ActionKind::{
+            Axis1,
+            Axis2,
+            Button,
+        };
         let kind = slot.kind();
         let absolute = kind == Axis1
             && self.pointer.is_some()

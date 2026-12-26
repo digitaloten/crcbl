@@ -1,14 +1,40 @@
 //! Encoding tests for bind-group layouts, bind groups, passes, and device requests.
 
 use crcbl_hal::{
-    AdapterId, BindGroupDesc, BindGroupEntry, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindingFlags, BindingKind, BindingResource, DeviceDesc, Extent3d, Features, Format, ImageDesc,
-    ImageSubresourceRange, ImageType, ImageUsage, ImageViewDesc, ImageViewType,
-    PassTimestampWrites, SampleType, ShaderStages,
+    AdapterId,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    DeviceDesc,
+    Extent3d,
+    Features,
+    Format,
+    ImageDesc,
+    ImageSubresourceRange,
+    ImageType,
+    ImageUsage,
+    ImageViewDesc,
+    ImageViewType,
+    PassTimestampWrites,
+    SampleType,
+    ShaderStages,
 };
-use crcbl_webgpu::{Command, DecodeError, StreamWriter, decode_stream, tag};
+use crcbl_webgpu::{
+    Command,
+    DecodeError,
+    StreamWriter,
+    decode_stream,
+    tag,
+};
 
-use crate::corpus::{every_command, handle};
+use crate::corpus::{
+    every_command,
+    handle,
+};
 
 // ── Bind-group layouts ────────────────────────────────────────────────────────
 

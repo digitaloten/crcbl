@@ -3,9 +3,16 @@
 
 use super::*;
 
-use crcbl::scene_physics::{BODIES, Body, BodyKind};
+use crcbl::scene_physics::{
+    BODIES,
+    Body,
+    BodyKind,
+};
 
-use crate::document::physics_tests::{FALLING, falling};
+use crate::document::physics_tests::{
+    FALLING,
+    falling,
+};
 use crate::scene::BLOCKS;
 
 /// The node holding the span that reads `text` under `at`, searched depth

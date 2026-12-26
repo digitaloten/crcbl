@@ -30,9 +30,17 @@
 
 use std::panic::Location;
 
-use super::{Ui, WidgetKind, typed};
+use super::{
+    Ui,
+    WidgetKind,
+    typed,
+};
 use crate::style::PseudoClasses;
-use crate::tree::{Behavior, Response, SplitAxis};
+use crate::tree::{
+    Behavior,
+    Response,
+    SplitAxis,
+};
 
 /// Which side of a pane another pane docks to.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

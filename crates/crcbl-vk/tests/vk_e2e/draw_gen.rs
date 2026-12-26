@@ -30,9 +30,20 @@
 
 use crate::harness::Headless;
 use crate::mesh::mesh_camera;
-use crcbl_hal::{Features, GeometryPath};
-use crcbl_render::{ForwardRenderer, InstanceHandle, Projection, TransientPool};
-use glam::{Mat4, Vec3};
+use crcbl_hal::{
+    Features,
+    GeometryPath,
+};
+use crcbl_render::{
+    ForwardRenderer,
+    InstanceHandle,
+    Projection,
+    TransientPool,
+};
+use glam::{
+    Mat4,
+    Vec3,
+};
 
 /// Where the pyramid sits when the frame is meant to contain it. Beside the
 /// cube and inside the frustum, like `crcbl screenshot --scene cube`.

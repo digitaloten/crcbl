@@ -9,11 +9,24 @@
 use std::sync::Arc;
 
 use crate::creep::Creep;
-use crate::save::{Checkpoint, SaveError, SavedBolt, SavedBurst, SavedCreep, SavedTower};
-use crate::tower::{Bolt, Tower};
+use crate::save::{
+    Checkpoint,
+    SaveError,
+    SavedBolt,
+    SavedBurst,
+    SavedCreep,
+    SavedTower,
+};
+use crate::tower::{
+    Bolt,
+    Tower,
+};
 use crate::wave::Waves;
 
-use super::{Burst, Stage};
+use super::{
+    Burst,
+    Stage,
+};
 
 /// Why the stage was not saved — what the player who asked is shown.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

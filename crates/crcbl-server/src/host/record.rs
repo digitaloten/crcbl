@@ -25,9 +25,15 @@
 //! re-simulation hands the one its recorded join names, so a module that
 //! reads it reads the same on both paths.
 
-use crcbl_core::{PlayerId, TickId};
+use crcbl_core::{
+    PlayerId,
+    TickId,
+};
 
-use super::{PeerEvent, PeerId};
+use super::{
+    PeerEvent,
+    PeerId,
+};
 
 /// A change to a host's roster, as its input record carries it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

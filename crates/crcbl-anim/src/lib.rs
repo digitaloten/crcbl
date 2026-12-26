@@ -104,17 +104,50 @@ pub mod sample;
 pub mod skeleton;
 pub mod trs;
 
-pub use blend::{Blend, BlendSpace1d, BlendSpaceError, blend_into};
-pub use clip::{Channel, Clip, ClipError, Interpolation, Track};
+pub use blend::{
+    Blend,
+    BlendSpace1d,
+    BlendSpaceError,
+    blend_into,
+};
+pub use clip::{
+    Channel,
+    Clip,
+    ClipError,
+    Interpolation,
+    Track,
+};
 pub use ik::{
-    FRAME_TOLERANCE, IkError, IkInput, PARALLEL_TOLERANCE, rotate_joint, rotate_joints,
+    FRAME_TOLERANCE,
+    IkError,
+    IkInput,
+    PARALLEL_TOLERANCE,
+    rotate_joint,
+    rotate_joints,
     solve_two_bone,
 };
 pub use machine::{
-    Advance, BoolParam, EventId, Fade, FloatParam, MAX_PARAMETERS, Machine, MachineError,
-    MachineState, ParameterKind, Sampler, Span, StateId, StateMachine, TriggerParam,
+    Advance,
+    BoolParam,
+    EventId,
+    Fade,
+    FloatParam,
+    MAX_PARAMETERS,
+    Machine,
+    MachineError,
+    MachineState,
+    ParameterKind,
+    Sampler,
+    Span,
+    StateId,
+    StateMachine,
+    TriggerParam,
 };
 pub use palette::Palette;
 pub use sample::Pose;
-pub use skeleton::{Joint, Skeleton, SkeletonError};
+pub use skeleton::{
+    Joint,
+    Skeleton,
+    SkeletonError,
+};
 pub use trs::Trs;

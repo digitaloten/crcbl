@@ -2,11 +2,23 @@
 //! the writers that store them. The [module docs](super) say what each kind of
 //! key may do to a frame.
 
-use crcbl_console::{Kind, Value};
+use crcbl_console::{
+    Kind,
+    Value,
+};
 use crcbl_render::{
-    Antialiasing, DEFAULT_ANISOTROPY, MIN_RENDER_SCALE, MIN_SSR_RESOLUTION, RenderEffects,
-    r_ssao_bent_normals, r_ssao_blur_passes, r_ssao_slices,
-    shadow::{Filter, shipped_filter},
+    Antialiasing,
+    DEFAULT_ANISOTROPY,
+    MIN_RENDER_SCALE,
+    MIN_SSR_RESOLUTION,
+    RenderEffects,
+    r_ssao_bent_normals,
+    r_ssao_blur_passes,
+    r_ssao_slices,
+    shadow::{
+        Filter,
+        shipped_filter,
+    },
 };
 
 use crate::engine::FrameLimit;
@@ -911,7 +923,10 @@ mod tests {
     use crcbl_store::settings::SETTINGS_FILE;
 
     use crate::settings::catalogued;
-    use crate::settings::tests::{round_trip, stack_from};
+    use crate::settings::tests::{
+        round_trip,
+        stack_from,
+    };
 
     /// **What a settings screen writes is what the next start-up reads.**
     ///

@@ -15,14 +15,40 @@ mod tests {
     use glam::Vec2;
 
     use super::*;
-    use crate::core::input::{KeyCode, Modifiers};
-    use crate::input::{ActionDecl, ActionKind, ActionMap, Binding, list, text, ui};
-    use crate::shell::{
-        ButtonState, HeadlessShell, MimeType, Shell, ShellCaps, ShellEvent, WindowDesc, WindowId,
+    use crate::core::input::{
+        KeyCode,
+        Modifiers,
     };
-    use crate::ui::draw_list::{DrawCommand, DrawList};
+    use crate::input::{
+        ActionDecl,
+        ActionKind,
+        ActionMap,
+        Binding,
+        list,
+        text,
+        ui,
+    };
+    use crate::shell::{
+        ButtonState,
+        HeadlessShell,
+        MimeType,
+        Shell,
+        ShellCaps,
+        ShellEvent,
+        WindowDesc,
+        WindowId,
+    };
+    use crate::ui::draw_list::{
+        DrawCommand,
+        DrawList,
+    };
     use crate::ui::text::FontAtlas;
-    use crate::ui::tree::{AvailableSpace, Direction, NavInput, Ui};
+    use crate::ui::tree::{
+        AvailableSpace,
+        Direction,
+        NavInput,
+        Ui,
+    };
     use crate::ui::widget::PointerInput;
     use crate::ui_nav::nav_input;
 

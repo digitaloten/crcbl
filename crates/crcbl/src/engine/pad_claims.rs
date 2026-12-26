@@ -21,7 +21,13 @@
 
 use std::collections::HashMap;
 
-use crate::input::{GamepadEvent, GamepadId, GamepadSnapshot, PadButton, PadButtons};
+use crate::input::{
+    GamepadEvent,
+    GamepadId,
+    GamepadSnapshot,
+    PadButton,
+    PadButtons,
+};
 
 /// Per pad, what the game has been shown down and what the menu holds.
 #[derive(Debug, Default)]

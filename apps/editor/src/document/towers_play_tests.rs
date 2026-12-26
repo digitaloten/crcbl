@@ -15,10 +15,26 @@ use super::*;
 
 use crcbl::registry::PlayArg;
 use crcbl_towers::game::Refusal;
-use crcbl_towers::map::{CREEP_RADIUS, EXIT_HALF, LANE_WIDTH, TOWER_HEIGHT, TOWER_RADIUS};
+use crcbl_towers::map::{
+    CREEP_RADIUS,
+    EXIT_HALF,
+    LANE_WIDTH,
+    TOWER_HEIGHT,
+    TOWER_RADIUS,
+};
 use crcbl_towers::tower::Kind;
-use crcbl_towers::wave::{GAP_S, STARTING_GOLD};
-use crcbl_towers::{CREEPS, DEFAULT_TICK_HZ, FIELD, Map, Tier, WAVES};
+use crcbl_towers::wave::{
+    GAP_S,
+    STARTING_GOLD,
+};
+use crcbl_towers::{
+    CREEPS,
+    DEFAULT_TICK_HZ,
+    FIELD,
+    Map,
+    Tier,
+    WAVES,
+};
 
 /// The ticks past the build phase by which the first creep is out: the tick
 /// that releases it, and one more, because the stage's clock is a sum of tick
@@ -430,9 +446,16 @@ fn a_tower_placed_through_the_controls_stands_on_its_plot_and_costs_its_price() 
 /// towers' own, is handed nothing when towers is sent a build.
 #[test]
 fn a_command_reaches_only_the_module_it_was_sent_to() {
-    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::atomic::{
+        AtomicUsize,
+        Ordering,
+    };
 
-    use crcbl::ecs::{ClientInputs, GameModule, World};
+    use crcbl::ecs::{
+        ClientInputs,
+        GameModule,
+        World,
+    };
 
     /// How many frames [`Recorder`] has been handed.
     static HANDED: AtomicUsize = AtomicUsize::new(0);

@@ -49,7 +49,10 @@
 //! is, and the sweep's grazing end is a tick a golden asks for by name.
 
 use crcbl::math::Vec3;
-use crcbl::render::{Atmosphere, DirectionalLight};
+use crcbl::render::{
+    Atmosphere,
+    DirectionalLight,
+};
 
 /// How many ticks one sweep of the sun takes.
 ///

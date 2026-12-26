@@ -27,11 +27,26 @@
 
 use std::sync::Arc;
 
-use glam::{DMat3, DQuat, DVec3};
+use glam::{
+    DMat3,
+    DQuat,
+    DVec3,
+};
 
-use crate::collider::{Aabb, BoxCollider};
-use crate::components::{ColliderComponent, RigidBody, Transform, is_positive_definite};
-use crate::compound::{AabbCompound, CompoundError};
+use crate::collider::{
+    Aabb,
+    BoxCollider,
+};
+use crate::components::{
+    ColliderComponent,
+    RigidBody,
+    Transform,
+    is_positive_definite,
+};
+use crate::compound::{
+    AabbCompound,
+    CompoundError,
+};
 use crate::contact::shape::ContactShape;
 use crate::mass::MassProperties;
 

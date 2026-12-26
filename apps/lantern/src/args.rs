@@ -5,8 +5,16 @@
 //! `--frames`, `--backend`, `--size` and the rest — so the flags this sample
 //! adds are the ones a *lighting fixture* has and nothing else.
 
-use crcbl::args::{Common, Consumed, binding_from_name, geometry_from_name};
-use crcbl::render::{CameraStack, RenderEffects};
+use crcbl::args::{
+    Common,
+    Consumed,
+    binding_from_name,
+    geometry_from_name,
+};
+use crcbl::render::{
+    CameraStack,
+    RenderEffects,
+};
 
 use crate::menu::CameraMode;
 use crcbl::engine::ForcedPaths;
@@ -250,7 +258,10 @@ fn read_stack(path: &str) -> Result<CameraStack, String> {
 
 #[cfg(test)]
 mod tests {
-    use crcbl::hal::{BindingModel, GeometryPath};
+    use crcbl::hal::{
+        BindingModel,
+        GeometryPath,
+    };
 
     use super::*;
 

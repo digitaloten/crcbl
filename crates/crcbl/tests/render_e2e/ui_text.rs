@@ -11,8 +11,14 @@
 //! claim that no ink is somewhere is a claim about every sliver of coverage.
 
 use crcbl::screenshot::{
-    Scene, UI_TEXT_CENTRED_FILL, UI_TEXT_LINE_HEIGHT, UI_TEXT_PAGE, UI_TEXT_PARAGRAPH_FILL,
-    UiTextLayout, ui_text_layout, ui_text_pair_kerning,
+    Scene,
+    UI_TEXT_CENTRED_FILL,
+    UI_TEXT_LINE_HEIGHT,
+    UI_TEXT_PAGE,
+    UI_TEXT_PARAGRAPH_FILL,
+    UiTextLayout,
+    ui_text_layout,
+    ui_text_pair_kerning,
 };
 use crcbl_golden::Image;
 use glam::Vec2;

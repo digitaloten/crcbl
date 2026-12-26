@@ -8,9 +8,30 @@ use crcbl_core::input::CursorIcon;
 
 use crate::draw_list::CornerRadii;
 use crate::tree::{
-    Align, BorderImageWidth, Direction, Display, Edges, FamilyName, FlexDirection, FlexWrap,
-    FontFamily, FontStyle, FontWeight, ImageName, Justify, Length, LengthAuto, LineHeight,
-    NavTarget, NavWrap, NodeStyle, Overflow, Position, TextAlign, TextDecoration, TextOverflow,
+    Align,
+    BorderImageWidth,
+    Direction,
+    Display,
+    Edges,
+    FamilyName,
+    FlexDirection,
+    FlexWrap,
+    FontFamily,
+    FontStyle,
+    FontWeight,
+    ImageName,
+    Justify,
+    Length,
+    LengthAuto,
+    LineHeight,
+    NavTarget,
+    NavWrap,
+    NodeStyle,
+    Overflow,
+    Position,
+    TextAlign,
+    TextDecoration,
+    TextOverflow,
     WhiteSpace,
 };
 

@@ -1,10 +1,17 @@
 //! Custom properties and `var()`: substituting one into a value, and resolving
 //! a node's custom properties through each other.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{
+    BTreeMap,
+    HashMap,
+};
 use std::sync::Arc;
 
-use cssparser::{ParseError, Parser, Token};
+use cssparser::{
+    ParseError,
+    Parser,
+    Token,
+};
 
 /// The custom properties one node sees, name to value, each already free of
 /// `var()`.

@@ -4,8 +4,18 @@
 //! with.
 
 use crcbl_reflect::{
-    Field, PathError, Range, Reflect, SetError, Snapshot, Value, Variant, get_path, restore_path,
-    set_variant_path, snapshot_path,
+    Field,
+    PathError,
+    Range,
+    Reflect,
+    SetError,
+    Snapshot,
+    Value,
+    Variant,
+    get_path,
+    restore_path,
+    set_variant_path,
+    snapshot_path,
 };
 
 /// `apps/puppet/src/map.rs`'s `Shape`, with a tuple and a unit variant beside

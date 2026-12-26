@@ -8,7 +8,10 @@
 
 use std::collections::BTreeSet;
 
-use crcbl_console::{builtin_table, guard};
+use crcbl_console::{
+    builtin_table,
+    guard,
+};
 
 #[test]
 fn every_convar_in_this_crates_source_is_in_its_table() {

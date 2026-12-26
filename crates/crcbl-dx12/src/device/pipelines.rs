@@ -3,12 +3,27 @@
 use std::sync::Arc;
 
 use crcbl_hal::{
-    ComputePipelineDesc, ComputePipelineHandle, GraphicsPipelineDesc, GraphicsPipelineHandle,
-    HalError, PipelineLayoutDesc, PipelineLayoutHandle, ShaderModuleDesc, ShaderModuleHandle,
+    ComputePipelineDesc,
+    ComputePipelineHandle,
+    GraphicsPipelineDesc,
+    GraphicsPipelineHandle,
+    HalError,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    ShaderModuleDesc,
+    ShaderModuleHandle,
 };
 
-use super::{Dx12Device, label_object};
-use crate::{binding, grant, handle, pipeline};
+use super::{
+    Dx12Device,
+    label_object,
+};
+use crate::{
+    binding,
+    grant,
+    handle,
+    pipeline,
+};
 
 #[cfg(test)]
 thread_local! {

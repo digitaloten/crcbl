@@ -28,12 +28,30 @@
 
 use std::time::Instant;
 
-use crate::area_light::{PRICE_WARMUP, price_frame};
+use crate::area_light::{
+    PRICE_WARMUP,
+    price_frame,
+};
 use crate::harness::Headless;
-use crcbl::hal::{CommandEncoderDesc, Features, PresentInfo, ResourceState, SubmitInfo};
-use crcbl::render::{ForwardRenderer, OcclusionCulling, PassStats, PassTimers, TransientPool};
+use crcbl::hal::{
+    CommandEncoderDesc,
+    Features,
+    PresentInfo,
+    ResourceState,
+    SubmitInfo,
+};
+use crcbl::render::{
+    ForwardRenderer,
+    OcclusionCulling,
+    PassStats,
+    PassTimers,
+    TransientPool,
+};
 use crcbl::screenshot::{
-    OCCLUDERS_CULLING, OCCLUDERS_PATH_FRAMES, occluders_camera, occluders_walker_desc,
+    OCCLUDERS_CULLING,
+    OCCLUDERS_PATH_FRAMES,
+    occluders_camera,
+    occluders_walker_desc,
 };
 
 /// The passes the occlusion cull adds or changes, by the label the graph gives

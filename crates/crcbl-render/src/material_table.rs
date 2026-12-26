@@ -101,9 +101,22 @@
 //! [`ForwardRenderer::with_scene`]: crate::forward::ForwardRenderer::with_scene
 //! [`SceneDesc::materials`]: crate::scene::SceneDesc::materials
 
-use crcbl_core::{Handle, Pool};
-use crcbl_hal::{BufferDesc, BufferHandle, BufferUsage, Device, HalError, MemoryLocation};
-use crcbl_shaders::mesh::{GpuMaterial, MATERIAL_STRIDE};
+use crcbl_core::{
+    Handle,
+    Pool,
+};
+use crcbl_hal::{
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    Device,
+    HalError,
+    MemoryLocation,
+};
+use crcbl_shaders::mesh::{
+    GpuMaterial,
+    MATERIAL_STRIDE,
+};
 
 /// Marker type for [`MaterialHandle`]. Uninhabited.
 #[derive(Debug)]
@@ -441,8 +454,15 @@ impl MaterialTable {
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod tests {
     use super::*;
-    use crcbl_hal::null::{Event, NullInstance, Recorder};
-    use crcbl_hal::{DeviceDesc, Instance};
+    use crcbl_hal::null::{
+        Event,
+        NullInstance,
+        Recorder,
+    };
+    use crcbl_hal::{
+        DeviceDesc,
+        Instance,
+    };
 
     fn open() -> (Recorder, Box<dyn Device>) {
         let recorder = Recorder::new();

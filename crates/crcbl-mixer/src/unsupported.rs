@@ -5,7 +5,13 @@
 //! [`open`] is the one function that answers, and it answers
 //! [`MixerError::Unsupported`]. Every other method is a `match` on nothing.
 
-use crate::{Action, Interest, MixerError, MixerState, Target};
+use crate::{
+    Action,
+    Interest,
+    MixerError,
+    MixerState,
+    Target,
+};
 
 /// No backend: uninhabited.
 #[derive(Debug)]

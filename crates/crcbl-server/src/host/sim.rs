@@ -27,9 +27,17 @@
 
 use std::collections::VecDeque;
 
-use crcbl_console::{Registry, SimSet, SimVars};
+use crcbl_console::{
+    Registry,
+    SimSet,
+    SimVars,
+};
 use crcbl_core::TickId;
-use crcbl_net::{ConsoleOutcome, ConsoleReply, ConsoleSet};
+use crcbl_net::{
+    ConsoleOutcome,
+    ConsoleReply,
+    ConsoleSet,
+};
 
 use super::PeerId;
 

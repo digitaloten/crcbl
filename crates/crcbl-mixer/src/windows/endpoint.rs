@@ -5,25 +5,45 @@
 use std::sync::mpsc::Sender;
 
 use windows::Win32::Devices::FunctionDiscovery::{
-    PKEY_Device_EnumeratorName, PKEY_Device_FriendlyName,
+    PKEY_Device_EnumeratorName,
+    PKEY_Device_FriendlyName,
 };
 use windows::Win32::Foundation::PROPERTYKEY;
 use windows::Win32::Media::Audio::Endpoints::IAudioEndpointVolume;
 use windows::Win32::Media::Audio::{
-    AudioSessionStateExpired, DigitalAudioDisplayDevice, EndpointFormFactor, Handset, Headphones,
-    Headset, IAudioSessionControl, IAudioSessionManager2, IMMDevice, Microphone,
-    PKEY_AudioEndpoint_FormFactor, Speakers,
+    AudioSessionStateExpired,
+    DigitalAudioDisplayDevice,
+    EndpointFormFactor,
+    Handset,
+    Headphones,
+    Headset,
+    IAudioSessionControl,
+    IAudioSessionManager2,
+    IMMDevice,
+    Microphone,
+    PKEY_AudioEndpoint_FormFactor,
+    Speakers,
 };
 use windows::Win32::System::Com::StructuredStorage::PROPVARIANT;
-use windows::Win32::System::Com::{CLSCTX_ALL, STGM_READ};
+use windows::Win32::System::Com::{
+    CLSCTX_ALL,
+    STGM_READ,
+};
 use windows::Win32::UI::Shell::PropertiesSystem::IPropertyStore;
 use windows::core::Result;
 
 use super::Message;
 use super::com;
-use super::notify::{SessionWatch, VolumeWatch};
+use super::notify::{
+    SessionWatch,
+    VolumeWatch,
+};
 use crate::level;
-use crate::model::{Device, DeviceId, Direction};
+use crate::model::{
+    Device,
+    DeviceId,
+    Direction,
+};
 
 /// The words [`Device::form_factor`] uses for an endpoint's
 /// `PKEY_AudioEndpoint_FormFactor`, the same words PulseAudio and PipeWire
@@ -184,7 +204,11 @@ impl Endpoint {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use windows::Win32::Media::Audio::{LineLevel, SPDIF, UnknownFormFactor};
+    use windows::Win32::Media::Audio::{
+        LineLevel,
+        SPDIF,
+        UnknownFormFactor,
+    };
 
     #[test]
     fn a_form_factor_is_the_word_linux_uses() {

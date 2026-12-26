@@ -4,10 +4,21 @@
 //! its system did not declare.
 
 #[cfg(debug_assertions)]
-use std::panic::{AssertUnwindSafe, catch_unwind};
+use std::panic::{
+    AssertUnwindSafe,
+    catch_unwind,
+};
 
 use crcbl_ecs::{
-    Access, AccessError, Conflict, ConflictKind, DebugCtx, Entity, Schedule, Shared, SystemTrait,
+    Access,
+    AccessError,
+    Conflict,
+    ConflictKind,
+    DebugCtx,
+    Entity,
+    Schedule,
+    Shared,
+    SystemTrait,
     World,
 };
 

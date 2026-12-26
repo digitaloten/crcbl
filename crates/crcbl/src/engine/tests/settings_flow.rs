@@ -61,7 +61,11 @@ fn the_start_up_video_section_reaches_the_bundle_before_the_first_frame() {
 /// asserts.
 #[test]
 fn a_process_knob_set_before_the_loop_survives_its_start_up_application() {
-    use crcbl_render::shadow::{Filter, filter, r_shadow_filter};
+    use crcbl_render::shadow::{
+        Filter,
+        filter,
+        r_shadow_filter,
+    };
 
     let _process_video = crate::settings::process_video_test_guard();
     let video = crate::settings::VideoSettings {
@@ -154,7 +158,11 @@ fn a_live_write_moves_the_process_video_convars() {
 #[test]
 fn a_process_knob_set_after_opening_survives_an_unrelated_live_write() {
     use crate::settings::Stage as _;
-    use crcbl_render::shadow::{Filter, filter, r_shadow_filter};
+    use crcbl_render::shadow::{
+        Filter,
+        filter,
+        r_shadow_filter,
+    };
 
     let _process_video = crate::settings::process_video_test_guard();
     let file = crate::settings::VideoSettings::unrestricted();
@@ -449,7 +457,10 @@ fn a_headless_run_layers_its_launch_and_nothing_else() {
 /// pair and not about either half.
 #[test]
 fn the_gains_reach_the_mixer_and_a_headless_run_reads_no_file() {
-    use crcbl_audio::mixer::{Bus, Mixer};
+    use crcbl_audio::mixer::{
+        Bus,
+        Mixer,
+    };
     use crcbl_store::StorageSource;
     use crcbl_store::settings::SETTINGS_FILE;
 

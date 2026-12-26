@@ -20,7 +20,10 @@
 
 use std::path::Path;
 
-use crate::{NativeStorage, StorageSource};
+use crate::{
+    NativeStorage,
+    StorageSource,
+};
 
 /// The marker's file name in the app's data folder; it holds the run's error,
 /// or [`RUNNING`] while the run has said nothing more.

@@ -5,10 +5,28 @@
 //! variants and switches between them; a struct takes the trait's provided
 //! bodies for those two, which say it has no variant to switch to.
 
-use proc_macro2::{Literal, TokenStream};
-use quote::{ToTokens, format_ident, quote, quote_spanned};
+use proc_macro2::{
+    Literal,
+    TokenStream,
+};
+use quote::{
+    ToTokens,
+    format_ident,
+    quote,
+    quote_spanned,
+};
 use syn::spanned::Spanned;
-use syn::{Data, DataEnum, DeriveInput, Fields, Ident, Index, Member, Path, Type};
+use syn::{
+    Data,
+    DataEnum,
+    DeriveInput,
+    Fields,
+    Ident,
+    Index,
+    Member,
+    Path,
+    Type,
+};
 
 use crate::attrs;
 

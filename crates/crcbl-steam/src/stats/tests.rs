@@ -4,10 +4,22 @@ use core::mem::offset_of;
 
 use super::*;
 use crate::{
-    AppId, EResult, SteamEvent, SteamId,
+    AppId,
+    EResult,
+    SteamEvent,
+    SteamId,
     client::init_on,
-    ffi::structs::{UserAchievementStored, UserStatsReceived, UserStatsStored},
-    testing::{self, FakeMsg, payload, script},
+    ffi::structs::{
+        UserAchievementStored,
+        UserStatsReceived,
+        UserStatsStored,
+    },
+    testing::{
+        self,
+        FakeMsg,
+        payload,
+        script,
+    },
 };
 
 fn steam() -> Steam {

@@ -5,11 +5,20 @@ use std::sync::OnceLock;
 
 use glam::Vec2;
 
-use super::tests::{frame, idle};
+use super::tests::{
+    frame,
+    idle,
+};
 use super::*;
-use crate::draw_list::{DrawCommand, DrawList};
+use crate::draw_list::{
+    DrawCommand,
+    DrawList,
+};
 use crate::font::fixtures::cbdt;
-use crate::font::{Font, FontMetrics};
+use crate::font::{
+    Font,
+    FontMetrics,
+};
 use crate::style::Declaration;
 
 const SIZE: f32 = 20.0;

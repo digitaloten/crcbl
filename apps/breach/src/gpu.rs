@@ -44,20 +44,47 @@
 //! declared after the frame it composites over.
 
 use crcbl::engine::{
-    DevicePathRows, ForcedPaths, FrameOutcome, GpuContext, GpuContextDesc, GpuError, GpuOptions,
+    DevicePathRows,
+    ForcedPaths,
+    FrameOutcome,
+    GpuContext,
+    GpuContextDesc,
+    GpuError,
+    GpuOptions,
     PendingGpuContext,
 };
-use crcbl::hal::{BindingModel, CommandEncoderDesc, DeviceCaps, GeometryPath, LightingPath};
-use crcbl::render::{
-    Camera, ForwardRenderer, MAX_TIMED_PASSES, PassTimers, RenderGraph, TransientPool, UiRenderer,
+use crcbl::hal::{
+    BindingModel,
+    CommandEncoderDesc,
+    DeviceCaps,
+    GeometryPath,
+    LightingPath,
 };
-use crcbl::shell::{Shell, WindowId};
+use crcbl::render::{
+    Camera,
+    ForwardRenderer,
+    MAX_TIMED_PASSES,
+    PassTimers,
+    RenderGraph,
+    TransientPool,
+    UiRenderer,
+};
+use crcbl::shell::{
+    Shell,
+    WindowId,
+};
 use crcbl::ui::draw_list::DrawList;
 use crcbl::ui::menu::MenuSkin;
 use crcbl::ui::text::FontAtlas;
 
-use crate::map::practice::{self, BotView};
-use crate::map::{self, MapChoice};
+use crate::map::practice::{
+    self,
+    BotView,
+};
+use crate::map::{
+    self,
+    MapChoice,
+};
 
 const FRAMES_IN_FLIGHT: usize = crcbl::engine::FRAMES_IN_FLIGHT;
 
@@ -624,8 +651,14 @@ mod tests {
     /// same three words whatever it was handed would pass against one.
     #[test]
     fn the_paths_row_names_what_the_device_selected() {
-        use crcbl::hal::{Features, Limits};
-        use crcbl::ui::{DebugModule, DebugSection};
+        use crcbl::hal::{
+            Features,
+            Limits,
+        };
+        use crcbl::ui::{
+            DebugModule,
+            DebugSection,
+        };
 
         let rows_of = |paths: &Paths| {
             let mut section = DebugSection::default();

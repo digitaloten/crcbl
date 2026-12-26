@@ -2,29 +2,71 @@
 //! [`Stage`], the seams a host has for showing it.
 
 use crcbl_audio::mixer::Bus;
-use crcbl_console::{Fault, Value};
-use crcbl_render::{Antialiasing, shadow::Filter};
+use crcbl_console::{
+    Fault,
+    Value,
+};
+use crcbl_render::{
+    Antialiasing,
+    shadow::Filter,
+};
 use crcbl_store::StorageError;
 use crcbl_store::settings::SettingsStack;
 
-use super::engine_audio::{AUDIO_NAMESPACE, set_audio_gain};
+use super::engine_audio::{
+    AUDIO_NAMESPACE,
+    set_audio_gain,
+};
 use super::engine_display::{
-    DISPLAY_MODE_KEY, PRESENT_MODE_KEY, display_mode_from_name, set_display_mode, set_present_mode,
+    DISPLAY_MODE_KEY,
+    PRESENT_MODE_KEY,
+    display_mode_from_name,
+    set_display_mode,
+    set_present_mode,
 };
 use super::engine_video::{
-    ANISOTROPIC_FILTERING_KEY, ANTIALIASING_KEY, FRAME_LIMIT_KEY, RENDER_SCALE_KEY,
-    SHADOW_FILTER_KEY, SSAO_BENT_NORMALS_KEY, SSAO_BLUR_PASSES_KEY, SSAO_SLICES_KEY,
-    SSR_RESOLUTION_KEY, UI_SCALE_KEY, VideoSettings, effect_keys, set_anisotropic_filtering,
-    set_antialiasing, set_frame_limit, set_render_scale, set_shadow_filter, set_ssao_bent_normals,
-    set_ssao_blur_passes, set_ssao_slices, set_ssr_resolution, set_ui_scale, set_video_effects,
-    ui_scale, video, video_effects,
+    ANISOTROPIC_FILTERING_KEY,
+    ANTIALIASING_KEY,
+    FRAME_LIMIT_KEY,
+    RENDER_SCALE_KEY,
+    SHADOW_FILTER_KEY,
+    SSAO_BENT_NORMALS_KEY,
+    SSAO_BLUR_PASSES_KEY,
+    SSAO_SLICES_KEY,
+    SSR_RESOLUTION_KEY,
+    UI_SCALE_KEY,
+    VideoSettings,
+    effect_keys,
+    set_anisotropic_filtering,
+    set_antialiasing,
+    set_frame_limit,
+    set_render_scale,
+    set_shadow_filter,
+    set_ssao_bent_normals,
+    set_ssao_blur_passes,
+    set_ssao_slices,
+    set_ssr_resolution,
+    set_ui_scale,
+    set_video_effects,
+    ui_scale,
+    video,
+    video_effects,
 };
-use super::key_catalogue::{KeyStatus, catalogued};
-use crate::engine::{FrameLimit, Pacing};
+use super::key_catalogue::{
+    KeyStatus,
+    catalogued,
+};
+use crate::engine::{
+    FrameLimit,
+    Pacing,
+};
 use crcbl_shell::DisplayMode;
 
 #[cfg(doc)]
-use crcbl_console::{Binding, Kind};
+use crcbl_console::{
+    Binding,
+    Kind,
+};
 #[cfg(doc)]
 use std::any::Any;
 
@@ -499,8 +541,15 @@ mod tests {
 
     use crcbl_render::RenderEffects;
 
-    use crate::settings::tests::{Recorder, stack_from};
-    use crate::settings::{VIDEO_KEYS, VIDEO_NAMESPACE, render_scale};
+    use crate::settings::tests::{
+        Recorder,
+        stack_from,
+    };
+    use crate::settings::{
+        VIDEO_KEYS,
+        VIDEO_NAMESPACE,
+        render_scale,
+    };
 
     /// **A value outside a key's kind is refused before it reaches the file.**
     #[test]

@@ -9,10 +9,21 @@
 
 use crcbl_ecs::Entity;
 use crcbl_phys::{
-    ColliderComponent, ContactBody, ContactSettings, GravityForce, KineticSource, MassProperties,
-    PhysicsSystem, RigidBody, SurfaceMaterial, Transform,
+    ColliderComponent,
+    ContactBody,
+    ContactSettings,
+    GravityForce,
+    KineticSource,
+    MassProperties,
+    PhysicsSystem,
+    RigidBody,
+    SurfaceMaterial,
+    Transform,
 };
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
 /// The tick every test steps by: the engine's default 60 Hz.
 const DT: f64 = 1.0 / 60.0;

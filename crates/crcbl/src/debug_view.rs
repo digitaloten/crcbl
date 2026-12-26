@@ -42,7 +42,11 @@
 
 use std::cell::RefCell;
 use std::marker::PhantomData;
-use std::sync::{Mutex, MutexGuard, PoisonError};
+use std::sync::{
+    Mutex,
+    MutexGuard,
+    PoisonError,
+};
 
 use crcbl_console::Value;
 use crcbl_render::DebugView;

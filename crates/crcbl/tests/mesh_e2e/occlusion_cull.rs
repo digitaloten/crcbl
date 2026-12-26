@@ -20,27 +20,62 @@
 //! are recorded in the order the graph needs** is `crcbl::screenshot`'s pass-list
 //! test for `Scene::Occluders`.
 
-use crate::harness::{Headless, poisoned};
+use crate::harness::{
+    Headless,
+    poisoned,
+};
 use crate::mesh_scene::render_mesh_lit;
 use crcbl::hal::{
-    BufferCopy, BufferDesc, BufferImageCopy, BufferUsage, Capability, CommandEncoderDesc, Extent3d,
-    Features, GeometryPath, ImageAspect, ImageSubresourceLayers, MemoryLocation, ResourceState,
+    BufferCopy,
+    BufferDesc,
+    BufferImageCopy,
+    BufferUsage,
+    Capability,
+    CommandEncoderDesc,
+    Extent3d,
+    Features,
+    GeometryPath,
+    ImageAspect,
+    ImageSubresourceLayers,
+    MemoryLocation,
+    ResourceState,
     SubmitInfo,
 };
 use crcbl::render::cull::{
-    DepthPyramid, EarlyInputs, Frustum, Reduction, early_entries, late_entry, visible_instances,
+    DepthPyramid,
+    EarlyInputs,
+    Frustum,
+    Reduction,
+    early_entries,
+    late_entry,
+    visible_instances,
 };
 use crcbl::render::{
-    CullStats, DirectionalLight, ForwardRenderer, ImportedBuffer, ImportedImage, InitialClaim,
-    InstanceHandle, OcclusionCulling, RenderGraph, TransientPool,
+    CullStats,
+    DirectionalLight,
+    ForwardRenderer,
+    ImportedBuffer,
+    ImportedImage,
+    InitialClaim,
+    InstanceHandle,
+    OcclusionCulling,
+    RenderGraph,
+    TransientPool,
 };
 use crcbl::screenshot::{
-    OCCLUDERS_CULLING, OCCLUDERS_PATH_FRAMES, occluders_camera, occluders_forward_on_path,
+    OCCLUDERS_CULLING,
+    OCCLUDERS_PATH_FRAMES,
+    occluders_camera,
+    occluders_forward_on_path,
     occluders_walker_desc,
 };
 use crcbl::shaders::cull::{
-    ENTRY_INDEX_MASK, ENTRY_OCCLUDED, ENTRY_RESCUED, INSTANCE_SURVIVOR_WORD,
-    OCCLUSION_EARLY_REJECT_WORD, OCCLUSION_LATE_REJECT_WORD,
+    ENTRY_INDEX_MASK,
+    ENTRY_OCCLUDED,
+    ENTRY_RESCUED,
+    INSTANCE_SURVIVOR_WORD,
+    OCCLUSION_EARLY_REJECT_WORD,
+    OCCLUSION_LATE_REJECT_WORD,
 };
 use crcbl::shaders::mesh::GpuInstance;
 

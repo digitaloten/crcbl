@@ -15,7 +15,10 @@ use crcbl_core::PlayerId;
 
 use crate::InventoryError;
 use crate::grid::StackId;
-use crate::shape::{Cell, Rotation};
+use crate::shape::{
+    Cell,
+    Rotation,
+};
 
 /// Where a container sits in an [`Inventory`](crate::Inventory).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]

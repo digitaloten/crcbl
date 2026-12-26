@@ -1,10 +1,14 @@
 use super::shim::{
-    __crcbl_web_gpu_probe_readback_reason_len, __crcbl_web_gpu_probe_readback_reason_ptr,
+    __crcbl_web_gpu_probe_readback_reason_len,
+    __crcbl_web_gpu_probe_readback_reason_ptr,
     __crcbl_web_gpu_probe_readback_state,
 };
 use super::*;
 use crate::probe::tests::export_reason;
-use crate::probe::{PROBE, ReadbackState};
+use crate::probe::{
+    PROBE,
+    ReadbackState,
+};
 use crate::reply::Reply;
 
 /// A `ReadbackFailed` naming the poll's sequence ends the readback probe in

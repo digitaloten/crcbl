@@ -9,8 +9,15 @@
 //! texture, or a view the graph had not finished drawing, each differs from it.
 
 use crcbl::math::Vec2;
-use crcbl::render::{UiRenderer, UiTexture};
-use crcbl::ui::{DrawList, FontAtlas, TextureId};
+use crcbl::render::{
+    UiRenderer,
+    UiTexture,
+};
+use crcbl::ui::{
+    DrawList,
+    FontAtlas,
+    TextureId,
+};
 
 use super::*;
 

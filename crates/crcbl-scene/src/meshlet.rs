@@ -80,16 +80,26 @@
 //! place between libms, and a cluster boundary that moved with the C library
 //! would not be the same bake on two machines.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{
+    BTreeMap,
+    BTreeSet,
+};
 
 use crcbl_shaders::meshlet::MeshClusters;
 use glam::Vec3;
 
 use crate::simplify::undirected;
-use crcbl_core::bounds::{max_lanes, min_lanes};
+use crcbl_core::bounds::{
+    max_lanes,
+    min_lanes,
+};
 
 pub use crcbl_shaders::meshlet::{
-    ClusterBounds, MAX_CLUSTER_TRIANGLES, MAX_CLUSTER_VERTICES, MESHLET_STRIDE, Meshlet,
+    ClusterBounds,
+    MAX_CLUSTER_TRIANGLES,
+    MAX_CLUSTER_VERTICES,
+    MESHLET_STRIDE,
+    Meshlet,
     MeshletTooLarge,
 };
 
@@ -728,7 +738,10 @@ fn triangle_normal(a: Vec3, b: Vec3, c: Vec3) -> Vec3 {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
-    use crate::simplify::tests::{dunes, height_field};
+    use crate::simplify::tests::{
+        dunes,
+        height_field,
+    };
 
     /// Every cluster's corners decoded back to original vertex indices, in
     /// emission order, with each cluster's record checked against the bounds on

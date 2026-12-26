@@ -73,8 +73,15 @@
 //! kept: it is still this session's autosave, only unguarded.
 
 use std::collections::BTreeMap;
-use std::path::{Path, PathBuf};
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::path::{
+    Path,
+    PathBuf,
+};
+use std::time::{
+    Duration,
+    SystemTime,
+    UNIX_EPOCH,
+};
 
 use crcbl::shell::Shell;
 use crcbl::store::settings::SettingsStack;
@@ -82,10 +89,20 @@ use crcbl::store::settings::SettingsStack;
 use super::Editor;
 use super::unsaved::Guarded;
 use crate::document::{
-    Document, EditError, InUse, PlayState, RecoveryCopy, list_copies, mark_in_use, prune_copies,
+    Document,
+    EditError,
+    InUse,
+    PlayState,
+    RecoveryCopy,
+    list_copies,
+    mark_in_use,
+    prune_copies,
     remove_copy,
 };
-use crate::panel::{RecoveryAnswer, Tone};
+use crate::panel::{
+    RecoveryAnswer,
+    Tone,
+};
 
 /// How many copies the recovery bar lists, newest first: enough to reach
 /// past a copy of the wrong scene, few enough to keep the viewport tall.

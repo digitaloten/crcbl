@@ -12,9 +12,20 @@ use std::time::Duration;
 
 use super::*;
 
-use crcbl::ecs::{Access, ClientInputs, DebugCtx, GameModule, System, SystemTrait};
+use crcbl::ecs::{
+    Access,
+    ClientInputs,
+    DebugCtx,
+    GameModule,
+    System,
+    SystemTrait,
+};
 
-use crate::scene::{BLOCKS, Block, GREYBOX};
+use crate::scene::{
+    BLOCKS,
+    Block,
+    GREYBOX,
+};
 
 /// How far [`Drift`] moves every block along X each tick, in metres.
 pub(crate) const DRIFT_M: f64 = 0.5;

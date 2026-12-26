@@ -6,12 +6,28 @@
 //! (two), plus the spring, the motor and the two limits along it. As in
 //! Box3D, a joint whose bodies cannot turn has no spring, motor or limits.
 
-use glam::{DMat3, DQuat, DVec3};
+use glam::{
+    DMat3,
+    DQuat,
+    DVec3,
+};
 
-use super::math::{self, make_soft};
-use super::{Common, Prepared as Joint, Velocities, limit_bias, motion};
+use super::math::{
+    self,
+    make_soft,
+};
+use super::{
+    Common,
+    Prepared as Joint,
+    Velocities,
+    limit_bias,
+    motion,
+};
 use crate::components::RigidBody;
-use crate::contact::solver::{Softness, SolverBody};
+use crate::contact::solver::{
+    Softness,
+    SolverBody,
+};
 use crate::joint::PrismaticJoint;
 
 #[derive(Clone, Copy, Debug)]

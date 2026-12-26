@@ -2,11 +2,20 @@
 //! the far ends wherever a client's behaviour is what is being tested, and a
 //! bare transport where a test must write the handshake itself.
 
-use std::sync::{Arc, Mutex};
+use std::sync::{
+    Arc,
+    Mutex,
+};
 
-use crcbl_client::{Client, Ended};
+use crcbl_client::{
+    Client,
+    Ended,
+};
 use crcbl_ecs::System;
-use crcbl_net::{InMemoryTransport, Message};
+use crcbl_net::{
+    InMemoryTransport,
+    Message,
+};
 
 use super::*;
 

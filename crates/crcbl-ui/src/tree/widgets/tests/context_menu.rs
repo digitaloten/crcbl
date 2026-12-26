@@ -7,7 +7,14 @@
 use super::*;
 use crate::edit::Edit;
 use crate::style::Sides;
-use crate::tree::{Behavior, ContextItem, ContextMenuResponse, Jump, Position, Ui};
+use crate::tree::{
+    Behavior,
+    ContextItem,
+    ContextMenuResponse,
+    Jump,
+    Position,
+    Ui,
+};
 
 /// What the fixture's items report.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -58,7 +58,12 @@
 //! that is not enough information to present, the seam is wrong, and this is
 //! the cheapest possible check of that.
 
-use core::ffi::{c_char, c_int, c_uint, c_void};
+use core::ffi::{
+    c_char,
+    c_int,
+    c_uint,
+    c_void,
+};
 use core::ptr;
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -66,15 +71,43 @@ use std::ffi::CString;
 
 use crcbl_core::SurfaceTarget;
 
-use super::ffi::{self, WlArgument, WlDisplay, WlMessage, WlProxy};
-use super::protocol::virtual_keyboard::{zwp_virtual_keyboard_manager_v1, zwp_virtual_keyboard_v1};
-use super::protocol::virtual_pointer::{zwlr_virtual_pointer_manager_v1, zwlr_virtual_pointer_v1};
-use super::protocol::wayland::{
-    wl_data_device, wl_data_device_manager, wl_data_source, wl_pointer, wl_registry, wl_seat,
-    wl_shm, wl_shm_pool, wl_surface,
+use super::ffi::{
+    self,
+    WlArgument,
+    WlDisplay,
+    WlMessage,
+    WlProxy,
 };
-use super::{RawEvent, WaylandShell};
-use crate::{MonitorId, PhysicalSize, Shell, ShellError, WindowId};
+use super::protocol::virtual_keyboard::{
+    zwp_virtual_keyboard_manager_v1,
+    zwp_virtual_keyboard_v1,
+};
+use super::protocol::virtual_pointer::{
+    zwlr_virtual_pointer_manager_v1,
+    zwlr_virtual_pointer_v1,
+};
+use super::protocol::wayland::{
+    wl_data_device,
+    wl_data_device_manager,
+    wl_data_source,
+    wl_pointer,
+    wl_registry,
+    wl_seat,
+    wl_shm,
+    wl_shm_pool,
+    wl_surface,
+};
+use super::{
+    RawEvent,
+    WaylandShell,
+};
+use crate::{
+    MonitorId,
+    PhysicalSize,
+    Shell,
+    ShellError,
+    WindowId,
+};
 
 mod input_method;
 

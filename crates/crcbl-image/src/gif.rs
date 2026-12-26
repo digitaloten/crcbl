@@ -94,7 +94,11 @@
 //! no larger than the screen: at most a quarter more than the RGBA the
 //! limits allow.
 
-use crate::{ImageError, Limits, Rgba8Image};
+use crate::{
+    ImageError,
+    Limits,
+    Rgba8Image,
+};
 
 /// The widest LZW code, and so the size of the code table.
 const MAX_CODE_BITS: u32 = 12;

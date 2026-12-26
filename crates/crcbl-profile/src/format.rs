@@ -38,7 +38,16 @@
 //! rather than reserving memory for it.
 
 use crate::{
-    Capture, ClockPair, CpuFrame, Environment, Event, EventKind, GpuFrame, Pass, Statistics, Thread,
+    Capture,
+    ClockPair,
+    CpuFrame,
+    Environment,
+    Event,
+    EventKind,
+    GpuFrame,
+    Pass,
+    Statistics,
+    Thread,
 };
 
 /// The first eight bytes of every capture.

@@ -41,19 +41,48 @@ use std::sync::Arc;
 use ash::vk;
 use ash::vk::Handle as _;
 
-use crcbl_hal::indirect::{plan_count_structures, plan_structures, structure_bytes};
+use crcbl_hal::indirect::{
+    plan_count_structures,
+    plan_structures,
+    structure_bytes,
+};
 use crcbl_hal::{
-    Barriers, BindGroupHandle, BufferCopy, BufferHandle, BufferImageCopy, CommandBufferHandle,
-    CommandEncoder, CommandEncoderDesc, ComputePassDesc, ComputePipelineHandle, DrawIndirect,
-    DrawIndirectCount, GraphicsPipelineHandle, HalError, ImageCopy, IndexFormat,
-    PassStatisticsWrites, PassTimestampWrites, PipelineLayoutHandle, QueryKind, QuerySetHandle,
-    Rect2d, RenderPassDesc, ResourceState, ShaderStages, Viewport,
+    Barriers,
+    BindGroupHandle,
+    BufferCopy,
+    BufferHandle,
+    BufferImageCopy,
+    CommandBufferHandle,
+    CommandEncoder,
+    CommandEncoderDesc,
+    ComputePassDesc,
+    ComputePipelineHandle,
+    DrawIndirect,
+    DrawIndirectCount,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageCopy,
+    IndexFormat,
+    PassStatisticsWrites,
+    PassTimestampWrites,
+    PipelineLayoutHandle,
+    QueryKind,
+    QuerySetHandle,
+    Rect2d,
+    RenderPassDesc,
+    ResourceState,
+    ShaderStages,
+    Viewport,
 };
 
 use crcbl_core::Handle;
 
 use crate::conv;
-use crate::device::{CommandBufferEntry, DeviceInner, KeptPool};
+use crate::device::{
+    CommandBufferEntry,
+    DeviceInner,
+    KeptPool,
+};
 
 /// A counted pass's statistics query, which a render pass splits into at
 /// most two segments — see [`crate::statistics`].
@@ -1956,7 +1985,11 @@ fn buffer_image_region(copy: &BufferImageCopy) -> vk::BufferImageCopy {
 mod tests {
     use super::*;
     use crcbl_hal::{
-        BindGroupLayoutEntry, BindingKind, Limits, ShaderStages, check_dynamic_offsets,
+        BindGroupLayoutEntry,
+        BindingKind,
+        Limits,
+        ShaderStages,
+        check_dynamic_offsets,
     };
 
     fn dynamic(binding: u32, uniform: bool) -> BindGroupLayoutEntry {

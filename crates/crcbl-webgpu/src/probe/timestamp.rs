@@ -1,11 +1,22 @@
 //! Timestamp-query pass-descriptor probe: state codes, fixtures, [`Probe`] methods, and wasm exports.
 
 use crcbl_hal::{
-    CommandBufferHandle, CommandEncoderDesc, ComputePassDesc, Features, PassTimestampWrites,
-    QueryKind, QuerySetDesc, QuerySetHandle, QueueHandle, SubmitInfo,
+    CommandBufferHandle,
+    CommandEncoderDesc,
+    ComputePassDesc,
+    Features,
+    PassTimestampWrites,
+    QueryKind,
+    QuerySetDesc,
+    QuerySetHandle,
+    QueueHandle,
+    SubmitInfo,
 };
 
-use super::{Probe, probe_handle};
+use super::{
+    Probe,
+    probe_handle,
+};
 use crate::reply::Reply;
 
 /// Nothing has asked for a pass's timestamps, or there is no channel to ask

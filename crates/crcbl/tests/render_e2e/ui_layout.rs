@@ -7,10 +7,24 @@
 //! `ui_layout_layout` is read to know *where to look*, and nowhere else.
 
 use crcbl::screenshot::{
-    Scene, UI_LAYOUT_ACCENT, UI_LAYOUT_DIVIDER_DRAG, UI_LAYOUT_LOG_FILL, UI_LAYOUT_PADDING,
-    UI_LAYOUT_ROW_HEIGHT, UI_LAYOUT_SELECTED, UI_LAYOUT_SELECTED_ROW, UI_LAYOUT_SHOWN_TAB,
-    UI_LAYOUT_STRIPE_EVEN, UI_LAYOUT_STRIPE_ODD, UI_LAYOUT_STRIPE_STEP, UI_LAYOUT_TAB_FILLS,
-    UiLayoutLayout, ui_layout_indent, ui_layout_layout, ui_layout_rows, ui_layout_stripe_steps,
+    Scene,
+    UI_LAYOUT_ACCENT,
+    UI_LAYOUT_DIVIDER_DRAG,
+    UI_LAYOUT_LOG_FILL,
+    UI_LAYOUT_PADDING,
+    UI_LAYOUT_ROW_HEIGHT,
+    UI_LAYOUT_SELECTED,
+    UI_LAYOUT_SELECTED_ROW,
+    UI_LAYOUT_SHOWN_TAB,
+    UI_LAYOUT_STRIPE_EVEN,
+    UI_LAYOUT_STRIPE_ODD,
+    UI_LAYOUT_STRIPE_STEP,
+    UI_LAYOUT_TAB_FILLS,
+    UiLayoutLayout,
+    ui_layout_indent,
+    ui_layout_layout,
+    ui_layout_rows,
+    ui_layout_stripe_steps,
 };
 use crcbl_golden::Image;
 use glam::Vec2;

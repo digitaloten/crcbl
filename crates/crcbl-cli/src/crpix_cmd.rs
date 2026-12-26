@@ -24,13 +24,29 @@
 
 use std::path::Path;
 
-use crcbl_sprite::load::{Rgba8, decode_png};
-use crcbl_sprite::trace::{Image, Options, trace};
-use crcbl_sprite::{Rect, crpix};
+use crcbl_sprite::load::{
+    Rgba8,
+    decode_png,
+};
+use crcbl_sprite::trace::{
+    Image,
+    Options,
+    trace,
+};
+use crcbl_sprite::{
+    Rect,
+    crpix,
+};
 
-use crate::args::{CrpixArgs, check_sheet_name};
+use crate::args::{
+    CrpixArgs,
+    check_sheet_name,
+};
 use crate::json::Json;
-use crate::report::{Failure, Outcome};
+use crate::report::{
+    Failure,
+    Outcome,
+};
 
 /// One input: where it came from, what its frame is called, and its pixels.
 struct Frame<'a> {

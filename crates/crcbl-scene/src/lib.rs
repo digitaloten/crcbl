@@ -84,23 +84,78 @@ pub mod scn;
 pub mod simplify;
 
 pub use cluster_dag::{
-    ClusterDag, ClusterDagError, ClusterGroup, DagLevel, GroupBounds, build_cluster_dag,
+    ClusterDag,
+    ClusterDagError,
+    ClusterGroup,
+    DagLevel,
+    GroupBounds,
+    build_cluster_dag,
 };
 #[cfg(feature = "gltf")]
 pub use gltf_import::{
-    GltfChannel, GltfClip, GltfImage, GltfInstance, GltfInterpolation, GltfMesh, GltfNode,
-    GltfPrimitive, GltfSamples, GltfScene, GltfSkin, GltfTexture, import_gltf,
+    GltfChannel,
+    GltfClip,
+    GltfImage,
+    GltfInstance,
+    GltfInterpolation,
+    GltfMesh,
+    GltfNode,
+    GltfPrimitive,
+    GltfSamples,
+    GltfScene,
+    GltfSkin,
+    GltfTexture,
+    import_gltf,
 };
 #[cfg(feature = "render")]
-pub use gltf_render::{MeshOrigin, RenderScene, Skip, build_render_scene};
-pub use lod::{DEFAULT_LOD_RATIOS, LodError, LodLevel, build_lod_chain};
+pub use gltf_render::{
+    MeshOrigin,
+    RenderScene,
+    Skip,
+    build_render_scene,
+};
+pub use lod::{
+    DEFAULT_LOD_RATIOS,
+    LodError,
+    LodLevel,
+    build_lod_chain,
+};
 #[cfg(feature = "gltf")]
-pub use lod_resolve::{HandLodLink, LodOrigin, LodResolveError, MeshLod, resolve_lod};
-pub use meshlet::{ClusterBounds, Meshlet, MeshletBuild, MeshletError, build_meshlets};
+pub use lod_resolve::{
+    HandLodLink,
+    LodOrigin,
+    LodResolveError,
+    MeshLod,
+    resolve_lod,
+};
+pub use meshlet::{
+    ClusterBounds,
+    Meshlet,
+    MeshletBuild,
+    MeshletError,
+    build_meshlets,
+};
 #[cfg(feature = "render")]
-pub use quad_mesh::{Corner, Facing, QuadMesh};
+pub use quad_mesh::{
+    Corner,
+    Facing,
+    QuadMesh,
+};
 pub use scn::{
-    Env, EnvCamera, IdMap, RowRule, Scene, SceneEntityId, ScnError, SystemChunk, chunk_of,
+    Env,
+    EnvCamera,
+    IdMap,
+    RowRule,
+    Scene,
+    SceneEntityId,
+    ScnError,
+    SystemChunk,
+    chunk_of,
     chunk_ruled,
 };
-pub use simplify::{Simplified, SimplifyError, simplify, simplify_with_locked_edges};
+pub use simplify::{
+    Simplified,
+    SimplifyError,
+    simplify,
+    simplify_with_locked_edges,
+};

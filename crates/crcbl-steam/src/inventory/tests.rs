@@ -2,10 +2,19 @@
 
 use super::*;
 use crate::{
-    AppId, CallResult, CallState, SteamEvent,
+    AppId,
+    CallResult,
+    CallState,
+    SteamEvent,
     call::private::Answer,
     client::init_on,
-    testing::{self, FakeInventory, FakeMsg, completion, payload},
+    testing::{
+        self,
+        FakeInventory,
+        FakeMsg,
+        completion,
+        payload,
+    },
 };
 
 fn steam() -> Steam {
@@ -280,7 +289,10 @@ fn a_definition_property_grows_until_it_fits() {
 #[test]
 fn a_purchase_and_prices_answer_their_calls() {
     use core::mem::offset_of;
-    use structs::{SteamInventoryRequestPricesResult as P, SteamInventoryStartPurchaseResult as S};
+    use structs::{
+        SteamInventoryRequestPricesResult as P,
+        SteamInventoryStartPurchaseResult as S,
+    };
     let mut steam = steam();
     fake(|f| f.call = 77);
 

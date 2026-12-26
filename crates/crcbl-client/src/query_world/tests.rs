@@ -8,14 +8,34 @@ use crcbl_ecs::Entity;
 use crcbl_net::InMemoryTransport;
 use crcbl_net::auth::SessionCrypto;
 use crcbl_phys::{
-    BoxCollider, ColliderComponent, CompoundPart, CompoundShape, PhysicsSystem, PhysicsWorld,
-    QueryFilter, Ray, Segment, Transform,
+    BoxCollider,
+    ColliderComponent,
+    CompoundPart,
+    CompoundShape,
+    PhysicsSystem,
+    PhysicsWorld,
+    QueryFilter,
+    Ray,
+    Segment,
+    Transform,
 };
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
 use super::ClientQueryWorld;
-use crate::tests::{client, connect, keyframe_snapshot, physics, send_sealed};
-use crate::{Client, InterpolatedState};
+use crate::tests::{
+    client,
+    connect,
+    keyframe_snapshot,
+    physics,
+    send_sealed,
+};
+use crate::{
+    Client,
+    InterpolatedState,
+};
 
 /// The replicated entity most tests follow.
 const ENTITY: u64 = (1 << 32) | 7;

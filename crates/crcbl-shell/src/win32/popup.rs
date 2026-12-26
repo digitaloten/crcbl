@@ -25,14 +25,29 @@
 use core::ptr;
 
 use crate::{
-    LogicalRect, LogicalSize, PhysicalRect, PopupDesc, PopupInput, ShellError, WindowDesc, WindowId,
+    LogicalRect,
+    LogicalSize,
+    PhysicalRect,
+    PopupDesc,
+    PopupInput,
+    ShellError,
+    WindowDesc,
+    WindowId,
 };
 
-use super::ffi::{self, Point, style, value};
+use super::ffi::{
+    self,
+    Point,
+    style,
+    value,
+};
 use super::geometry;
 use super::proc;
 use super::shell::Win32Shell;
-use super::window::{Created, class_name};
+use super::window::{
+    Created,
+    class_name,
+};
 
 /// The area a popup is kept in when the session has no monitor at all: the
 /// whole coordinate space, so nothing is flipped or slid.

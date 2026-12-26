@@ -32,7 +32,11 @@
 
 pub mod format;
 
-pub use format::{FORMAT_VERSION, FormatError, MAGIC};
+pub use format::{
+    FORMAT_VERSION,
+    FormatError,
+    MAGIC,
+};
 
 /// One profiling run.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]

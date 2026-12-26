@@ -8,7 +8,14 @@
 
 use crcbl::hal::GeometryPath;
 
-use crate::harness::{DOLLY_END, DOLLY_START, Levels, MIXING_BUDGET, Quarry, backend};
+use crate::harness::{
+    DOLLY_END,
+    DOLLY_START,
+    Levels,
+    MIXING_BUDGET,
+    Quarry,
+    backend,
+};
 
 /// How many frames the run is sampled at. Enough that the cut has somewhere to
 /// move between neighbours, few enough that the run stays a few seconds.

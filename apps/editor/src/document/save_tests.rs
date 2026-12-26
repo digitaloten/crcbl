@@ -3,7 +3,10 @@
 
 use super::*;
 
-use super::systems_tests::{SUN, two_systems};
+use super::systems_tests::{
+    SUN,
+    two_systems,
+};
 
 /// The sun chunk's key, which [`on_disk`]'s manifest lists.
 const SUN_CHUNK: &str = "sys/sun.ron";

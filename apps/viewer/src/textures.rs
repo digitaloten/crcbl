@@ -37,14 +37,28 @@
 //!
 //! **Native only**, as [`crate::watch`] is: a page has no file to write again.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::time::Duration;
 
 use crcbl::assets::watch::PolledWatch;
-use crcbl::assets::{AssetHandle, AssetRegistry, DirSource};
-use crcbl::render::{PageDesc, PageKind};
+use crcbl::assets::{
+    AssetHandle,
+    AssetRegistry,
+    DirSource,
+};
+use crcbl::render::{
+    PageDesc,
+    PageKind,
+};
 use crcbl::scene::GltfScene;
-use crcbl::scene::gltf_render::{TexturePages, build_texture_pages, decode_image};
+use crcbl::scene::gltf_render::{
+    TexturePages,
+    build_texture_pages,
+    decode_image,
+};
 use crcbl::shaders::mesh::GpuMaterial;
 
 use crate::gpu::Gpu;

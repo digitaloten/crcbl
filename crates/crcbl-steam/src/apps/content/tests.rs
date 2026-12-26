@@ -2,9 +2,17 @@
 
 use super::*;
 use crate::{
-    CallState, Steam, SteamEvent,
+    CallState,
+    Steam,
+    SteamEvent,
     client::init_on,
-    testing::{self, FakeApps, FakeBeta, FakeMsg, completion},
+    testing::{
+        self,
+        FakeApps,
+        FakeBeta,
+        FakeMsg,
+        completion,
+    },
 };
 
 fn steam() -> Steam {

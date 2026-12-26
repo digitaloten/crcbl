@@ -152,7 +152,10 @@ fn the_mode_a_finished_run_reports_survives_the_window_it_was_read_from() {
 /// a question nobody is asking.
 #[test]
 fn accepting_a_close_twice_or_unasked_still_closes_the_window() {
-    use crcbl_shell::{HeadlessShell, WindowDesc};
+    use crcbl_shell::{
+        HeadlessShell,
+        WindowDesc,
+    };
 
     let open = |shell: &mut HeadlessShell| {
         shell
@@ -199,7 +202,10 @@ fn accepting_a_close_twice_or_unasked_still_closes_the_window() {
 
 #[test]
 fn pending_records_the_last_size_and_every_flag() {
-    use crcbl_shell::{HeadlessShell, WindowDesc};
+    use crcbl_shell::{
+        HeadlessShell,
+        WindowDesc,
+    };
 
     let mut shell = HeadlessShell::new();
     let window = shell

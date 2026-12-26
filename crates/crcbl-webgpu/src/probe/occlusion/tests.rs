@@ -1,15 +1,28 @@
 use super::shim::{
-    __crcbl_web_gpu_probe_occlusion, __crcbl_web_gpu_probe_occlusion_bytes_len,
-    __crcbl_web_gpu_probe_occlusion_bytes_ptr, __crcbl_web_gpu_probe_occlusion_poll,
-    __crcbl_web_gpu_probe_occlusion_reason_len, __crcbl_web_gpu_probe_occlusion_reason_ptr,
-    __crcbl_web_gpu_probe_occlusion_state, __crcbl_web_gpu_probe_occlusion_values_len,
-    __crcbl_web_gpu_probe_occlusion_values_ptr, __crcbl_web_gpu_probe_occlusion_values_state,
+    __crcbl_web_gpu_probe_occlusion,
+    __crcbl_web_gpu_probe_occlusion_bytes_len,
+    __crcbl_web_gpu_probe_occlusion_bytes_ptr,
+    __crcbl_web_gpu_probe_occlusion_poll,
+    __crcbl_web_gpu_probe_occlusion_reason_len,
+    __crcbl_web_gpu_probe_occlusion_reason_ptr,
+    __crcbl_web_gpu_probe_occlusion_state,
+    __crcbl_web_gpu_probe_occlusion_values_len,
+    __crcbl_web_gpu_probe_occlusion_values_ptr,
+    __crcbl_web_gpu_probe_occlusion_values_state,
 };
 use super::*;
 use crate::probe::PROBE;
-use crate::probe::tests::{deliver, export_reason, open_device, take_frame};
+use crate::probe::tests::{
+    deliver,
+    export_reason,
+    open_device,
+    take_frame,
+};
 use crate::web::shim::__crcbl_web_gpu_stream_len;
-use crate::{Command, ReplyWriter};
+use crate::{
+    Command,
+    ReplyWriter,
+};
 
 /// The occlusion probe's readback bytes, read the way JS reads them.
 fn occlusion_bytes() -> Vec<u8> {

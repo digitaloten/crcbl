@@ -89,13 +89,46 @@ use core::time::Duration;
 use std::time::Instant;
 
 use crcbl::hal::{
-    AcquiredFrame, Barriers, ClearValue, ColorAttachment, CommandBufferHandle, CommandEncoderDesc,
-    CompositeAlpha, Device, DeviceDesc, Features, Format, ImageBarrier, ImageSubresourceRange,
-    Instance, LoadOp, PresentInfo, PresentMode, QueueHandle, QueueKind, Rect2d, RenderPassDesc,
-    ResourceState, SemaphoreSignal, SemaphoreWait, StoreOp, SubmitInfo, SurfaceCaps, SurfaceError,
-    SurfaceHandle, SwapchainDesc, SwapchainHandle,
+    AcquiredFrame,
+    Barriers,
+    ClearValue,
+    ColorAttachment,
+    CommandBufferHandle,
+    CommandEncoderDesc,
+    CompositeAlpha,
+    Device,
+    DeviceDesc,
+    Features,
+    Format,
+    ImageBarrier,
+    ImageSubresourceRange,
+    Instance,
+    LoadOp,
+    PresentInfo,
+    PresentMode,
+    QueueHandle,
+    QueueKind,
+    Rect2d,
+    RenderPassDesc,
+    ResourceState,
+    SemaphoreSignal,
+    SemaphoreWait,
+    StoreOp,
+    SubmitInfo,
+    SurfaceCaps,
+    SurfaceError,
+    SurfaceHandle,
+    SwapchainDesc,
+    SwapchainHandle,
 };
-use crcbl::shell::{LogicalSize, PhysicalSize, Shell, ShellCaps, WindowDesc, WindowId};
+use crcbl::shell::{
+    LogicalSize,
+    PhysicalSize,
+    Shell,
+    ShellCaps,
+    WindowDesc,
+    WindowId,
+};
 use crcbl_vk::VkInstance;
 
 /// What differs between the two window systems this suite runs against, and
@@ -108,7 +141,11 @@ use crcbl_vk::VkInstance;
 #[cfg(target_os = "linux")]
 mod platform {
     use crcbl::shell::x11_test_support::Peer;
-    use crcbl::shell::{PhysicalSize, ShellBackend, SurfaceTarget};
+    use crcbl::shell::{
+        PhysicalSize,
+        ShellBackend,
+        SurfaceTarget,
+    };
 
     /// Named rather than picked by the registry, which tries Wayland first.
     pub const SHELL: ShellBackend = ShellBackend::X11;
@@ -179,7 +216,11 @@ mod outside_resize;
 mod platform {
     use core::ffi::c_void;
 
-    use crcbl::shell::{PhysicalSize, ShellBackend, SurfaceTarget};
+    use crcbl::shell::{
+        PhysicalSize,
+        ShellBackend,
+        SurfaceTarget,
+    };
 
     /// Named rather than picked by the registry, as on X11: a fallback to the
     /// headless shell would hand over an offscreen target and the premise of

@@ -119,13 +119,27 @@ mod sampler;
 mod state;
 
 pub use asset::{
-    BoolParam, EventId, FloatParam, MAX_PARAMETERS, MachineError, ParameterKind, StateId,
-    StateMachine, TriggerParam,
+    BoolParam,
+    EventId,
+    FloatParam,
+    MAX_PARAMETERS,
+    MachineError,
+    ParameterKind,
+    StateId,
+    StateMachine,
+    TriggerParam,
 };
 pub use sampler::Sampler;
-pub use state::{Fade, MachineState};
+pub use state::{
+    Fade,
+    MachineState,
+};
 
-use asset::{Condition, Motion, State};
+use asset::{
+    Condition,
+    Motion,
+    State,
+};
 
 use crate::Clip;
 use crate::blend::locate;
@@ -420,7 +434,11 @@ fn holds(condition: Condition, values: &[f32; MAX_PARAMETERS]) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{Span, StateId, crossings};
+    use super::{
+        Span,
+        StateId,
+        crossings,
+    };
 
     fn span(start: f32, end: f32) -> Span {
         Span {

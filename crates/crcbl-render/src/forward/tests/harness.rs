@@ -2,9 +2,22 @@
 //! [`super::super::ForwardRenderer`] unit tests.
 
 use super::super::*;
-use crate::scene::{DEMO_CUBE, DEMO_UNTINTED};
-use crcbl_hal::null::{Event, NullInstance, ObjectKind, Recorder};
-use crcbl_hal::{DeviceDesc, Features, Instance, QueueKind};
+use crate::scene::{
+    DEMO_CUBE,
+    DEMO_UNTINTED,
+};
+use crcbl_hal::null::{
+    Event,
+    NullInstance,
+    ObjectKind,
+    Recorder,
+};
+use crcbl_hal::{
+    DeviceDesc,
+    Features,
+    Instance,
+    QueueKind,
+};
 
 pub(in crate::forward) fn open() -> (Recorder, Box<dyn Device>, QueueHandle) {
     open_with(DeviceDesc::for_adapter(crcbl_hal::AdapterId(0)).optional_features)

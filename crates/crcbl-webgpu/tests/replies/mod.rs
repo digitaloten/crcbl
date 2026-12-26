@@ -12,11 +12,27 @@
 //! second thing to keep in step.
 
 use crcbl_hal::{
-    AdapterId, AdapterInfo, BackendKind, CompositeAlpha, DeviceCaps, DeviceType, Features, Format,
-    Limits, PresentMode, SurfaceCaps,
+    AdapterId,
+    AdapterInfo,
+    BackendKind,
+    CompositeAlpha,
+    DeviceCaps,
+    DeviceType,
+    Features,
+    Format,
+    Limits,
+    PresentMode,
+    SurfaceCaps,
 };
-use crcbl_webgpu::reply::{SurfaceCapsFailure, TRUNCATION_MARKER};
-use crcbl_webgpu::{Reply, ReplyWriter, tag};
+use crcbl_webgpu::reply::{
+    SurfaceCapsFailure,
+    TRUNCATION_MARKER,
+};
+use crcbl_webgpu::{
+    Reply,
+    ReplyWriter,
+    tag,
+};
 
 use crate::corpus::handle;
 

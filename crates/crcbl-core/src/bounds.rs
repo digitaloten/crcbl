@@ -30,7 +30,10 @@
 //! nodes stopped containing their children. Three copies of a rule is three
 //! chances to fix two of them.
 
-use glam::{DVec3, Vec3};
+use glam::{
+    DVec3,
+    Vec3,
+};
 
 /// The lane-wise minimum, skipping a lane where either side is `NaN`.
 #[must_use]

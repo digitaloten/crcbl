@@ -2,19 +2,53 @@
 //! probed with `EVIOCG*` ioctls, and read as runs of `input_event`.
 
 use super::ffi::{
-    ABS_CNT, AbsBits, AbsInfo, EV_ABS, EV_KEY, EVENT_SIZE, EVIOCGID_NR, EVIOCGKEY_NR, InputEvent,
-    InputId, KernelUlong, KeyBits, O_NONBLOCK, decode_events, evioc_read, eviocgabs_nr,
-    eviocgbit_nr, ioctl, ioctl_request,
+    ABS_CNT,
+    AbsBits,
+    AbsInfo,
+    EV_ABS,
+    EV_KEY,
+    EVENT_SIZE,
+    EVIOCGID_NR,
+    EVIOCGKEY_NR,
+    InputEvent,
+    InputId,
+    KernelUlong,
+    KeyBits,
+    O_NONBLOCK,
+    decode_events,
+    evioc_read,
+    eviocgabs_nr,
+    eviocgbit_nr,
+    ioctl,
+    ioctl_request,
 };
 use super::map::Probe;
-use super::{Device, Node, Poller, Source};
+use super::{
+    Device,
+    Node,
+    Poller,
+    Source,
+};
 use crate::GamepadEvent;
 use crate::evdev::EvdevError;
-use std::fs::{self, File, OpenOptions};
-use std::io::{self, Read};
+use std::fs::{
+    self,
+    File,
+    OpenOptions,
+};
+use std::io::{
+    self,
+    Read,
+};
 use std::os::fd::AsRawFd;
-use std::os::unix::fs::{DirEntryExt, OpenOptionsExt};
-use std::path::{Path, PathBuf};
+use std::os::unix::fs::{
+    DirEntryExt,
+    OpenOptionsExt,
+};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::time::Instant;
 
 /// Where the kernel's input nodes are.
@@ -186,7 +220,11 @@ impl Default for Evdev {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::evdev::ffi::{ABS_Y, EV_SYN, SYN_REPORT};
+    use crate::evdev::ffi::{
+        ABS_Y,
+        EV_SYN,
+        SYN_REPORT,
+    };
 
     /// A fresh directory under the system temp dir, removed by name on drop.
     struct Scratch {

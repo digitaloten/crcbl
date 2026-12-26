@@ -30,25 +30,70 @@
 use std::path::Path;
 
 use crcbl::hal::{
-    Barriers, BindGroupDesc, BindGroupEntry, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindingFlags, BindingKind, BindingResource, BufferDesc, BufferImageCopy, BufferUsage,
-    ComputePassDesc, ComputePipelineDesc, Extent3d, Features, FilterMode, ImageAspect,
-    ImageBarrier, ImageDesc, ImageSubresourceLayers, ImageSubresourceRange, ImageType, ImageUsage,
-    ImageViewDesc, ImageViewType, MemoryLocation, Offset3d, PipelineLayoutDesc, ResourceState,
-    SampleType, SamplerAddressMode, SamplerDesc, ShaderEntry, ShaderModuleDesc, ShaderStages,
+    Barriers,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    BufferDesc,
+    BufferImageCopy,
+    BufferUsage,
+    ComputePassDesc,
+    ComputePipelineDesc,
+    Extent3d,
+    Features,
+    FilterMode,
+    ImageAspect,
+    ImageBarrier,
+    ImageDesc,
+    ImageSubresourceLayers,
+    ImageSubresourceRange,
+    ImageType,
+    ImageUsage,
+    ImageViewDesc,
+    ImageViewType,
+    MemoryLocation,
+    Offset3d,
+    PipelineLayoutDesc,
+    ResourceState,
+    SampleType,
+    SamplerAddressMode,
+    SamplerDesc,
+    ShaderEntry,
+    ShaderModuleDesc,
+    ShaderStages,
     SubmitInfo,
 };
 use crcbl::shaders::wind::{
-    MAX_CPU_GPU_ERROR, PARAMS_BYTES, PROBE_PARAMS_BYTES, ProbeParams, WORKGROUP_SIZE,
+    MAX_CPU_GPU_ERROR,
+    PARAMS_BYTES,
+    PROBE_PARAMS_BYTES,
+    ProbeParams,
+    WORKGROUP_SIZE,
 };
 use crcbl_assets::MemorySource;
 use crcbl_wind::{
-    Beaufort, DirectionLayer, IntensityLayer, LayerGrid, Weather, WindField, load_direction_layer,
+    Beaufort,
+    DirectionLayer,
+    IntensityLayer,
+    LayerGrid,
+    Weather,
+    WindField,
+    load_direction_layer,
     load_intensity_layer,
 };
-use glam::{DVec2, DVec3};
+use glam::{
+    DVec2,
+    DVec3,
+};
 
-use crate::harness::{Headless, poisoned};
+use crate::harness::{
+    Headless,
+    poisoned,
+};
 
 /// The committed direction layer, and the scale its generator drew it at.
 const DIRECTION_PNG: &[u8] = include_bytes!("../../../crcbl-wind/assets/direction.png");

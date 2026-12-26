@@ -17,10 +17,27 @@ use std::collections::hash_map::DefaultHasher;
 use std::hash::Hasher;
 use std::path::Path;
 
-use crcbl_assets::{AssetSource, DirSource, MemorySource};
-use crcbl_ecs::{ComponentHash, System, World};
-use crcbl_scene::scn::{IdMap, Scene, SceneEntityId, SystemChunk, chunk_of};
-use serde::{Deserialize, Serialize};
+use crcbl_assets::{
+    AssetSource,
+    DirSource,
+    MemorySource,
+};
+use crcbl_ecs::{
+    ComponentHash,
+    System,
+    World,
+};
+use crcbl_scene::scn::{
+    IdMap,
+    Scene,
+    SceneEntityId,
+    SystemChunk,
+    chunk_of,
+};
+use serde::{
+    Deserialize,
+    Serialize,
+};
 
 // ---------------------------------------------------------------------------
 // A two-system world

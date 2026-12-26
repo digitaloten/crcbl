@@ -26,14 +26,28 @@
 //! end about it, stopping where the body would first be inside something —
 //! you cannot turn prone into a wall — and leaves the settle to the next move.
 
-use std::f64::consts::{PI, TAU};
+use std::f64::consts::{
+    PI,
+    TAU,
+};
 
 use glam::DVec3;
 
-use super::{Body, CharacterController, GroundProbe, MIN_MOVE, SlideContact, UP, WorldReader};
+use super::{
+    Body,
+    CharacterController,
+    GroundProbe,
+    MIN_MOVE,
+    SlideContact,
+    UP,
+    WorldReader,
+};
 use crate::broadphase::Segment;
 use crate::collider::LyingCapsule;
-use crate::world::{ColliderId, PhysicsWorld};
+use crate::world::{
+    ColliderId,
+    PhysicsWorld,
+};
 
 /// The most poses a turn tries — a settle's toward its resting line or a
 /// [`turn_lying`](CharacterController::turn_lying) — each moving an end at

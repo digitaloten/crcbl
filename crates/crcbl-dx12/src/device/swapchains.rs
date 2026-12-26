@@ -4,17 +4,40 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use crcbl_hal::{
-    AcquiredFrame, Device, DisplayTiming, Extent3d, HalError, ImageDesc, ImageHandle,
-    ImageSubresourceRange, ImageType, ImageUsage, ImageViewDesc, ImageViewHandle, ImageViewType,
-    PresentInfo, QueueHandle, SurfaceError, SwapchainDesc, SwapchainHandle,
+    AcquiredFrame,
+    Device,
+    DisplayTiming,
+    Extent3d,
+    HalError,
+    ImageDesc,
+    ImageHandle,
+    ImageSubresourceRange,
+    ImageType,
+    ImageUsage,
+    ImageViewDesc,
+    ImageViewHandle,
+    ImageViewType,
+    PresentInfo,
+    QueueHandle,
+    SurfaceError,
+    SwapchainDesc,
+    SwapchainHandle,
 };
 use windows::Win32::Graphics::Direct3D12::ID3D12Resource;
 
-use super::{Dx12Device, ImageEntry, label_object};
+use super::{
+    Dx12Device,
+    ImageEntry,
+    label_object,
+};
 use crate::instance::OFFSCREEN_HWND;
 use crate::present::PresentWait;
 use crate::swapchain::SwapchainEntry;
-use crate::{handle, present, swapchain};
+use crate::{
+    handle,
+    present,
+    swapchain,
+};
 
 impl Dx12Device {
     /// Files a swapchain's back buffers in this device's tables and gives each

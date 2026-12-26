@@ -9,7 +9,11 @@ use crcbl_console::Value;
 use crcbl_store::MemoryStorage;
 
 use crate::settings::confirm::REVERT_AFTER;
-use crate::settings::{DISPLAY_MODE_KEY, PRESENT_MODE_KEY, VIDEO_NAMESPACE};
+use crate::settings::{
+    DISPLAY_MODE_KEY,
+    PRESENT_MODE_KEY,
+    VIDEO_NAMESPACE,
+};
 
 fn display_key() -> String {
     format!("{VIDEO_NAMESPACE}.{DISPLAY_MODE_KEY}")

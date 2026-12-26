@@ -11,16 +11,39 @@ use std::path::Path;
 use std::time::Duration;
 
 use crcbl::client::Client;
-use crcbl::core::{FrameClock, TickId};
+use crcbl::core::{
+    FrameClock,
+    TickId,
+};
 use crcbl::ecs::World;
 use crcbl::net::InMemoryTransport;
-use crcbl::replay_record::{Recorder, SPOOL_SUFFIX, recover, resimulate, tick_inputs};
+use crcbl::replay_record::{
+    Recorder,
+    SPOOL_SUFFIX,
+    recover,
+    resimulate,
+    tick_inputs,
+};
 use crcbl::server::sim_hash::hash_world;
-use crcbl::server::{Host, HostConfig, PeerEvent, PeerId, ResimError, RosterChange, TickInputs};
+use crcbl::server::{
+    Host,
+    HostConfig,
+    PeerEvent,
+    PeerId,
+    ResimError,
+    RosterChange,
+    TickInputs,
+};
 use crcbl::store::NativeStorage;
 use crcbl::store::replay::FileTransport;
 
-use super::{COMPATIBILITY, Controls, DEFAULT_TICK_HZ, Field, Intent};
+use super::{
+    COMPATIBILITY,
+    Controls,
+    DEFAULT_TICK_HZ,
+    Field,
+    Intent,
+};
 use crate::map::Map;
 use crate::tower;
 

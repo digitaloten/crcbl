@@ -1,7 +1,12 @@
 //! Bind groups cached against the image views a render graph realizes.
 
 use crcbl_hal::{
-    BindGroupDesc, BindGroupEntry, BindGroupHandle, BindGroupLayoutHandle, BindingResource, Device,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutHandle,
+    BindingResource,
+    Device,
     ImageViewHandle,
 };
 
@@ -86,7 +91,12 @@ pub(crate) fn cached_group(
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod tests {
     use super::*;
-    use crcbl_hal::null::{Event, NullInstance, ObjectKind, Recorder};
+    use crcbl_hal::null::{
+        Event,
+        NullInstance,
+        ObjectKind,
+        Recorder,
+    };
     use crcbl_hal::*;
 
     #[test]

@@ -5,15 +5,35 @@
 use std::hash::Hasher;
 
 use crcbl_client::Client;
-use crcbl_console::{ConVar, Flags, Table};
-use crcbl_ecs::{Access, DebugCtx, Entity, SystemTrait};
-use crcbl_net::{ConsoleOutcome, ConsoleReply, InMemoryTransport};
+use crcbl_console::{
+    ConVar,
+    Flags,
+    Table,
+};
+use crcbl_ecs::{
+    Access,
+    DebugCtx,
+    Entity,
+    SystemTrait,
+};
+use crcbl_net::{
+    ConsoleOutcome,
+    ConsoleReply,
+    InMemoryTransport,
+};
 
 use crcbl_store::MemoryStorage;
-use crcbl_store::replay::{FileTransport, ReplayWriter};
+use crcbl_store::replay::{
+    FileTransport,
+    ReplayWriter,
+};
 
 use super::sim::NOT_THE_HOST;
-use super::tests::{COMPATIBILITY, TICK, TICK_HZ};
+use super::tests::{
+    COMPATIBILITY,
+    TICK,
+    TICK_HZ,
+};
 use super::*;
 use crate::sim_hash::hash_world;
 

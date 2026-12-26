@@ -3,9 +3,15 @@
 
 use std::marker::PhantomData;
 
-use windows::Win32::Media::Audio::{AUDCLNT_E_DEVICE_INVALIDATED, AUDCLNT_E_SERVICE_NOT_RUNNING};
+use windows::Win32::Media::Audio::{
+    AUDCLNT_E_DEVICE_INVALIDATED,
+    AUDCLNT_E_SERVICE_NOT_RUNNING,
+};
 use windows::Win32::System::Com::{
-    COINIT_MULTITHREADED, CoInitializeEx, CoTaskMemFree, CoUninitialize,
+    COINIT_MULTITHREADED,
+    CoInitializeEx,
+    CoTaskMemFree,
+    CoUninitialize,
 };
 use windows::core::PWSTR;
 

@@ -34,17 +34,53 @@
 
 #![cfg(all(desktop_unix, feature = "x11-e2e"))]
 
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use crcbl_shell::x11_test_support::{
-    CursorImage, MAX_EVENTS_PER_PUMP, MAX_PENDING_CLIPBOARD_WRITES, Peer,
+    CursorImage,
+    MAX_EVENTS_PER_PUMP,
+    MAX_PENDING_CLIPBOARD_WRITES,
+    Peer,
 };
 use crcbl_shell::{
-    ButtonState, ClipboardContent, ClipboardOffer, CloseReply, CursorIcon, DisplayMode, KeyCode,
-    LogicalPoint, LogicalRect, LogicalSize, MimeType, Modifiers, PanelAnchor, PanelDesc,
-    PanelKeyboard, PhysicalPoint, PhysicalRect, PhysicalSize, PointerButton, PointerMode,
-    PopupDesc, PopupInput, PopupPlacement, Reserve, ScrollDelta, Shell, ShellBackend, ShellCaps,
-    ShellError, ShellEvent, SizeConstraints, SurfaceTarget, WindowDesc, WindowId, WindowRole,
+    ButtonState,
+    ClipboardContent,
+    ClipboardOffer,
+    CloseReply,
+    CursorIcon,
+    DisplayMode,
+    KeyCode,
+    LogicalPoint,
+    LogicalRect,
+    LogicalSize,
+    MimeType,
+    Modifiers,
+    PanelAnchor,
+    PanelDesc,
+    PanelKeyboard,
+    PhysicalPoint,
+    PhysicalRect,
+    PhysicalSize,
+    PointerButton,
+    PointerMode,
+    PopupDesc,
+    PopupInput,
+    PopupPlacement,
+    Reserve,
+    ScrollDelta,
+    Shell,
+    ShellBackend,
+    ShellCaps,
+    ShellError,
+    ShellEvent,
+    SizeConstraints,
+    SurfaceTarget,
+    WindowDesc,
+    WindowId,
+    WindowRole,
 };
 
 /// X11 keycodes, which are evdev codes plus eight. Spelled out rather than

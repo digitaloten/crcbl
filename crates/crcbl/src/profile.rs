@@ -25,11 +25,26 @@
 
 use std::collections::VecDeque;
 use std::path::PathBuf;
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
-use crcbl_core::trace::{RecordKind, Snapshot};
+use crcbl_core::trace::{
+    RecordKind,
+    Snapshot,
+};
 use crcbl_profile::{
-    Capture, ClockPair, CpuFrame, Environment, Event, EventKind, GpuFrame, Pass, Statistics, Thread,
+    Capture,
+    ClockPair,
+    CpuFrame,
+    Environment,
+    Event,
+    EventKind,
+    GpuFrame,
+    Pass,
+    Statistics,
+    Thread,
 };
 use crcbl_render::FrameTimings;
 pub use crcbl_ui::DEFAULT_FRAME_WINDOW;
@@ -491,7 +506,11 @@ pub fn environment(adapter: Option<&crcbl_hal::AdapterInfo>) -> Environment {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl_core::trace::{Record, ThreadTrace, ThreadTrack};
+    use crcbl_core::trace::{
+        Record,
+        ThreadTrace,
+        ThreadTrack,
+    };
     use crcbl_render::PassTiming;
 
     fn timings(frame: u64) -> FrameTimings {

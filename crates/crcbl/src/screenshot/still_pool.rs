@@ -36,11 +36,28 @@
 //! The surface of every floor and wall is [`plate_mesh`]'s one quad, scaled and
 //! turned, so the only geometry is the one the shading is about.
 
-use crate::hal::{Device, Format, GeometryPath, QueueHandle};
+use crate::hal::{
+    Device,
+    Format,
+    GeometryPath,
+    QueueHandle,
+};
 use crate::render::scene::SceneDesc;
-use crate::render::{Camera, ForwardRenderer, Medium, Projection, WaterBody};
+use crate::render::{
+    Camera,
+    ForwardRenderer,
+    Medium,
+    Projection,
+    WaterBody,
+};
 
-use super::{ForwardScene, OffscreenError, SceneState, place, plate_mesh};
+use super::{
+    ForwardScene,
+    OffscreenError,
+    SceneState,
+    place,
+    plate_mesh,
+};
 
 /// The height of the water's surface, in world units.
 pub const STILL_POOL_LEVEL: f32 = 0.0;

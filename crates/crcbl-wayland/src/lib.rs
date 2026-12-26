@@ -16,4 +16,9 @@ mod display;
 pub mod ffi;
 
 #[cfg(desktop_unix)]
-pub use display::{ConnectError, Disconnected, Display, ReadGuard};
+pub use display::{
+    ConnectError,
+    Disconnected,
+    Display,
+    ReadGuard,
+};

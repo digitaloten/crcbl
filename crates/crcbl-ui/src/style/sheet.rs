@@ -23,13 +23,26 @@ use std::fmt;
 use std::sync::Arc;
 
 use cssparser::{
-    AtRuleParser, BasicParseErrorKind, CowRcStr, DeclarationParser, ParseError, ParseErrorKind,
-    Parser, ParserState, QualifiedRuleParser, RuleBodyItemParser, RuleBodyParser, SourceLocation,
+    AtRuleParser,
+    BasicParseErrorKind,
+    CowRcStr,
+    DeclarationParser,
+    ParseError,
+    ParseErrorKind,
+    Parser,
+    ParserState,
+    QualifiedRuleParser,
+    RuleBodyItemParser,
+    RuleBodyParser,
+    SourceLocation,
     StyleSheetParser,
 };
 
 use super::property::Property;
-use super::selector::{Selector, parse_selector_list};
+use super::selector::{
+    Selector,
+    parse_selector_list,
+};
 use super::value::Declaration;
 
 /// How bad a [`Diagnostic`] is; see the module docs.
@@ -421,7 +434,10 @@ mod tests {
     #[cfg(not(feature = "parsed-font"))]
     #[test]
     fn without_the_feature_a_sheet_naming_the_parsed_font_is_refused() {
-        use crate::font::{FamilyName, FontFamily};
+        use crate::font::{
+            FamilyName,
+            FontFamily,
+        };
 
         for value in [
             "sans-serif",

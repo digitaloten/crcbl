@@ -17,8 +17,17 @@
 //! integration smoke test, and it says so; the other three settle the question
 //! on every run.
 
-use crate::harness::{Headless, poisoned};
-use crcbl_hal::{BufferDesc, BufferUsage, CommandEncoderDesc, MemoryLocation, SubmitInfo};
+use crate::harness::{
+    Headless,
+    poisoned,
+};
+use crcbl_hal::{
+    BufferDesc,
+    BufferUsage,
+    CommandEncoderDesc,
+    MemoryLocation,
+    SubmitInfo,
+};
 
 /// Destroy a resource **after recording but before submitting**, then submit.
 ///

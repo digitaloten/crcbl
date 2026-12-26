@@ -20,12 +20,28 @@
 #![cfg(not(target_arch = "wasm32"))]
 
 use crcbl_frame::UiRenderer;
-use crcbl_frame::graph::{ImportedImage, InitialClaim, RenderGraph};
+use crcbl_frame::graph::{
+    ImportedImage,
+    InitialClaim,
+    RenderGraph,
+};
 use crcbl_frame::transient::TransientPool;
-use crcbl_hal::null::{Command, NullInstance, Recorder};
+use crcbl_hal::null::{
+    Command,
+    NullInstance,
+    Recorder,
+};
 use crcbl_hal::{
-    CommandEncoderDesc, Device, DeviceDesc, Features, Format, ImageUsage, Instance, QueueHandle,
-    QueueKind, ResourceState,
+    CommandEncoderDesc,
+    Device,
+    DeviceDesc,
+    Features,
+    Format,
+    ImageUsage,
+    Instance,
+    QueueHandle,
+    QueueKind,
+    ResourceState,
 };
 use crcbl_ui::draw_list::DrawList;
 use crcbl_ui::text::FontAtlas;

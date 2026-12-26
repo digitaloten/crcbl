@@ -35,13 +35,28 @@
 //!   predict a band. The fog effect is the one exception a caller may ask for,
 //!   for the off-position arm.
 
-use crate::hal::{Device, Format, QueueHandle};
+use crate::hal::{
+    Device,
+    Format,
+    QueueHandle,
+};
 use crate::render::scene::SceneDesc;
 use crate::render::{
-    Camera, EffectOverride, EffectRequest, Fog, ForwardRenderer, Projection, RenderEffects,
+    Camera,
+    EffectOverride,
+    EffectRequest,
+    Fog,
+    ForwardRenderer,
+    Projection,
+    RenderEffects,
 };
 
-use super::{ForwardScene, OffscreenError, place, plate_mesh};
+use super::{
+    ForwardScene,
+    OffscreenError,
+    place,
+    plate_mesh,
+};
 
 /// How many kilometres one world unit is in [`aerial_sky`]'s thick arm.
 ///

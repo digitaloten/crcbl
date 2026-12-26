@@ -32,25 +32,50 @@
 //! would be showing the wrong system. `docs/samples.md` records
 //! this sample's exemption by name.
 
-pub use crcbl::engine::{FrameOutcome, GpuError};
+pub use crcbl::engine::{
+    FrameOutcome,
+    GpuError,
+};
 
 use crcbl::engine::{
-    DevicePathRows, ForcedPaths, GpuContext, GpuContextDesc, GpuOptions, PendingGpuContext,
+    DevicePathRows,
+    ForcedPaths,
+    GpuContext,
+    GpuContextDesc,
+    GpuOptions,
+    PendingGpuContext,
 };
 use crcbl::hal::{
-    BindingModel, CommandEncoderDesc, DeviceCaps, GeometryPath, LightingPath, downgrades,
+    BindingModel,
+    CommandEncoderDesc,
+    DeviceCaps,
+    GeometryPath,
+    LightingPath,
+    downgrades,
 };
 use crcbl::prelude::*;
 use crcbl::render::{
-    CullStats, DebugView, DirectionalLight, ForwardRenderer, MAX_TIMED_PASSES, PassTimers,
-    RenderEffects, RenderGraph, TransientPool, UiRenderer,
+    CullStats,
+    DebugView,
+    DirectionalLight,
+    ForwardRenderer,
+    MAX_TIMED_PASSES,
+    PassTimers,
+    RenderEffects,
+    RenderGraph,
+    TransientPool,
+    UiRenderer,
 };
 use crcbl::shell::WindowId;
 use crcbl::ui::draw_list::DrawList;
 use crcbl::ui::menu::MenuSkin;
 use crcbl::ui::text::FontAtlas;
 
-use crate::{camera, dag, face};
+use crate::{
+    camera,
+    dag,
+    face,
+};
 
 const FRAMES_IN_FLIGHT: usize = crcbl::engine::FRAMES_IN_FLIGHT;
 
@@ -755,7 +780,10 @@ mod tests {
         );
         assert_eq!(paths.geometry, GeometryPath::IndirectPerBatch);
         assert_eq!(paths.binding, BindingModel::ArrayPages);
-        use crcbl::ui::{DebugModule, DebugSection};
+        use crcbl::ui::{
+            DebugModule,
+            DebugSection,
+        };
         let mut section = DebugSection::new("");
         paths.debug_section(&mut section);
         assert_eq!(
@@ -810,7 +838,10 @@ mod tests {
     /// geometry row is the whole report.
     #[test]
     fn the_panel_distinguishes_a_forced_path_from_a_devices_own() {
-        use crcbl::ui::{DebugModule, DebugSection};
+        use crcbl::ui::{
+            DebugModule,
+            DebugSection,
+        };
 
         let device_chose = Paths {
             geometry: GeometryPath::IndirectCount,
@@ -885,8 +916,15 @@ mod tests {
     /// deliberate — no developer's home directory may reach a measured run.
     fn effects_opened_with(settings: crcbl::engine::SettingsSource<'_>) -> RenderEffects {
         use crcbl::backend::GpuBackend;
-        use crcbl::engine::{Clock, open_window, wait_for_configure};
-        use crcbl::shell::{HeadlessShell, WindowDesc};
+        use crcbl::engine::{
+            Clock,
+            open_window,
+            wait_for_configure,
+        };
+        use crcbl::shell::{
+            HeadlessShell,
+            WindowDesc,
+        };
 
         let mut shell = HeadlessShell::new();
         let clock = Clock::new(true);
@@ -929,8 +967,15 @@ mod tests {
 
     fn paths_opened_with(forced: ForcedPaths) -> Result<Paths, GpuError> {
         use crcbl::backend::GpuBackend;
-        use crcbl::engine::{Clock, open_window, wait_for_configure};
-        use crcbl::shell::{HeadlessShell, WindowDesc};
+        use crcbl::engine::{
+            Clock,
+            open_window,
+            wait_for_configure,
+        };
+        use crcbl::shell::{
+            HeadlessShell,
+            WindowDesc,
+        };
 
         let mut shell = HeadlessShell::new();
         let clock = Clock::new(true);

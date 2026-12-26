@@ -1,24 +1,70 @@
 //! A host's socket: hellos answered, datagrams sorted by address, one
 //! [`UdpTransport`] per admitted peer.
 
-use std::collections::{HashMap, VecDeque};
+use std::collections::{
+    HashMap,
+    VecDeque,
+};
 use std::io;
-use std::net::{SocketAddr, ToSocketAddrs, UdpSocket};
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::net::{
+    SocketAddr,
+    ToSocketAddrs,
+    UdpSocket,
+};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+    PoisonError,
+};
 use std::time::Duration;
 
 use hmac::digest::zeroize::Zeroizing;
 
-use super::hello::{Challenge, HELLO_TAG, Hello, REPLY_BYTES, Reply};
-use super::session::{Session, send};
-use super::token::{TOKEN_KEY_BYTES, TokenError, TokenKey};
-use super::{
-    DEFAULT_MAX_PEERS, DEFAULT_MAX_PENDING, HANDSHAKE_TIMEOUT, MAX_SPENT_TOKENS, RECEIVE_BUDGET,
-    RECEIVE_BUFFER_BYTES, TOKEN_LIFETIME, UdpTransport,
+use super::hello::{
+    Challenge,
+    HELLO_TAG,
+    Hello,
+    REPLY_BYTES,
+    Reply,
 };
-use crate::reliable::{Endpoint, MAX_FRAGMENT_BYTES, MAX_RELIABLE_BYTES_IN_FLIGHT};
-use crate::seal::{KeyPair, Opener, Role, SEALED_TAG, Sealer, X25519_BYTES, agree_channel};
-use crate::{Clock, SystemClock};
+use super::session::{
+    Session,
+    send,
+};
+use super::token::{
+    TOKEN_KEY_BYTES,
+    TokenError,
+    TokenKey,
+};
+use super::{
+    DEFAULT_MAX_PEERS,
+    DEFAULT_MAX_PENDING,
+    HANDSHAKE_TIMEOUT,
+    MAX_SPENT_TOKENS,
+    RECEIVE_BUDGET,
+    RECEIVE_BUFFER_BYTES,
+    TOKEN_LIFETIME,
+    UdpTransport,
+};
+use crate::reliable::{
+    Endpoint,
+    MAX_FRAGMENT_BYTES,
+    MAX_RELIABLE_BYTES_IN_FLIGHT,
+};
+use crate::seal::{
+    KeyPair,
+    Opener,
+    Role,
+    SEALED_TAG,
+    Sealer,
+    X25519_BYTES,
+    agree_channel,
+};
+use crate::{
+    Clock,
+    SystemClock,
+};
 
 /// Datagrams held for one peer between reads of its transport; past it, the
 /// newest are dropped and counted, and the reliable channel resends them.

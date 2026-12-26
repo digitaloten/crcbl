@@ -9,9 +9,15 @@ use std::path::PathBuf;
 
 use crcbl::math::DVec3;
 
-use super::files::{chord, type_and_enter};
+use super::files::{
+    chord,
+    type_and_enter,
+};
 use crate::document::mesh_tests::TRIANGLE;
-use crate::document::origin_tests::{game, tree};
+use crate::document::origin_tests::{
+    game,
+    tree,
+};
 
 /// A scene of one mesh of the fixture triangle, saved at `levels/one.scn`
 /// under `game` — whose asset root is the game's own, so the mesh is

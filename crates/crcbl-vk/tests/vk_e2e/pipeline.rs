@@ -18,7 +18,10 @@
 
 use crate::harness::Headless;
 use crate::triangle::TRIANGLE_EXTENT;
-use crcbl_hal::{Features, SampleType};
+use crcbl_hal::{
+    Features,
+    SampleType,
+};
 
 /// The tier story for bind-group layouts, against whatever this machine is.
 ///
@@ -539,8 +542,14 @@ const COMPILE_WINDOW_BOUND: std::time::Duration = std::time::Duration::from_secs
 #[test]
 #[ignore = "needs a real Vulkan implementation; run tests/run-vk-e2e.sh"]
 fn a_pipeline_compile_releases_the_device_lock_and_keeps_what_it_reads() {
-    use std::sync::atomic::{AtomicBool, Ordering};
-    use std::sync::{Arc, mpsc};
+    use std::sync::atomic::{
+        AtomicBool,
+        Ordering,
+    };
+    use std::sync::{
+        Arc,
+        mpsc,
+    };
 
     let headless = Headless::open();
     let device = headless.device.as_ref();

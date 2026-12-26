@@ -33,12 +33,28 @@
 
 use core::ffi::c_void;
 use std::collections::HashMap;
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::ptr;
-use std::sync::{Mutex, OnceLock, PoisonError};
+use std::sync::{
+    Mutex,
+    OnceLock,
+    PoisonError,
+};
 
-use crate::face::{self, Face};
-use crate::{Defaults, FontMatch, FontQuery, Source, registry};
+use crate::face::{
+    self,
+    Face,
+};
+use crate::{
+    Defaults,
+    FontMatch,
+    FontQuery,
+    Source,
+    registry,
+};
 
 /// `HKEY`.
 type Hkey = *mut c_void;

@@ -49,11 +49,20 @@ use std::fmt;
 use std::path::Path;
 
 use crcbl_assets::StorageError;
-use gltf::json::accessor::{ComponentType, Type};
+use gltf::json::accessor::{
+    ComponentType,
+    Type,
+};
 use gltf::json::animation::Property;
-use gltf::json::buffer::{MAX_BYTE_STRIDE, MIN_BYTE_STRIDE};
+use gltf::json::buffer::{
+    MAX_BYTE_STRIDE,
+    MIN_BYTE_STRIDE,
+};
 use gltf::json::validation::Checked;
-use gltf::json::{Root, mesh::Semantic};
+use gltf::json::{
+    Root,
+    mesh::Semantic,
+};
 
 /// The fixed part of a `.glb` file: magic, version, total length.
 ///
@@ -834,8 +843,18 @@ fn check_materials(root: &Root, key: &Path) -> Result<(), StorageError> {
 mod tests {
     use super::GLB_HEADER_LEN;
     use crate::gltf_fixture::{
-        Assets, BIN_CHUNK_BUFFER, EXTERNAL_BUFFER, glb, import_glb, import_glb_bytes,
-        import_gltf_text, import_rigged_glb, replacing, rigged_json, textured_parts, triangle_bin,
+        Assets,
+        BIN_CHUNK_BUFFER,
+        EXTERNAL_BUFFER,
+        glb,
+        import_glb,
+        import_glb_bytes,
+        import_gltf_text,
+        import_rigged_glb,
+        replacing,
+        rigged_json,
+        textured_parts,
+        triangle_bin,
         triangle_json,
     };
     use crcbl_assets::StorageError;
@@ -867,7 +886,12 @@ mod tests {
     /// independently of the importer.
     #[test]
     fn the_rigged_fixture_holds_the_rig_it_declares() {
-        use crate::gltf_fixture::{CLIP_ROTATIONS, CLIP_TIMES, INVERSE_BIND, rigged_bin};
+        use crate::gltf_fixture::{
+            CLIP_ROTATIONS,
+            CLIP_TIMES,
+            INVERSE_BIND,
+            rigged_bin,
+        };
 
         let bytes = glb(&rigged_json(BIN_CHUNK_BUFFER), Some(&rigged_bin()));
         let gltf = gltf::Gltf::from_slice(&bytes).expect("the fixture should parse");
@@ -928,8 +952,15 @@ mod tests {
     /// takes x to y.
     #[test]
     fn the_rigs_constants_are_the_transforms_they_claim_to_be() {
-        use crate::gltf_fixture::{CLIP_ROTATIONS, INVERSE_BIND};
-        use glam::{Mat4, Quat, Vec3};
+        use crate::gltf_fixture::{
+            CLIP_ROTATIONS,
+            INVERSE_BIND,
+        };
+        use glam::{
+            Mat4,
+            Quat,
+            Vec3,
+        };
 
         // The tip joint binds at `"translation": [0, 1, 0]` in the document, and
         // the root at the origin.

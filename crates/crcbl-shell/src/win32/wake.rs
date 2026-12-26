@@ -13,7 +13,11 @@
 //! outlives the shell signals a live event nobody waits on, which is harmless.
 
 use std::io;
-use std::os::windows::io::{AsRawHandle as _, FromRawHandle as _, OwnedHandle};
+use std::os::windows::io::{
+    AsRawHandle as _,
+    FromRawHandle as _,
+    OwnedHandle,
+};
 
 use super::ffi;
 use crate::waker::WakeSignal;

@@ -2,10 +2,22 @@
 
 use glam::DVec3;
 
-use crate::collider::{Capsule, LyingCapsule};
-use crate::world::{CapsuleSweepShape, ColliderId, SweptContact};
+use crate::collider::{
+    Capsule,
+    LyingCapsule,
+};
+use crate::world::{
+    CapsuleSweepShape,
+    ColliderId,
+    SweptContact,
+};
 
-use super::{Body, CharacterController, MIN_MOVE, WorldReader};
+use super::{
+    Body,
+    CharacterController,
+    MIN_MOVE,
+    WorldReader,
+};
 
 pub(super) struct MotionHit {
     pub(super) collider: ColliderId,

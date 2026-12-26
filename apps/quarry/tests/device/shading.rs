@@ -23,7 +23,13 @@
 use crcbl::math::Vec3;
 use crcbl::render::DirectionalLight;
 
-use crate::harness::{DEFAULT_BUDGET, DOLLY_START, Levels, Quarry, backend};
+use crate::harness::{
+    DEFAULT_BUDGET,
+    DOLLY_START,
+    Levels,
+    Quarry,
+    backend,
+};
 
 /// How much of the frame must change when the sun crosses to the other side.
 ///

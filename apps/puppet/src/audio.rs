@@ -48,17 +48,34 @@
 use std::sync::Arc;
 
 use crcbl::audio::AudioStream;
-use crcbl::audio::mixer::{Bus, Mixer, Voice, VoiceId, VoiceMix};
+use crcbl::audio::mixer::{
+    Bus,
+    Mixer,
+    Voice,
+    VoiceId,
+    VoiceMix,
+};
 use crcbl::audio::occlusion::AcousticMaterial;
 use crcbl::audio::spatial::Listener;
-use crcbl::audio::{AudioSample, INTERNAL_SAMPLE_RATE, synth};
+use crcbl::audio::{
+    AudioSample,
+    INTERNAL_SAMPLE_RATE,
+    synth,
+};
 use crcbl::client::ClientQueryWorld;
 use crcbl::math::DVec3;
-use crcbl::occlusion::{AcousticMaterials, OcclusionTracker, occlusion_between};
+use crcbl::occlusion::{
+    AcousticMaterials,
+    OcclusionTracker,
+    occlusion_between,
+};
 use crcbl::phys::ColliderId;
 use crcbl::render::Camera;
 
-use crate::map::{STEEP_MOUND, Surface};
+use crate::map::{
+    STEEP_MOUND,
+    Surface,
+};
 
 /// How loud a beacon is against the volume the grammar asks for: under half,
 /// because it hums for the whole run.

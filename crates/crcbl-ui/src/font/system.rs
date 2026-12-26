@@ -23,9 +23,21 @@ use std::io;
 pub use crcbl_font;
 use std::sync::Arc;
 
-use crcbl_font::{FaceBytes, FontMatch, FontQuery, SystemFonts};
+use crcbl_font::{
+    FaceBytes,
+    FontMatch,
+    FontQuery,
+    SystemFonts,
+};
 
-use super::{Bytes, Font, FontData, FontError, ReservedFamilyName, is_reserved_family};
+use super::{
+    Bytes,
+    Font,
+    FontData,
+    FontError,
+    ReservedFamilyName,
+    is_reserved_family,
+};
 use crate::tree::Ui;
 
 /// Why [`Font::from_system`] or [`Ui::register_system_font`] gave no font.

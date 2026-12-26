@@ -18,13 +18,25 @@
 //! `None` asks for. A passthrough popup's empty region is set at creation (see
 //! [`popup`](super::popup)) and is left alone.
 
-use crate::{PhysicalRect, PopupInput, ShellError, WindowId};
+use crate::{
+    PhysicalRect,
+    PopupInput,
+    ShellError,
+    WindowId,
+};
 use core::ptr;
 use std::sync::Arc;
 
 use super::WaylandShell;
-use super::present::{self, Region};
-use super::protocol::wayland::{wl_compositor, wl_region, wl_surface};
+use super::present::{
+    self,
+    Region,
+};
+use super::protocol::wayland::{
+    wl_compositor,
+    wl_region,
+    wl_surface,
+};
 use super::text_input::logical_rect;
 
 impl WaylandShell {

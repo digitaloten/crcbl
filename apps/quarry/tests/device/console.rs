@@ -24,12 +24,25 @@
 //!   drew the shaded frame anyway would satisfy the first test completely.
 
 use crcbl::backend::GpuBackend;
-use crcbl::engine::{CONSOLE_KEY, ExitReason};
+use crcbl::engine::{
+    CONSOLE_KEY,
+    ExitReason,
+};
 use crcbl::render::DebugView;
 use crcbl::shell::HeadlessShell;
-use crcbl_quarry::{Loop, Options, with_shell};
+use crcbl_quarry::{
+    Loop,
+    Options,
+    with_shell,
+};
 
-use crate::harness::{DEFAULT_BUDGET, EXTENT, Levels, Quarry, backend};
+use crate::harness::{
+    DEFAULT_BUDGET,
+    EXTENT,
+    Levels,
+    Quarry,
+    backend,
+};
 
 /// A loop over a concrete [`HeadlessShell`], so this file can play compositor.
 ///

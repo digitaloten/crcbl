@@ -1,13 +1,22 @@
 //! Tickets, sessions and the gate over the fake.
 
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use super::*;
 use crate::{
-    CallState, SteamEvent,
+    CallState,
+    SteamEvent,
     client::init_on,
     ffi::structs::CSteamId,
-    testing::{self, FakeMsg, FakeTickets, completion},
+    testing::{
+        self,
+        FakeMsg,
+        FakeTickets,
+        completion,
+    },
 };
 
 fn steam() -> Steam {

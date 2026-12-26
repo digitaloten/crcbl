@@ -82,7 +82,10 @@ use core::ffi::c_void;
 // module is compiled for its structures alone (see the `extern` gate below), and
 // an unconditional import would be an unused one there.
 #[cfg(target_os = "macos")]
-use core::ffi::{CStr, c_char};
+use core::ffi::{
+    CStr,
+    c_char,
+};
 
 // Apple dropped every 32-bit target years before this backend was written, and
 // `CGFloat` is `f32` there rather than `f64` — so every signature in this module
@@ -336,7 +339,10 @@ pub mod collection {
 
 /// Everything else that is a bare number.
 pub mod value {
-    use super::{NSInteger, NSUInteger};
+    use super::{
+        NSInteger,
+        NSUInteger,
+    };
 
     /// `NSBackingStoreBuffered`. The only surviving backing store; the other
     /// two were deprecated in 10.13 and are gone.
@@ -495,8 +501,18 @@ pub mod tracking {
 // what lets those modules name them.
 #[cfg(target_os = "macos")]
 mod sys {
-    use super::{Class, Id, Imp, NSPoint, ObjcBool, Sel};
-    use core::ffi::{c_char, c_void};
+    use super::{
+        Class,
+        Id,
+        Imp,
+        NSPoint,
+        ObjcBool,
+        Sel,
+    };
+    use core::ffi::{
+        c_char,
+        c_void,
+    };
 
     // The Objective-C runtime itself: class and selector lookup, the dispatch
     // trampolines, and the runtime-defined class machinery this backend uses to
@@ -657,17 +673,34 @@ mod sys {
 
 #[cfg(target_os = "macos")]
 pub use sys::{
-    CACurrentMediaTime, CGAssociateMouseAndMouseCursorPosition, CGDisplayCopyDisplayMode,
-    CGDisplayModeGetRefreshRate, CGDisplayModeRelease, CGMainDisplayID, CGWarpMouseCursorPosition,
-    CGWindowLevelForKey, DisableSecureEventInput, EnableSecureEventInput,
-    NSAllRomanInputSourcesLocaleIdentifier, NSApplicationDidChangeScreenParametersNotification,
-    NSDefaultRunLoopMode, class_addMethod, class_addProtocol, objc_allocateClassPair,
-    objc_getProtocol, objc_registerClassPair, object_setClass,
+    CACurrentMediaTime,
+    CGAssociateMouseAndMouseCursorPosition,
+    CGDisplayCopyDisplayMode,
+    CGDisplayModeGetRefreshRate,
+    CGDisplayModeRelease,
+    CGMainDisplayID,
+    CGWarpMouseCursorPosition,
+    CGWindowLevelForKey,
+    DisableSecureEventInput,
+    EnableSecureEventInput,
+    NSAllRomanInputSourcesLocaleIdentifier,
+    NSApplicationDidChangeScreenParametersNotification,
+    NSDefaultRunLoopMode,
+    class_addMethod,
+    class_addProtocol,
+    objc_allocateClassPair,
+    objc_getProtocol,
+    objc_registerClassPair,
+    object_setClass,
 };
 
 /// The three declarations that exist for the macOS test suite alone.
 #[cfg(all(target_os = "macos", test))]
-pub use sys::{CFRelease, CGEventCreate, CGEventGetLocation};
+pub use sys::{
+    CFRelease,
+    CGEventCreate,
+    CGEventGetLocation,
+};
 
 // ---------------------------------------------------------------------------
 // Class and selector lookup

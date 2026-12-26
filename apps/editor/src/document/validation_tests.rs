@@ -123,7 +123,10 @@ fn a_mass_written_outside_commands_is_reported_by_problems() {
 /// recorded.
 #[test]
 fn a_write_no_rule_covers_is_taken() {
-    use super::systems_tests::{SUN, two_systems};
+    use super::systems_tests::{
+        SUN,
+        two_systems,
+    };
 
     /// The sun alone in [`two_systems`].
     const LONE_SUN: SceneEntityId = SceneEntityId(5);

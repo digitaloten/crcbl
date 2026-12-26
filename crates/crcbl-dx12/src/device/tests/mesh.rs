@@ -43,7 +43,10 @@ impl MeshProbe {
     /// passes anything, because its amplification stage is the first here
     /// that writes.
     fn new(device: &Dx12Device, writes: &[BufferHandle]) -> Self {
-        use crcbl_shaders::{MESH_SHADER, mesh_shader};
+        use crcbl_shaders::{
+            MESH_SHADER,
+            mesh_shader,
+        };
 
         let geometry = mesh_shader::vertex_bytes();
         let vertices = device

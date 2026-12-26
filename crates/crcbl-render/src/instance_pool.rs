@@ -131,9 +131,22 @@
 
 use core::ops::Range;
 
-use crcbl_core::{Handle, Pool};
-use crcbl_hal::{BufferDesc, BufferHandle, BufferUsage, Device, HalError, MemoryLocation};
-use crcbl_shaders::mesh::{GpuInstance, INSTANCE_STRIDE};
+use crcbl_core::{
+    Handle,
+    Pool,
+};
+use crcbl_hal::{
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    Device,
+    HalError,
+    MemoryLocation,
+};
+use crcbl_shaders::mesh::{
+    GpuInstance,
+    INSTANCE_STRIDE,
+};
 
 /// Marker type for [`InstanceHandle`]. Uninhabited.
 #[derive(Debug)]
@@ -965,8 +978,15 @@ impl DirtyRanges {
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod tests {
     use super::*;
-    use crcbl_hal::null::{Event, NullInstance, Recorder};
-    use crcbl_hal::{DeviceDesc, Instance};
+    use crcbl_hal::null::{
+        Event,
+        NullInstance,
+        Recorder,
+    };
+    use crcbl_hal::{
+        DeviceDesc,
+        Instance,
+    };
 
     const FRAMES: usize = 2;
 

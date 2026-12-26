@@ -9,9 +9,22 @@
 //! on all four backends.
 
 use crate::harness::Headless;
-use crate::mesh_scene::{MESH_EXTENT, mesh_camera, place, place_cube, render_mesh};
-use crcbl::math::{Mat4, Vec3};
-use crcbl::render::{ForwardRenderer, Projection, TransientPool};
+use crate::mesh_scene::{
+    MESH_EXTENT,
+    mesh_camera,
+    place,
+    place_cube,
+    render_mesh,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
+use crcbl::render::{
+    ForwardRenderer,
+    Projection,
+    TransientPool,
+};
 
 /// Compares an image against a checked-in reference and **returns** the verdict
 /// rather than asserting it.

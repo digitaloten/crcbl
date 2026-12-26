@@ -34,19 +34,35 @@
 //! the nine-slice sources in [`crate::art`], so [`projection`] has nothing to
 //! compensate for.
 
-use crcbl::engine::{FrameOutcome, GpuContext, GpuContextDesc, GpuError, GpuOptions};
+use crcbl::engine::{
+    FrameOutcome,
+    GpuContext,
+    GpuContextDesc,
+    GpuError,
+    GpuOptions,
+};
 use crcbl::hal::CommandEncoderDesc;
 use crcbl::math::DVec3;
 use crcbl::math::Vec3;
 use crcbl::render::{
-    Camera, ForwardRenderer, MAX_TIMED_PASSES, PassTimers, Projection, RenderGraph, SpriteRenderer,
-    TransientPool, UiRenderer,
+    Camera,
+    ForwardRenderer,
+    MAX_TIMED_PASSES,
+    PassTimers,
+    Projection,
+    RenderGraph,
+    SpriteRenderer,
+    TransientPool,
+    UiRenderer,
 };
 use crcbl::ui::draw_list::DrawList;
 use crcbl::ui::menu::MenuSkin;
 use crcbl::ui::text::FontAtlas;
 
-use crate::art::{SURROUND, Scene};
+use crate::art::{
+    SURROUND,
+    Scene,
+};
 use crate::game::RenderState;
 
 const FRAMES_IN_FLIGHT: usize = crcbl::engine::FRAMES_IN_FLIGHT;
@@ -472,7 +488,11 @@ crcbl::impl_polled_gpu!(gpu: Gpu, pending: PendingGpu);
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::game::{WORLD_LEFT, WORLD_RIGHT, WORLD_TOP};
+    use crate::game::{
+        WORLD_LEFT,
+        WORLD_RIGHT,
+        WORLD_TOP,
+    };
 
     /// The whole play field is on screen, at every aspect ratio a window or a
     /// canvas can hand us.

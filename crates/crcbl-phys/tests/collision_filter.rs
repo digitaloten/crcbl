@@ -4,10 +4,20 @@
 
 use std::hash::Hasher;
 
-use crcbl_ecs::{Entity, SystemTrait as _};
+use crcbl_ecs::{
+    Entity,
+    SystemTrait as _,
+};
 use crcbl_phys::{
-    ColliderComponent, CollisionFilter, ContactSettings, GravityForce, MassProperties,
-    PhysicsSystem, RigidBody, SurfaceMaterial, Transform,
+    ColliderComponent,
+    CollisionFilter,
+    ContactSettings,
+    GravityForce,
+    MassProperties,
+    PhysicsSystem,
+    RigidBody,
+    SurfaceMaterial,
+    Transform,
 };
 use glam::DVec3;
 

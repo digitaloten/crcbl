@@ -26,12 +26,20 @@
 
 use core::f64::consts::TAU;
 
-use crcbl_phys::{PhysicsSystem, Transform};
+use crcbl_phys::{
+    PhysicsSystem,
+    Transform,
+};
 use glam::DVec3;
 
 use crate::instance::Ragdoll;
 use crate::limits::SoftRange;
-use crate::rig::{BodyShape, RagdollRig, RigJointKind, compose};
+use crate::rig::{
+    BodyShape,
+    RagdollRig,
+    RigJointKind,
+    compose,
+};
 
 /// What a segment from [`Ragdoll::debug_lines`] or [`divergence_lines`]
 /// shows, for the caller to colour.

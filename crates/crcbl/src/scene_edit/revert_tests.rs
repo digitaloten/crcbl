@@ -2,7 +2,14 @@
 //! reload's difference — `scene_edit::reload`'s module docs, _Revert is every
 //! chunk reloaded_, hold the decisions.
 
-use super::reload_tests::{BLOCKS_RON, PADS, opened, two_systems, write_blocks, x_of};
+use super::reload_tests::{
+    BLOCKS_RON,
+    PADS,
+    opened,
+    two_systems,
+    write_blocks,
+    x_of,
+};
 use super::tests::BLOCKS;
 use super::*;
 

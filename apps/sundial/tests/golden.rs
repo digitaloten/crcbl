@@ -25,13 +25,34 @@
 #![cfg(feature = "golden-e2e")]
 
 use crcbl::console::Value;
-use crcbl::hal::{AdapterInfo, Format};
+use crcbl::hal::{
+    AdapterInfo,
+    Format,
+};
 use crcbl::math::Vec3;
-use crcbl::render::{Camera, EffectOverride, EffectRequest, ForwardRenderer, RenderEffects};
-use crcbl::screenshot::{ForwardScene, OffscreenSetup};
+use crcbl::render::{
+    Camera,
+    EffectOverride,
+    EffectRequest,
+    ForwardRenderer,
+    RenderEffects,
+};
+use crcbl::screenshot::{
+    ForwardScene,
+    OffscreenSetup,
+};
 use crcbl::shaders::tonemap::TonemapCurve;
-use crcbl_golden::{ChannelOrder, Golden, Image, srgb_encode_level};
-use crcbl_sundial::{filter, plaza, sun};
+use crcbl_golden::{
+    ChannelOrder,
+    Golden,
+    Image,
+    srgb_encode_level,
+};
+use crcbl_sundial::{
+    filter,
+    plaza,
+    sun,
+};
 
 /// The extent the checked-in goldens are blessed at.
 const EXTENT: (u32, u32) = (256, 192);

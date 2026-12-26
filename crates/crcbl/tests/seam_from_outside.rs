@@ -32,27 +32,68 @@
 
 use core::time::Duration;
 
-use crcbl::args::{Common, Consumed};
+use crcbl::args::{
+    Common,
+    Consumed,
+};
 use crcbl::backend::GpuBackend;
 use crcbl::core::input::KeyCode;
 use crcbl::engine::{
-    Clock, ExitReason, Flow, FrameBudget, FrameOutcome, GameLoop, GpuContext, GpuContextDesc,
-    GpuError, Handled, LoopError, MENU_ACTIVATE_KEY, MENU_DOWN_KEY, MenuPump, ModeRequest, Pending,
-    PointerCapture, SettingsSource, accept_close, drive, menu_actions, open_window, run_ticks,
+    Clock,
+    ExitReason,
+    Flow,
+    FrameBudget,
+    FrameOutcome,
+    GameLoop,
+    GpuContext,
+    GpuContextDesc,
+    GpuError,
+    Handled,
+    LoopError,
+    MENU_ACTIVATE_KEY,
+    MENU_DOWN_KEY,
+    MenuPump,
+    ModeRequest,
+    Pending,
+    PointerCapture,
+    SettingsSource,
+    accept_close,
+    drive,
+    menu_actions,
+    open_window,
+    run_ticks,
     wait_for_configure,
 };
-use crcbl::hal::{CommandEncoderDesc, ResourceState};
+use crcbl::hal::{
+    CommandEncoderDesc,
+    ResourceState,
+};
 use crcbl::prelude::*;
 use crcbl::render::{
-    Antialiasing, EffectOverride, EffectRequest, ImportedImage, InitialClaim, RenderEffects,
-    RenderGraph, TransientPool,
+    Antialiasing,
+    EffectOverride,
+    EffectRequest,
+    ImportedImage,
+    InitialClaim,
+    RenderEffects,
+    RenderGraph,
+    TransientPool,
 };
 use crcbl::shell::{
-    DisplayMode, HeadlessShell, PhysicalSize, Shell, ShellBackend, WindowDesc, WindowId,
+    DisplayMode,
+    HeadlessShell,
+    PhysicalSize,
+    Shell,
+    ShellBackend,
+    WindowDesc,
+    WindowId,
     open_backend,
 };
 use crcbl::store::settings::SETTINGS_FILE;
-use crcbl::store::{MemoryStorage, StorageSource};
+use crcbl::store::{
+    MemoryStorage,
+    StorageSource,
+};
 
 /// The device this suite opens: no driver, available everywhere CI runs.
 const BACKEND: Option<GpuBackend> = Some(GpuBackend::Null);

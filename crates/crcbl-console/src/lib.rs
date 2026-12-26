@@ -54,15 +54,41 @@ mod value;
 mod var;
 
 pub use builtin::builtin_table;
-pub use command::{ConCommand, Context};
+pub use command::{
+    ConCommand,
+    Context,
+};
 pub use complete::Completion;
-pub use history::{HISTORY_LINES, History};
-pub use parse::{Line, Statement, parse_line};
-pub use registry::{Duplicate, Entry, Registry};
-pub use sim::{SimSet, SimVars};
+pub use history::{
+    HISTORY_LINES,
+    History,
+};
+pub use parse::{
+    Line,
+    Statement,
+    parse_line,
+};
+pub use registry::{
+    Duplicate,
+    Entry,
+    Registry,
+};
+pub use sim::{
+    SimSet,
+    SimVars,
+};
 pub use table::Table;
-pub use value::{Fault, Kind, Value};
-pub use var::{Binding, ConVar, Flags, Var};
+pub use value::{
+    Fault,
+    Kind,
+    Value,
+};
+pub use var::{
+    Binding,
+    ConVar,
+    Flags,
+    Var,
+};
 
 /// Trims a declaration's doc comment into the help line.
 ///

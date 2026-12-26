@@ -133,25 +133,71 @@ use std::time::Duration;
 use block2::RcBlock;
 use crcbl_core::SurfaceTarget;
 use crcbl_hal::{
-    AcquiredFrame, AdapterId, CompositeAlpha, Device as _, DisplayTiming, Extent3d, Format,
-    HalError, ImageDesc, ImageHandle, ImageSubresourceRange, ImageType, ImageUsage, ImageViewDesc,
-    ImageViewHandle, ImageViewType, PresentInfo, PresentMode, QueueHandle, SurfaceCaps,
-    SurfaceError, SurfaceHandle, SwapchainDesc, SwapchainHandle,
+    AcquiredFrame,
+    AdapterId,
+    CompositeAlpha,
+    Device as _,
+    DisplayTiming,
+    Extent3d,
+    Format,
+    HalError,
+    ImageDesc,
+    ImageHandle,
+    ImageSubresourceRange,
+    ImageType,
+    ImageUsage,
+    ImageViewDesc,
+    ImageViewHandle,
+    ImageViewType,
+    PresentInfo,
+    PresentMode,
+    QueueHandle,
+    SurfaceCaps,
+    SurfaceError,
+    SurfaceHandle,
+    SwapchainDesc,
+    SwapchainHandle,
 };
 use objc2::ClassType;
 use objc2::rc::Retained;
 use objc2::runtime::ProtocolObject;
 use objc2_core_foundation::CGSize;
-use objc2_foundation::{NSObjectProtocol, NSString};
-use objc2_metal::{MTLCommandBuffer, MTLDrawable, MTLTexture};
-use objc2_quartz_core::{CAMetalDrawable, CAMetalLayer};
+use objc2_foundation::{
+    NSObjectProtocol,
+    NSString,
+};
+use objc2_metal::{
+    MTLCommandBuffer,
+    MTLDrawable,
+    MTLTexture,
+};
+use objc2_quartz_core::{
+    CAMetalDrawable,
+    CAMetalLayer,
+};
 
 use crate::device::{
-    DeviceState, MetalDevice, Owned, local_handle, lookup, lookup_mut, owned, to_ns,
+    DeviceState,
+    MetalDevice,
+    Owned,
+    local_handle,
+    lookup,
+    lookup_mut,
+    owned,
+    to_ns,
 };
-use crate::instance::{InstanceInner, MetalInstance};
-use crate::present::{PresentLedger, PresentWait};
-use crate::{alpha, conv};
+use crate::instance::{
+    InstanceInner,
+    MetalInstance,
+};
+use crate::present::{
+    PresentLedger,
+    PresentWait,
+};
+use crate::{
+    alpha,
+    conv,
+};
 
 /// What a [`SurfaceHandle`] names.
 pub(crate) enum SurfaceKind {
@@ -1244,21 +1290,46 @@ fn attach_presented_handler(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::time::{Duration, Instant};
+    use std::time::{
+        Duration,
+        Instant,
+    };
 
     use crcbl_core::Handle;
     use crcbl_hal::{
-        Barriers, BufferDesc, BufferImageCopy, BufferUsage, ClearValue, ColorAttachment,
-        CommandEncoderDesc, Features, ImageAspect, ImageBarrier, ImageSubresourceLayers, Instance,
-        LoadOp, MemoryLocation, Offset3d, QueueKind, ReadbackDesc, ReadbackHandle, Rect2d,
-        RenderPassDesc, ResourceState, StoreOp, SubmitInfo,
+        Barriers,
+        BufferDesc,
+        BufferImageCopy,
+        BufferUsage,
+        ClearValue,
+        ColorAttachment,
+        CommandEncoderDesc,
+        Features,
+        ImageAspect,
+        ImageBarrier,
+        ImageSubresourceLayers,
+        Instance,
+        LoadOp,
+        MemoryLocation,
+        Offset3d,
+        QueueKind,
+        ReadbackDesc,
+        ReadbackHandle,
+        Rect2d,
+        RenderPassDesc,
+        ResourceState,
+        StoreOp,
+        SubmitInfo,
     };
     use objc2_metal::MTLPixelFormat;
     use objc2_quartz_core::CALayer;
 
     use crate::MetalInstance;
     use crate::device::tests::fill_mapped;
-    use crate::instance::tests::{desc as device_desc, open as open_instance};
+    use crate::instance::tests::{
+        desc as device_desc,
+        open as open_instance,
+    };
 
     /// The size every offscreen test configures at.
     ///

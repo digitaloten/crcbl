@@ -20,13 +20,33 @@
 //! pass — [`render_mesh`]'s `hdr` sink is what turns it into a second readback,
 //! and `tests/mesh_e2e/hdr.rs` is the only caller that asks for one.
 
-use crate::harness::{Headless, poisoned};
+use crate::harness::{
+    Headless,
+    poisoned,
+};
 use crcbl::hal::{
-    BufferDesc, BufferImageCopy, BufferUsage, CommandEncoderDesc, Extent3d, Features, Format,
-    ImageAspect, ImageSubresourceLayers, MemoryLocation, PresentInfo, ResourceState, SubmitInfo,
+    BufferDesc,
+    BufferImageCopy,
+    BufferUsage,
+    CommandEncoderDesc,
+    Extent3d,
+    Features,
+    Format,
+    ImageAspect,
+    ImageSubresourceLayers,
+    MemoryLocation,
+    PresentInfo,
+    ResourceState,
+    SubmitInfo,
 };
 use crcbl::math::Mat4;
-use crcbl::render::{Camera, ForwardRenderer, InstanceDesc, InstanceHandle, TransientPool};
+use crcbl::render::{
+    Camera,
+    ForwardRenderer,
+    InstanceDesc,
+    InstanceHandle,
+    TransientPool,
+};
 
 impl Headless {
     /// A ring of `extent`, with `optional_features` asked for and none required,

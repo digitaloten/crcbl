@@ -135,10 +135,18 @@
 //! played.
 
 use crcbl::math::DVec3;
-use crcbl::phys::{ColliderId, OverlapHit, PhysicsWorld, Segment};
+use crcbl::phys::{
+    ColliderId,
+    OverlapHit,
+    PhysicsWorld,
+    Segment,
+};
 
 use crate::creep::Creep;
-use crate::map::{BOLT_RADIUS, MUZZLE_Y};
+use crate::map::{
+    BOLT_RADIUS,
+    MUZZLE_Y,
+};
 
 // ---------------------------------------------------------------------------
 // The table
@@ -857,8 +865,14 @@ impl Bolt {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::creep::{self, Creep};
-    use crate::map::{self, Map};
+    use crate::creep::{
+        self,
+        Creep,
+    };
+    use crate::map::{
+        self,
+        Map,
+    };
 
     /// One tick at the sample's own rate.
     const DT: f64 = 1.0 / crate::game::DEFAULT_TICK_HZ as f64;

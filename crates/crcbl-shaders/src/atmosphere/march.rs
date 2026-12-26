@@ -2,12 +2,24 @@
 //! planet distances, and the single integrator the sky and aerial LUTs share.
 
 use super::{
-    GROUND_RADIUS_KM, MIE_EXTINCTION_PER_KM, MIE_PHASE_G, MIE_SCALE_HEIGHT_KM,
-    MIE_SCATTERING_PER_KM, OZONE_ABSORPTION_PER_KM, OZONE_HALF_WIDTH_KM, OZONE_PEAK_HEIGHT_KM,
-    RAYLEIGH_SCALE_HEIGHT_KM, RAYLEIGH_SCATTERING_PER_KM, TOP_RADIUS_KM, sample_multiscatter,
+    GROUND_RADIUS_KM,
+    MIE_EXTINCTION_PER_KM,
+    MIE_PHASE_G,
+    MIE_SCALE_HEIGHT_KM,
+    MIE_SCATTERING_PER_KM,
+    OZONE_ABSORPTION_PER_KM,
+    OZONE_HALF_WIDTH_KM,
+    OZONE_PEAK_HEIGHT_KM,
+    RAYLEIGH_SCALE_HEIGHT_KM,
+    RAYLEIGH_SCATTERING_PER_KM,
+    TOP_RADIUS_KM,
+    sample_multiscatter,
     sample_transmittance,
 };
-use crate::fog::{exp_neg, one_minus_exp_over};
+use crate::fog::{
+    exp_neg,
+    one_minus_exp_over,
+};
 
 /// The Rayleigh density profile at `height_km` above the ground, relative to
 /// its sea-level value.

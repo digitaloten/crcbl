@@ -4,11 +4,21 @@
 
 use std::time::Duration;
 
-use super::value::{FINE, HAIR, Lone};
+use super::value::{
+    FINE,
+    HAIR,
+    Lone,
+};
 use super::*;
 use crate::edit::Edit;
 use crate::style::PseudoClasses;
-use crate::tree::{Content, DOUBLE_CLICK_TIME, DragNumber, Engagement, Response};
+use crate::tree::{
+    Content,
+    DOUBLE_CLICK_TIME,
+    DragNumber,
+    Engagement,
+    Response,
+};
 
 /// Every frame's length unless a test says otherwise.
 const FRAME: Duration = Duration::from_millis(16);

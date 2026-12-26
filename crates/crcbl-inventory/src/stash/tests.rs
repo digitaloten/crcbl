@@ -1,9 +1,18 @@
-use crcbl_store::{MemoryStorage, NativeStorage};
+use crcbl_store::{
+    MemoryStorage,
+    NativeStorage,
+};
 
 use super::*;
 use crate::Refusal;
-use crate::command::{Command, Held};
-use crate::test_items::{id, items};
+use crate::command::{
+    Command,
+    Held,
+};
+use crate::test_items::{
+    id,
+    items,
+};
 
 /// Where the tests keep a stash.
 const FILE: &str = "stash.crst";

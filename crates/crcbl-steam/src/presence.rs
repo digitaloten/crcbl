@@ -12,8 +12,12 @@
 use std::collections::BTreeSet;
 
 use crate::{
-    Friends, SteamId,
-    error::{SteamError, c_string},
+    Friends,
+    SteamId,
+    error::{
+        SteamError,
+        c_string,
+    },
     matchmaking::refused_unless,
 };
 
@@ -107,7 +111,11 @@ pub(crate) type PresenceKeys = std::cell::RefCell<BTreeSet<String>>;
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{AppId, client::init_on, testing};
+    use crate::{
+        AppId,
+        client::init_on,
+        testing,
+    };
 
     #[test]
     fn a_set_key_reaches_steam_and_an_empty_value_removes_it() {

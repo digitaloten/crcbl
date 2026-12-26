@@ -32,12 +32,36 @@
 //! loud" a player is reaching for. [`handle_at`] is the same map backwards.
 
 use crcbl::audio::mixer::Bus;
-use crcbl::engine::{DEBUG_OVERLAY_ID, FIRST_GAME_ID, FULLSCREEN_ID, FrameLimit, Pacing};
-use crcbl::render::{Antialiasing, DEFAULT_ANISOTROPY, MIN_RENDER_SCALE, RenderEffects};
-use crcbl::settings::presets::{CUSTOM, QualityPreset};
-use crcbl::settings::{DISPLAY_MODE_NAMES, PRESENT_MODE_NAMES, VIDEO_KEYS, display_mode_name};
+use crcbl::engine::{
+    DEBUG_OVERLAY_ID,
+    FIRST_GAME_ID,
+    FULLSCREEN_ID,
+    FrameLimit,
+    Pacing,
+};
+use crcbl::render::{
+    Antialiasing,
+    DEFAULT_ANISOTROPY,
+    MIN_RENDER_SCALE,
+    RenderEffects,
+};
+use crcbl::settings::presets::{
+    CUSTOM,
+    QualityPreset,
+};
+use crcbl::settings::{
+    DISPLAY_MODE_NAMES,
+    PRESENT_MODE_NAMES,
+    VIDEO_KEYS,
+    display_mode_name,
+};
 use crcbl::shell::DisplayMode;
-use crcbl::ui::menu::{Menu, MenuItem, MenuSet, Slider};
+use crcbl::ui::menu::{
+    Menu,
+    MenuItem,
+    MenuSet,
+    Slider,
+};
 
 /// The id of `bus`'s fader, numbered in [`Bus::ALL`]'s order from the first id
 /// the engine leaves to a game.

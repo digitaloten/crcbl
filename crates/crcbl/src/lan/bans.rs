@@ -14,9 +14,15 @@
 
 use std::fmt;
 use std::io;
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
-use crate::server::{Denylist, DenylistError};
+use crate::server::{
+    Denylist,
+    DenylistError,
+};
 use crate::store::StorageError;
 
 /// Why a denylist file was not read or not written.

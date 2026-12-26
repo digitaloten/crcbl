@@ -7,14 +7,39 @@
 use core::ptr;
 use core::time::Duration;
 
-use crcbl_core::input::{ButtonState, Keysym, Scancode};
+use crcbl_core::input::{
+    ButtonState,
+    Keysym,
+    Scancode,
+};
 
-use crate::{PhysicalPoint, PointerMode, ShellEvent, WindowId};
+use crate::{
+    PhysicalPoint,
+    PointerMode,
+    ShellEvent,
+    WindowId,
+};
 
-use super::protocol::relative_pointer::{zwp_relative_pointer_manager_v1, zwp_relative_pointer_v1};
-use super::protocol::wayland::{wl_keyboard, wl_pointer, wl_seat};
+use super::protocol::relative_pointer::{
+    zwp_relative_pointer_manager_v1,
+    zwp_relative_pointer_v1,
+};
+use super::protocol::wayland::{
+    wl_keyboard,
+    wl_pointer,
+    wl_seat,
+};
 use super::{
-    ObjectKind, RawEvent, RepeatKeyRequest, WaylandShell, WlWindow, axis_slot, fd, ffi, keymap, xkb,
+    ObjectKind,
+    RawEvent,
+    RepeatKeyRequest,
+    WaylandShell,
+    WlWindow,
+    axis_slot,
+    fd,
+    ffi,
+    keymap,
+    xkb,
 };
 
 impl WaylandShell {

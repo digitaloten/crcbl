@@ -33,13 +33,34 @@ use std::collections::BTreeSet;
 
 use crate::assets::AssetSource;
 use crate::math::DVec3;
-use crate::phys::{PhysicsSystem, Ray};
+use crate::phys::{
+    PhysicsSystem,
+    Ray,
+};
 use crate::render::ViewRay;
-use crate::scene::scn::{SceneEntityId, row_text};
-use crate::scene_mesh::{MESHES, Mesh, MeshLibrary, MeshPathError, check_asset, mesh_of};
+use crate::scene::scn::{
+    SceneEntityId,
+    row_text,
+};
+use crate::scene_mesh::{
+    MESHES,
+    Mesh,
+    MeshLibrary,
+    MeshPathError,
+    check_asset,
+    mesh_of,
+};
 
-use super::{Document, EditError, sync_colliders, widen};
-use crate::scene::edit::{EditCommand, SystemRow};
+use super::{
+    Document,
+    EditError,
+    sync_colliders,
+    widen,
+};
+use crate::scene::edit::{
+    EditCommand,
+    SystemRow,
+};
 
 impl Document {
     /// Reads every mesh's asset through `assets` from now on, measuring each

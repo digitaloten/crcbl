@@ -4,13 +4,25 @@
 //! A refusal is held to the text [`SaveReader::open`] gives for the same file
 //! in process — the text a game shows — rather than to a copy of it here.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::process::Output;
 
 use crcbl::core::TickId;
 use crcbl::net::types::SectorId;
-use crcbl_store::save::{SaveHeader, SaveReader, SaveWriter, SceneRef, SectorSave};
-use crcbl_store::{NativeStorage, StorageSource};
+use crcbl_store::save::{
+    SaveHeader,
+    SaveReader,
+    SaveWriter,
+    SceneRef,
+    SectorSave,
+};
+use crcbl_store::{
+    NativeStorage,
+    StorageSource,
+};
 
 /// `cmp`'s codes, which `save diff` takes.
 const SAME: i32 = 0;

@@ -56,26 +56,71 @@
 //! both on one line at one cadence; `apps/quarry` and `apps/breach` do the same,
 //! and for the same reason.
 
-use crcbl::core::input::{ContactId, KeyCode, TouchPhase};
+use crcbl::core::input::{
+    ContactId,
+    KeyCode,
+    TouchPhase,
+};
 use crcbl::engine::{
-    Booted, Clock, ExitReason, FrameInfo, HostedGame, PointerUpdate, RunSummary, TouchUpdate,
+    Booted,
+    Clock,
+    ExitReason,
+    FrameInfo,
+    HostedGame,
+    PointerUpdate,
+    RunSummary,
+    TouchUpdate,
     wait_for_configure,
 };
-use crcbl::input::{ActionDecl, ActionKind, ActionMap, Binding};
-use crcbl::math::{Vec2, Vec3};
+use crcbl::input::{
+    ActionDecl,
+    ActionKind,
+    ActionMap,
+    Binding,
+};
+use crcbl::math::{
+    Vec2,
+    Vec3,
+};
 use crcbl::prelude::*;
-use crcbl::shell::{DisplayMode, WindowId};
+use crcbl::shell::{
+    DisplayMode,
+    WindowId,
+};
 use crcbl::ui::grid_drag::DragInput;
 use crcbl::ui::widget::PointerInput;
 
 use crate::camera::Iso;
-use crate::game::{Controls, Game, RenderState, Stats};
-use crate::gpu::{Gpu, Paths};
-use crate::menu::{MenuKind, Menus};
+use crate::game::{
+    Controls,
+    Game,
+    RenderState,
+    Stats,
+};
+use crate::gpu::{
+    Gpu,
+    Paths,
+};
+use crate::menu::{
+    MenuKind,
+    Menus,
+};
 use crate::page::PageStats;
-use crate::panel::{PanelState, PanelStats};
-use crate::save::{SaveStats, Vault};
-use crcbl::save::{SaveDesk, SaveFailure, SaveRequest, SaveTrigger, Saved};
+use crate::panel::{
+    PanelState,
+    PanelStats,
+};
+use crate::save::{
+    SaveStats,
+    Vault,
+};
+use crcbl::save::{
+    SaveDesk,
+    SaveFailure,
+    SaveRequest,
+    SaveTrigger,
+    Saved,
+};
 
 pub use crate::args::Options;
 
@@ -1226,9 +1271,15 @@ mod tests {
     use crcbl::engine::PAUSE_KEY;
     use crcbl::inventory::Cell;
     use crcbl::shell::{
-        ButtonState as PointerState, HeadlessShell, PhysicalPoint, ShellBackend as Backend,
+        ButtonState as PointerState,
+        HeadlessShell,
+        PhysicalPoint,
+        ShellBackend as Backend,
     };
-    use crcbl_sample_test::{headless_common, ui_text};
+    use crcbl_sample_test::{
+        headless_common,
+        ui_text,
+    };
 
     pub(super) fn scripted(options: &Options) -> Loop<HeadlessShell> {
         with_shell(Box::new(HeadlessShell::new()), options).expect("headless always starts")
@@ -1993,7 +2044,12 @@ mod tests {
     /// [`Shard::gamepad_event`] — which a headless run has no source for, so
     /// these tests hand it over themselves.
     fn pad_holding(engine: &mut Loop<HeadlessShell>, buttons: &[crcbl::input::PadButton]) {
-        use crcbl::input::{GamepadEvent, GamepadId, GamepadSnapshot, PadKind};
+        use crcbl::input::{
+            GamepadEvent,
+            GamepadId,
+            GamepadSnapshot,
+            PadKind,
+        };
         engine.game_mut().gamepad_event(&GamepadEvent::State {
             id: GamepadId(1),
             snapshot: GamepadSnapshot {

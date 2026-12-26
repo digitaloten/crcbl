@@ -2,7 +2,10 @@ use crcbl::core::FrameClock;
 
 use super::*;
 use crcbl::core::TickId;
-use crcbl::core::time::{ManualTime, TimeSource as _};
+use crcbl::core::time::{
+    ManualTime,
+    TimeSource as _,
+};
 
 /// **The beat `web/tools/browser-e2e.mjs` divides by is this sample's
 /// heartbeat**: [`HEARTBEAT_TICKS`] at [`DEFAULT_TICK_HZ`], in milliseconds.
@@ -4111,7 +4114,12 @@ fn a_choice_outside_the_offer_takes_nothing() {
 #[test]
 fn every_cue_fires_and_carries_the_position_of_what_raised_it() {
     use crate::audio::{
-        SOUND_DEATH, SOUND_HEAL, SOUND_KILL, SOUND_LEVEL, SOUND_PICKUP, SOUND_SHOT,
+        SOUND_DEATH,
+        SOUND_HEAL,
+        SOUND_KILL,
+        SOUND_LEVEL,
+        SOUND_PICKUP,
+        SOUND_SHOT,
     };
 
     let mut harness = Harness::staged(60, 60, DVec3::ZERO);
@@ -4419,7 +4427,12 @@ fn a_prefilled_field_is_the_size_and_shape_it_was_asked_for() {
 /// before the file existed — and the pad's two `move` bindings, which the file
 /// gained after, so this stays the whole of it.
 fn the_code_declared_actions() -> ActionMap {
-    use crcbl::input::{ActionDecl, ActionKind, Binding, Stick};
+    use crcbl::input::{
+        ActionDecl,
+        ActionKind,
+        Binding,
+        Stick,
+    };
 
     let mut action_map = ActionMap::new();
     action_map.declare(ActionDecl {

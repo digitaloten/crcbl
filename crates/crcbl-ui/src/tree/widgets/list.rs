@@ -24,9 +24,26 @@
 //! kept, and built even when the offset has moved away from it, so scrolling
 //! never takes focus away.
 
-use super::{Ui, WidgetKind, WidgetState, typed};
-use crate::style::{Declaration, PseudoClasses, Sides};
-use crate::tree::{Behavior, KeySource, LengthAuto, Overflow, Position, Response, hash_of};
+use super::{
+    Ui,
+    WidgetKind,
+    WidgetState,
+    typed,
+};
+use crate::style::{
+    Declaration,
+    PseudoClasses,
+    Sides,
+};
+use crate::tree::{
+    Behavior,
+    KeySource,
+    LengthAuto,
+    Overflow,
+    Position,
+    Response,
+    hash_of,
+};
 
 /// How many rows a list builds past each edge of its view: enough that a step
 /// past the view's last row always finds a row to land on.

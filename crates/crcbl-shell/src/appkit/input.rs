@@ -52,18 +52,40 @@
 //! back in [`Drop`](super::AppKitShell). The cursor's hidden count is released
 //! with it.
 
-use crcbl_core::input::{ButtonState, DeviceId, Keysym, Scancode};
-use crcbl_core::{EventTime, KeyCode};
+use crcbl_core::input::{
+    ButtonState,
+    DeviceId,
+    Keysym,
+    Scancode,
+};
+use crcbl_core::{
+    EventTime,
+    KeyCode,
+};
 
 use crate::{
-    CursorIcon, PhysicalPoint, PointerMode, ShellError, ShellEvent, WindowId,
+    CursorIcon,
+    PhysicalPoint,
+    PointerMode,
+    ShellError,
+    ShellEvent,
+    WindowId,
     appkit::events::RawEvent,
 };
 
-use super::ffi::{self, Id, NSRect, NSSize, Sel};
+use super::ffi::{
+    self,
+    Id,
+    NSRect,
+    NSSize,
+    Sel,
+};
 use super::geometry::Flip;
 use super::keys;
-use super::pointer::{self, Show};
+use super::pointer::{
+    self,
+    Show,
+};
 use super::shell::AppKitShell;
 
 /// Which keyboard and pointer an event came from.

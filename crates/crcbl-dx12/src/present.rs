@@ -42,7 +42,12 @@
 
 use core::time::Duration;
 
-use crcbl_hal::{CompositeAlpha, Format, PresentMode, SurfaceCaps};
+use crcbl_hal::{
+    CompositeAlpha,
+    Format,
+    PresentMode,
+    SurfaceCaps,
+};
 
 /// Formats a flip-model swapchain can be configured with, best first.
 ///

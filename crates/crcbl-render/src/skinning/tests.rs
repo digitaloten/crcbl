@@ -1,12 +1,36 @@
-use crcbl_hal::null::{Command, Event, NullInstance, Recorder};
-use crcbl_hal::{CommandEncoderDesc, DeviceDesc, Instance, QueueHandle, QueueKind};
-use crcbl_shaders::mesh::{MeshVertex, VERTEX_STRIDE};
+use crcbl_hal::null::{
+    Command,
+    Event,
+    NullInstance,
+    Recorder,
+};
+use crcbl_hal::{
+    CommandEncoderDesc,
+    DeviceDesc,
+    Instance,
+    QueueHandle,
+    QueueKind,
+};
+use crcbl_shaders::mesh::{
+    MeshVertex,
+    VERTEX_STRIDE,
+};
 use crcbl_shaders::skinning::JOINTS_PER_VERTEX;
-use crcbl_shaders::vertex::{QTangent, UvRange};
-use glam::{Mat3, Vec3, Vec4};
+use crcbl_shaders::vertex::{
+    QTangent,
+    UvRange,
+};
+use glam::{
+    Mat3,
+    Vec3,
+    Vec4,
+};
 
 use super::*;
-use crate::mesh_pool::{MeshPoolDesc, MeshUpload};
+use crate::mesh_pool::{
+    MeshPoolDesc,
+    MeshUpload,
+};
 use crate::transient::TransientPool;
 
 fn open() -> (Recorder, Box<dyn Device>, QueueHandle) {

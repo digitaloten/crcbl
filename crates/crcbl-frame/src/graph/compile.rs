@@ -1,18 +1,49 @@
 //! Graph compilation: validation, transient aliasing, and barrier synthesis.
 
 use crcbl_hal::{
-    BufferHandle, ImageAspect, ImageHandle, ImageSubresourceRange, QueueHandle, QueueTransfer,
-    Rect2d, ResourceState,
+    BufferHandle,
+    ImageAspect,
+    ImageHandle,
+    ImageSubresourceRange,
+    QueueHandle,
+    QueueTransfer,
+    Rect2d,
+    ResourceState,
 };
 
-use crate::transient::{TransientBufferDesc, TransientImageDesc, TransientPool, TransientUse};
+use crate::transient::{
+    TransientBufferDesc,
+    TransientImageDesc,
+    TransientPool,
+    TransientUse,
+};
 
 use super::compiled::ordinal;
-use super::tracking::{ImageTracker, Subrect, Tracked, subrect_of};
+use super::tracking::{
+    ImageTracker,
+    Subrect,
+    Tracked,
+    subrect_of,
+};
 use super::{
-    Attachment, BufferId, BufferNode, BufferSource, CompiledGraph, CompiledPass, GraphBarriers,
-    GraphBufferBarrier, GraphError, GraphImageBarrier, ImageId, ImageNode, ImageSource,
-    InitialClaim, Pass, PassKind, RenderGraph, Slot,
+    Attachment,
+    BufferId,
+    BufferNode,
+    BufferSource,
+    CompiledGraph,
+    CompiledPass,
+    GraphBarriers,
+    GraphBufferBarrier,
+    GraphError,
+    GraphImageBarrier,
+    ImageId,
+    ImageNode,
+    ImageSource,
+    InitialClaim,
+    Pass,
+    PassKind,
+    RenderGraph,
+    Slot,
 };
 
 /// Array layers a [`TransientImageDesc`] image has. The pool creates them

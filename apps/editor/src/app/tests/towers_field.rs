@@ -29,10 +29,23 @@ use std::path::Path;
 use crcbl::assets::DirSource;
 use crcbl::shell::ClipboardOffer;
 use crcbl_towers::tower::Kind;
-use crcbl_towers::{Controls, DEFAULT_TICK_HZ, Game, Map, WAVES};
+use crcbl_towers::{
+    Controls,
+    DEFAULT_TICK_HZ,
+    Game,
+    Map,
+    WAVES,
+};
 
-use super::files::{chord, type_and_enter};
-use super::scene_inspector::{double_click, entity_add, environment_field};
+use super::files::{
+    chord,
+    type_and_enter,
+};
+use super::scene_inspector::{
+    double_click,
+    entity_add,
+    environment_field,
+};
 use crate::document::origin_tests::tree;
 
 /// The frames the editor may run: enough for every click, paste and key.

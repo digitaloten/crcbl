@@ -81,7 +81,14 @@
 //! through and a standing foe something it stops at.
 
 use crcbl::math::DVec3;
-use crcbl::phys::{Capsule, CharacterConfig, CharacterController, ColliderId, PhysicsWorld, Ray};
+use crcbl::phys::{
+    Capsule,
+    CharacterConfig,
+    CharacterController,
+    ColliderId,
+    PhysicsWorld,
+    Ray,
+};
 
 use crate::game::GRAVITY;
 use crate::zone;

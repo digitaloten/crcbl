@@ -59,18 +59,39 @@
 
 use std::path::Path;
 
-use crcbl::adapter::{ADAPTER_ENV_VAR, device_type_from_name};
-use crcbl::backend::{BACKEND_ENV_VAR, GpuBackend};
+use crcbl::adapter::{
+    ADAPTER_ENV_VAR,
+    device_type_from_name,
+};
+use crcbl::backend::{
+    BACKEND_ENV_VAR,
+    GpuBackend,
+};
 use crcbl::hal::Format;
 use crcbl::math::Vec3;
 use crcbl::render::{
-    Antialiasing, Camera, DirectionalLight, EffectOverride, EffectRequest, ForwardRenderer,
-    Projection, RenderEffects,
+    Antialiasing,
+    Camera,
+    DirectionalLight,
+    EffectOverride,
+    EffectRequest,
+    ForwardRenderer,
+    Projection,
+    RenderEffects,
 };
-use crcbl::scene::gltf_render::{build_render_scene, build_texture_pages};
-use crcbl::screenshot::{ForwardScene, OffscreenSetup};
+use crcbl::scene::gltf_render::{
+    build_render_scene,
+    build_texture_pages,
+};
+use crcbl::screenshot::{
+    ForwardScene,
+    OffscreenSetup,
+};
 use crcbl_assets::DirSource;
-use crcbl_golden::{ChannelOrder, Image};
+use crcbl_golden::{
+    ChannelOrder,
+    Image,
+};
 
 /// What this binary calls itself in the lines [`Offscreen`] prints.
 ///

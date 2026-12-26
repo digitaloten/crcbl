@@ -31,10 +31,20 @@ use crate::harness::Headless;
 use crate::hdr::HdrTarget;
 use crate::mesh_scene::MESH_EXTENT;
 use crate::mesh_scene::render_mesh;
-use crcbl::math::{Mat4, Vec3};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
 use crcbl::render::{
-    Camera, DebugDraw, EffectOverride, EffectRequest, ForwardRenderer, Projection, RenderEffects,
-    SCENE_CLEAR, TransientPool,
+    Camera,
+    DebugDraw,
+    EffectOverride,
+    EffectRequest,
+    ForwardRenderer,
+    Projection,
+    RenderEffects,
+    SCENE_CLEAR,
+    TransientPool,
 };
 
 /// The colour every segment in this file is appended in.
@@ -707,7 +717,13 @@ struct Priced {
 /// it — needs none of that, because contention that lands on one lands on both;
 /// anything read between the two rows is read between frames, and does.
 fn debug_draw_prices(extent: (u32, u32), frames: usize) -> Option<[Priced; PRICED_BUFFERS.len()]> {
-    use crcbl::hal::{CommandEncoderDesc, Features, PresentInfo, ResourceState, SubmitInfo};
+    use crcbl::hal::{
+        CommandEncoderDesc,
+        Features,
+        PresentInfo,
+        ResourceState,
+        SubmitInfo,
+    };
 
     crcbl::render::debug_draw::r_debug_draw
         .set(&crcbl::console::Value::Bool(true))

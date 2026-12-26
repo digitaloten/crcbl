@@ -7,7 +7,16 @@
 
 use std::any::Any;
 
-use crcbl_console::{Binding, Fault, Flags, Kind, Value, concommand, convar, table};
+use crcbl_console::{
+    Binding,
+    Fault,
+    Flags,
+    Kind,
+    Value,
+    concommand,
+    convar,
+    table,
+};
 
 convar! {
     /// Draw the ambient-occlusion channel as grey

@@ -15,9 +15,15 @@
 
 use crate::CursorIcon;
 
-use super::protocol::cursor_shape::wp_cursor_shape_device_v1::{self, shape};
+use super::protocol::cursor_shape::wp_cursor_shape_device_v1::{
+    self,
+    shape,
+};
 use super::protocol::cursor_shape::wp_cursor_shape_manager_v1;
-use super::{ObjectKind, WaylandShell};
+use super::{
+    ObjectKind,
+    WaylandShell,
+};
 
 /// See [`COMPOSITOR_VERSION`](super::COMPOSITOR_VERSION). Version 2 adds only
 /// shapes, and [`shape_of`] maps no [`CursorIcon`] to any of them, so binding it

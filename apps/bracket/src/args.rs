@@ -19,7 +19,10 @@
 //! rather than a command it forgot about. The usage text names the subcommand
 //! anyway — a reader who typed `bracket --help` has no other place to find it.
 
-use crcbl::args::{Common, Consumed};
+use crcbl::args::{
+    Common,
+    Consumed,
+};
 
 /// The `--help` text.
 ///

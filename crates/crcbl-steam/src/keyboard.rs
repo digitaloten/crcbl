@@ -16,7 +16,13 @@
 
 use core::ffi::c_char;
 
-use crate::{Steam, SteamError, SteamEvent, error::c_string, utils::Utils};
+use crate::{
+    Steam,
+    SteamError,
+    SteamEvent,
+    error::c_string,
+    utils::Utils,
+};
 
 /// The most accepted text [`SteamEvent::TextInputDismissed`] reads. Far past
 /// anything typed on an on-screen keyboard; a length past it is a library

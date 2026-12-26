@@ -58,9 +58,22 @@
 //! percent of the groove and be unreachable with a mouse. In stops it is even,
 //! and the middle of the groove is the middle of the range.
 
-use crcbl::engine::{DEBUG_OVERLAY_ID, FIRST_GAME_ID, FULLSCREEN_ID, RESUME_ID};
-use crcbl::render::{EXPOSURE_MAX, EXPOSURE_MIN};
-use crcbl::ui::menu::{Menu, MenuItem, MenuSet, Slider};
+use crcbl::engine::{
+    DEBUG_OVERLAY_ID,
+    FIRST_GAME_ID,
+    FULLSCREEN_ID,
+    RESUME_ID,
+};
+use crcbl::render::{
+    EXPOSURE_MAX,
+    EXPOSURE_MIN,
+};
+use crcbl::ui::menu::{
+    Menu,
+    MenuItem,
+    MenuSet,
+    Slider,
+};
 
 /// The exposure slider's id.
 ///

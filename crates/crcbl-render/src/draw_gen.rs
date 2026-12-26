@@ -181,20 +181,44 @@ mod pipelines;
 mod record;
 
 use std::sync::Arc;
-use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::atomic::{
+    AtomicU32,
+    Ordering,
+};
 
-use crcbl_hal::{BindGroupHandle, BufferHandle, Device, HalError};
+use crcbl_hal::{
+    BindGroupHandle,
+    BufferHandle,
+    Device,
+    HalError,
+};
 use crcbl_shaders::draw_gen::DrawMode;
-use crcbl_shaders::{cull as cull_shader, draw_gen};
+use crcbl_shaders::{
+    cull as cull_shader,
+    draw_gen,
+};
 use glam::Mat4;
 
-use crate::cull::{FacePlanes, Frustum};
-use crate::graph::{BufferId, ImageId};
+use crate::cull::{
+    FacePlanes,
+    Frustum,
+};
+use crate::graph::{
+    BufferId,
+    ImageId,
+};
 
 pub(crate) use crate::compute::{
-    bound, compute_pipeline, compute_pipeline_entry, compute_pipeline_entry_with_workgroup,
+    bound,
+    compute_pipeline,
+    compute_pipeline_entry,
+    compute_pipeline_entry_with_workgroup,
 };
-pub(crate) use crate::layout_entry::{UINT_STRIDE, storage, uniform};
+pub(crate) use crate::layout_entry::{
+    UINT_STRIDE,
+    storage,
+    uniform,
+};
 pub use pipelines::DrawGenPipelines;
 
 // `startsMain` is one workgroup of this size on every device, so it has to fit
@@ -737,9 +761,18 @@ impl DrawGen {
 mod tests {
     use super::*;
     use crate::texture::UploadBatch;
-    use crcbl_hal::null::{NullInstance, Recorder};
+    use crcbl_hal::null::{
+        NullInstance,
+        Recorder,
+    };
     use crcbl_hal::{
-        BufferDesc, BufferUsage, DeviceDesc, Instance, MemoryLocation, QueueHandle, QueueKind,
+        BufferDesc,
+        BufferUsage,
+        DeviceDesc,
+        Instance,
+        MemoryLocation,
+        QueueHandle,
+        QueueKind,
     };
     use crcbl_shaders::level_select::MeshLevels;
 

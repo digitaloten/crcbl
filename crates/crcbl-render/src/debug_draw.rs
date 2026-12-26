@@ -58,20 +58,60 @@
 //! blessed as. The pipeline itself is built lazily, on the first frame that has
 //! both, so a renderer nobody draws through never pays for it either.
 
-use crcbl_frame::{grown, shader_entry};
+use crcbl_frame::{
+    grown,
+    shader_entry,
+};
 use crcbl_hal::{
-    BindGroupDesc, BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource, BlendState, BufferDesc,
-    BufferHandle, BufferUsage, ColorTargetState, ColorWrites, CompareOp, DepthBias,
-    DepthStencilState, Device, GraphicsPipelineDesc, GraphicsPipelineHandle, HalError, LoadOp,
-    MemoryLocation, MultisampleState, PipelineLayoutDesc, PipelineLayoutHandle, PrimitiveState,
-    PrimitiveTopology, ShaderEntry, ShaderModuleDesc, ShaderStages, StoreOp,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    BlendState,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    ColorTargetState,
+    ColorWrites,
+    CompareOp,
+    DepthBias,
+    DepthStencilState,
+    Device,
+    GraphicsPipelineDesc,
+    GraphicsPipelineHandle,
+    HalError,
+    LoadOp,
+    MemoryLocation,
+    MultisampleState,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    PrimitiveState,
+    PrimitiveTopology,
+    ShaderEntry,
+    ShaderModuleDesc,
+    ShaderStages,
+    StoreOp,
     check_portable_storage_buffers,
 };
-use crcbl_shaders::{DEBUG_DRAW, Stage};
-use glam::{Mat4, Vec3, Vec4Swizzles};
+use crcbl_shaders::{
+    DEBUG_DRAW,
+    Stage,
+};
+use glam::{
+    Mat4,
+    Vec3,
+    Vec4Swizzles,
+};
 
-use crate::graph::{ImageId, RenderGraph};
+use crate::graph::{
+    ImageId,
+    RenderGraph,
+};
 use crate::partial::Partial;
 
 crcbl_console::convar! {
@@ -902,8 +942,14 @@ mod tests {
     /// finishes releases everything on destroy.
     #[test]
     fn a_build_failing_at_any_creation_leaks_nothing() {
-        use crcbl_hal::null::{NullInstance, Recorder};
-        use crcbl_hal::{DeviceDesc, Instance};
+        use crcbl_hal::null::{
+            NullInstance,
+            Recorder,
+        };
+        use crcbl_hal::{
+            DeviceDesc,
+            Instance,
+        };
 
         let recorder = Recorder::new();
         let instance = NullInstance::gpu_driven().with_recorder(recorder.clone());

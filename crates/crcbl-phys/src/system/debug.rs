@@ -9,7 +9,10 @@
 
 use glam::DVec3;
 
-use super::{BodySet, PhysicsSystem};
+use super::{
+    BodySet,
+    PhysicsSystem,
+};
 
 /// What a segment from [`PhysicsSystem::debug_lines`] shows, for the caller
 /// to colour.

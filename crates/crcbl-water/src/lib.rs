@@ -29,5 +29,13 @@
 mod body;
 mod mesh;
 
-pub use body::{BodyError, Medium, WaterBody};
-pub use mesh::{MAX_GRID_CELLS, SurfaceMesh, surface_mesh};
+pub use body::{
+    BodyError,
+    Medium,
+    WaterBody,
+};
+pub use mesh::{
+    MAX_GRID_CELLS,
+    SurfaceMesh,
+    surface_mesh,
+};

@@ -57,7 +57,10 @@ fn a_gpu_context_can_be_opened_by_polling_instead_of_blocking() {
     // Opening a context applies the process-global video convars, which
     // other tests in this binary assert on.
     let _process_video = crate::settings::process_video_test_guard();
-    use crcbl_shell::{HeadlessShell, WindowDesc};
+    use crcbl_shell::{
+        HeadlessShell,
+        WindowDesc,
+    };
 
     let mut shell = HeadlessShell::new();
     let window = shell

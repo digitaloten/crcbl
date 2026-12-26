@@ -155,16 +155,38 @@ use core::ptr;
 use std::sync::OnceLock;
 
 use crate::{
-    DisplayMode, MonitorId, PhysicalSize, ShellBackend, ShellError, SizeConstraints, WindowDesc,
+    DisplayMode,
+    MonitorId,
+    PhysicalSize,
+    ShellBackend,
+    ShellError,
+    SizeConstraints,
+    WindowDesc,
 };
 
-use super::ffi::{self, Class, Id, Imp, NSRect, NSSize, ObjcBool, Sel, YES};
+use super::ffi::{
+    self,
+    Class,
+    Id,
+    Imp,
+    NSRect,
+    NSSize,
+    ObjcBool,
+    Sel,
+    YES,
+};
 use super::geometry;
 use super::monitors::Screen;
 use super::panel::Panel;
-use super::shell::{AppKitShell, AppWindow};
+use super::shell::{
+    AppKitShell,
+    AppWindow,
+};
 use super::view;
-use crate::{PanelKeyboard, PopupInput};
+use crate::{
+    PanelKeyboard,
+    PopupInput,
+};
 
 /// The name of the `NSWindow` subclass this module builds at runtime.
 const WINDOW_CLASS: &CStr = c"CrcblWindow";

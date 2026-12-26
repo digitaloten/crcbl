@@ -2,15 +2,39 @@
 //! methods, and wasm exports.
 
 use crcbl_hal::{
-    BindGroupLayoutHandle, BlendState, ColorTargetState, ColorWrites, CompareOp,
-    ComputePipelineDesc, ComputePipelineHandle, CullMode, DepthBias, DepthStencilState, Format,
-    FrontFace, GraphicsPipelineDesc, GraphicsPipelineHandle, MultisampleState, PipelineLayoutDesc,
-    PipelineLayoutHandle, PolygonMode, PrimitiveState, PrimitiveTopology, ShaderEntry,
-    ShaderModuleDesc, ShaderModuleHandle,
+    BindGroupLayoutHandle,
+    BlendState,
+    ColorTargetState,
+    ColorWrites,
+    CompareOp,
+    ComputePipelineDesc,
+    ComputePipelineHandle,
+    CullMode,
+    DepthBias,
+    DepthStencilState,
+    Format,
+    FrontFace,
+    GraphicsPipelineDesc,
+    GraphicsPipelineHandle,
+    MultisampleState,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    PolygonMode,
+    PrimitiveState,
+    PrimitiveTopology,
+    ShaderEntry,
+    ShaderModuleDesc,
+    ShaderModuleHandle,
 };
 
-use super::resources::{PROBE_BIND_GROUP_LAYOUT, PROBE_BIND_GROUP_LAYOUT_DESC};
-use super::{Probe, probe_handle};
+use super::resources::{
+    PROBE_BIND_GROUP_LAYOUT,
+    PROBE_BIND_GROUP_LAYOUT_DESC,
+};
+use super::{
+    Probe,
+    probe_handle,
+};
 
 /// The shader module [`shim::__crcbl_web_gpu_probe_shader_module`] creates, every
 /// time.

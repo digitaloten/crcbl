@@ -77,16 +77,30 @@ use std::fmt;
 use std::path::Path;
 
 use glam::DVec3;
-use serde::{Deserialize, Serialize};
+use serde::{
+    Deserialize,
+    Serialize,
+};
 
 #[cfg(feature = "scene")]
 use crcbl_assets::AssetSource;
-use crcbl_ecs::{ComponentHash, Entity, System, World};
+use crcbl_ecs::{
+    ComponentHash,
+    Entity,
+    System,
+    World,
+};
 use crcbl_reflect::Reflect;
 use crcbl_store::web::canonical_key;
 
 use crate::registry::{
-    ENGINE_GROUP, FieldError, OrientedBox, Placement, Registry, Rotation, Validate,
+    ENGINE_GROUP,
+    FieldError,
+    OrientedBox,
+    Placement,
+    Registry,
+    Rotation,
+    Validate,
 };
 
 /// The scene system every [`Mesh`] is a row of: the manifest entry and the

@@ -3,16 +3,50 @@
 
 mod common;
 
-use common::{EVERYTHING, LEG, entities, index, model, names, skeleton, world};
-use crcbl_anim::{Palette, Pose, Skeleton};
+use common::{
+    EVERYTHING,
+    LEG,
+    entities,
+    index,
+    model,
+    names,
+    skeleton,
+    world,
+};
+use crcbl_anim::{
+    Palette,
+    Pose,
+    Skeleton,
+};
 use crcbl_phys::{
-    ContactSettings, JointKind, PhysicsSystem, RevoluteJoint, SphericalJoint, Spring, Transform,
+    ContactSettings,
+    JointKind,
+    PhysicsSystem,
+    RevoluteJoint,
+    SphericalJoint,
+    Spring,
+    Transform,
 };
 use crcbl_ragdoll::{
-    DescError, Handoff, JointKindDesc, Ragdoll, RagdollDesc, RagdollRig, RigError, RigJoint,
-    RigJointKind, SoftRange, SoftSwing, SwingTwist,
+    DescError,
+    Handoff,
+    JointKindDesc,
+    Ragdoll,
+    RagdollDesc,
+    RagdollRig,
+    RigError,
+    RigJoint,
+    RigJointKind,
+    SoftRange,
+    SoftSwing,
+    SwingTwist,
 };
-use glam::{DQuat, DVec3, Mat4, Quat};
+use glam::{
+    DQuat,
+    DVec3,
+    Mat4,
+    Quat,
+};
 
 const DT: f64 = 1.0 / 60.0;
 

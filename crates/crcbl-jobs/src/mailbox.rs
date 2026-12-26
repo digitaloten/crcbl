@@ -37,7 +37,10 @@
 
 use core::cell::UnsafeCell;
 use core::fmt;
-use core::sync::atomic::{AtomicU8, Ordering};
+use core::sync::atomic::{
+    AtomicU8,
+    Ordering,
+};
 use std::sync::Arc;
 
 /// Slots in the mailbox. See the [module docs](self) for why it is three.

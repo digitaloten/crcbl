@@ -1,8 +1,14 @@
 use super::*;
 use crate::InventoryError;
-use crate::shape::{Cell, Rotation};
+use crate::shape::{
+    Cell,
+    Rotation,
+};
 use crate::stash;
-use crate::test_items::{id, items};
+use crate::test_items::{
+    id,
+    items,
+};
 
 /// Player A: owns [`RIG_A`] and [`HEAD_A`].
 fn a() -> PlayerId {

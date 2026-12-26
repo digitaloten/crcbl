@@ -73,14 +73,33 @@ use glam::Vec2;
 use crate::budget::BudgetStats;
 use crate::draw_list::DrawList;
 use crate::hud::Anchor;
-use crate::style::{Declaration, Sides};
-use crate::text::{FontAtlas, LINE_HEIGHT};
-use crate::tree::{Align, AvailableSpace, Length, LengthAuto, NodeKey, Ui};
-use crate::widget::{NATURAL_FONT_SIZE, PointerInput};
+use crate::style::{
+    Declaration,
+    Sides,
+};
+use crate::text::{
+    FontAtlas,
+    LINE_HEIGHT,
+};
+use crate::tree::{
+    Align,
+    AvailableSpace,
+    Length,
+    LengthAuto,
+    NodeKey,
+    Ui,
+};
+use crate::widget::{
+    NATURAL_FONT_SIZE,
+    PointerInput,
+};
 
 mod reflected;
 
-pub use reflected::{REFLECTED_DECIMALS, ReflectedSection};
+pub use reflected::{
+    REFLECTED_DECIMALS,
+    ReflectedSection,
+};
 
 // ---------------------------------------------------------------------------
 // Sections

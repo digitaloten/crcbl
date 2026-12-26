@@ -3,7 +3,10 @@ use std::fmt;
 use crcbl_core::Pool;
 
 use crate::access::AccessError;
-use crate::entity::{Entity, EntityMarker};
+use crate::entity::{
+    Entity,
+    EntityMarker,
+};
 use crate::schedule::Schedule;
 use crate::shared::Shared;
 use crate::system::SystemTrait;

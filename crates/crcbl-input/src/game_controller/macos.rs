@@ -1,11 +1,28 @@
 //! The framework half: `[GCController controllers]` read into the poller's
 //! plain [`Seen`] list, and the public [`GameController`] over it.
 
-use super::ffi::{self, Id, Pool, sel};
-use super::{
-    AXES, BUTTONS, GameControllerError, Key, Path, Poller, Reading, Seen, Source, kind_of,
+use super::ffi::{
+    self,
+    Id,
+    Pool,
+    sel,
 };
-use crate::{GamepadEvent, PadKind};
+use super::{
+    AXES,
+    BUTTONS,
+    GameControllerError,
+    Key,
+    Path,
+    Poller,
+    Reading,
+    Seen,
+    Source,
+    kind_of,
+};
+use crate::{
+    GamepadEvent,
+    PadKind,
+};
 
 /// The element `path` reaches from `object` by property getters, or null
 /// where a step is nil or a getter the object does not have — a device

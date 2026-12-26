@@ -132,22 +132,57 @@
 //!   means, and it is why refusing it is not cosmetic.
 
 use crcbl_hal::{
-    BindGroupDesc, BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource, HalError, Limits,
-    MemoryLocation, PipelineLayoutHandle, ShaderStages,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    HalError,
+    Limits,
+    MemoryLocation,
+    PipelineLayoutHandle,
+    ShaderStages,
 };
 use objc2::rc::Retained;
 use objc2::runtime::ProtocolObject;
 use objc2_foundation::NSString;
 use objc2_metal::{
-    MTLBuffer, MTLComputeCommandEncoder, MTLDevice, MTLGPUAddress, MTLRenderCommandEncoder,
-    MTLRenderStages, MTLResource, MTLResourceUsage, MTLSamplerState, MTLTexture,
+    MTLBuffer,
+    MTLComputeCommandEncoder,
+    MTLDevice,
+    MTLGPUAddress,
+    MTLRenderCommandEncoder,
+    MTLRenderStages,
+    MTLResource,
+    MTLResourceUsage,
+    MTLSamplerState,
+    MTLTexture,
 };
 
-use crate::bind_cache::{BindCache, ResourceId, Stage};
-use crate::binding_mask::{BindingMask, TABLES, Table};
+use crate::bind_cache::{
+    BindCache,
+    ResourceId,
+    Stage,
+};
+use crate::binding_mask::{
+    BindingMask,
+    TABLES,
+    Table,
+};
 use crate::device::{
-    DeviceInner, DeviceState, MetalDevice, Owned, lookup, lookup_mut, owned, take_owned, to_ns,
+    DeviceInner,
+    DeviceState,
+    MetalDevice,
+    Owned,
+    lookup,
+    lookup_mut,
+    owned,
+    take_owned,
+    to_ns,
 };
 
 /// Bytes one entry of a bindless table occupies: a single 64-bit device
@@ -1518,10 +1553,29 @@ mod tests {
     use crate::argument::BUFFER_TABLE_ENTRIES;
     use crcbl_core::Handle;
     use crcbl_hal::{
-        BufferDesc, BufferUsage, ClearValue, ColorAttachment, CommandEncoder, CommandEncoderDesc,
-        Device, Extent3d, Format, ImageDesc, ImageType, ImageUsage, ImageViewDesc, ImageViewType,
-        Instance, LoadOp, PipelineLayoutDesc, QueueKind, Rect2d, RenderPassDesc, SampleType,
-        SamplerDesc, StoreOp,
+        BufferDesc,
+        BufferUsage,
+        ClearValue,
+        ColorAttachment,
+        CommandEncoder,
+        CommandEncoderDesc,
+        Device,
+        Extent3d,
+        Format,
+        ImageDesc,
+        ImageType,
+        ImageUsage,
+        ImageViewDesc,
+        ImageViewType,
+        Instance,
+        LoadOp,
+        PipelineLayoutDesc,
+        QueueKind,
+        Rect2d,
+        RenderPassDesc,
+        SampleType,
+        SamplerDesc,
+        StoreOp,
     };
     // Only the bindless probe hand-encodes a compute dispatch rather than going
     // through the seam — see
@@ -1531,12 +1585,19 @@ mod tests {
     // on unused imports, in a configuration every developer can run.
     #[cfg(feature = "mtl-e2e")]
     use objc2_metal::{
-        MTLCommandBuffer, MTLCommandBufferStatus, MTLCommandEncoder as _, MTLComputePipelineState,
-        MTLLibrary, MTLSize,
+        MTLCommandBuffer,
+        MTLCommandBufferStatus,
+        MTLCommandEncoder as _,
+        MTLComputePipelineState,
+        MTLLibrary,
+        MTLSize,
     };
 
     use crate::MetalInstance;
-    use crate::instance::tests::{desc as device_desc, open as open_instance};
+    use crate::instance::tests::{
+        desc as device_desc,
+        open as open_instance,
+    };
 
     fn open_device() -> (MetalInstance, MetalDevice) {
         let instance = open_instance();
@@ -2945,7 +3006,11 @@ mod tests {
     #[ignore = "executes a shader on a real Metal device; run tests/run-mtl-e2e.sh"]
     fn a_kernel_reads_every_bound_buffer_through_one_argument_buffer_array() {
         use crcbl_shaders::bindless_probe::{
-            DESTINATION_BYTES, SOURCE_BYTES, SOURCE_CAPACITY, SOURCE_COUNT, WORDS_PER_SOURCE,
+            DESTINATION_BYTES,
+            SOURCE_BYTES,
+            SOURCE_CAPACITY,
+            SOURCE_COUNT,
+            WORDS_PER_SOURCE,
             WORKGROUP_SIZE,
         };
 

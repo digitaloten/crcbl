@@ -1,33 +1,73 @@
 //! Opening a device: the queue, the fence and what every device holds.
 
-use std::sync::{Arc, Mutex};
+use std::sync::{
+    Arc,
+    Mutex,
+};
 
 use crcbl_core::Pool;
-use crcbl_hal::{DeviceCaps, DeviceDesc, DeviceType, HalError};
+use crcbl_hal::{
+    DeviceCaps,
+    DeviceDesc,
+    DeviceType,
+    HalError,
+};
 use windows::Win32::Graphics::Direct3D::D3D_FEATURE_LEVEL_11_0;
 use windows::Win32::Graphics::Direct3D12::{
-    D3D12_COMMAND_LIST_TYPE_DIRECT, D3D12_COMMAND_QUEUE_DESC, D3D12_COMMAND_QUEUE_FLAG_NONE,
-    D3D12_COMMAND_QUEUE_PRIORITY_NORMAL, D3D12_FENCE_FLAG_NONE, D3D12_HEAP_FLAG_NONE,
-    D3D12_HEAP_TYPE_DEFAULT, D3D12_RESOURCE_DESC, D3D12_RESOURCE_DIMENSION_BUFFER,
-    D3D12_RESOURCE_FLAG_NONE, D3D12_TEXTURE_LAYOUT_ROW_MAJOR, D3D12CreateDevice,
-    ID3D12CommandQueue, ID3D12Device, ID3D12Fence, ID3D12Resource,
+    D3D12_COMMAND_LIST_TYPE_DIRECT,
+    D3D12_COMMAND_QUEUE_DESC,
+    D3D12_COMMAND_QUEUE_FLAG_NONE,
+    D3D12_COMMAND_QUEUE_PRIORITY_NORMAL,
+    D3D12_FENCE_FLAG_NONE,
+    D3D12_HEAP_FLAG_NONE,
+    D3D12_HEAP_TYPE_DEFAULT,
+    D3D12_RESOURCE_DESC,
+    D3D12_RESOURCE_DIMENSION_BUFFER,
+    D3D12_RESOURCE_FLAG_NONE,
+    D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
+    D3D12CreateDevice,
+    ID3D12CommandQueue,
+    ID3D12Device,
+    ID3D12Fence,
+    ID3D12Resource,
 };
-use windows::Win32::Graphics::Dxgi::Common::{DXGI_FORMAT_UNKNOWN, DXGI_SAMPLE_DESC};
+use windows::Win32::Graphics::Dxgi::Common::{
+    DXGI_FORMAT_UNKNOWN,
+    DXGI_SAMPLE_DESC,
+};
 
 use super::{
-    DeviceInner, DeviceState, Dx12Device, FIRST_NODE, ZERO_SOURCE_BYTES, creation_error,
-    heap_properties, label_object,
+    DeviceInner,
+    DeviceState,
+    Dx12Device,
+    FIRST_NODE,
+    ZERO_SOURCE_BYTES,
+    creation_error,
+    heap_properties,
+    label_object,
 };
 use crate::binding::VisibleHeaps;
 use crate::descriptor::Descriptors;
 use crate::dxil::Dxil;
 use crate::handle::Owner;
-use crate::instance::{AdapterRecord, InstanceInner, next_owner_id};
+use crate::instance::{
+    AdapterRecord,
+    InstanceInner,
+    next_owner_id,
+};
 use crate::retire::RetireQueue;
-use crate::{adapter, conv, debug, query};
+use crate::{
+    adapter,
+    conv,
+    debug,
+    query,
+};
 
 #[cfg(doc)]
-use crcbl_hal::{Features, MemoryLocation};
+use crcbl_hal::{
+    Features,
+    MemoryLocation,
+};
 
 /// AMD's PCI vendor id, fixed by the PCI-SIG; what
 /// [`DeviceInner::task_draws_end_counting`] is decided by.

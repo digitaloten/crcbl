@@ -1,8 +1,17 @@
 use crcbl_ecs::Entity;
 use crcbl_phys::{
-    ContactSettings, ImpulseError, PhysicsSystem, RigidBody, Transform, rotation_from_scaled_axis,
+    ContactSettings,
+    ImpulseError,
+    PhysicsSystem,
+    RigidBody,
+    Transform,
+    rotation_from_scaled_axis,
 };
-use glam::{DMat3, DQuat, DVec3};
+use glam::{
+    DMat3,
+    DQuat,
+    DVec3,
+};
 
 const TOLERANCE: f64 = 1e-12;
 

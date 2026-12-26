@@ -19,15 +19,27 @@
 //! express costs nothing and leaks nothing.
 
 use crcbl_hal::{
-    DeviceCaps, Features, Format, HalError, ImageDesc, ImageType, ImageUsage, ImageViewDesc,
+    DeviceCaps,
+    Features,
+    Format,
+    HalError,
+    ImageDesc,
+    ImageType,
+    ImageUsage,
+    ImageViewDesc,
 };
 use windows::Win32::Graphics::Direct3D12::{
-    D3D12_DEPTH_STENCIL_VIEW_DESC, D3D12_RENDER_TARGET_VIEW_DESC, D3D12_SHADER_RESOURCE_VIEW_DESC,
+    D3D12_DEPTH_STENCIL_VIEW_DESC,
+    D3D12_RENDER_TARGET_VIEW_DESC,
+    D3D12_SHADER_RESOURCE_VIEW_DESC,
     D3D12_UNORDERED_ACCESS_VIEW_DESC,
 };
 
 use crate::view::Subresource;
-use crate::{conv, view};
+use crate::{
+    conv,
+    view,
+};
 
 /// Checks an [`ImageDesc`] against this device's limits and D3D12's own rules,
 /// before anything is created.

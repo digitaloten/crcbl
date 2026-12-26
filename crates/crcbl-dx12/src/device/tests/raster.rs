@@ -159,7 +159,10 @@ fn assert_nothing_drawn(bytes: &[u8], what: &str) {
 #[test]
 #[ignore = "needs a real D3D12 device; run tests/run-dx12-e2e.sh"]
 fn a_pulled_triangle_is_drawn_by_d3d12_and_read_back_texel_by_texel() {
-    use crcbl_shaders::{TRIANGLE, triangle};
+    use crcbl_shaders::{
+        TRIANGLE,
+        triangle,
+    };
 
     let (_instance, device) = open_device();
     let target = device
@@ -531,7 +534,10 @@ struct IndexedTriangle {
 
 impl IndexedTriangle {
     fn new(device: &Dx12Device) -> Self {
-        use crcbl_shaders::{TRIANGLE, triangle};
+        use crcbl_shaders::{
+            TRIANGLE,
+            triangle,
+        };
 
         let target = device
             .create_image(&image(

@@ -51,9 +51,19 @@
 
 use std::fmt;
 
-use glam::{Mat3, Mat4, Quat, Vec3, Vec4};
+use glam::{
+    Mat3,
+    Mat4,
+    Quat,
+    Vec3,
+    Vec4,
+};
 
-use crate::{Palette, Pose, Skeleton};
+use crate::{
+    Palette,
+    Pose,
+    Skeleton,
+};
 
 /// How far a parent frame may be from a rotation times a uniform scale, as a
 /// fraction of that scale, before [`IkError::NonConformalFrame`] refuses it.

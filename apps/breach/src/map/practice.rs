@@ -54,12 +54,38 @@
 
 use std::borrow::Cow;
 
-use crcbl::math::{DVec3, Mat4, Vec3};
-use crcbl::phys::{BoxCollider, CharacterConfig, PhysicsWorld};
-use crcbl::render::scene::{Capacities, Geometry, InstanceDesc, MeshDesc, ProbeGrid, SceneDesc};
-use crcbl::render::{ForwardRenderer, InstanceHandle, InstancePoolError, Light, PointLight};
+use crcbl::math::{
+    DVec3,
+    Mat4,
+    Vec3,
+};
+use crcbl::phys::{
+    BoxCollider,
+    CharacterConfig,
+    PhysicsWorld,
+};
+use crcbl::render::scene::{
+    Capacities,
+    Geometry,
+    InstanceDesc,
+    MeshDesc,
+    ProbeGrid,
+    SceneDesc,
+};
+use crcbl::render::{
+    ForwardRenderer,
+    InstanceHandle,
+    InstancePoolError,
+    Light,
+    PointLight,
+};
 
-use super::{CEILING_Y, SLAB_THICKNESS, WALL_THICKNESS, painted};
+use super::{
+    CEILING_Y,
+    SLAB_THICKNESS,
+    WALL_THICKNESS,
+    painted,
+};
 
 // ---------------------------------------------------------------------------
 // The room
@@ -289,7 +315,12 @@ fn bot_shape() -> (f32, f32) {
 /// `the_constants_name_their_own_meshes` asserts it.
 #[must_use]
 pub fn scene() -> SceneDesc<'static> {
-    use crcbl::greybox::{capsule, grid_page, platform, wall};
+    use crcbl::greybox::{
+        capsule,
+        grid_page,
+        platform,
+        wall,
+    };
 
     let mesh = |label: &'static str, geometry: Geometry<'static>| MeshDesc {
         label: Cow::Borrowed(label),

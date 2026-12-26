@@ -43,15 +43,43 @@
 
 use crate::harness::Headless;
 use crate::hdr::HdrTarget;
-use crate::mesh_scene::{MESH_EXTENT, render_mesh_lit};
-use crate::vertex_v2::{flat_frame, pixel_at, quad_camera, quad_mesh};
-use crcbl::math::{Mat4, Vec3};
-use crcbl::render::scene::{Capacities, PAGE_EXTENT, PageDesc, PageKind, ProbeGrid, SceneDesc};
-use crcbl::render::{
-    Antialiasing, Camera, DirectionalLight, EffectOverride, EffectRequest, ForwardRenderer,
-    InstanceDesc, RenderEffects, TransientPool,
+use crate::mesh_scene::{
+    MESH_EXTENT,
+    render_mesh_lit,
 };
-use crcbl_shaders::mesh::{GpuMaterial, GpuMesh};
+use crate::vertex_v2::{
+    flat_frame,
+    pixel_at,
+    quad_camera,
+    quad_mesh,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
+use crcbl::render::scene::{
+    Capacities,
+    PAGE_EXTENT,
+    PageDesc,
+    PageKind,
+    ProbeGrid,
+    SceneDesc,
+};
+use crcbl::render::{
+    Antialiasing,
+    Camera,
+    DirectionalLight,
+    EffectOverride,
+    EffectRequest,
+    ForwardRenderer,
+    InstanceDesc,
+    RenderEffects,
+    TransientPool,
+};
+use crcbl_shaders::mesh::{
+    GpuMaterial,
+    GpuMesh,
+};
 
 /// The UVs the quad carries: `u` with world `+X`, in `QUAD_CORNERS`' order.
 ///

@@ -96,7 +96,10 @@
 //! | [`__crcbl_alcove_intensity_dial`] | `() -> f32` | |
 //! | [`__crcbl_alcove_reset`] | `()` | Every knob back to the value the engine declares — the `R` key. |
 
-use crate::app::{Loop, PendingLoop};
+use crate::app::{
+    Loop,
+    PendingLoop,
+};
 use crate::args::Options;
 use crate::occlusion;
 

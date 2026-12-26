@@ -39,11 +39,21 @@
 //! [`PAUSE_KEY`](super::PAUSE_KEY), and firing on both streams would pause
 //! twice for one finger.
 
-use super::{PointerUpdate, TouchUpdate, surface_pixels};
+use super::{
+    PointerUpdate,
+    TouchUpdate,
+    surface_pixels,
+};
 use crcbl_ui::draw_list::DrawList;
 use crcbl_ui::text::FontAtlas;
-use crcbl_ui::touch::{CONTROL_STYLE, TouchButton};
-use crcbl_ui::{Button, ButtonState};
+use crcbl_ui::touch::{
+    CONTROL_STYLE,
+    TouchButton,
+};
+use crcbl_ui::{
+    Button,
+    ButtonState,
+};
 use glam::Vec2;
 
 /// The button's size in pixels: a deliberate target for a thumb, which is wider
@@ -251,7 +261,10 @@ fn position(extent: (u32, u32)) -> Vec2 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl_core::input::{ContactId, TouchPhase};
+    use crcbl_core::input::{
+        ContactId,
+        TouchPhase,
+    };
 
     const EXTENT: (u32, u32) = (960, 720);
     const FIRST: ContactId = ContactId(1);

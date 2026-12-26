@@ -1217,7 +1217,12 @@ struct FlagMirror {
 /// visibility or the wrong write mask, and the frame is subtly wrong instead.
 fn stream_flag_mirrors() -> Vec<FlagMirror> {
     use crcbl_hal::{
-        BindingFlags, BufferUsage, ColorWrites, ImageAspect, ImageUsage, ShaderStages,
+        BindingFlags,
+        BufferUsage,
+        ColorWrites,
+        ImageAspect,
+        ImageUsage,
+        ShaderStages,
     };
 
     vec![
@@ -2535,7 +2540,12 @@ fn every_bitflags_field_crosses_the_wire_at_the_width_the_page_reads() {
 /// names the field.
 #[test]
 fn a_buffer_usage_word_crosses_the_wire_as_the_four_bytes_the_page_reads() {
-    use crcbl_hal::{BufferDesc, BufferHandle, BufferUsage, MemoryLocation};
+    use crcbl_hal::{
+        BufferDesc,
+        BufferHandle,
+        BufferUsage,
+        MemoryLocation,
+    };
 
     let buffer: BufferHandle =
         crcbl_core::Handle::from_bits(0x0000_0007_0000_0002).expect("a non-zero generation");
@@ -2585,7 +2595,11 @@ fn a_buffer_usage_word_crosses_the_wire_as_the_four_bytes_the_page_reads() {
 /// reason the page reads it as a `BigInt`.
 #[test]
 fn a_features_word_crosses_the_wire_as_the_eight_bytes_the_page_reads() {
-    use crcbl_hal::{AdapterId, DeviceDesc, Features};
+    use crcbl_hal::{
+        AdapterId,
+        DeviceDesc,
+        Features,
+    };
 
     let required = Features::all();
     let optional = Features::empty();

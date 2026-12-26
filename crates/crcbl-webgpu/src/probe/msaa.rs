@@ -1,14 +1,46 @@
 //! MSAA-resolve readback probe: state codes, fixtures, [`Probe`] methods, and wasm exports.
 
 use crcbl_hal::{
-    BufferDesc, BufferHandle, BufferImageCopy, BufferUsage, ClearValue, ColorAttachment,
-    CommandBufferHandle, CommandEncoderDesc, Extent3d, Format, ImageAspect, ImageDesc, ImageHandle,
-    ImageSubresourceLayers, ImageSubresourceRange, ImageType, ImageUsage, ImageViewDesc,
-    ImageViewHandle, ImageViewType, LoadOp, MemoryLocation, Offset3d, QueueHandle, ReadbackDesc,
-    ReadbackHandle, Rect2d, RenderPassDesc, StoreOp, SubmitInfo,
+    BufferDesc,
+    BufferHandle,
+    BufferImageCopy,
+    BufferUsage,
+    ClearValue,
+    ColorAttachment,
+    CommandBufferHandle,
+    CommandEncoderDesc,
+    Extent3d,
+    Format,
+    ImageAspect,
+    ImageDesc,
+    ImageHandle,
+    ImageSubresourceLayers,
+    ImageSubresourceRange,
+    ImageType,
+    ImageUsage,
+    ImageViewDesc,
+    ImageViewHandle,
+    ImageViewType,
+    LoadOp,
+    MemoryLocation,
+    Offset3d,
+    QueueHandle,
+    ReadbackDesc,
+    ReadbackHandle,
+    Rect2d,
+    RenderPassDesc,
+    StoreOp,
+    SubmitInfo,
 };
 
-use super::{GatedReadbackState, PROBE_READBACK_SIZE, Probe, ReadbackState, probe_handle, unorm8};
+use super::{
+    GatedReadbackState,
+    PROBE_READBACK_SIZE,
+    Probe,
+    ReadbackState,
+    probe_handle,
+    unorm8,
+};
 
 /// Nothing has been asked, or there is no channel to ask through.
 pub const MSAA_UNASKED: u32 = 0;

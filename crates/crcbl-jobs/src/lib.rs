@@ -105,9 +105,18 @@ mod spawn;
 #[cfg(target_arch = "wasm32")]
 pub mod workers;
 
-pub use pool::{Pool, PoolStats};
+pub use pool::{
+    Pool,
+    PoolStats,
+};
 #[cfg(not(target_arch = "wasm32"))]
 pub use spawn::Threads;
-pub use spawn::{Inline, Spawn, SpawnError, Work, default_spawner};
+pub use spawn::{
+    Inline,
+    Spawn,
+    SpawnError,
+    Work,
+    default_spawner,
+};
 #[cfg(target_arch = "wasm32")]
 pub use workers::Workers;

@@ -21,13 +21,21 @@ mod protocol {
 }
 
 #[cfg(desktop_unix)]
-pub use outputs::{Head, Mode, read_heads};
+pub use outputs::{
+    Head,
+    Mode,
+    read_heads,
+};
 
 /// The generated decoders against argument arrays built by hand, with no
 /// libwayland: what lets Miri check how they read the slots.
 #[cfg(all(test, desktop_unix))]
 mod tests {
-    use crcbl_wayland::ffi::{self, WlArgument, WlMessage};
+    use crcbl_wayland::ffi::{
+        self,
+        WlArgument,
+        WlMessage,
+    };
 
     use crate::protocol::wayland::wl_registry;
 

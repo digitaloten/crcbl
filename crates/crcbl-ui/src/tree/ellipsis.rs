@@ -33,11 +33,30 @@
 use std::sync::Arc;
 
 use super::emit::content_width;
-use super::style::{NodeStyle, TextOverflow, WhiteSpace};
-use super::{Content, Shown, Ui};
-use crate::font::layout::{TextLayout, WRAP_EPSILON};
-use crate::font::{Font, GlyphId, cluster};
-use crate::text::{FontAtlas, NOTDEF_INDEX, glyph_index};
+use super::style::{
+    NodeStyle,
+    TextOverflow,
+    WhiteSpace,
+};
+use super::{
+    Content,
+    Shown,
+    Ui,
+};
+use crate::font::layout::{
+    TextLayout,
+    WRAP_EPSILON,
+};
+use crate::font::{
+    Font,
+    GlyphId,
+    cluster,
+};
+use crate::text::{
+    FontAtlas,
+    NOTDEF_INDEX,
+    glyph_index,
+};
 use crate::widget::NATURAL_FONT_SIZE;
 
 /// What a cut line ends with in a font that has the glyph.

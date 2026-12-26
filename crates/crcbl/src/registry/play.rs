@@ -40,7 +40,10 @@
 
 use std::fmt;
 
-use crcbl_ecs::{Entity, World};
+use crcbl_ecs::{
+    Entity,
+    World,
+};
 
 use super::Registry;
 
@@ -282,9 +285,15 @@ impl Registry {
 
 #[cfg(test)]
 mod tests {
-    use crcbl_ecs::{ComponentHash, System};
+    use crcbl_ecs::{
+        ComponentHash,
+        System,
+    };
 
-    use super::super::{OrientedBox, Placement};
+    use super::super::{
+        OrientedBox,
+        Placement,
+    };
     use super::*;
 
     /// The test game's kinds of thing to build.

@@ -54,15 +54,43 @@ pub use imp::SteamLink;
 mod imp {
     use crcbl::{
         core::input::KeyCode,
-        engine::{PadSource, SteamSource},
-        net::{Message, Transport, TransportError},
+        engine::{
+            PadSource,
+            SteamSource,
+        },
+        net::{
+            Message,
+            Transport,
+            TransportError,
+        },
         steam::{
-            AppId, AvatarSize, CallState, FriendFlags, Lobby, LobbyCreated, LobbyEntered, LobbyId,
-            LobbyKind, PAD_MANIFEST, PAD_MANIFEST_FILE, Steam, SteamCall, SteamEvent,
-            SteamListener, SteamPads, SteamTransport, UserDialog, VirtualPort, WebPageMode,
+            AppId,
+            AvatarSize,
+            CallState,
+            FriendFlags,
+            Lobby,
+            LobbyCreated,
+            LobbyEntered,
+            LobbyId,
+            LobbyKind,
+            PAD_MANIFEST,
+            PAD_MANIFEST_FILE,
+            Steam,
+            SteamCall,
+            SteamEvent,
+            SteamListener,
+            SteamPads,
+            SteamTransport,
+            UserDialog,
+            VirtualPort,
+            WebPageMode,
             connect_lobby,
         },
-        ui::{DebugModule, DebugPanel, DebugSection},
+        ui::{
+            DebugModule,
+            DebugPanel,
+            DebugSection,
+        },
     };
 
     /// Valve's shared SpaceWar test app, which every Steamworks developer may
@@ -472,7 +500,11 @@ mod imp {
     any(target_os = "linux", target_os = "windows", target_os = "macos")
 )))]
 mod imp {
-    use crcbl::{core::input::KeyCode, engine::PadSource, ui::DebugPanel};
+    use crcbl::{
+        core::input::KeyCode,
+        engine::PadSource,
+        ui::DebugPanel,
+    };
 
     /// No Steam: the feature is off, or `crcbl-steam` has no items on this
     /// target. Never starts, opens no pads, adds no panel section.

@@ -9,15 +9,32 @@ use std::fmt::Write as _;
 
 use crate::client::Client;
 use crate::ecs::World;
-use crate::net::{InMemoryTransport, ProtocolCompatibility};
+use crate::net::{
+    InMemoryTransport,
+    ProtocolCompatibility,
+};
 use crate::reflect::Value;
-use crate::scene::edit::{EditCommand, encode_op};
-use crate::scene::scn::{EntityName, SceneEntityId};
+use crate::scene::edit::{
+    EditCommand,
+    encode_op,
+};
+use crate::scene::scn::{
+    EntityName,
+    SceneEntityId,
+};
 use crate::server::HostConfig;
 
-use super::super::tests::{BLOCKS, one_block, vocabulary};
+use super::super::tests::{
+    BLOCKS,
+    one_block,
+    vocabulary,
+};
 use super::*;
-use crate::scene_edit::{EditServer, OverEdits, empty_source};
+use crate::scene_edit::{
+    EditServer,
+    OverEdits,
+    empty_source,
+};
 
 const COMPATIBILITY: ProtocolCompatibility = ProtocolCompatibility {
     protocol_version: ProtocolCompatibility::DEFAULT.protocol_version,

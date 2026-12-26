@@ -56,9 +56,34 @@ pub mod ranges;
 pub mod stats;
 pub mod system;
 
-pub use effect::{EffectDesc, EffectError, Modifiers, Shape, Spawn};
-pub use pool::{Live, ParticlePool};
-pub use ramp::{Curve, Gradient, Lerp, Ramp, RampError};
-pub use ranges::{RangeAllocator, SlotRange};
-pub use stats::{EffectStats, PoolStats};
-pub use system::{AddError, EffectId, ParticleSystem};
+pub use effect::{
+    EffectDesc,
+    EffectError,
+    Modifiers,
+    Shape,
+    Spawn,
+};
+pub use pool::{
+    Live,
+    ParticlePool,
+};
+pub use ramp::{
+    Curve,
+    Gradient,
+    Lerp,
+    Ramp,
+    RampError,
+};
+pub use ranges::{
+    RangeAllocator,
+    SlotRange,
+};
+pub use stats::{
+    EffectStats,
+    PoolStats,
+};
+pub use system::{
+    AddError,
+    EffectId,
+    ParticleSystem,
+};

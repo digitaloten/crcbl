@@ -50,22 +50,68 @@
 //! wrong matrix, because the same mistake would be on both sides of the
 //! comparison.
 
-use crate::harness::{Headless, poisoned};
-use crate::hdr::{SHAFT_TO_SUN, occluder_transform};
-use crate::mesh_scene::{mesh_camera, place_cube, place_cube_at, render_mesh_lit};
+use crate::harness::{
+    Headless,
+    poisoned,
+};
+use crate::hdr::{
+    SHAFT_TO_SUN,
+    occluder_transform,
+};
+use crate::mesh_scene::{
+    mesh_camera,
+    place_cube,
+    place_cube_at,
+    render_mesh_lit,
+};
 use crcbl::hal::{
-    Barriers, BufferBarrier, BufferCopy, BufferDesc, BufferUsage, CommandEncoderDesc,
-    MemoryLocation, ResourceState, SubmitInfo, depth,
+    Barriers,
+    BufferBarrier,
+    BufferCopy,
+    BufferDesc,
+    BufferUsage,
+    CommandEncoderDesc,
+    MemoryLocation,
+    ResourceState,
+    SubmitInfo,
+    depth,
 };
-use crcbl::math::{Mat4, Vec3, Vec4};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+    Vec4,
+};
 use crcbl::render::{
-    Antialiasing, DirectionalLight, EffectOverride, EffectRequest, Fog, ForwardRenderer,
-    FroxelBuffers, Light, PointLight, Projection, RenderEffects, SpotLight, TransientPool,
+    Antialiasing,
+    DirectionalLight,
+    EffectOverride,
+    EffectRequest,
+    Fog,
+    ForwardRenderer,
+    FroxelBuffers,
+    Light,
+    PointLight,
+    Projection,
+    RenderEffects,
+    SpotLight,
+    TransientPool,
 };
-use crcbl::shaders::fog::{exp_neg, optical_depth};
-use crcbl::shaders::light::{CLUSTER_FAR, CLUSTER_NEAR, KIND_SPOT, SLICE_RATIO};
+use crcbl::shaders::fog::{
+    exp_neg,
+    optical_depth,
+};
+use crcbl::shaders::light::{
+    CLUSTER_FAR,
+    CLUSTER_NEAR,
+    KIND_SPOT,
+    SLICE_RATIO,
+};
 use crcbl::shaders::volumetric::{
-    FROXEL_STRIDE, LIGHTING_STRIDE, PARAMS_BYTES, VolumetricParams, phase,
+    FROXEL_STRIDE,
+    LIGHTING_STRIDE,
+    PARAMS_BYTES,
+    VolumetricParams,
+    phase,
 };
 
 /// The medium this module reads the column under.

@@ -202,18 +202,37 @@ const PROBE_DEPTH: f32 = 0.5;
 #[test]
 #[ignore = "known-red: no pixel shader removes the WARP device, and an RX 7900 XTX culls every cluster (docs/backlog.md)"]
 fn the_cluster_shaders_dag_descent_draws_the_cut_it_chose() {
-    use crcbl_shaders::cluster_select::{CLUSTER_SELECT_STRIDE, ClusterSelect};
+    use crcbl_shaders::cluster_select::{
+        CLUSTER_SELECT_STRIDE,
+        ClusterSelect,
+    };
     use crcbl_shaders::cull::{
-        CLUSTER_CONE_REJECT_WORD, CLUSTER_FRUSTUM_REJECT_WORD, CLUSTER_SURVIVOR_WORD, STATS_WORDS,
+        CLUSTER_CONE_REJECT_WORD,
+        CLUSTER_FRUSTUM_REJECT_WORD,
+        CLUSTER_SURVIVOR_WORD,
+        STATS_WORDS,
     };
     use crcbl_shaders::draw_gen::DrawIndexedArgs;
     use crcbl_shaders::light::LIGHT_STRIDE;
     use crcbl_shaders::mesh::{
-        FrameUniforms, GpuInstance, GpuMaterial, GpuMesh, POSITION_STRIDE, SHADOW_CASCADES,
-        SHADOW_LIGHT_TILES, VERTEX_STRIDE,
+        FrameUniforms,
+        GpuInstance,
+        GpuMaterial,
+        GpuMesh,
+        POSITION_STRIDE,
+        SHADOW_CASCADES,
+        SHADOW_LIGHT_TILES,
+        VERTEX_STRIDE,
     };
-    use crcbl_shaders::meshlet::{ClusterBounds, Meshlet, corner_words};
-    use crcbl_shaders::probe::{PROBE_STRIDE, ProbeVolume};
+    use crcbl_shaders::meshlet::{
+        ClusterBounds,
+        Meshlet,
+        corner_words,
+    };
+    use crcbl_shaders::probe::{
+        PROBE_STRIDE,
+        ProbeVolume,
+    };
 
     let (_instance, device) = open_device();
 

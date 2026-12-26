@@ -40,17 +40,40 @@ use glam::Vec2;
 
 use crcbl_core::log::Level;
 
-use crate::text::{FontAtlas, LINE_HEIGHT};
-use crate::widget::{NATURAL_FONT_SIZE, Style};
+use crate::text::{
+    FontAtlas,
+    LINE_HEIGHT,
+};
+use crate::widget::{
+    NATURAL_FONT_SIZE,
+    Style,
+};
 
 pub use keyboard::{
-    KEY_ID_BASE, KEY_ID_SPAN, KEYBOARD_HEIGHT_FRACTION, KeyBox, KeyCap, KeyboardLayout, Layer,
+    KEY_ID_BASE,
+    KEY_ID_SPAN,
+    KEYBOARD_HEIGHT_FRACTION,
+    KeyBox,
+    KeyCap,
+    KeyboardLayout,
+    Layer,
     TouchKeyboard,
 };
-pub use log_view::{LogLine, LogView};
+pub use log_view::{
+    LogLine,
+    LogView,
+};
 pub use panel::{
-    COMPLETION_ROWS, CONSOLE_HEIGHT_FRACTION, ConsoleInput, ConsoleLayout, ConsolePanel,
-    MINIMUM_FIELD_COLUMNS, MINIMUM_LOG_ROWS, PROMPT, SEND_ID, SEND_LABEL,
+    COMPLETION_ROWS,
+    CONSOLE_HEIGHT_FRACTION,
+    ConsoleInput,
+    ConsoleLayout,
+    ConsolePanel,
+    MINIMUM_FIELD_COLUMNS,
+    MINIMUM_LOG_ROWS,
+    PROMPT,
+    SEND_ID,
+    SEND_LABEL,
 };
 
 /// How long the caret spends shown, and then hidden, before it repeats.

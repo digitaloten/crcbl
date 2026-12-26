@@ -3,7 +3,10 @@
 
 use super::*;
 use crate::game::DEFAULT_TICK_HZ;
-use crate::tower::{Kind, Tier};
+use crate::tower::{
+    Kind,
+    Tier,
+};
 
 /// One tick at the default rate.
 const DT: f64 = 1.0 / DEFAULT_TICK_HZ as f64;

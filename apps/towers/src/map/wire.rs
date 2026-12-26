@@ -47,7 +47,13 @@
 
 use crcbl::math::DVec3;
 
-use super::{MAX_LABEL_BYTES, MAX_PLOTS, MAX_WAYPOINTS, Map, MapError};
+use super::{
+    MAX_LABEL_BYTES,
+    MAX_PLOTS,
+    MAX_WAYPOINTS,
+    Map,
+    MapError,
+};
 use crate::scene::Plot;
 
 /// What every encoding starts with, and what changes when the layout does: a

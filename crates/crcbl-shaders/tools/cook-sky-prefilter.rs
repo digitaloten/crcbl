@@ -12,7 +12,12 @@
 
 use std::process::ExitCode;
 
-use crcbl_shaders::sky_prefilter::{self, PREFILTER_BYTES, PREFILTER_SAMPLES, PREFILTER_SIZE};
+use crcbl_shaders::sky_prefilter::{
+    self,
+    PREFILTER_BYTES,
+    PREFILTER_SAMPLES,
+    PREFILTER_SIZE,
+};
 
 #[path = "cook_table.rs"]
 mod cook_table;

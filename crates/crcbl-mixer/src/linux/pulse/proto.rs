@@ -11,7 +11,10 @@
 
 use std::collections::BTreeMap;
 
-use super::tagstruct::{DecodeError, Reader};
+use super::tagstruct::{
+    DecodeError,
+    Reader,
+};
 
 pub(crate) const ERROR: u32 = 0;
 pub(crate) const REPLY: u32 = 2;

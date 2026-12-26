@@ -41,7 +41,10 @@
 //! [`__crcbl_options_error_ptr`], [`__crcbl_options_error_len`],
 //! [`__crcbl_options_log_take`], [`__crcbl_options_log_ptr`].
 
-use crate::app::{Loop, PendingLoop};
+use crate::app::{
+    Loop,
+    PendingLoop,
+};
 use crate::args::Options;
 
 // ---------------------------------------------------------------------------

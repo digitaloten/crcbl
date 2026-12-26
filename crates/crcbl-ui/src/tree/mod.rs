@@ -232,55 +232,158 @@ mod tooltip;
 mod tooltip_tests;
 pub mod widgets;
 
-use std::collections::{HashMap, HashSet};
-use std::hash::{DefaultHasher, Hash, Hasher};
+use std::collections::{
+    HashMap,
+    HashSet,
+};
+use std::hash::{
+    DefaultHasher,
+    Hash,
+    Hasher,
+};
 use std::panic::Location;
 use std::sync::Arc;
 
 use crcbl_core::input::CursorIcon;
 use glam::Vec2;
-use taffy::{NodeId, compute_root_layout, round_layout};
+use taffy::{
+    NodeId,
+    compute_root_layout,
+    round_layout,
+};
 
 use crate::draw_list::ClipRect;
 #[cfg(doc)]
 use crate::draw_list::DrawList;
 use crate::font::face::select_face;
 use crate::font::layout::TextLayout;
-use crate::font::{Font, ReservedFamilyName, is_reserved_family};
+use crate::font::{
+    Font,
+    ReservedFamilyName,
+    is_reserved_family,
+};
 use crate::image::AtlasImage;
-use crate::style::{Declaration, InheritedId, NodeSelector, PseudoClasses, Styles};
+use crate::style::{
+    Declaration,
+    InheritedId,
+    NodeSelector,
+    PseudoClasses,
+    Styles,
+};
 use crate::text::FontAtlas;
-use crate::widget::{ButtonState, PointerInput, UiState};
+use crate::widget::{
+    ButtonState,
+    PointerInput,
+    UiState,
+};
 
 use focus::FocusState;
-use layout::{LayoutTree, MeasureCache};
-use store::{Interaction, NodeStore};
+use layout::{
+    LayoutTree,
+    MeasureCache,
+};
+use store::{
+    Interaction,
+    NodeStore,
+};
 use widgets::WidgetKind;
 
-pub use crate::font::face::{FontStyle, FontWeight};
+pub use crate::font::face::{
+    FontStyle,
+    FontWeight,
+};
 pub use crate::font::layout::TextAlign;
-pub use crate::font::{FamilyName, FontFamily};
+pub use crate::font::{
+    FamilyName,
+    FontFamily,
+};
 pub use focus::{
-    Behavior, Direction, Engagement, FOCUS_HISTORY, InputMode, Jump, NavInput, NavScore, NavStep,
-    Role, Scope,
+    Behavior,
+    Direction,
+    Engagement,
+    FOCUS_HISTORY,
+    InputMode,
+    Jump,
+    NavInput,
+    NavScore,
+    NavStep,
+    Role,
+    Scope,
 };
 pub use paragraph::ParagraphBuilder;
-pub use popup::{POPUP_MARGIN, Placement};
+pub use popup::{
+    POPUP_MARGIN,
+    Placement,
+};
 pub use popup_nav::TYPEAHEAD_TIMEOUT;
 pub use store::NodeKey;
 pub use style::{
-    Align, BorderImage, BorderImageWidth, Display, Edges, FlexDirection, FlexWrap, ImageName,
-    Justify, Length, LengthAuto, LineHeight, NavId, NavTarget, NavWrap, NodeStyle, Overflow,
-    Position, TextDecoration, TextOverflow, WhiteSpace,
+    Align,
+    BorderImage,
+    BorderImageWidth,
+    Display,
+    Edges,
+    FlexDirection,
+    FlexWrap,
+    ImageName,
+    Justify,
+    Length,
+    LengthAuto,
+    LineHeight,
+    NavId,
+    NavTarget,
+    NavWrap,
+    NodeStyle,
+    Overflow,
+    Position,
+    TextDecoration,
+    TextOverflow,
+    WhiteSpace,
 };
-pub use tooltip::{TOOLTIP_AUTOPOP_FACTOR, TOOLTIP_DELAY, TOOLTIP_RESHOW_DIVISOR};
+pub use tooltip::{
+    TOOLTIP_AUTOPOP_FACTOR,
+    TOOLTIP_DELAY,
+    TOOLTIP_RESHOW_DIVISOR,
+};
 pub use widgets::{
-    AXES, CONTEXT_ARROW, ClipboardAnswer, ClipboardReply, ClipboardRequest, ContextItem,
-    ContextMenuResponse, DOUBLE_CLICK_TIME, DockLayout, DockSide, DragNumber, FieldEdit, FieldRow,
-    INSPECTOR_STEP, Inspection, InspectorOptions, LIST_OVERSCAN, MASK, MIN_SCROLL_HANDLE,
-    OUTLINER_INDENT, OUTLINER_ROW_HEIGHT, OutlinerBuilder, OutlinerId, OutlinerOptions,
-    OutlinerRow, OutlinerState, Overrides, Preedit, RowBuilder, SELECT_CARET, SPLIT_NAV_STEP,
-    SelectMode, SplitAxis, TextInput, TextInputOptions, VARIANT_LABEL, VariantEdit, WHOLE_STEP,
+    AXES,
+    CONTEXT_ARROW,
+    ClipboardAnswer,
+    ClipboardReply,
+    ClipboardRequest,
+    ContextItem,
+    ContextMenuResponse,
+    DOUBLE_CLICK_TIME,
+    DockLayout,
+    DockSide,
+    DragNumber,
+    FieldEdit,
+    FieldRow,
+    INSPECTOR_STEP,
+    Inspection,
+    InspectorOptions,
+    LIST_OVERSCAN,
+    MASK,
+    MIN_SCROLL_HANDLE,
+    OUTLINER_INDENT,
+    OUTLINER_ROW_HEIGHT,
+    OutlinerBuilder,
+    OutlinerId,
+    OutlinerOptions,
+    OutlinerRow,
+    OutlinerState,
+    Overrides,
+    Preedit,
+    RowBuilder,
+    SELECT_CARET,
+    SPLIT_NAV_STEP,
+    SelectMode,
+    SplitAxis,
+    TextInput,
+    TextInputOptions,
+    VARIANT_LABEL,
+    VariantEdit,
+    WHOLE_STEP,
 };
 
 /// How far the pointer must move from where a press began, in pixels, before

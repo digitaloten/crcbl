@@ -159,11 +159,25 @@
 use core::fmt;
 use core::fmt::Write as _;
 use core::marker::PhantomData;
-use core::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
+use core::sync::atomic::{
+    AtomicBool,
+    AtomicU32,
+    AtomicU64,
+    Ordering,
+};
 use std::cell::RefCell;
-use std::sync::{Arc, Mutex, MutexGuard, OnceLock, PoisonError};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+    OnceLock,
+    PoisonError,
+};
 
-use crate::time::{MonotonicTime, TimeSource as _};
+use crate::time::{
+    MonotonicTime,
+    TimeSource as _,
+};
 
 /// Records one thread's buffer holds before it starts refusing.
 ///

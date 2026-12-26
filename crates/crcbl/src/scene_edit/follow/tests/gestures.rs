@@ -9,7 +9,11 @@
 //! an undo, so the length is what shows a fold that went another way before
 //! an undo makes it show in the text.
 
-use crate::net::{EditGesture, EditOutcome, SessionState};
+use crate::net::{
+    EditGesture,
+    EditOutcome,
+    SessionState,
+};
 
 use super::*;
 

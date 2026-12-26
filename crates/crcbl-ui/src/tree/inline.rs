@@ -58,11 +58,31 @@ use core::ops::Range;
 
 use glam::Vec2;
 
-use crate::font::bidi::{Bidi, visual_order};
-use crate::font::layout::{PositionedGlyph, TextAlign, wrap_width};
-use crate::font::shape::{ShapedGlyph, shape};
-use crate::font::{Font, FontId, GlyphId, breaks, cluster};
-use crate::text::{ASCENDER, FontAtlas, LINE_HEIGHT};
+use crate::font::bidi::{
+    Bidi,
+    visual_order,
+};
+use crate::font::layout::{
+    PositionedGlyph,
+    TextAlign,
+    wrap_width,
+};
+use crate::font::shape::{
+    ShapedGlyph,
+    shape,
+};
+use crate::font::{
+    Font,
+    FontId,
+    GlyphId,
+    breaks,
+    cluster,
+};
+use crate::text::{
+    ASCENDER,
+    FontAtlas,
+    LINE_HEIGHT,
+};
 
 /// What one run is drawn in.
 #[derive(Clone, Copy, Debug)]

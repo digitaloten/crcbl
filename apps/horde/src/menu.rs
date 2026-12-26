@@ -60,9 +60,18 @@
 //! away from while it is up.
 
 use crcbl::ui::WidgetId;
-use crcbl::ui::menu::{Menu, MenuItem, MenuSet};
+use crcbl::ui::menu::{
+    Menu,
+    MenuItem,
+    MenuSet,
+};
 
-use crate::game::{GameState, RenderState, UPGRADE_CHOICES, Upgrade};
+use crate::game::{
+    GameState,
+    RenderState,
+    UPGRADE_CHOICES,
+    Upgrade,
+};
 
 /// What only horde's menus do.
 ///
@@ -180,7 +189,11 @@ pub type Menus = MenuSet<MenuKind>;
 /// a total function and a menu is never missing from a frame that maps to it.
 #[must_use]
 pub fn menus() -> Menus {
-    use crcbl::engine::{DEBUG_OVERLAY_ID, FULLSCREEN_ID, RESUME_ID};
+    use crcbl::engine::{
+        DEBUG_OVERLAY_ID,
+        FULLSCREEN_ID,
+        RESUME_ID,
+    };
     MenuSet::new(
         MenuKind::None,
         vec![
@@ -301,7 +314,10 @@ mod tests {
     type MenuAction = crcbl::engine::MenuAction<HordeAction>;
     use crcbl::math::Vec2;
     use crcbl::ui::text::FontAtlas;
-    use crcbl::ui::{ButtonState, PointerInput};
+    use crcbl::ui::{
+        ButtonState,
+        PointerInput,
+    };
 
     /// The action the highlighted button carries, which is what the loop reads.
     ///

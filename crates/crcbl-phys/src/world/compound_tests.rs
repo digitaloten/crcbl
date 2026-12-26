@@ -8,16 +8,37 @@
 
 use core::f64::consts::FRAC_PI_2;
 
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
-use crate::broadphase::{Ray, Segment};
-use crate::collider::{Aabb, Capsule, LyingCapsule};
-use crate::components::{ColliderComponent, RigidBody, Transform};
-use crate::compound_shape::{CompoundPart, CompoundShape};
+use crate::broadphase::{
+    Ray,
+    Segment,
+};
+use crate::collider::{
+    Aabb,
+    Capsule,
+    LyingCapsule,
+};
+use crate::components::{
+    ColliderComponent,
+    RigidBody,
+    Transform,
+};
+use crate::compound_shape::{
+    CompoundPart,
+    CompoundShape,
+};
 use crate::query::ShapeHit;
 use crate::system::PhysicsSystem;
 
-use super::{ColliderId, PhysicsWorld, QueryFilter};
+use super::{
+    ColliderId,
+    PhysicsWorld,
+    QueryFilter,
+};
 
 /// How closely a hit worked out by hand has to agree with a closed-form one.
 const EXACT: f64 = 1e-12;

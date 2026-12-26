@@ -42,15 +42,37 @@ mod predict;
 mod tables;
 mod transform;
 
-use super::{malformed, unsupported};
-use crate::{ImageError, Limits};
+use super::{
+    malformed,
+    unsupported,
+};
+use crate::{
+    ImageError,
+    Limits,
+};
 use boolean::BoolDecoder;
 use filter::Strength;
-use predict::{ABOVE_EDGE, LEFT_EDGE};
+use predict::{
+    ABOVE_EDGE,
+    LEFT_EDGE,
+};
 use tables::{
-    AC_QUANT, BMODE_TREE, CATEGORY_BASE, CATEGORY_PROBS, COEFF_BANDS, COEFF_TREE,
-    COEFF_UPDATE_PROBS, DC_QUANT, DEFAULT_COEFF_PROBS, KF_BMODE_PROB, KF_UV_MODE_PROB,
-    KF_YMODE_PROB, KF_YMODE_TREE, SEGMENT_TREE, UV_MODE_TREE, ZIGZAG,
+    AC_QUANT,
+    BMODE_TREE,
+    CATEGORY_BASE,
+    CATEGORY_PROBS,
+    COEFF_BANDS,
+    COEFF_TREE,
+    COEFF_UPDATE_PROBS,
+    DC_QUANT,
+    DEFAULT_COEFF_PROBS,
+    KF_BMODE_PROB,
+    KF_UV_MODE_PROB,
+    KF_YMODE_PROB,
+    KF_YMODE_TREE,
+    SEGMENT_TREE,
+    UV_MODE_TREE,
+    ZIGZAG,
 };
 
 /// The luma and chroma prediction modes, RFC 6386 section 11.2, in the

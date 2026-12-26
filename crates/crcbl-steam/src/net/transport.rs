@@ -1,15 +1,33 @@
 //! One Steam P2P connection as a [`crcbl_net::Transport`].
 
-use std::{collections::VecDeque, sync::Arc};
+use std::{
+    collections::VecDeque,
+    sync::Arc,
+};
 
-use crcbl_net::{Message, MessageKind, Transport, TransportError};
+use crcbl_net::{
+    Message,
+    MessageKind,
+    Transport,
+    TransportError,
+};
 
-use super::{EndReason, identity, listener::ListenSocket, state};
+use super::{
+    EndReason,
+    identity,
+    listener::ListenSocket,
+    state,
+};
 use crate::{
-    EResult, Steam, SteamId,
+    EResult,
+    Steam,
+    SteamId,
     client::Client,
     error::SteamError,
-    ffi::structs::{SteamNetConnectionInfo, SteamNetworkingMessage},
+    ffi::structs::{
+        SteamNetConnectionInfo,
+        SteamNetworkingMessage,
+    },
     net::VirtualPort,
 };
 
@@ -381,14 +399,20 @@ impl Drop for SteamTransport {
 
 #[cfg(test)]
 mod tests {
-    use crcbl_net::conformance::{self, Link};
+    use crcbl_net::conformance::{
+        self,
+        Link,
+    };
 
     use super::*;
     use crate::{
         AppId,
         client::init_on,
         net::state,
-        testing::{self, script},
+        testing::{
+            self,
+            script,
+        },
     };
 
     /// The host a joiner connects to.

@@ -41,10 +41,16 @@
 use glam::DVec3;
 
 use super::{
-    Penetration, capsule_penetration_vs_aabb, capsule_penetration_vs_capsule,
+    Penetration,
+    capsule_penetration_vs_aabb,
+    capsule_penetration_vs_capsule,
     capsule_penetration_vs_sphere,
 };
-use crate::collider::{Aabb, Capsule, Sphere};
+use crate::collider::{
+    Aabb,
+    Capsule,
+    Sphere,
+};
 
 /// Where, how deep and which way a query sphere overlaps one collider.
 ///

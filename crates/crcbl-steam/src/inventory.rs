@@ -24,16 +24,33 @@
 //! exist is believed, not verified (`docs/backends.md`, R3).
 
 use core::ffi::c_char;
-use std::{marker::PhantomData, sync::Arc};
+use std::{
+    marker::PhantomData,
+    sync::Arc,
+};
 
 use crate::{
-    EResult, Steam, SteamCall, SteamError, SteamId,
+    EResult,
+    Steam,
+    SteamCall,
+    SteamError,
+    SteamId,
     apps::grow,
-    call::{CallRow, private::Answer},
-    callbacks::{Base, fixed_string, read},
+    call::{
+        CallRow,
+        private::Answer,
+    },
+    callbacks::{
+        Base,
+        fixed_string,
+        read,
+    },
     client::Client,
     error::c_string,
-    ffi::{SteamInventoryResult, structs},
+    ffi::{
+        SteamInventoryResult,
+        structs,
+    },
 };
 
 /// `k_SteamInventoryResultInvalid`.

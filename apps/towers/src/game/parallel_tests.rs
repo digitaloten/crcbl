@@ -9,12 +9,25 @@
 
 use std::time::Duration;
 
-use crcbl::core::{FrameClock, TickId};
-use crcbl::jobs::{Pool, default_spawner};
+use crcbl::core::{
+    FrameClock,
+    TickId,
+};
+use crcbl::jobs::{
+    Pool,
+    default_spawner,
+};
 use crcbl::server::sim_hash::hash_world;
-use crcbl::server::{Host, HostConfig};
+use crcbl::server::{
+    Host,
+    HostConfig,
+};
 
-use super::{COMPATIBILITY, DEFAULT_TICK_HZ, Field};
+use super::{
+    COMPATIBILITY,
+    DEFAULT_TICK_HZ,
+    Field,
+};
 use crate::map::Map;
 
 /// Long enough for the first wave to leave the gate with nobody playing.

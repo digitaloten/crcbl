@@ -3,7 +3,10 @@
 //! missing. Windows and macOS ask for families every install has; fontconfig
 //! is held to `fc-match`'s answer, since a Linux desktop's fonts are its own.
 
-use crcbl_font::{FontQuery, SystemFonts};
+use crcbl_font::{
+    FontQuery,
+    SystemFonts,
+};
 
 /// The file name of `found`'s path, lower-cased: what a test compares,
 /// since Windows does not keep one case for its font files.
@@ -53,7 +56,11 @@ fn a_family_nothing_installs_misses() {
 
 #[cfg(windows)]
 mod windows {
-    use crcbl_font::{BOLD_WEIGHT, FontStyle, Source};
+    use crcbl_font::{
+        BOLD_WEIGHT,
+        FontStyle,
+        Source,
+    };
 
     use super::*;
 
@@ -152,7 +159,11 @@ mod windows {
 mod fontconfig {
     use std::path::PathBuf;
 
-    use crcbl_font::{BOLD_WEIGHT, FontStyle, Source};
+    use crcbl_font::{
+        BOLD_WEIGHT,
+        FontStyle,
+        Source,
+    };
 
     use super::*;
 
@@ -276,7 +287,10 @@ mod fontconfig {
 
 #[cfg(target_os = "macos")]
 mod macos {
-    use crcbl_font::{BOLD_WEIGHT, Source};
+    use crcbl_font::{
+        BOLD_WEIGHT,
+        Source,
+    };
 
     use super::*;
 

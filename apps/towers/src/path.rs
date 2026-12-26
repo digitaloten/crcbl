@@ -27,7 +27,14 @@
 
 use crcbl::math::DVec3;
 
-use crate::map::{HALF_DEPTH, HALF_WIDTH, LANE_WIDTH, MAX_WAYPOINTS, MapError, footing};
+use crate::map::{
+    HALF_DEPTH,
+    HALF_WIDTH,
+    LANE_WIDTH,
+    MAX_WAYPOINTS,
+    MapError,
+    footing,
+};
 
 /// The waypoints a creep walks, spawn first and exit last, checked.
 ///

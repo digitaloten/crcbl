@@ -59,16 +59,39 @@
 
 use std::rc::Rc;
 
-use super::{MAX_LAYERS, Renderer, Viewport, view_box_transform};
+use super::{
+    MAX_LAYERS,
+    Renderer,
+    Viewport,
+    view_box_transform,
+};
 use crate::raster::FillRule;
-use crate::svg::canvas::{Canvas, Rgba};
-use crate::svg::data_url::{self, DataUrl, MediaType};
-use crate::svg::path::{self, Rect};
+use crate::svg::canvas::{
+    Canvas,
+    Rgba,
+};
+use crate::svg::data_url::{
+    self,
+    DataUrl,
+    MediaType,
+};
+use crate::svg::path::{
+    self,
+    Rect,
+};
 use crate::svg::style::Style;
 use crate::svg::transform::Transform;
 use crate::svg::unsupported;
-use crate::svg::xml::{self, Document, Namespace};
-use crate::{ImageError, Limits, Rgba8Image};
+use crate::svg::xml::{
+    self,
+    Document,
+    Namespace,
+};
+use crate::{
+    ImageError,
+    Limits,
+    Rgba8Image,
+};
 
 /// The most SVG images that may be inside one another, the outermost
 /// document not counted.

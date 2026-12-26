@@ -5,14 +5,24 @@
 
 use super::*;
 
-use crcbl::assets::watch::{POLL_INTERVAL, SETTLE};
+use crcbl::assets::watch::{
+    POLL_INTERVAL,
+    SETTLE,
+};
 use crcbl::engine::HEADLESS_FRAME_STEP;
 
 use crate::document::PlayState;
 use crate::panel::Asking;
 
 use super::files::chord;
-use super::lock::{ENTRY, FAR_PLOT, edited_behind, editing_a_changed_field, files_of, relabel};
+use super::lock::{
+    ENTRY,
+    FAR_PLOT,
+    edited_behind,
+    editing_a_changed_field,
+    files_of,
+    relabel,
+};
 use super::play::towers_editor;
 
 /// The frames after a write by which the watch has offered it, at the

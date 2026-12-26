@@ -11,9 +11,16 @@
 //! draws with them is `grass.slang`'s — see its header — and which cells carry
 //! a strand is the generation pass's, so nothing here decides a strand.
 
-use crcbl_shaders::grass::{FieldBlock, shell_layers};
+use crcbl_shaders::grass::{
+    FieldBlock,
+    shell_layers,
+};
 
-use super::field::{CELLS_PER_TILE, GrassField, SLOT_CAPACITY};
+use super::field::{
+    CELLS_PER_TILE,
+    GrassField,
+    SLOT_CAPACITY,
+};
 
 /// The block `grass.slang` reads a field's lattice, ground and shell stack
 /// from.
@@ -63,10 +70,21 @@ pub fn field_block_of(field: &GrassField) -> FieldBlock {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::grass::field::tests::{flat_cover, flat_ground, one_blade};
-    use crate::grass::field::{BladeLook, Shells};
+    use crate::grass::field::tests::{
+        flat_cover,
+        flat_ground,
+        one_blade,
+    };
+    use crate::grass::field::{
+        BladeLook,
+        Shells,
+    };
     use crcbl_shaders::grass::{
-        DEFAULT_SHELLS, FIN_GRAZE_FULL, FIN_GRAZE_START, MAX_SHELLS, SHELL_OCCLUSION_BIAS,
+        DEFAULT_SHELLS,
+        FIN_GRAZE_FULL,
+        FIN_GRAZE_START,
+        MAX_SHELLS,
+        SHELL_OCCLUSION_BIAS,
     };
 
     fn field(look: BladeLook, shells: Shells) -> GrassField {

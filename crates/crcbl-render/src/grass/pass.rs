@@ -2,23 +2,64 @@
 //! recording.
 
 use crcbl_hal::{
-    BindGroupEntry, BindGroupHandle, BindGroupLayoutHandle, BindingResource, BufferDesc,
-    BufferHandle, BufferUsage, ClearValue, Device, DrawIndirect, FilterMode, HalError,
-    ImageViewHandle, LoadOp, MemoryLocation, ResourceState, SamplerAddressMode, SamplerDesc,
-    SamplerHandle, StoreOp,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutHandle,
+    BindingResource,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    ClearValue,
+    Device,
+    DrawIndirect,
+    FilterMode,
+    HalError,
+    ImageViewHandle,
+    LoadOp,
+    MemoryLocation,
+    ResourceState,
+    SamplerAddressMode,
+    SamplerDesc,
+    SamplerHandle,
+    StoreOp,
 };
 use crcbl_shaders::grass::{
-    BLADE_FAR_DRAW, BLADE_NEAR_DRAW, CARD_DRAW, DRAW_ARGS_BYTES, FIN_DRAW, GEN_PARAMS_BYTES,
-    GenParams, PARAMS_BYTES, Params, SHELL_DRAW, SLOT_ARGS_BYTES, TILE_BYTES, WORKGROUP_SIZE,
+    BLADE_FAR_DRAW,
+    BLADE_NEAR_DRAW,
+    CARD_DRAW,
+    DRAW_ARGS_BYTES,
+    FIN_DRAW,
+    GEN_PARAMS_BYTES,
+    GenParams,
+    PARAMS_BYTES,
+    Params,
+    SHELL_DRAW,
+    SLOT_ARGS_BYTES,
+    TILE_BYTES,
+    WORKGROUP_SIZE,
 };
-use crcbl_shaders::wind::{PARAMS_BYTES as WIND_PARAMS_BYTES, WindParams};
+use crcbl_shaders::wind::{
+    PARAMS_BYTES as WIND_PARAMS_BYTES,
+    WindParams,
+};
 
-use crate::graph::{BufferId, ImageId, ImportedBuffer, RenderGraph};
+use crate::graph::{
+    BufferId,
+    ImageId,
+    ImportedBuffer,
+    RenderGraph,
+};
 use crate::partial::Partial;
 use crate::ssao::cached_group;
 
 use super::pipelines::GrassPipelines;
-use super::{CELLS_PER_TILE, GrassFrame, TILE_STRIDE, binding, gen_binding};
+use super::{
+    CELLS_PER_TILE,
+    GrassFrame,
+    TILE_STRIDE,
+    binding,
+    gen_binding,
+};
 
 /// The graph transients the grass pass reads and writes.
 #[derive(Clone, Copy, Debug)]

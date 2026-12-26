@@ -56,15 +56,36 @@
 //! written when the pointer lets go (`crate::app`'s `write_edited_rig`).
 
 use crcbl::core::input::Modifiers;
-use crcbl::math::{DQuat, DVec3, Vec2};
-use crcbl::phys::query::{ray_vs_box, ray_vs_capsule, ray_vs_sphere};
-use crcbl::phys::{BoxCollider, Capsule, Ray, Sphere, Transform};
-use crcbl::ragdoll::{BodyShape, RagdollDesc, ShapeDesc};
+use crcbl::math::{
+    DQuat,
+    DVec3,
+    Vec2,
+};
+use crcbl::phys::query::{
+    ray_vs_box,
+    ray_vs_capsule,
+    ray_vs_sphere,
+};
+use crcbl::phys::{
+    BoxCollider,
+    Capsule,
+    Ray,
+    Sphere,
+    Transform,
+};
+use crcbl::ragdoll::{
+    BodyShape,
+    RagdollDesc,
+    ShapeDesc,
+};
 use crcbl::render::ViewRay;
 use crcbl::scene::scn::SceneEntityId;
 use crcbl::shell::Shell;
 
-use super::{Editor, instances};
+use super::{
+    Editor,
+    instances,
+};
 use crate::gizmo;
 use crate::panel::Tone;
 

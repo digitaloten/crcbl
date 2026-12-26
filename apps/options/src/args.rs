@@ -11,7 +11,10 @@
 //! command line would be a second writer competing with the screen. `crcbl
 //! settings set` is the command line for that, and it already exists.
 
-use crcbl::args::{Common, Consumed};
+use crcbl::args::{
+    Common,
+    Consumed,
+};
 
 /// The fixed-timestep rate this application does not have.
 ///

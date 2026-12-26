@@ -8,14 +8,27 @@
 //! "Cloud conflicts are the game's to see").
 
 use std::{
-    ffi::{CStr, CString},
-    path::{Component, Path, PathBuf},
+    ffi::{
+        CStr,
+        CString,
+    },
+    path::{
+        Component,
+        Path,
+        PathBuf,
+    },
     sync::Arc,
 };
 
-use crcbl_store::{StorageError, StorageSource};
+use crcbl_store::{
+    StorageError,
+    StorageSource,
+};
 
-use crate::{Steam, client::Client};
+use crate::{
+    Steam,
+    client::Client,
+};
 
 /// The longest cloud file name, in bytes: `k_cchFilenameMax`
 /// (`isteamremotestorage.h`) is the size of the `char` arrays Steam's

@@ -25,7 +25,10 @@
 //! frames — nothing here animates — so each [`Loaded::sheet`] has one frame
 //! covering the whole image, and [`GreyboxSprite::texels`] is that frame's size.
 
-use crcbl_sprite::load::{Loaded, load_baked};
+use crcbl_sprite::load::{
+    Loaded,
+    load_baked,
+};
 
 // `build.rs` writes this: `ART_TICK_HZ`, and one `pub(crate)` `*_PNG` and
 // `*_JSON` per `assets/*.crpix`. The stills bake no sidecar, so every `*_JSON`

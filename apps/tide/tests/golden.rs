@@ -22,12 +22,26 @@
 
 use crcbl::hal::Format;
 use crcbl::math::Vec3;
-use crcbl::render::{Camera, ForwardRenderer};
-use crcbl::screenshot::{ForwardScene, OffscreenSetup};
+use crcbl::render::{
+    Camera,
+    ForwardRenderer,
+};
+use crcbl::screenshot::{
+    ForwardScene,
+    OffscreenSetup,
+};
 use crcbl::shaders::tonemap::TonemapCurve;
-use crcbl_golden::{ChannelOrder, Golden, Image};
+use crcbl_golden::{
+    ChannelOrder,
+    Golden,
+    Image,
+};
 use crcbl_tide::medium::Preset;
-use crcbl_tide::scene::{self, Scene, Stage};
+use crcbl_tide::scene::{
+    self,
+    Scene,
+    Stage,
+};
 
 /// The extent the checked-in goldens are blessed at.
 const EXTENT: (u32, u32) = (256, 192);

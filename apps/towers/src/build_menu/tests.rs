@@ -2,7 +2,10 @@ use crcbl::ui::image::ImageAtlas;
 
 use super::*;
 use crate::map::Map;
-use crate::tower::{Kind, TowerView};
+use crate::tower::{
+    Kind,
+    TowerView,
+};
 
 /// The default window's size.
 const EXTENT: (u32, u32) = (960, 720);

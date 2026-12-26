@@ -2,11 +2,22 @@ use std::f64::consts::FRAC_PI_6;
 
 use glam::DVec3;
 
-use crate::collider::{BoxCollider, Capsule};
+use crate::collider::{
+    BoxCollider,
+    Capsule,
+};
 use crate::integrator::rotation_from_scaled_axis;
-use crate::world::{ColliderId, PhysicsWorld};
+use crate::world::{
+    ColliderId,
+    PhysicsWorld,
+};
 
-use super::{CharacterConfig, CharacterController, MoveOutcome, SlideContact};
+use super::{
+    CharacterConfig,
+    CharacterController,
+    MoveOutcome,
+    SlideContact,
+};
 
 /// How closely a fraction or position worked out by hand has to agree with
 /// the sweep's: the sweeps here are closed-form, so only rounding separates

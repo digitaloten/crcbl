@@ -23,16 +23,36 @@
 //!
 //! [`time_of_contact`]: crate::contact::sweep::time_of_contact
 
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
 use super::capsules::advance_upright_capsule;
 use super::{
-    OverlapHit, Penetration, ShapeHit, capsule_penetration_vs_aabb, ray_vs_aabb,
-    sphere_overlap_vs_aabb, swept_capsule_vs_aabb, swept_sphere_vs_aabb,
+    OverlapHit,
+    Penetration,
+    ShapeHit,
+    capsule_penetration_vs_aabb,
+    ray_vs_aabb,
+    sphere_overlap_vs_aabb,
+    swept_capsule_vs_aabb,
+    swept_sphere_vs_aabb,
 };
-use crate::broadphase::{Ray, Segment};
-use crate::collider::{Aabb, BoxCollider, Capsule, Sphere};
-use crate::contact::manifold::{closest_on_segment_to_box, gap};
+use crate::broadphase::{
+    Ray,
+    Segment,
+};
+use crate::collider::{
+    Aabb,
+    BoxCollider,
+    Capsule,
+    Sphere,
+};
+use crate::contact::manifold::{
+    closest_on_segment_to_box,
+    gap,
+};
 use crate::contact::shape::ContactShape;
 
 /// Test whether a sphere overlaps a box collider, turned or not; touching does

@@ -68,9 +68,21 @@ pub mod emit;
 pub mod model;
 pub mod xml;
 
-pub use emit::{EmitError, Options, Source, emit};
+pub use emit::{
+    EmitError,
+    Options,
+    Source,
+    emit,
+};
 pub use model::{
-    Arg, ArgType, Enumeration, Interface, Message, Protocol, ScanError, parse_protocol,
+    Arg,
+    ArgType,
+    Enumeration,
+    Interface,
+    Message,
+    Protocol,
+    ScanError,
+    parse_protocol,
 };
 pub use xml::XmlError;
 

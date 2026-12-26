@@ -134,18 +134,48 @@ mod selection;
 #[cfg(test)]
 mod tests;
 
-use glam::{Mat4, Vec3, Vec4Swizzles};
+use glam::{
+    Mat4,
+    Vec3,
+    Vec4Swizzles,
+};
 
-pub use atlas::{AtlasAllocator, MIN_TILE, TILE_LEVELS, Tile, TileRect};
-pub use cadence::{Cadence, GROUPS, Group, r_shadow_cadence, r_shadow_faces};
+pub use atlas::{
+    AtlasAllocator,
+    MIN_TILE,
+    TILE_LEVELS,
+    Tile,
+    TileRect,
+};
+pub use cadence::{
+    Cadence,
+    GROUPS,
+    Group,
+    r_shadow_cadence,
+    r_shadow_faces,
+};
 #[cfg(test)]
 pub(crate) use filter::FILTER_SWITCH;
-pub use filter::{Filter, filter, r_shadow_filter, r_shadow_split, shipped_filter, split_at};
-pub use selection::{Assignment, Selection};
+pub use filter::{
+    Filter,
+    filter,
+    r_shadow_filter,
+    r_shadow_split,
+    shipped_filter,
+    split_at,
+};
+pub use selection::{
+    Assignment,
+    Selection,
+};
 
 use crate::camera::Camera;
 use crate::cull::Frustum;
-use crate::light::{Light, PointLight, SpotLight};
+use crate::light::{
+    Light,
+    PointLight,
+    SpotLight,
+};
 
 /// How many cascades the sun's shadow map is split into.
 ///

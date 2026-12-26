@@ -70,7 +70,11 @@
 //! this paragraph, and is why the hoist left the test here.
 
 use crcbl::math::Vec3;
-use crcbl::render::{Camera, OrbitCamera, Projection};
+use crcbl::render::{
+    Camera,
+    OrbitCamera,
+    Projection,
+};
 
 /// How far the eye sits from the character, in metres.
 ///

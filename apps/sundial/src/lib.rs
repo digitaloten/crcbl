@@ -84,11 +84,43 @@ pub mod sun;
 #[cfg(target_arch = "wasm32")]
 pub mod web;
 
-pub use app::{Loop, PendingLoop, Summary, Sundial, SundialError, run, start, with_shell};
-pub use args::{DEFAULT_TICK_HZ, Invocation, Options, USAGE, parse};
+pub use app::{
+    Loop,
+    PendingLoop,
+    Summary,
+    Sundial,
+    SundialError,
+    run,
+    start,
+    with_shell,
+};
+pub use args::{
+    DEFAULT_TICK_HZ,
+    Invocation,
+    Options,
+    USAGE,
+    parse,
+};
 /// Re-exported rather than defined here: the free-fly camera lives in
 /// `crcbl-render` so every sample flies the same one.
-pub use crcbl::render::{Flyer, SPEED, TURN};
+pub use crcbl::render::{
+    Flyer,
+    SPEED,
+    TURN,
+};
 pub use filter::Knobs;
-pub use gpu::{Gpu, GpuError, Paths, ShadowCost};
-pub use menu::{CameraMode, Menus, SundialAction, action_for, menus, pause_menu, toggled_effect};
+pub use gpu::{
+    Gpu,
+    GpuError,
+    Paths,
+    ShadowCost,
+};
+pub use menu::{
+    CameraMode,
+    Menus,
+    SundialAction,
+    action_for,
+    menus,
+    pause_menu,
+    toggled_effect,
+};

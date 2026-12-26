@@ -51,12 +51,33 @@
 //! hierarchy with a cycle has no such order; that is refused with a [`Skip`]
 //! naming the file, the skin and the joint.
 
-use crcbl::anim::{Channel, Clip, Interpolation, Palette, Pose, Skeleton, Track};
-use crcbl::math::{Mat4, Quat, Vec2, Vec3};
+use crcbl::anim::{
+    Channel,
+    Clip,
+    Interpolation,
+    Palette,
+    Pose,
+    Skeleton,
+    Track,
+};
+use crcbl::math::{
+    Mat4,
+    Quat,
+    Vec2,
+    Vec3,
+};
 use crcbl::render::Camera;
 use crcbl::scene::gltf_render::Skip;
-use crcbl::scene::{GltfClip, GltfInterpolation, GltfSamples, GltfScene};
-use crcbl::scene_rig::{SkinOrder, skeleton_of};
+use crcbl::scene::{
+    GltfClip,
+    GltfInterpolation,
+    GltfSamples,
+    GltfScene,
+};
+use crcbl::scene_rig::{
+    SkinOrder,
+    skeleton_of,
+};
 use crcbl::ui::draw_list::DrawList;
 
 /// How long a joint's axis ticks are drawn, as a fraction of the document's
@@ -567,15 +588,40 @@ fn project(view_projection: Mat4, viewport: Vec2, point: Vec3) -> Option<Vec2> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Playable, Player, playable_of, track_of, unit_quaternion};
-    use crate::{demo_model, fixture};
+    use super::{
+        Playable,
+        Player,
+        playable_of,
+        track_of,
+        unit_quaternion,
+    };
+    use crate::{
+        demo_model,
+        fixture,
+    };
     use crcbl::anim::Track;
     use crcbl::assets::MemorySource;
-    use crcbl::math::{Quat, Vec2, Vec3};
-    use crcbl::render::{Camera, Projection};
-    use crcbl::scene::{GltfSamples, GltfScene};
-    use crcbl::scene_rig::{joint_of, skeleton_of};
-    use crcbl::ui::draw_list::{DrawCommand, DrawList};
+    use crcbl::math::{
+        Quat,
+        Vec2,
+        Vec3,
+    };
+    use crcbl::render::{
+        Camera,
+        Projection,
+    };
+    use crcbl::scene::{
+        GltfSamples,
+        GltfScene,
+    };
+    use crcbl::scene_rig::{
+        joint_of,
+        skeleton_of,
+    };
+    use crcbl::ui::draw_list::{
+        DrawCommand,
+        DrawList,
+    };
     use std::path::Path;
 
     /// The document's own bytes, imported the way [`crate::model`] imports one.

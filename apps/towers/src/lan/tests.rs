@@ -10,28 +10,78 @@
 //! bounded by [`MAX_FRAMES`] — reached only when what it waits for never
 //! comes.
 
-use std::net::{Ipv4Addr, SocketAddr};
+use std::net::{
+    Ipv4Addr,
+    SocketAddr,
+};
 use std::thread;
 use std::time::Duration;
 
 use crcbl::client::Client;
 use crcbl::ecs::World;
-use crcbl::lan::{LanBind, LanClient, LanGame, LanHost};
+use crcbl::lan::{
+    LanBind,
+    LanClient,
+    LanGame,
+    LanHost,
+};
 use crcbl::net::reliable::MAX_UNRELIABLE_PAYLOAD;
-use crcbl::net::udp::discovery::{Browser, BrowserConfig};
+use crcbl::net::udp::discovery::{
+    Browser,
+    BrowserConfig,
+};
 use crcbl::net::{
-    InMemoryTransport, Message, MessageKind, ProtocolCompatibility, SessionState, SystemClock,
+    InMemoryTransport,
+    Message,
+    MessageKind,
+    ProtocolCompatibility,
+    SessionState,
+    SystemClock,
     Transport,
 };
-use crcbl::server::{Host, HostConfig, PeerEvent};
+use crcbl::server::{
+    Host,
+    HostConfig,
+    PeerEvent,
+};
 
-use super::event::{self, Event};
-use super::serve::{BANS_FILE, Console, Next, STATUS_INTERVAL, Server, serve_until_quit};
-use super::{JOIN_TIMEOUT, JoinFailure, Joining, MAX_PLAYERS, PROTOCOL_ID, Progress, SESSION};
-use crate::game::{Controls, Game, Refusal, Stats};
-use crate::map::{Map, MapError, MapWireError};
+use super::event::{
+    self,
+    Event,
+};
+use super::serve::{
+    BANS_FILE,
+    Console,
+    Next,
+    STATUS_INTERVAL,
+    Server,
+    serve_until_quit,
+};
+use super::{
+    JOIN_TIMEOUT,
+    JoinFailure,
+    Joining,
+    MAX_PLAYERS,
+    PROTOCOL_ID,
+    Progress,
+    SESSION,
+};
+use crate::game::{
+    Controls,
+    Game,
+    Refusal,
+    Stats,
+};
+use crate::map::{
+    Map,
+    MapError,
+    MapWireError,
+};
 use crate::save::Vault;
-use crate::tower::{self, Tier};
+use crate::tower::{
+    self,
+    Tier,
+};
 
 pub(crate) const TICK_HZ: u32 = crate::game::DEFAULT_TICK_HZ;
 
@@ -1052,7 +1102,11 @@ fn a_host_nobody_answers_ends_the_join_as_no_answer() {
 
 /// The plan `a_splash_and_a_slow_tower_hold_the_whole_table` wins with.
 const PLAN: [tower::Kind; 5] = {
-    use crate::tower::Kind::{Bolt, Slow, Splash};
+    use crate::tower::Kind::{
+        Bolt,
+        Slow,
+        Splash,
+    };
     [Splash, Bolt, Bolt, Bolt, Slow]
 };
 

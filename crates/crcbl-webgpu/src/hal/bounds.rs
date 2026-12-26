@@ -27,7 +27,10 @@
 //! [`StreamWriter::write_buffer`](crate::StreamWriter::write_buffer) splits one
 //! past [`tag::MAX_FIELD_BYTES`] across as many commands as it takes.
 
-use crcbl_hal::{HalError, ShaderModuleDesc};
+use crcbl_hal::{
+    HalError,
+    ShaderModuleDesc,
+};
 
 use crate::tag;
 

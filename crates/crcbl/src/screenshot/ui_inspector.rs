@@ -68,8 +68,16 @@ use crate::ui::draw_list::DrawList;
 use crate::ui::style::Declaration;
 use crate::ui::text::FontAtlas;
 use crate::ui::tree::{
-    AvailableSpace, Direction, FieldEdit, FlexDirection, InspectorOptions, LengthAuto, NavInput,
-    NodeKey, Overrides, Ui,
+    AvailableSpace,
+    Direction,
+    FieldEdit,
+    FlexDirection,
+    InspectorOptions,
+    LengthAuto,
+    NavInput,
+    NodeKey,
+    Overrides,
+    Ui,
 };
 use crate::ui::widget::PointerInput;
 
@@ -581,7 +589,11 @@ pub fn ui_inspector_draw_list(extent: (u32, u32)) -> DrawList {
 mod tests {
     use super::*;
     use crate::ui::draw_list::DrawCommand;
-    use crcbl_reflect::{Value, get_path, set_path};
+    use crcbl_reflect::{
+        Value,
+        get_path,
+        set_path,
+    };
 
     /// The extent every UI golden is blessed at.
     const EXTENT: (u32, u32) = (256, 192);

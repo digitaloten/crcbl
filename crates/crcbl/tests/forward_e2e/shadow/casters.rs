@@ -10,12 +10,32 @@
 //! pass records its draws through whichever the device selected.
 
 use super::harness::{
-    BOX_AT, CUBE_AT, ShadowFixture, ShadowFrame, ShadowScene, difference, overhead_camera, sun,
+    BOX_AT,
+    CUBE_AT,
+    ShadowFixture,
+    ShadowFrame,
+    ShadowScene,
+    difference,
+    overhead_camera,
+    sun,
 };
-use super::point::{POINT_CASTER_AT, point_camera, point_caster, point_light};
-use super::spot::{SPOT_CASTER_SCALE, SPOT_FLOOR_SCALE, spot_camera, spot_light};
+use super::point::{
+    POINT_CASTER_AT,
+    point_camera,
+    point_caster,
+    point_light,
+};
+use super::spot::{
+    SPOT_CASTER_SCALE,
+    SPOT_FLOOR_SCALE,
+    spot_camera,
+    spot_light,
+};
 use crate::harness::Headless;
-use crcbl::hal::{Features, HalError};
+use crcbl::hal::{
+    Features,
+    HalError,
+};
 
 /// Every geometry path a shadow draw is recorded through, each built exactly
 /// with `ForwardRenderer::with_scene_on_path` — a device's feature set alone

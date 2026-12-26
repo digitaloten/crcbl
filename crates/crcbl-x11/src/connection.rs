@@ -7,18 +7,42 @@
 //! and error plumbing. The decisions that shape it are on [`Connection`],
 //! where a caller reads them.
 
-use core::ffi::{CStr, c_int, c_uint, c_void};
+use core::ffi::{
+    CStr,
+    c_int,
+    c_uint,
+    c_void,
+};
 use core::fmt;
-use core::ptr::{self, NonNull};
+use core::ptr::{
+    self,
+    NonNull,
+};
 use core::time::Duration;
 use std::ffi::CString;
 use std::io;
-use std::os::fd::{AsFd, AsRawFd, BorrowedFd, RawFd};
+use std::os::fd::{
+    AsFd,
+    AsRawFd,
+    BorrowedFd,
+    RawFd,
+};
 use std::sync::OnceLock;
 use std::time::Instant;
 
-use crate::event::{self, Event};
-use crate::ffi::{self, Cookie, GenericError, Lib, POLLIN, PollFd, RandrLib};
+use crate::event::{
+    self,
+    Event,
+};
+use crate::ffi::{
+    self,
+    Cookie,
+    GenericError,
+    Lib,
+    POLLIN,
+    PollFd,
+    RandrLib,
+};
 
 /// An X atom: an interned name.
 pub type Atom = u32;

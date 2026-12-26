@@ -49,9 +49,16 @@
 //! dismissed.
 
 use crcbl::ui::WidgetId;
-use crcbl::ui::menu::{Menu, MenuItem, MenuSet};
+use crcbl::ui::menu::{
+    Menu,
+    MenuItem,
+    MenuSet,
+};
 
-use crate::game::{GameState, RenderState};
+use crate::game::{
+    GameState,
+    RenderState,
+};
 
 /// What only flappy's menus do.
 ///
@@ -139,7 +146,11 @@ pub type Menus = MenuSet<MenuKind>;
 /// The three menus, with nothing shown.
 #[must_use]
 pub fn menus() -> Menus {
-    use crcbl::engine::{DEBUG_OVERLAY_ID, FULLSCREEN_ID, RESUME_ID};
+    use crcbl::engine::{
+        DEBUG_OVERLAY_ID,
+        FULLSCREEN_ID,
+        RESUME_ID,
+    };
     MenuSet::new(
         MenuKind::None,
         vec![
@@ -193,7 +204,10 @@ mod tests {
     type MenuAction = crcbl::engine::MenuAction<Flap>;
     use crcbl::math::Vec2;
     use crcbl::ui::text::FontAtlas;
-    use crcbl::ui::{ButtonState, PointerInput};
+    use crcbl::ui::{
+        ButtonState,
+        PointerInput,
+    };
 
     /// The action the highlighted button carries, which is what the loop reads.
     ///

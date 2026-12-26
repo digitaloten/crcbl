@@ -147,7 +147,12 @@ mod tests {
 
     #[test]
     fn the_precedence_is_average_min_multiply_max() {
-        use CombineRule::{Average, Max, Min, Multiply};
+        use CombineRule::{
+            Average,
+            Max,
+            Min,
+            Multiply,
+        };
         assert!(Average < Min && Min < Multiply && Multiply < Max);
     }
 }

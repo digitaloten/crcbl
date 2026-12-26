@@ -19,14 +19,38 @@
 //! cut's level is the finest level the per-cluster cut reaches — because half of
 //! that comparison only exists on Vulkan.
 
-use crate::harness::{Headless, poisoned};
-use crate::mesh_scene::{place, place_cube, render_mesh};
-use crcbl::hal::{
-    Barriers, BufferBarrier, BufferCopy, BufferDesc, BufferUsage, CommandEncoderDesc, Features,
-    GeometryPath, MemoryLocation, ResourceState, SubmitInfo,
+use crate::harness::{
+    Headless,
+    poisoned,
 };
-use crcbl::math::{Mat4, Vec3};
-use crcbl::render::{Camera, ForwardRenderer, Projection, TransientPool};
+use crate::mesh_scene::{
+    place,
+    place_cube,
+    render_mesh,
+};
+use crcbl::hal::{
+    Barriers,
+    BufferBarrier,
+    BufferCopy,
+    BufferDesc,
+    BufferUsage,
+    CommandEncoderDesc,
+    Features,
+    GeometryPath,
+    MemoryLocation,
+    ResourceState,
+    SubmitInfo,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
+use crcbl::render::{
+    Camera,
+    ForwardRenderer,
+    Projection,
+    TransientPool,
+};
 use crcbl::shaders::cluster_dag::ClusterDag;
 use crcbl::shaders::dunes::DUNES_EXTENT;
 
@@ -165,7 +189,10 @@ pub(crate) fn selected_level(
     renderer: &ForwardRenderer,
     mesh: usize,
 ) -> Option<usize> {
-    use crcbl::shaders::draw_gen::{DRAW_INDEXED_ARGS_BYTES, DrawIndexedArgs};
+    use crcbl::shaders::draw_gen::{
+        DRAW_INDEXED_ARGS_BYTES,
+        DrawIndexedArgs,
+    };
 
     let device = headless.device.as_ref();
     let buckets = renderer.level_buckets(mesh);

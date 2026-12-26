@@ -1,6 +1,10 @@
 //! Curves and gradients: the values between the stops, and the ones outside.
 
-use crcbl_vfx::{Curve, Gradient, RampError};
+use crcbl_vfx::{
+    Curve,
+    Gradient,
+    RampError,
+};
 use glam::Vec4;
 
 #[test]

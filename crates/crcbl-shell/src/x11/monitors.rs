@@ -33,7 +33,14 @@
 //! monitor working at all: the backend can move a window onto a chosen
 //! rectangle because it and the rectangle are numbers in the same space.
 
-use super::{Conn, MonitorId, MonitorInfo, PhysicalRect, X11Shell, ffi};
+use super::{
+    Conn,
+    MonitorId,
+    MonitorInfo,
+    PhysicalRect,
+    X11Shell,
+    ffi,
+};
 
 /// One CRTC's geometry, before it is turned into a [`MonitorInfo`].
 struct Crtc {

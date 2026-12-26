@@ -67,8 +67,21 @@
 
 use crcbl::core::PlayerId;
 use crcbl::inventory::{
-    Access, Applied, Catalog, Cell, Command, ContainerId, Grid, Held, Inventory, InventoryError,
-    Placement, Refusal, SlotId, Stack, StackId,
+    Access,
+    Applied,
+    Catalog,
+    Cell,
+    Command,
+    ContainerId,
+    Grid,
+    Held,
+    Inventory,
+    InventoryError,
+    Placement,
+    Refusal,
+    SlotId,
+    Stack,
+    StackId,
 };
 
 /// The item table, compiled in. See the module docs for why it is not an asset.

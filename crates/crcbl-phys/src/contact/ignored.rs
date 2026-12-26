@@ -12,7 +12,10 @@ use std::hash::Hasher;
 use crcbl_core::Pool;
 
 use super::joint::pair_key;
-use crate::system::{BodyId, BodyRecord};
+use crate::system::{
+    BodyId,
+    BodyRecord,
+};
 
 /// The ignored pairs, each keyed by its two body ids, lower first.
 #[derive(Debug, Default)]

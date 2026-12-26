@@ -2,7 +2,10 @@
 //! set left alone.
 
 use super::*;
-use crate::tree::{InputMode, SplitAxis};
+use crate::tree::{
+    InputMode,
+    SplitAxis,
+};
 
 /// Every widget of the set on one page, and the key of each node focus can
 /// rest on, in tree order.

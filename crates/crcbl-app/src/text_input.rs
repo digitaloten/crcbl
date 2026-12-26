@@ -74,12 +74,30 @@
 use std::time::Duration;
 
 use crcbl_shell::{
-    ButtonState, ClipboardContent, ClipboardOffer, ClipboardRequestId, MimeType, Modifiers,
-    PhysicalRect, PointerButton, Shell, ShellEvent, TextPurpose, WindowId,
+    ButtonState,
+    ClipboardContent,
+    ClipboardOffer,
+    ClipboardRequestId,
+    MimeType,
+    Modifiers,
+    PhysicalRect,
+    PointerButton,
+    Shell,
+    ShellEvent,
+    TextPurpose,
+    WindowId,
 };
-use crcbl_ui::edit::{ClipboardOp, Edit};
+use crcbl_ui::edit::{
+    ClipboardOp,
+    Edit,
+};
 use crcbl_ui::tree::{
-    ClipboardAnswer, ClipboardReply, ClipboardRequest, NodeKey, Preedit, TextInput,
+    ClipboardAnswer,
+    ClipboardReply,
+    ClipboardRequest,
+    NodeKey,
+    Preedit,
+    TextInput,
 };
 use glam::Vec2;
 
@@ -319,7 +337,10 @@ fn device_rect(min: Vec2, max: Vec2) -> PhysicalRect {
 mod tests {
     use super::*;
     use crcbl_core::input::KeyCode;
-    use crcbl_shell::{HeadlessShell, WindowDesc};
+    use crcbl_shell::{
+        HeadlessShell,
+        WindowDesc,
+    };
 
     const FRAME: Duration = Duration::from_millis(16);
 

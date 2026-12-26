@@ -1,14 +1,25 @@
 use super::shim::{
-    __crcbl_web_gpu_probe_texture_sample, __crcbl_web_gpu_probe_texture_sample_bytes_len,
-    __crcbl_web_gpu_probe_texture_sample_bytes_ptr, __crcbl_web_gpu_probe_texture_sample_poll,
+    __crcbl_web_gpu_probe_texture_sample,
+    __crcbl_web_gpu_probe_texture_sample_bytes_len,
+    __crcbl_web_gpu_probe_texture_sample_bytes_ptr,
+    __crcbl_web_gpu_probe_texture_sample_poll,
     __crcbl_web_gpu_probe_texture_sample_reason_len,
-    __crcbl_web_gpu_probe_texture_sample_reason_ptr, __crcbl_web_gpu_probe_texture_sample_state,
+    __crcbl_web_gpu_probe_texture_sample_reason_ptr,
+    __crcbl_web_gpu_probe_texture_sample_state,
 };
 use super::*;
 use crate::probe::PROBE;
-use crate::probe::tests::{deliver, export_reason, open_device, take_frame};
+use crate::probe::tests::{
+    deliver,
+    export_reason,
+    open_device,
+    take_frame,
+};
 use crate::web::shim::__crcbl_web_gpu_stream_len;
-use crate::{Command, ReplyWriter};
+use crate::{
+    Command,
+    ReplyWriter,
+};
 
 /// **The shader really samples the texture the bind group holds.**
 ///

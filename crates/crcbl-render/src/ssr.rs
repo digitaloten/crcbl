@@ -42,15 +42,44 @@
 //! [`ForwardRenderer::add_passes`]: crate::forward::ForwardRenderer::add_passes
 
 use crcbl_hal::{
-    BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource, BufferDesc, BufferHandle,
-    BufferUsage, ClearValue, ColorTargetState, Device, Format, GraphicsPipelineHandle, HalError,
-    ImageViewHandle, ImageViewType, LoadOp, MemoryLocation, PipelineLayoutDesc,
-    PipelineLayoutHandle, SampleType, ShaderStages, StoreOp, check_portable_storage_buffers,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    ClearValue,
+    ColorTargetState,
+    Device,
+    Format,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageViewHandle,
+    ImageViewType,
+    LoadOp,
+    MemoryLocation,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    SampleType,
+    ShaderStages,
+    StoreOp,
+    check_portable_storage_buffers,
 };
-use crcbl_shaders::{SSR, SSR_BLUR, ssr};
+use crcbl_shaders::{
+    SSR,
+    SSR_BLUR,
+    ssr,
+};
 
-use crate::graph::{ImageId, RenderGraph};
+use crate::graph::{
+    ImageId,
+    RenderGraph,
+};
 use crate::partial::Partial;
 use crate::ssao::cached_group;
 
@@ -1063,7 +1092,11 @@ fn add_blur_pass<'a>(
 
 #[cfg(test)]
 mod tests {
-    use super::{MIN_SSR_RESOLUTION, march_extent, r_ssr_resolution};
+    use super::{
+        MIN_SSR_RESOLUTION,
+        march_extent,
+        r_ssr_resolution,
+    };
 
     #[test]
     fn the_march_extent_covers_even_odd_and_single_pixel_frames() {

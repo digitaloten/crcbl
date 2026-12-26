@@ -1,8 +1,17 @@
 //! Engine pass shader artifacts, write-target memory and page declarations.
 
-use super::{EXTENT, Harness};
+use super::{
+    EXTENT,
+    Harness,
+};
 use crcbl_hal::null::NullInstance;
-use crcbl_hal::{DeviceDesc, Format, Instance, QueueKind, ResourceState};
+use crcbl_hal::{
+    DeviceDesc,
+    Format,
+    Instance,
+    QueueKind,
+    ResourceState,
+};
 use crcbl_render::graph::RenderGraph;
 use crcbl_render::texture::UploadBatch;
 use crcbl_render::transient::TransientPool;
@@ -136,8 +145,17 @@ fn the_engine_passes_offer_every_shader_artifact_they_have() {
 /// failure that produced this test.
 #[test]
 fn nothing_the_draw_generation_lets_a_shader_write_is_host_visible() {
-    use crcbl_hal::{BufferDesc, BufferHandle, BufferUsage, MemoryLocation};
-    use crcbl_render::{DrawGen, DrawGenDesc, DrawGenPipelines};
+    use crcbl_hal::{
+        BufferDesc,
+        BufferHandle,
+        BufferUsage,
+        MemoryLocation,
+    };
+    use crcbl_render::{
+        DrawGen,
+        DrawGenDesc,
+        DrawGenPipelines,
+    };
 
     let harness = Harness::open();
     let device = harness.device.as_ref();
@@ -244,7 +262,10 @@ fn nothing_the_draw_generation_lets_a_shader_write_is_host_visible() {
 /// test would pass by finding nothing.
 #[test]
 fn nothing_the_forward_renderer_lets_a_mesh_stage_write_is_host_visible() {
-    use crcbl_hal::{AdapterId, Features};
+    use crcbl_hal::{
+        AdapterId,
+        Features,
+    };
 
     let mut caps = NullInstance::gpu_driven()
         .adapter_caps(crcbl_hal::AdapterId(0))

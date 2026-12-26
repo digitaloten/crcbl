@@ -6,7 +6,10 @@
 //! `apps/viewer`'s positional shape: a path is a path, not a flag, because
 //! naming the document is what a tool is for.
 
-use crcbl::args::{Common, Consumed};
+use crcbl::args::{
+    Common,
+    Consumed,
+};
 
 /// The simulation rate the shared clock is set to.
 ///

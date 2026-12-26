@@ -38,9 +38,19 @@
 use core::fmt;
 use core::str::FromStr;
 
-use crcbl_core::input::{KeyCode, PointerButton};
+use crcbl_core::input::{
+    KeyCode,
+    PointerButton,
+};
 
-use crate::{Binding, Modifier, PadButton, PointerAxis, Stick, Trigger};
+use crate::{
+    Binding,
+    Modifier,
+    PadButton,
+    PointerAxis,
+    Stick,
+    Trigger,
+};
 
 /// Why a string is not a [`Binding`]'s text form — see the
 /// [module docs](self).

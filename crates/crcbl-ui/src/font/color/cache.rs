@@ -22,8 +22,15 @@
 
 use std::collections::HashMap;
 
-use crate::font::{Font, FontId, GlyphId};
-use crate::image::{AtlasImage, ImageAtlas};
+use crate::font::{
+    Font,
+    FontId,
+    GlyphId,
+};
+use crate::image::{
+    AtlasImage,
+    ImageAtlas,
+};
 
 /// What a colour glyph is cached under: like the glyph atlas's key, without
 /// a subpixel bin, since a picture is placed on whole pixels.
@@ -190,7 +197,11 @@ impl ColorGlyphCache {
 mod tests {
     use super::*;
     use crate::font::fixtures;
-    use crate::image::{AtlasError, GUTTER, PAGE_SIZE};
+    use crate::image::{
+        AtlasError,
+        GUTTER,
+        PAGE_SIZE,
+    };
 
     const SIZE: f32 = 16.0;
 

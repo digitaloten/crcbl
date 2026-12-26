@@ -13,7 +13,10 @@
 //! **Native only**, as the engine's watch is: a browser has no file to look
 //! at, so a page's viewer has no watch rather than one that never fires.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::time::Duration;
 
 use crcbl::assets::watch::PolledWatch;
@@ -71,7 +74,10 @@ impl Watch {
 
 #[cfg(test)]
 mod tests {
-    use crcbl::assets::watch::{POLL_INTERVAL, SETTLE};
+    use crcbl::assets::watch::{
+        POLL_INTERVAL,
+        SETTLE,
+    };
 
     use super::*;
 

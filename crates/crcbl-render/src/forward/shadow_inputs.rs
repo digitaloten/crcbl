@@ -1,10 +1,20 @@
 //! Complete logical input records for shadow-atlas group reuse.
 
 use super::ForwardRenderer;
-use crate::cull::{Aabb, Frustum};
+use crate::cull::{
+    Aabb,
+    Frustum,
+};
 use crate::shadow;
-use crcbl_shaders::mesh::{self, GpuInstance, GpuMesh};
-use glam::{Mat4, Vec3};
+use crcbl_shaders::mesh::{
+    self,
+    GpuInstance,
+    GpuMesh,
+};
+use glam::{
+    Mat4,
+    Vec3,
+};
 
 /// How much wider than its own world box an instance's footprint is taken to
 /// be, relative to the box's size and its distance from the origin, and in
@@ -534,9 +544,21 @@ mod tests {
     use super::super::SHADOW_CULLS;
     use super::*;
     use crate::scene;
-    use crcbl_hal::null::{NullInstance, Recorder};
-    use crcbl_hal::{AdapterId, DeviceDesc, Format, Instance, QueueKind};
-    use glam::{Vec3, Vec4};
+    use crcbl_hal::null::{
+        NullInstance,
+        Recorder,
+    };
+    use crcbl_hal::{
+        AdapterId,
+        DeviceDesc,
+        Format,
+        Instance,
+        QueueKind,
+    };
+    use glam::{
+        Vec3,
+        Vec4,
+    };
 
     /// A light group's index: the first light slot, past the cascades.
     const LIGHT: usize = shadow::CASCADES;

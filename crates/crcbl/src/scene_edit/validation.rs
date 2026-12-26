@@ -55,7 +55,11 @@
 
 use crate::scene::scn::SceneEntityId;
 
-use super::{Document, EditError, sync_colliders};
+use super::{
+    Document,
+    EditError,
+    sync_colliders,
+};
 use crate::scene::edit::EditCommand;
 
 /// Every property write in `command` — a leaf set or a variant switch —

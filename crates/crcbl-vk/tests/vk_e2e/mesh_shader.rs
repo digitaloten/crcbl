@@ -20,15 +20,48 @@
 //! and `GeometryPath::MeshShader` had none until this slice, because nothing
 //! could select it.
 
-use crate::harness::{DeviceSlot, Headless, instance, poisoned};
+use crate::harness::{
+    DeviceSlot,
+    Headless,
+    instance,
+    poisoned,
+};
 use crcbl_core::SurfaceTarget;
 use crcbl_hal::{
-    Barriers, BufferDesc, BufferImageCopy, BufferUsage, ClearValue, ColorAttachment,
-    CommandEncoderDesc, CompositeAlpha, Device, DeviceDesc, Extent3d, Features, Format, HalError,
-    ImageAspect, ImageSubresourceLayers, ImageSubresourceRange, Instance, LoadOp, MemoryLocation,
-    MeshPipelineDesc, PassStatisticsWrites, PipelineStatistics, PresentInfo, PresentMode,
-    QueryKind, QuerySetDesc, Rect2d, RenderPassDesc, ResourceState, ShaderEntry, StoreOp,
-    SubmitInfo, SwapchainDesc,
+    Barriers,
+    BufferDesc,
+    BufferImageCopy,
+    BufferUsage,
+    ClearValue,
+    ColorAttachment,
+    CommandEncoderDesc,
+    CompositeAlpha,
+    Device,
+    DeviceDesc,
+    Extent3d,
+    Features,
+    Format,
+    HalError,
+    ImageAspect,
+    ImageSubresourceLayers,
+    ImageSubresourceRange,
+    Instance,
+    LoadOp,
+    MemoryLocation,
+    MeshPipelineDesc,
+    PassStatisticsWrites,
+    PipelineStatistics,
+    PresentInfo,
+    PresentMode,
+    QueryKind,
+    QuerySetDesc,
+    Rect2d,
+    RenderPassDesc,
+    ResourceState,
+    ShaderEntry,
+    StoreOp,
+    SubmitInfo,
+    SwapchainDesc,
 };
 
 /// The size this suite renders at — the same 256×192 as the triangle and mesh

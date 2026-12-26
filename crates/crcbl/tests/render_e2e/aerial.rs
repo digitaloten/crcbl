@@ -7,14 +7,32 @@
 //! file's.
 
 use crcbl::screenshot::{
-    AERIAL_EYE_UP, AERIAL_KM_PER_UNIT, OffscreenSetup, aerial_camera, aerial_fog, aerial_forward,
+    AERIAL_EYE_UP,
+    AERIAL_KM_PER_UNIT,
+    OffscreenSetup,
+    aerial_camera,
+    aerial_fog,
+    aerial_forward,
     aerial_sky,
 };
-use crcbl::shaders::atmosphere::{AerialView, SkyView};
-use crcbl_golden::{Image, srgb_decode, srgb_encode};
+use crcbl::shaders::atmosphere::{
+    AerialView,
+    SkyView,
+};
+use crcbl_golden::{
+    Image,
+    srgb_decode,
+    srgb_encode,
+};
 
 use super::{
-    EXTENT, Offscreen, SUITE, atmosphere_ray, block_channel, block_pixels, channel_order,
+    EXTENT,
+    Offscreen,
+    SUITE,
+    atmosphere_ray,
+    block_channel,
+    block_pixels,
+    channel_order,
     scene_referred,
 };
 

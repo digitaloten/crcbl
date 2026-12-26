@@ -25,33 +25,74 @@ mod recording;
 mod tickets;
 mod workshop;
 
-pub(crate) use input::{FakeInput, FakePad};
+pub(crate) use input::{
+    FakeInput,
+    FakePad,
+};
 pub(crate) use inventory::FakeInventory;
 pub(crate) use keyboard::FakeKeyboard;
-pub(crate) use ownership::{FakeApps, FakeBeta, FakeRemotePlay, FakeSession};
-pub(crate) use recording::{FakeScreenshots, FakeTimeline};
+pub(crate) use ownership::{
+    FakeApps,
+    FakeBeta,
+    FakeRemotePlay,
+    FakeSession,
+};
+pub(crate) use recording::{
+    FakeScreenshots,
+    FakeTimeline,
+};
 pub(crate) use tickets::FakeTickets;
 pub(crate) use workshop::FakeWorkshop;
 
 use std::{
-    cell::{Cell, RefCell},
+    cell::{
+        Cell,
+        RefCell,
+    },
     collections::VecDeque,
-    ffi::{c_char, c_void},
+    ffi::{
+        c_char,
+        c_void,
+    },
     ptr::NonNull,
     sync::Mutex,
 };
 
 use crate::ffi::{
-    HSteamListenSocket, HSteamNetConnection, HSteamPipe, ISteamApps, ISteamFriends,
-    ISteamMatchmaking, ISteamNetworkingSockets, ISteamNetworkingUtils, ISteamRemoteStorage,
-    ISteamUser, ISteamUserStats, ISteamUtils, Lib, SteamApiCall, SteamErrMsg,
+    HSteamListenSocket,
+    HSteamNetConnection,
+    HSteamPipe,
+    ISteamApps,
+    ISteamFriends,
+    ISteamMatchmaking,
+    ISteamNetworkingSockets,
+    ISteamNetworkingUtils,
+    ISteamRemoteStorage,
+    ISteamUser,
+    ISteamUserStats,
+    ISteamUtils,
+    Lib,
+    SteamApiCall,
+    SteamErrMsg,
     manifest::{
-        AppsFns, DispatchFns, Fns, FriendsFns, LifecycleFns, MatchmakingFns, NetFns, NetUtilsFns,
-        RemoteStorageFns, UserFns, UserStatsFns, UtilsFns,
+        AppsFns,
+        DispatchFns,
+        Fns,
+        FriendsFns,
+        LifecycleFns,
+        MatchmakingFns,
+        NetFns,
+        NetUtilsFns,
+        RemoteStorageFns,
+        UserFns,
+        UserStatsFns,
+        UtilsFns,
     },
     structs::CallbackMsg,
     structs::{
-        SteamNetConnectionInfo, SteamNetworkingIdentity, SteamNetworkingMessage,
+        SteamNetConnectionInfo,
+        SteamNetworkingIdentity,
+        SteamNetworkingMessage,
         SteamRelayNetworkStatus,
     },
 };

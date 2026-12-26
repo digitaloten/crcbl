@@ -8,18 +8,40 @@
 
 use core::future::Future;
 use core::pin::Pin;
-use core::task::{Context, Poll, Waker};
+use core::task::{
+    Context,
+    Poll,
+    Waker,
+};
 
 use crcbl_hal::{
-    AdapterId, AdapterInfo, BackendKind, BufferDesc, BufferUsage, CompositeAlpha, DeviceCaps,
-    DeviceType, Features, Format, Limits, MemoryLocation, PresentMode, SurfaceCaps,
+    AdapterId,
+    AdapterInfo,
+    BackendKind,
+    BufferDesc,
+    BufferUsage,
+    CompositeAlpha,
+    DeviceCaps,
+    DeviceType,
+    Features,
+    Format,
+    Limits,
+    MemoryLocation,
+    PresentMode,
+    SurfaceCaps,
 };
 
 use crate::ReplyWriter;
 
-use super::channel::{HandlePool, SharedChannel};
+use super::channel::{
+    HandlePool,
+    SharedChannel,
+};
 use super::device::WebGpuDevice;
-use super::instance::{SurfaceTable, WebGpuInstance};
+use super::instance::{
+    SurfaceTable,
+    WebGpuInstance,
+};
 use super::open::WebGpuInstanceOpen;
 
 mod open;

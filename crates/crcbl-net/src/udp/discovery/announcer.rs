@@ -1,14 +1,33 @@
 //! A host's voice on the LAN: queries answered, and a periodic broadcast.
 
 use std::io;
-use std::net::{Ipv4Addr, SocketAddr, SocketAddrV4, ToSocketAddrs, UdpSocket};
+use std::net::{
+    Ipv4Addr,
+    SocketAddr,
+    SocketAddrV4,
+    ToSocketAddrs,
+    UdpSocket,
+};
 use std::time::Duration;
 
-use super::wire::{ANNOUNCE_BYTES, Announcement, QUERY_TAG, Refusal, decode_query};
-use super::{ANNOUNCE_INTERVAL, DISCOVERY_BUFFER_BYTES, DISCOVERY_PORT};
+use super::wire::{
+    ANNOUNCE_BYTES,
+    Announcement,
+    QUERY_TAG,
+    Refusal,
+    decode_query,
+};
+use super::{
+    ANNOUNCE_INTERVAL,
+    DISCOVERY_BUFFER_BYTES,
+    DISCOVERY_PORT,
+};
 use crate::udp::RECEIVE_BUDGET;
 use crate::udp::session::send;
-use crate::{Clock, SystemClock};
+use crate::{
+    Clock,
+    SystemClock,
+};
 
 /// What an announcer sent and what it ignored. Every drop counted here is a
 /// datagram it left unanswered.

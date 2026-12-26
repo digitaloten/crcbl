@@ -127,12 +127,32 @@
 //! ```
 
 use std::cell::RefCell;
-use std::collections::{BTreeMap, HashMap, VecDeque};
-use std::path::{Path, PathBuf};
-use std::rc::{Rc, Weak};
+use std::collections::{
+    BTreeMap,
+    HashMap,
+    VecDeque,
+};
+use std::path::{
+    Path,
+    PathBuf,
+};
+use std::rc::{
+    Rc,
+    Weak,
+};
 
-use super::{Inbox, KeyScratch, canonical_dir, canonical_key, direct_children, is_valid_base};
-use crate::{StorageError, StorageSource};
+use super::{
+    Inbox,
+    KeyScratch,
+    canonical_dir,
+    canonical_key,
+    direct_children,
+    is_valid_base,
+};
+use crate::{
+    StorageError,
+    StorageSource,
+};
 
 /// The largest single asset body accepted, in bytes.
 ///
@@ -557,7 +577,10 @@ fn with_source<R>(absent: R, f: impl FnOnce(&FetchSource) -> R) -> R {
 /// none dereferences a pointer the caller supplied. They *return* addresses, and
 /// what JS may do with each one is the module docs' buffer-ownership section.
 pub mod shim {
-    use super::{MAX_ASSET_BYTES, with_source};
+    use super::{
+        MAX_ASSET_BYTES,
+        with_source,
+    };
 
     /// The address of the key scratch buffer, or `0` when no source is
     /// installed. Stable for the source's life.

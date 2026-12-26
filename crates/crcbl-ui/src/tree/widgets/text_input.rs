@@ -102,16 +102,41 @@ use crcbl_core::input::TextPurpose;
 use glam::Vec2;
 
 use super::super::store::Interaction;
-use super::{Ui, WidgetKind, WidgetState, typed};
+use super::{
+    Ui,
+    WidgetKind,
+    WidgetState,
+    typed,
+};
 use crate::console::caret_shown;
-use crate::edit::{ClipboardOp, Edit, LineEdit, run_at};
+use crate::edit::{
+    ClipboardOp,
+    Edit,
+    LineEdit,
+    run_at,
+};
 use crate::font::Font;
 use crate::font::bidi::char_runs;
-use crate::font::layout::{Carets, caret_stops};
-use crate::style::{Declaration, NodeSelector, PseudoClasses};
+use crate::font::layout::{
+    Carets,
+    caret_stops,
+};
+use crate::style::{
+    Declaration,
+    NodeSelector,
+    PseudoClasses,
+};
 use crate::text::FontAtlas;
 use crate::tree::emit::content_width;
-use crate::tree::{Behavior, Content, DRAG_THRESHOLD, Engagement, NodeKey, NodeStyle, Response};
+use crate::tree::{
+    Behavior,
+    Content,
+    DRAG_THRESHOLD,
+    Engagement,
+    NodeKey,
+    NodeStyle,
+    Response,
+};
 use crate::widget::NATURAL_FONT_SIZE;
 
 /// The longest gap between two presses that makes them a double-click: the

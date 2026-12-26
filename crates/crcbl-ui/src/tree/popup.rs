@@ -94,10 +94,23 @@ use glam::Vec2;
 
 use super::store::NodeKey;
 use super::tooltip::TOOLTIP_LAYER;
-use super::widgets::{WidgetKind, typed};
-use super::{Behavior, KeySource, LengthAuto, ROOT_KEY, Response, Ui};
+use super::widgets::{
+    WidgetKind,
+    typed,
+};
+use super::{
+    Behavior,
+    KeySource,
+    LengthAuto,
+    ROOT_KEY,
+    Response,
+    Ui,
+};
 use crate::draw_list::ClipRect;
-use crate::style::{Declaration, PseudoClasses};
+use crate::style::{
+    Declaration,
+    PseudoClasses,
+};
 use crate::widget::PointerInput;
 
 /// The layer a node is given when it was built in a pop-up that closed

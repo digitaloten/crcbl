@@ -38,18 +38,43 @@
 //! the three-quarter key every DCC viewport opens with. See [`key_light`].
 
 use crcbl::engine::{
-    FrameOutcome, GpuContext, GpuContextDesc, GpuError, GpuOptions, PendingGpuContext,
+    FrameOutcome,
+    GpuContext,
+    GpuContextDesc,
+    GpuError,
+    GpuOptions,
+    PendingGpuContext,
 };
-use crcbl::hal::{CommandEncoderDesc, Device, Features};
-use crcbl::math::{Mat4, Vec3};
+use crcbl::hal::{
+    CommandEncoderDesc,
+    Device,
+    Features,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
 use crcbl::prelude::*;
 use crcbl::render::{
-    MAX_TIMED_PASSES, PassTimers, RenderEffects, SkinRange, SkinnedInstanceDesc, SkinnedMesh,
-    Skinning, SkinningDesc, SkinningError, TransientPool, UiRenderer, grid::GridStyle,
+    MAX_TIMED_PASSES,
+    PassTimers,
+    RenderEffects,
+    SkinRange,
+    SkinnedInstanceDesc,
+    SkinnedMesh,
+    Skinning,
+    SkinningDesc,
+    SkinningError,
+    TransientPool,
+    UiRenderer,
+    grid::GridStyle,
     scene::InstanceDesc,
 };
 use crcbl::shaders::skinning::SkinBinding;
-use crcbl::shell::{Shell, WindowId};
+use crcbl::shell::{
+    Shell,
+    WindowId,
+};
 use crcbl::ui::draw_list::DrawList;
 use crcbl::ui::menu::MenuSkin;
 use crcbl::ui::text::FontAtlas;
@@ -1444,8 +1469,17 @@ pub fn key_light(camera: &Camera) -> DirectionalLight {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl::render::{Antialiasing, EffectOverride, EffectRequest, OrbitCamera, Projection};
-    use crcbl::screenshot::{ForwardScene, OffscreenSetup};
+    use crcbl::render::{
+        Antialiasing,
+        EffectOverride,
+        EffectRequest,
+        OrbitCamera,
+        Projection,
+    };
+    use crcbl::screenshot::{
+        ForwardScene,
+        OffscreenSetup,
+    };
     use crcbl::shaders::tonemap::TonemapCurve;
 
     /// The frame the grid proof below is drawn at.
@@ -2165,8 +2199,15 @@ mod tests {
     fn null_gpu(
         settings: crcbl::engine::SettingsSource<'_>,
     ) -> (crcbl::shell::HeadlessShell, WindowId, Gpu) {
-        use crcbl::engine::{Clock, open_window, wait_for_configure};
-        use crcbl::shell::{HeadlessShell, WindowDesc};
+        use crcbl::engine::{
+            Clock,
+            open_window,
+            wait_for_configure,
+        };
+        use crcbl::shell::{
+            HeadlessShell,
+            WindowDesc,
+        };
 
         let mut shell = HeadlessShell::new();
         let clock = Clock::new(true);
@@ -2348,9 +2389,17 @@ mod tests {
     /// switches by precedence, so a carry that set the wrong one fails here.
     #[test]
     fn a_debug_view_survives_a_reload() {
-        use crcbl::engine::{Clock, SettingsSource, open_window, wait_for_configure};
+        use crcbl::engine::{
+            Clock,
+            SettingsSource,
+            open_window,
+            wait_for_configure,
+        };
         use crcbl::render::DebugView;
-        use crcbl::shell::{HeadlessShell, WindowDesc};
+        use crcbl::shell::{
+            HeadlessShell,
+            WindowDesc,
+        };
 
         // The view is one process-global value — `crcbl::debug_view` — so this
         // check owns it for its duration and hands it back shaded.

@@ -122,14 +122,36 @@
 use std::path::Path;
 
 use crcbl::core::TickId;
-use crcbl::inventory::{Catalog, Cell, Grid, Rotation, Stack, StackId};
+use crcbl::inventory::{
+    Catalog,
+    Cell,
+    Grid,
+    Rotation,
+    Stack,
+    StackId,
+};
 use crcbl::math::DVec3;
 use crcbl::net::types::SectorId;
-use crcbl::save::{SaveDesk, SaveFailure, SaveRequest, Saved};
+use crcbl::save::{
+    SaveDesk,
+    SaveFailure,
+    SaveRequest,
+    Saved,
+};
 use crcbl::store::StorageSource;
-use crcbl::store::save::{SaveBacking, SaveData, SaveHeader, SaveReader, SaveWriter, SectorSave};
+use crcbl::store::save::{
+    SaveBacking,
+    SaveData,
+    SaveHeader,
+    SaveReader,
+    SaveWriter,
+    SectorSave,
+};
 
-use crate::foe::{self, FOES};
+use crate::foe::{
+    self,
+    FOES,
+};
 use crate::level;
 use crate::loot;
 

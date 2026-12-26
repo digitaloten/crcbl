@@ -6,10 +6,16 @@
 //! and refusing a file name that is not a legal asset key, is one answer rather
 //! than two, so it lives here instead of in whichever command needed it first.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 use crcbl_assets::DirSource;
-use crcbl_scene::{GltfScene, import_gltf};
+use crcbl_scene::{
+    GltfScene,
+    import_gltf,
+};
 use crcbl_store::web::canonical_key;
 
 use crate::report::Failure;

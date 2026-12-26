@@ -55,7 +55,10 @@
 //! holds it, which would deadlock — `std`'s lock is not re-entrant, for
 //! readers either.
 
-use std::sync::{PoisonError, RwLock};
+use std::sync::{
+    PoisonError,
+    RwLock,
+};
 
 static LOADER: RwLock<()> = RwLock::new(());
 
@@ -143,7 +146,14 @@ mod tests {
     #[test]
     #[ignore = "needs a Vulkan loader and a device"]
     fn naming_an_object_waits_for_an_instance_being_opened() {
-        use crcbl_hal::{BufferDesc, BufferUsage, DeviceDesc, Features, Instance, MemoryLocation};
+        use crcbl_hal::{
+            BufferDesc,
+            BufferUsage,
+            DeviceDesc,
+            Features,
+            Instance,
+            MemoryLocation,
+        };
 
         let instance = crate::VkInstance::open().expect("a Vulkan instance");
         let adapter = instance.adapters()[0].id;

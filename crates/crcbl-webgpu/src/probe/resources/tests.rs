@@ -1,17 +1,33 @@
 use crcbl_hal::ImageAspect;
 
 use super::shim::{
-    __crcbl_web_gpu_probe_bind_group, __crcbl_web_gpu_probe_buffer, __crcbl_web_gpu_probe_image,
-    __crcbl_web_gpu_probe_image_view, __crcbl_web_gpu_probe_sampler, __crcbl_web_gpu_probe_surface,
+    __crcbl_web_gpu_probe_bind_group,
+    __crcbl_web_gpu_probe_buffer,
+    __crcbl_web_gpu_probe_image,
+    __crcbl_web_gpu_probe_image_view,
+    __crcbl_web_gpu_probe_sampler,
+    __crcbl_web_gpu_probe_surface,
 };
 use super::*;
 use crate::Command;
 use crate::probe::shim::{
-    __crcbl_web_gpu_probe_adapter_state, __crcbl_web_gpu_probe_adapters,
-    __crcbl_web_gpu_probe_device, __crcbl_web_gpu_probe_device_state,
+    __crcbl_web_gpu_probe_adapter_state,
+    __crcbl_web_gpu_probe_adapters,
+    __crcbl_web_gpu_probe_device,
+    __crcbl_web_gpu_probe_device_state,
 };
-use crate::probe::tests::{grant, granted, open_device, take_frame, waiting_replies};
-use crate::probe::{ADAPTER_UNASKED, DEVICE_UNASKED, DEVICE_WAITING};
+use crate::probe::tests::{
+    grant,
+    granted,
+    open_device,
+    take_frame,
+    waiting_replies,
+};
+use crate::probe::{
+    ADAPTER_UNASKED,
+    DEVICE_UNASKED,
+    DEVICE_WAITING,
+};
 use crate::web::shim::__crcbl_web_gpu_stream_len;
 
 /// The surface half, which is one export and one command: the page's canvas

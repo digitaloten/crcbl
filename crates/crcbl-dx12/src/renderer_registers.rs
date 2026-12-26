@@ -19,13 +19,27 @@
 //!
 //! Host-only, and therefore on every CI leg, rather than a Windows run away.
 
-use crcbl_hal::null::{NullInstance, PipelineRecord, Recorder};
+use crcbl_hal::null::{
+    NullInstance,
+    PipelineRecord,
+    Recorder,
+};
 use crcbl_hal::{
-    DeviceCaps, DeviceDesc, Features, Format, Instance, Limits, PushConstantRange, QueueKind,
+    DeviceCaps,
+    DeviceDesc,
+    Features,
+    Format,
+    Instance,
+    Limits,
+    PushConstantRange,
+    QueueKind,
 };
 
 use crate::dxil::psv_resources;
-use crate::registers::{self, LayoutRegisters};
+use crate::registers::{
+    self,
+    LayoutRegisters,
+};
 use crate::root;
 
 /// Every binding of every set of one pipeline layout and its push-constant
@@ -141,8 +155,15 @@ fn on_demand(
     target: Format,
     shape: &str,
 ) -> (crcbl_render::ForwardRenderer, crcbl_render::Skinning) {
-    use crcbl_render::scene::{DEMO_CUBE, DEMO_UNTINTED};
-    use crcbl_shaders::probe::{GpuProbe, ProbeSteps, ProbeVolume};
+    use crcbl_render::scene::{
+        DEMO_CUBE,
+        DEMO_UNTINTED,
+    };
+    use crcbl_shaders::probe::{
+        GpuProbe,
+        ProbeSteps,
+        ProbeVolume,
+    };
 
     let mut scene = crcbl_render::scene::demo();
     scene.capacities.probes = 1;

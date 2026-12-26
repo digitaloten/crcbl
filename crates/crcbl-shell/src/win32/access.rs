@@ -44,12 +44,32 @@
 //! lifetime.
 
 use core::cell::RefCell;
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{
+    Arc,
+    Mutex,
+    PoisonError,
+};
 
-use accesskit::{ActionHandler, ActionRequest, ActivationHandler, TreeUpdate};
-use accesskit_windows::{Adapter, HWND, LPARAM, LRESULT, WPARAM};
+use accesskit::{
+    ActionHandler,
+    ActionRequest,
+    ActivationHandler,
+    TreeUpdate,
+};
+use accesskit_windows::{
+    Adapter,
+    HWND,
+    LPARAM,
+    LRESULT,
+    WPARAM,
+};
 
-use super::ffi::{Handle, Lparam, Lresult, Wparam};
+use super::ffi::{
+    Handle,
+    Lparam,
+    Lresult,
+    Wparam,
+};
 use super::proc::key;
 use crate::ShellWaker;
 

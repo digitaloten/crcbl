@@ -4,15 +4,45 @@
 
 mod common;
 
-use common::{entities, index, model, names, skeleton, world};
-use crcbl_anim::{Palette, Pose, Trs};
-use crcbl_ecs::Entity;
-use crcbl_phys::{JointKind, KineticContact, KineticSource, PhysicsSystem, Spring, Transform};
-use crcbl_ragdoll::{
-    BodyShape, GenerateSettings, Handoff, PreviousPose, Ragdoll, RagdollRig, SpawnError,
-    StrikeError, TetherError,
+use common::{
+    entities,
+    index,
+    model,
+    names,
+    skeleton,
+    world,
 };
-use glam::{DVec3, Mat4, Quat, Vec3};
+use crcbl_anim::{
+    Palette,
+    Pose,
+    Trs,
+};
+use crcbl_ecs::Entity;
+use crcbl_phys::{
+    JointKind,
+    KineticContact,
+    KineticSource,
+    PhysicsSystem,
+    Spring,
+    Transform,
+};
+use crcbl_ragdoll::{
+    BodyShape,
+    GenerateSettings,
+    Handoff,
+    PreviousPose,
+    Ragdoll,
+    RagdollRig,
+    SpawnError,
+    StrikeError,
+    TetherError,
+};
+use glam::{
+    DVec3,
+    Mat4,
+    Quat,
+    Vec3,
+};
 
 const DT: f64 = 1.0 / 60.0;
 /// The height the character stands at when it dies, in metres.

@@ -4,9 +4,19 @@
 
 use std::borrow::Cow;
 
-use crcbl_core::input::{KeyCode, PointerButton};
+use crcbl_core::input::{
+    KeyCode,
+    PointerButton,
+};
 
-use crate::{Binding, PadButton, PadKind, PointerAxis, Stick, Trigger};
+use crate::{
+    Binding,
+    PadButton,
+    PadKind,
+    PointerAxis,
+    Stick,
+    Trigger,
+};
 
 /// What a hint calls each input — a label table a game can override entry by
 /// entry.
@@ -249,7 +259,13 @@ fn key_label(key: KeyCode) -> &'static str {
 /// What is printed on `button` of a pad of `kind` — the table
 /// [`HintLabels::pad_button`] documents.
 const fn pad_button_label(kind: PadKind, button: PadButton) -> &'static str {
-    use PadKind::{Generic, PlayStation, SteamDeck, Switch, Xbox};
+    use PadKind::{
+        Generic,
+        PlayStation,
+        SteamDeck,
+        Switch,
+        Xbox,
+    };
     match button {
         PadButton::South => match kind {
             Xbox | SteamDeck => "A",

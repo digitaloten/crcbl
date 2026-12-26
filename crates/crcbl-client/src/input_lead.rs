@@ -80,7 +80,10 @@ use std::time::Duration;
 
 use crcbl_core::TickId;
 use crcbl_core::time::DEFAULT_MAX_CATCH_UP_TICKS;
-use crcbl_net::{InputTiming, MAX_INPUT_LEAD};
+use crcbl_net::{
+    InputTiming,
+    MAX_INPUT_LEAD,
+};
 
 /// How far into the range of leads that have an input read in time — in the
 /// server's last reading before its tick runs — the lead aims, in server

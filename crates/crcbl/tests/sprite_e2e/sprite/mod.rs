@@ -24,10 +24,24 @@
 //! subtree and import this fixture anyway, because they are sprite quads with a
 //! different generator in front of them.
 
-use crate::harness::{Headless, poisoned};
+use crate::harness::{
+    Headless,
+    poisoned,
+};
 use crcbl::hal::{
-    BufferDesc, BufferImageCopy, BufferUsage, CommandEncoderDesc, Device, Extent3d, Features,
-    Format, ImageAspect, ImageSubresourceLayers, MemoryLocation, PresentInfo, ResourceState,
+    BufferDesc,
+    BufferImageCopy,
+    BufferUsage,
+    CommandEncoderDesc,
+    Device,
+    Extent3d,
+    Features,
+    Format,
+    ImageAspect,
+    ImageSubresourceLayers,
+    MemoryLocation,
+    PresentInfo,
+    ResourceState,
     SubmitInfo,
 };
 

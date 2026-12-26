@@ -101,24 +101,49 @@
 //! 6. **A render pass needed a view the seam would not give it** — *fixed in
 //!    the seam*, `AcquiredFrame::view`.
 
-pub use crcbl::engine::{FrameOutcome, GpuError};
+pub use crcbl::engine::{
+    FrameOutcome,
+    GpuError,
+};
 
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
-use crcbl::engine::{GpuContext, GpuContextDesc, GpuOptions, Pacing};
+use crcbl::engine::{
+    GpuContext,
+    GpuContextDesc,
+    GpuOptions,
+    Pacing,
+};
 use crcbl::hal::CommandEncoderDesc;
 use crcbl::prelude::*;
-use crcbl::render::scene::{DEMO_CUBE, DEMO_UNTINTED};
+use crcbl::render::scene::{
+    DEMO_CUBE,
+    DEMO_UNTINTED,
+};
 use crcbl::render::{
-    Camera, DirectionalLight, ForwardRenderer, InstanceDesc, InstanceHandle, MAX_TIMED_PASSES,
-    PassTimers, RenderGraph, TransientPool, UiRenderer,
+    Camera,
+    DirectionalLight,
+    ForwardRenderer,
+    InstanceDesc,
+    InstanceHandle,
+    MAX_TIMED_PASSES,
+    PassTimers,
+    RenderGraph,
+    TransientPool,
+    UiRenderer,
 };
 use crcbl::shell::WindowId;
 use crcbl::ui::draw_list::DrawList;
 use crcbl::ui::menu::MenuSkin;
 use crcbl::ui::text::FontAtlas;
 
-use crate::stress::{Fixture, Stress};
+use crate::stress::{
+    Fixture,
+    Stress,
+};
 
 const FRAMES_IN_FLIGHT: usize = crcbl::engine::FRAMES_IN_FLIGHT;
 
@@ -657,11 +682,22 @@ mod tests {
     use super::*;
 
     use crcbl::backend::GpuBackend;
-    use crcbl::engine::{Clock, SettingsSource, open_window, wait_for_configure};
+    use crcbl::engine::{
+        Clock,
+        SettingsSource,
+        open_window,
+        wait_for_configure,
+    };
     use crcbl::render::RenderEffects;
-    use crcbl::shell::{HeadlessShell, WindowDesc};
+    use crcbl::shell::{
+        HeadlessShell,
+        WindowDesc,
+    };
     use crcbl::store::settings::SETTINGS_FILE;
-    use crcbl::store::{MemoryStorage, StorageSource};
+    use crcbl::store::{
+        MemoryStorage,
+        StorageSource,
+    };
 
     /// A settings store holding one `settings.toml`.
     fn settings_file(toml: &str) -> MemoryStorage {

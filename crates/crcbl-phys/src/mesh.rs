@@ -73,7 +73,10 @@ use std::sync::Arc;
 use glam::DVec3;
 
 pub use self::query::MeshHit;
-pub(crate) use self::query::{MeshScratch, PlacedMesh};
+pub(crate) use self::query::{
+    MeshScratch,
+    PlacedMesh,
+};
 use crate::broadphase::Bvh;
 use crate::collider::Aabb;
 

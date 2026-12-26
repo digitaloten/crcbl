@@ -23,10 +23,21 @@
 //! "Cross-target determinism: the CPU side takes `libm`"; bracket is not one of
 //! the crates it names.
 
-use crcbl::core::rand::{hash_unit, salt};
+use crcbl::core::rand::{
+    hash_unit,
+    salt,
+};
 
-use crate::queue::{PlayerId, Queue};
-use crate::rating::{Outcome, Rating, resolve, settle};
+use crate::queue::{
+    PlayerId,
+    Queue,
+};
+use crate::rating::{
+    Outcome,
+    Rating,
+    resolve,
+    settle,
+};
 
 /// The lowest true skill in a generated population.
 const SKILL_FLOOR: f64 = 1000.0;

@@ -10,13 +10,27 @@
 //! [`MAX_TEXT_BYTES`].
 
 use core::ffi::c_char;
-use std::{ffi::CString, path::PathBuf};
+use std::{
+    ffi::CString,
+    path::PathBuf,
+};
 
 use super::Apps;
 use crate::{
-    AppId, EResult, SteamCall, SteamError, SteamId,
-    call::{CallRow, private::Answer},
-    callbacks::{Base, fixed_string, read},
+    AppId,
+    EResult,
+    SteamCall,
+    SteamError,
+    SteamId,
+    call::{
+        CallRow,
+        private::Answer,
+    },
+    callbacks::{
+        Base,
+        fixed_string,
+        read,
+    },
     client::Client,
     error::c_string,
     ffi::structs,

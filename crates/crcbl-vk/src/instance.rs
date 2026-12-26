@@ -1,19 +1,53 @@
 //! [`VkInstance`]: the loader, the instance, adapter enumeration and surfaces.
 
-use core::ffi::{CStr, c_void};
-use std::sync::{Arc, Mutex, MutexGuard};
-
-use ash::{ext, khr, lunarg, vk};
-
-use crcbl_core::{Pool, SurfaceTarget};
-use crcbl_hal::{
-    AdapterId, AdapterInfo, BackendKind, CompositeAlpha, Device, DeviceCaps, DeviceDesc,
-    DeviceRequestState, Format, HalError, Instance, PresentMode, SurfaceCaps, SurfaceHandle,
+use core::ffi::{
+    CStr,
+    c_void,
+};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
 };
 
-use crate::adapter::{self, AdapterRecord};
+use ash::{
+    ext,
+    khr,
+    lunarg,
+    vk,
+};
+
+use crcbl_core::{
+    Pool,
+    SurfaceTarget,
+};
+use crcbl_hal::{
+    AdapterId,
+    AdapterInfo,
+    BackendKind,
+    CompositeAlpha,
+    Device,
+    DeviceCaps,
+    DeviceDesc,
+    DeviceRequestState,
+    Format,
+    HalError,
+    Instance,
+    PresentMode,
+    SurfaceCaps,
+    SurfaceHandle,
+};
+
+use crate::adapter::{
+    self,
+    AdapterRecord,
+};
 use crate::conv;
-use crate::debug::{self, ValidationReport, ValidationSink};
+use crate::debug::{
+    self,
+    ValidationReport,
+    ValidationSink,
+};
 use crate::loader;
 
 /// The Vulkan API version this backend targets.

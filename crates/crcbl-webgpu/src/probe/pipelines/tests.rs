@@ -1,13 +1,27 @@
 use super::shim::{
-    __crcbl_web_gpu_probe_compute_pipeline, __crcbl_web_gpu_probe_graphics_pipeline,
-    __crcbl_web_gpu_probe_pipeline_layout, __crcbl_web_gpu_probe_shader_module,
+    __crcbl_web_gpu_probe_compute_pipeline,
+    __crcbl_web_gpu_probe_graphics_pipeline,
+    __crcbl_web_gpu_probe_pipeline_layout,
+    __crcbl_web_gpu_probe_shader_module,
 };
 use super::*;
 use crate::Command;
 use crate::probe::resources::PROBE_BIND_GROUP_LAYOUT;
-use crate::probe::shim::{__crcbl_web_gpu_probe_device, __crcbl_web_gpu_probe_device_state};
-use crate::probe::tests::{grant, granted, open_device, take_frame, waiting_replies};
-use crate::probe::{DEVICE_WAITING, PROBE_BIND_GROUP};
+use crate::probe::shim::{
+    __crcbl_web_gpu_probe_device,
+    __crcbl_web_gpu_probe_device_state,
+};
+use crate::probe::tests::{
+    grant,
+    granted,
+    open_device,
+    take_frame,
+    waiting_replies,
+};
+use crate::probe::{
+    DEVICE_WAITING,
+    PROBE_BIND_GROUP,
+};
 use crate::web::shim::__crcbl_web_gpu_stream_len;
 
 /// The shader module shares its bits with everything else, so seven kinds now

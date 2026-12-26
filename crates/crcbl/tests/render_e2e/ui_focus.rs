@@ -11,8 +11,15 @@
 //! and the swapchain encodes it back.
 
 use crcbl::screenshot::{
-    Scene, UI_FOCUS_LIST_PADDING, UI_FOCUS_RING, UI_FOCUS_RING_OFFSET, UI_FOCUS_RING_WIDTH,
-    UI_FOCUS_ROW_HEIGHT, UI_FOCUS_TARGET, UiFocusLayout, ui_focus_layout,
+    Scene,
+    UI_FOCUS_LIST_PADDING,
+    UI_FOCUS_RING,
+    UI_FOCUS_RING_OFFSET,
+    UI_FOCUS_RING_WIDTH,
+    UI_FOCUS_ROW_HEIGHT,
+    UI_FOCUS_TARGET,
+    UiFocusLayout,
+    ui_focus_layout,
 };
 use crcbl_golden::Image;
 use glam::Vec2;

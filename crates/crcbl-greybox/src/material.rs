@@ -35,7 +35,10 @@
 
 use std::borrow::Cow;
 
-use crcbl_render::scene::{PageDesc, PageKind};
+use crcbl_render::scene::{
+    PageDesc,
+    PageKind,
+};
 use crcbl_shaders::mesh::GpuMaterial;
 
 /// The grid layer's index in the page — the number [`grid_material`]'s

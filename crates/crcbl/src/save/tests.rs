@@ -2,7 +2,10 @@
 //! record and the storage section drawn from it.
 
 use super::*;
-use crcbl_ui::{DebugModule, DebugSection};
+use crcbl_ui::{
+    DebugModule,
+    DebugSection,
+};
 
 /// A save of `file` at `tick`, `bytes` long.
 fn saved(file: &str, tick: u64, bytes: usize) -> Saved {

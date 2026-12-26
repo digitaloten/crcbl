@@ -5,13 +5,37 @@
 use crcbl::core::input::KeyCode;
 use crcbl::engine::ExitReason;
 use crcbl::math::Vec2;
-use crcbl::shell::{ButtonState, HeadlessShell, PhysicalPoint, PointerButton};
+use crcbl::shell::{
+    ButtonState,
+    HeadlessShell,
+    PhysicalPoint,
+    PointerButton,
+};
 use crcbl::ui::draw_list::DrawCommand;
 
-use super::tests::{frames, headless, scripted, tap};
-use super::{KIND_KEYS, Loop};
-use crate::build_menu::{HOVER, MAX_TIER, Pick, UPGRADE, pad_top, plot_under};
-use crate::tower::{self, Kind, Tier};
+use super::tests::{
+    frames,
+    headless,
+    scripted,
+    tap,
+};
+use super::{
+    KIND_KEYS,
+    Loop,
+};
+use crate::build_menu::{
+    HOVER,
+    MAX_TIER,
+    Pick,
+    UPGRADE,
+    pad_top,
+    plot_under,
+};
+use crate::tower::{
+    self,
+    Kind,
+    Tier,
+};
 
 /// Where `plot`'s pad is on the screen, through the camera the frame is drawn
 /// from.

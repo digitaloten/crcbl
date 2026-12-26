@@ -5,8 +5,15 @@
 
 use std::collections::HashMap;
 
-use crate::gamepad::{radial_deadzone, valid_deadzone};
-use crate::{GamepadId, GamepadSnapshot, Stick};
+use crate::gamepad::{
+    radial_deadzone,
+    valid_deadzone,
+};
+use crate::{
+    GamepadId,
+    GamepadSnapshot,
+    Stick,
+};
 
 /// What [`ActivePad::submit`] did with a snapshot.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -148,7 +155,10 @@ impl ActivePad {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{PadAxis, PadKind};
+    use crate::{
+        PadAxis,
+        PadKind,
+    };
 
     const DEAD: f32 = 0.2;
 

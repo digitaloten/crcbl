@@ -61,7 +61,11 @@
 //! after [`GAP_S`], so a field nobody is playing still plays — the command
 //! brings the next one forward rather than being the only way to see one.
 
-use crate::creep::{ALL, KINDS, Kind};
+use crate::creep::{
+    ALL,
+    KINDS,
+    Kind,
+};
 
 /// One row of the scripted table.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -490,7 +494,10 @@ impl Waves {
 mod tests {
     use super::*;
     use crate::creep::CREEPS;
-    use crate::tower::{self, Tier};
+    use crate::tower::{
+        self,
+        Tier,
+    };
 
     /// One tick at the sample's own rate.
     const DT: f64 = 1.0 / crate::game::DEFAULT_TICK_HZ as f64;
@@ -781,7 +788,11 @@ mod tests {
     /// the whole economy decoration.
     #[test]
     fn the_bounties_pay_for_the_plan_the_last_rows_need() {
-        use tower::Kind::{Bolt, Slow, Splash};
+        use tower::Kind::{
+            Bolt,
+            Slow,
+            Splash,
+        };
 
         let plan = [Bolt, Bolt, Bolt, Splash, Slow];
         assert_eq!(

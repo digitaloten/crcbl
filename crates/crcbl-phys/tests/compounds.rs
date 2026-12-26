@@ -4,12 +4,26 @@
 //! As in `stacking.rs` and `settling.rs`, every bound was measured before it
 //! was written down, and each says what it was measured at.
 
-use crcbl_ecs::{Entity, SystemTrait as _};
-use crcbl_phys::{
-    Aabb, ColliderComponent, CompoundShape, ContactBody, ContactReport, ContactSettings,
-    GravityForce, PhysicsSystem, SurfaceMaterial, Transform,
+use crcbl_ecs::{
+    Entity,
+    SystemTrait as _,
 };
-use glam::{DQuat, DVec3};
+use crcbl_phys::{
+    Aabb,
+    ColliderComponent,
+    CompoundShape,
+    ContactBody,
+    ContactReport,
+    ContactSettings,
+    GravityForce,
+    PhysicsSystem,
+    SurfaceMaterial,
+    Transform,
+};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
 /// The tick every test steps by: the engine's default 60 Hz.
 const DT: f64 = 1.0 / 60.0;

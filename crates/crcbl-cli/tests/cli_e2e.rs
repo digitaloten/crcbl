@@ -18,8 +18,14 @@
 
 #![cfg(feature = "cli-e2e")]
 
-use std::path::{Path, PathBuf};
-use std::process::{Command, Output};
+use std::path::{
+    Path,
+    PathBuf,
+};
+use std::process::{
+    Command,
+    Output,
+};
 
 fn engine_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))

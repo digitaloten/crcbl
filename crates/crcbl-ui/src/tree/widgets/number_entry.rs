@@ -60,12 +60,32 @@
 //! value before any step taken while engaged, as back does for every engaged
 //! widget, even across a refused accept.
 
-use super::super::store::{Interaction, NodeKey};
-use super::text_input::{EditState, Line};
+use super::super::store::{
+    Interaction,
+    NodeKey,
+};
+use super::text_input::{
+    EditState,
+    Line,
+};
 use super::value::sealed::Sealed;
-use super::{TextInputOptions, Ui, WidgetState};
-use crate::style::{Declaration, NodeSelector};
-use crate::tree::{Direction, Engagement, LengthAuto, NavStep, Overflow, Response};
+use super::{
+    TextInputOptions,
+    Ui,
+    WidgetState,
+};
+use crate::style::{
+    Declaration,
+    NodeSelector,
+};
+use crate::tree::{
+    Direction,
+    Engagement,
+    LengthAuto,
+    NavStep,
+    Overflow,
+    Response,
+};
 
 /// The drag-value a number is typed into: its node, and what it is held to.
 #[derive(Clone, Copy, Debug)]

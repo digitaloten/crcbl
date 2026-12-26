@@ -5,11 +5,26 @@
 use crcbl::core::input::KeyCode;
 use crcbl::engine::ExitReason;
 use crcbl::shell::HeadlessShell;
-use crcbl_sample_test::{headless_common, ui_text};
+use crcbl_sample_test::{
+    headless_common,
+    ui_text,
+};
 
-use super::tests::{frames, headless, scripted, tap};
-use super::{CAMERA_KEY, Loop, Options};
-use crate::dev_camera::{CONTEXT, Mode};
+use super::tests::{
+    frames,
+    headless,
+    scripted,
+    tap,
+};
+use super::{
+    CAMERA_KEY,
+    Loop,
+    Options,
+};
+use crate::dev_camera::{
+    CONTEXT,
+    Mode,
+};
 
 /// Holds `key` down for `count` frames, then lets it go and runs a frame.
 fn hold(engine: &mut Loop<HeadlessShell>, key: KeyCode, count: usize) {

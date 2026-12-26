@@ -18,11 +18,25 @@
 #![cfg(target_os = "linux")]
 
 use crcbl_app::adapter::PowerPreference;
-use crcbl_app::present::{Presenter, PresenterDesc};
+use crcbl_app::present::{
+    Presenter,
+    PresenterDesc,
+};
 use crcbl_app::window::wait_for_configure;
-use crcbl_hal::{DeviceType, SurfaceTarget};
-use crcbl_shell::{LogicalSize, Shell, ShellBackend, WindowDesc};
-use crcbl_vk::drivers::{Driver, PCI_VENDOR_NVIDIA};
+use crcbl_hal::{
+    DeviceType,
+    SurfaceTarget,
+};
+use crcbl_shell::{
+    LogicalSize,
+    Shell,
+    ShellBackend,
+    WindowDesc,
+};
+use crcbl_vk::drivers::{
+    Driver,
+    PCI_VENDOR_NVIDIA,
+};
 
 /// A window's presenter and the shell it is on, in the order they drop: the
 /// presenter's surface is on the shell's connection, so a shell dropped first

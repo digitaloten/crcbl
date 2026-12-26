@@ -55,7 +55,10 @@
 //! [`__crcbl_lantern_error_ptr`], [`__crcbl_lantern_error_len`],
 //! [`__crcbl_lantern_log_take`], [`__crcbl_lantern_log_ptr`].
 
-use crate::app::{Loop, PendingLoop};
+use crate::app::{
+    Loop,
+    PendingLoop,
+};
 use crate::args::Options;
 
 // ---------------------------------------------------------------------------

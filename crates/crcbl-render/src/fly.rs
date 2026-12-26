@@ -37,12 +37,21 @@
 //! mouse hand free uses to nudge the framing a few degrees, and they are the
 //! only turn a shell without pointer lock has.
 
-use core::f32::consts::{FRAC_PI_2, PI};
+use core::f32::consts::{
+    FRAC_PI_2,
+    PI,
+};
 
 use crcbl_core::input::KeyCode;
-use glam::{Vec2, Vec3};
+use glam::{
+    Vec2,
+    Vec3,
+};
 
-use crate::camera::{Camera, Projection};
+use crate::camera::{
+    Camera,
+    Projection,
+};
 
 /// How fast the camera walks by default, in metres a second.
 ///

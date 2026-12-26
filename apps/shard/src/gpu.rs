@@ -56,20 +56,43 @@
 
 use crate::foe::FoeView;
 use crcbl::engine::{
-    DevicePathRows, ForcedPaths, FrameOutcome, GpuContext, GpuContextDesc, GpuError, GpuOptions,
+    DevicePathRows,
+    ForcedPaths,
+    FrameOutcome,
+    GpuContext,
+    GpuContextDesc,
+    GpuError,
+    GpuOptions,
 };
-use crcbl::hal::{BindingModel, CommandEncoderDesc, DeviceCaps, GeometryPath, LightingPath};
+use crcbl::hal::{
+    BindingModel,
+    CommandEncoderDesc,
+    DeviceCaps,
+    GeometryPath,
+    LightingPath,
+};
 use crcbl::math::DVec3;
 use crcbl::render::{
-    Camera, EffectRequest, ForwardRenderer, MAX_TIMED_PASSES, PassTimers, RenderEffects,
-    RenderGraph, TransientPool, UiRenderer,
+    Camera,
+    EffectRequest,
+    ForwardRenderer,
+    MAX_TIMED_PASSES,
+    PassTimers,
+    RenderEffects,
+    RenderGraph,
+    TransientPool,
+    UiRenderer,
 };
 use crcbl::ui::draw_list::DrawList;
 use crcbl::ui::menu::MenuSkin;
 use crcbl::ui::text::FontAtlas;
 
 use crate::light;
-use crate::zone::{self, Figure, Foes};
+use crate::zone::{
+    self,
+    Figure,
+    Foes,
+};
 
 const FRAMES_IN_FLIGHT: usize = crcbl::engine::FRAMES_IN_FLIGHT;
 
@@ -596,8 +619,14 @@ mod tests {
     /// same words whatever it was handed would pass against one.
     #[test]
     fn the_paths_row_names_what_the_device_selected() {
-        use crcbl::hal::{Features, Limits};
-        use crcbl::ui::{DebugModule, DebugSection};
+        use crcbl::hal::{
+            Features,
+            Limits,
+        };
+        use crcbl::ui::{
+            DebugModule,
+            DebugSection,
+        };
 
         let rows_of = |paths: &Paths| {
             let mut section = DebugSection::default();
@@ -666,7 +695,10 @@ mod tests {
     /// pass against one reading.
     #[test]
     fn the_effect_row_says_what_the_frame_resolved() {
-        use crcbl::hal::{Features, Limits};
+        use crcbl::hal::{
+            Features,
+            Limits,
+        };
 
         let caps = DeviceCaps {
             features: Features::empty(),

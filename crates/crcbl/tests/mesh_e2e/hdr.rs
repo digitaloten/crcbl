@@ -17,11 +17,26 @@
 
 use crate::harness::Headless;
 use crate::mesh_scene::{
-    MESH_EXTENT, mesh_camera, place_cube, place_cube_at, render_mesh, render_mesh_lit,
+    MESH_EXTENT,
+    mesh_camera,
+    place_cube,
+    place_cube_at,
+    render_mesh,
+    render_mesh_lit,
 };
 use crcbl::render::{
-    Antialiasing, DirectionalLight, EffectOverride, EffectRequest, Fog, ForwardRenderer, Light,
-    PointLight, Projection, RenderEffects, Sky, TransientPool,
+    Antialiasing,
+    DirectionalLight,
+    EffectOverride,
+    EffectRequest,
+    Fog,
+    ForwardRenderer,
+    Light,
+    PointLight,
+    Projection,
+    RenderEffects,
+    Sky,
+    TransientPool,
 };
 use crcbl_shaders::tonemap::TonemapCurve;
 

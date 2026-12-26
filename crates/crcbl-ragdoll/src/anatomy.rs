@@ -7,13 +7,31 @@ mod names;
 use core::f64::consts::PI;
 
 use crcbl_core::trig::atan2;
-use crcbl_phys::{Spring, rotation_from_scaled_axis};
-use glam::{DQuat, DVec3};
+use crcbl_phys::{
+    Spring,
+    rotation_from_scaled_axis,
+};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
-use crate::limits::{SoftRange, SoftSwing, SwingTwist};
-use crate::rig::{RigJointKind, joint_rotation};
+use crate::limits::{
+    SoftRange,
+    SoftSwing,
+    SwingTwist,
+};
+use crate::rig::{
+    RigJointKind,
+    joint_rotation,
+};
 use ellipse::Ellipse;
-use names::{Digit, Role, Side, roles};
+use names::{
+    Digit,
+    Role,
+    Side,
+    roles,
+};
 
 /// The humanoid profile [`RagdollRig::generate`](crate::RagdollRig::generate)
 /// takes from [`GenerateSettings::anatomy`](crate::GenerateSettings::anatomy):

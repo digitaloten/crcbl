@@ -44,12 +44,22 @@ use std::collections::HashMap;
 
 use crcbl_net::Transport;
 use crcbl_phys::{
-    ColliderComponent, ColliderId, OverlapHit, PhysicsWorld, QueryFilter, QueryScratch, Ray,
-    Segment, ShapeHit,
+    ColliderComponent,
+    ColliderId,
+    OverlapHit,
+    PhysicsWorld,
+    QueryFilter,
+    QueryScratch,
+    Ray,
+    Segment,
+    ShapeHit,
 };
 use glam::DVec3;
 
-use crate::{Client, InterpolatedState};
+use crate::{
+    Client,
+    InterpolatedState,
+};
 
 /// A replicated entity's collider, and the shape it was added as.
 #[derive(Debug)]

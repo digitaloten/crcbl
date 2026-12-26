@@ -33,10 +33,21 @@
 //! honest picture of "no bounce was computed".
 
 use crcbl::math::Vec3;
-use crcbl::render::{ProbeGrid, ProbeUpdate};
-use crcbl::shaders::probe::{GpuProbe, ProbeSteps, ProbeVolume};
+use crcbl::render::{
+    ProbeGrid,
+    ProbeUpdate,
+};
+use crcbl::shaders::probe::{
+    GpuProbe,
+    ProbeSteps,
+    ProbeVolume,
+};
 
-use crate::room::{HALF_DEPTH, HALF_WIDTH, HEIGHT};
+use crate::room::{
+    HALF_DEPTH,
+    HALF_WIDTH,
+    HEIGHT,
+};
 
 // ---------------------------------------------------------------------------
 // The room's interior, as one box

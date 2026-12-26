@@ -3,7 +3,11 @@
 use core::convert::Infallible;
 
 use rand_chacha::ChaCha8Rng;
-use rand_core::{Rng as _, SeedableRng, TryRng};
+use rand_core::{
+    Rng as _,
+    SeedableRng,
+    TryRng,
+};
 
 use crate::Error;
 use crate::entropy::entropy;

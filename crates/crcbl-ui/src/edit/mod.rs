@@ -64,7 +64,10 @@
 #[cfg(test)]
 mod tests;
 
-use crcbl_core::input::{KeyCode, Modifiers};
+use crcbl_core::input::{
+    KeyCode,
+    Modifiers,
+};
 use unicode_segmentation::UnicodeSegmentation;
 
 use crate::font::cluster;

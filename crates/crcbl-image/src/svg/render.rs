@@ -39,16 +39,58 @@ use std::collections::HashMap;
 use std::rc::Rc;
 
 use super::canvas::Canvas;
-use super::paint::{self, Gradient, Shape, Spread, Stop};
-use super::path::{self, Path, Rect, Segment};
-use super::stroke::{self, Stroke};
-use super::style::{self, Cascade, Length, Paint, Specified, Style, length};
-use super::text::{FaceCache, Fonts};
-use super::transform::{self, Transform};
-use super::xml::{Document, Element, Namespace};
-use super::{malformed, unsupported};
-use crate::raster::{FillRule, Point, Rasterizer};
-use crate::{ImageError, Limits};
+use super::paint::{
+    self,
+    Gradient,
+    Shape,
+    Spread,
+    Stop,
+};
+use super::path::{
+    self,
+    Path,
+    Rect,
+    Segment,
+};
+use super::stroke::{
+    self,
+    Stroke,
+};
+use super::style::{
+    self,
+    Cascade,
+    Length,
+    Paint,
+    Specified,
+    Style,
+    length,
+};
+use super::text::{
+    FaceCache,
+    Fonts,
+};
+use super::transform::{
+    self,
+    Transform,
+};
+use super::xml::{
+    Document,
+    Element,
+    Namespace,
+};
+use super::{
+    malformed,
+    unsupported,
+};
+use crate::raster::{
+    FillRule,
+    Point,
+    Rasterizer,
+};
+use crate::{
+    ImageError,
+    Limits,
+};
 
 /// The deepest the walk recurses, counting each element entered and each
 /// reference followed: past it, a chain of `use` elements is refused before

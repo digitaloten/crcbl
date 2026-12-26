@@ -70,14 +70,25 @@
 
 use crcbl::math::Vec2;
 use crcbl::ui::draw_list::DrawList;
-use crcbl::ui::readout::{NATURAL_SCALE, ReadoutPanel, ReadoutRow};
+use crcbl::ui::readout::{
+    NATURAL_SCALE,
+    ReadoutPanel,
+    ReadoutRow,
+};
 use crcbl::ui::text::FontAtlas;
 use crcbl::ui::widget::NATURAL_FONT_SIZE;
 
 use crate::game::RenderState;
 use crate::scene::Plot;
-use crate::tower::{self, Tier};
-use crate::wave::{Outcome, STARTING_LIVES, WAVES};
+use crate::tower::{
+    self,
+    Tier,
+};
+use crate::wave::{
+    Outcome,
+    STARTING_LIVES,
+    WAVES,
+};
 
 const PANEL_BG: [f32; 4] = [0.06, 0.09, 0.07, 0.80];
 const BORDER: [f32; 4] = [0.34, 0.44, 0.36, 1.0];
@@ -327,8 +338,14 @@ mod tests {
     use super::*;
     use crcbl::ui::draw_list::DrawCommand;
 
-    use crate::map::{MAX_PLOTS, Map};
-    use crate::tower::{Kind, TowerView};
+    use crate::map::{
+        MAX_PLOTS,
+        Map,
+    };
+    use crate::tower::{
+        Kind,
+        TowerView,
+    };
 
     /// A window the page is laid out against.
     const EXTENT: (u32, u32) = (960, 720);

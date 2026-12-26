@@ -3,7 +3,10 @@
 
 use super::*;
 
-use super::files::{chord, type_and_enter};
+use super::files::{
+    chord,
+    type_and_enter,
+};
 
 /// Towers' path: a system no scene from empty lists, of a component that is
 /// no mesh.
@@ -135,7 +138,10 @@ pub(super) fn environment_field(
 /// one undo.
 #[test]
 fn the_environment_takes_a_paste_and_a_copy_and_a_drag_is_one_undo() {
-    use crcbl::shell::{ClipboardOffer, MimeType};
+    use crcbl::shell::{
+        ClipboardOffer,
+        MimeType,
+    };
 
     let mut editor = headless(200);
     editor.frame().expect("a frame");

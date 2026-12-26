@@ -4,14 +4,37 @@
 //! snapshot — on the other side.
 
 use crcbl_client::Client;
-use crcbl_ecs::{Access, DebugCtx, Entity, Shared, SystemTrait};
+use crcbl_ecs::{
+    Access,
+    DebugCtx,
+    Entity,
+    Shared,
+    SystemTrait,
+};
 use crcbl_net::auth::SessionCrypto;
-use crcbl_net::{InMemoryTransport, Message, Trust};
+use crcbl_net::{
+    InMemoryTransport,
+    Message,
+    Trust,
+};
 
-use super::tests::{COMPATIBILITY, TICK, TICK_HZ, reply, say_hello};
+use super::tests::{
+    COMPATIBILITY,
+    TICK,
+    TICK_HZ,
+    reply,
+    say_hello,
+};
 use super::*;
-use crate::cadence::{SNAPSHOT_INTERVAL_STEPS, STEP_DOWN_AFTER, STEP_UP_AFTER};
-use crate::{KEYFRAME_RECOVERY_SNAPSHOTS, peer};
+use crate::cadence::{
+    SNAPSHOT_INTERVAL_STEPS,
+    STEP_DOWN_AFTER,
+    STEP_UP_AFTER,
+};
+use crate::{
+    KEYFRAME_RECOVERY_SNAPSHOTS,
+    peer,
+};
 
 /// What a [`Narrow`] link reports its unreliable channel takes: a few of
 /// [`Churn`]'s updates, far under one tick of its change.

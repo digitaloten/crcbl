@@ -11,10 +11,17 @@ use std::hash::Hasher;
 
 use crcbl_ecs::SystemTrait as _;
 use crcbl_phys::{
-    MAX_ROTATION_LENGTH_ERROR, MassProperties, PhysicsSystem, RigidBody, Transform,
+    MAX_ROTATION_LENGTH_ERROR,
+    MassProperties,
+    PhysicsSystem,
+    RigidBody,
+    Transform,
     rotation_from_scaled_axis,
 };
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
 /// Build an entity from a raw index; see `dynamics.rs`'s twin.
 fn test_entity(index: u32) -> crcbl_ecs::Entity {

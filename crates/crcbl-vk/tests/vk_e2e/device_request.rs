@@ -17,8 +17,15 @@
 
 use crate::harness::instance;
 use crcbl_hal::{
-    BindingModel, BufferDesc, BufferUsage, DeviceDesc, Features, GeometryPath, Instance,
-    LightingPath, MemoryLocation,
+    BindingModel,
+    BufferDesc,
+    BufferUsage,
+    DeviceDesc,
+    Features,
+    GeometryPath,
+    Instance,
+    LightingPath,
+    MemoryLocation,
 };
 
 /// Everything this backend reports about mesh shading and ray tracing.

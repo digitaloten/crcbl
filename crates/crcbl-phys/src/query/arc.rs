@@ -39,11 +39,25 @@
 //! it got to, after [`ARC_MAX_ITERATIONS`] steps. Either way the time
 //! reported is never later than the first touch.
 
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
-use super::{TurnedCapsule, contact_box, nearest_on_box};
-use crate::collider::{Aabb, BoxCollider, Sphere};
-use crate::contact::manifold::{closest_between_segments, gap};
+use super::{
+    TurnedCapsule,
+    contact_box,
+    nearest_on_box,
+};
+use crate::collider::{
+    Aabb,
+    BoxCollider,
+    Sphere,
+};
+use crate::contact::manifold::{
+    closest_between_segments,
+    gap,
+};
 use crate::contact::shape::ContactShape;
 
 /// How short the next safe step of

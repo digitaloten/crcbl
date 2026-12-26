@@ -7,10 +7,25 @@ use core::ops::Range;
 
 use glam::Vec2;
 
-use super::{LineBytes, PositionedGlyph, TextLayout, TextLine, pieces};
-use crate::font::bidi::{Bidi, visual_order};
-use crate::font::shape::{ShapedGlyph, shape};
-use crate::font::{Font, breaks};
+use super::{
+    LineBytes,
+    PositionedGlyph,
+    TextLayout,
+    TextLine,
+    pieces,
+};
+use crate::font::bidi::{
+    Bidi,
+    visual_order,
+};
+use crate::font::shape::{
+    ShapedGlyph,
+    shape,
+};
+use crate::font::{
+    Font,
+    breaks,
+};
 
 /// One piece of the line being filled: a word, or a run of spaces.
 #[derive(Clone, Debug)]

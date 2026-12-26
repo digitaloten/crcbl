@@ -1,5 +1,6 @@
 use super::shim::{
-    __crcbl_web_gpu_probe_dispatch_indirect, __crcbl_web_gpu_probe_dispatch_indirect_bytes_len,
+    __crcbl_web_gpu_probe_dispatch_indirect,
+    __crcbl_web_gpu_probe_dispatch_indirect_bytes_len,
     __crcbl_web_gpu_probe_dispatch_indirect_bytes_ptr,
     __crcbl_web_gpu_probe_dispatch_indirect_poll,
     __crcbl_web_gpu_probe_dispatch_indirect_reason_len,
@@ -7,17 +8,33 @@ use super::shim::{
     __crcbl_web_gpu_probe_dispatch_indirect_state,
 };
 use super::*;
-use crate::probe::shim::{__crcbl_web_gpu_probe_device, __crcbl_web_gpu_probe_device_state};
+use crate::probe::shim::{
+    __crcbl_web_gpu_probe_device,
+    __crcbl_web_gpu_probe_device_state,
+};
 use crate::probe::tests::{
-    deliver, export_reason, grant, granted, open_device, take_frame, waiting_replies,
+    deliver,
+    export_reason,
+    grant,
+    granted,
+    open_device,
+    take_frame,
+    waiting_replies,
 };
 use crate::probe::{
-    DEVICE_WAITING, PROBE, PROBE_DISPATCH_PIPELINE, PROBE_DISPATCH_READBACK,
-    PROBE_DISPATCH_STORAGE_BUFFER, ReadbackState,
+    DEVICE_WAITING,
+    PROBE,
+    PROBE_DISPATCH_PIPELINE,
+    PROBE_DISPATCH_READBACK,
+    PROBE_DISPATCH_STORAGE_BUFFER,
+    ReadbackState,
 };
 use crate::reply::Reply;
 use crate::web::shim::__crcbl_web_gpu_stream_len;
-use crate::{Command, ReplyWriter};
+use crate::{
+    Command,
+    ReplyWriter,
+};
 
 /// The indirect dispatch probe's bytes, read the way JS reads them.
 fn dispatch_indirect_bytes() -> Vec<u8> {

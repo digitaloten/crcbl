@@ -6,7 +6,17 @@
 //! because what is being checked is the pair working together, not either half.
 //! `crates/crcbl-reflect-derive/src/expand.rs` holds the tests about the tokens.
 
-use crcbl_reflect::{Field, Kind, Range, Reflect, SetError, Value, ValueKind, get_path, set_path};
+use crcbl_reflect::{
+    Field,
+    Kind,
+    Range,
+    Reflect,
+    SetError,
+    Value,
+    ValueKind,
+    get_path,
+    set_path,
+};
 
 // ---------------------------------------------------------------------------
 // The fixtures, which are the real components' shapes

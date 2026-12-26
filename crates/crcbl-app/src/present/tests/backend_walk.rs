@@ -3,7 +3,12 @@
 
 use super::*;
 
-use crate::backend::{Registration, ready, request_open_auto, request_open_named};
+use crate::backend::{
+    Registration,
+    ready,
+    request_open_auto,
+    request_open_named,
+};
 use crcbl_hal::null::NullInstance;
 
 /// What [`RefusingSurface`]'s `create_surface` answers: Vulkan's refusal of a

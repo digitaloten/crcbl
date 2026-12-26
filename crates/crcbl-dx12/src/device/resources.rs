@@ -1,25 +1,64 @@
 //! Buffers, images, image views and samplers.
 
 use crcbl_hal::{
-    BufferDesc, BufferHandle, HalError, ImageDesc, ImageHandle, ImageViewDesc, ImageViewHandle,
-    SamplerDesc, SamplerHandle,
+    BufferDesc,
+    BufferHandle,
+    HalError,
+    ImageDesc,
+    ImageHandle,
+    ImageViewDesc,
+    ImageViewHandle,
+    SamplerDesc,
+    SamplerHandle,
 };
 use windows::Win32::Graphics::Direct3D12::{
-    D3D12_COMPARISON_FUNC_ALWAYS, D3D12_HEAP_FLAG_NONE, D3D12_HEAP_TYPE, D3D12_HEAP_TYPE_DEFAULT,
-    D3D12_HEAP_TYPE_GPU_UPLOAD, D3D12_HEAP_TYPE_UPLOAD, D3D12_RESOURCE_DESC,
-    D3D12_RESOURCE_DIMENSION_BUFFER, D3D12_SAMPLER_DESC, D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
-    D3D12_TEXTURE_LAYOUT_UNKNOWN, ID3D12Resource,
+    D3D12_COMPARISON_FUNC_ALWAYS,
+    D3D12_HEAP_FLAG_NONE,
+    D3D12_HEAP_TYPE,
+    D3D12_HEAP_TYPE_DEFAULT,
+    D3D12_HEAP_TYPE_GPU_UPLOAD,
+    D3D12_HEAP_TYPE_UPLOAD,
+    D3D12_RESOURCE_DESC,
+    D3D12_RESOURCE_DIMENSION_BUFFER,
+    D3D12_SAMPLER_DESC,
+    D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
+    D3D12_TEXTURE_LAYOUT_UNKNOWN,
+    ID3D12Resource,
 };
-use windows::Win32::Graphics::Dxgi::Common::{DXGI_FORMAT_UNKNOWN, DXGI_SAMPLE_DESC};
+use windows::Win32::Graphics::Dxgi::Common::{
+    DXGI_FORMAT_UNKNOWN,
+    DXGI_SAMPLE_DESC,
+};
 
-use super::refs::{mip_extent, subresource_index};
-use super::{
-    BufferEntry, Dx12Device, ImageEntry, SamplerEntry, ViewDescriptors, ViewEntry, creation_error,
-    heap_properties, label_object, resolve_count,
+use super::refs::{
+    mip_extent,
+    subresource_index,
 };
-use crate::descriptor::{Kind, Slot};
+use super::{
+    BufferEntry,
+    Dx12Device,
+    ImageEntry,
+    SamplerEntry,
+    ViewDescriptors,
+    ViewEntry,
+    creation_error,
+    heap_properties,
+    label_object,
+    resolve_count,
+};
+use crate::descriptor::{
+    Kind,
+    Slot,
+};
 use crate::view::Subresource;
-use crate::{buffer, conv, grant, handle, resolve, validate};
+use crate::{
+    buffer,
+    conv,
+    grant,
+    handle,
+    resolve,
+    validate,
+};
 
 impl ViewDescriptors {
     /// Every slot, so freeing cannot miss one the way a chain of `if let`s can.

@@ -1,6 +1,9 @@
 //! The procedural demo shapes: cube, pyramid and open box.
 
-use super::{MeshVertex, vertex_bytes};
+use super::{
+    MeshVertex,
+    vertex_bytes,
+};
 use crate::vertex::UvRange;
 
 /// One face of the cube: an outward normal, an albedo, and its four corners in

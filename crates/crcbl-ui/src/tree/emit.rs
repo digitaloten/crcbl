@@ -7,14 +7,47 @@ use std::collections::HashMap;
 
 use glam::Vec2;
 
-use super::style::{Display, ImageName, NodeStyle, TextDecoration, WhiteSpace};
-use super::{Content, Ui, padding_box};
-use crate::draw_list::{Border, CornerRadii, DrawList};
-use crate::font::layout::{PositionedGlyph, TextLayout};
-use crate::font::{Font, GlyphId};
-use crate::image::{AtlasImage, NineSliceImage};
-use crate::text::{ASCENDER, GLYPH_ADVANCE, GLYPH_HEIGHT, LINE_HEIGHT, NOTDEF_INDEX, glyph_index};
-use crate::widget::{NATURAL_FONT_SIZE, SkinInsets};
+use super::style::{
+    Display,
+    ImageName,
+    NodeStyle,
+    TextDecoration,
+    WhiteSpace,
+};
+use super::{
+    Content,
+    Ui,
+    padding_box,
+};
+use crate::draw_list::{
+    Border,
+    CornerRadii,
+    DrawList,
+};
+use crate::font::layout::{
+    PositionedGlyph,
+    TextLayout,
+};
+use crate::font::{
+    Font,
+    GlyphId,
+};
+use crate::image::{
+    AtlasImage,
+    NineSliceImage,
+};
+use crate::text::{
+    ASCENDER,
+    GLYPH_ADVANCE,
+    GLYPH_HEIGHT,
+    LINE_HEIGHT,
+    NOTDEF_INDEX,
+    glyph_index,
+};
+use crate::widget::{
+    NATURAL_FONT_SIZE,
+    SkinInsets,
+};
 
 /// How far below the baseline an underline's top is, in ems, for a font whose
 /// `post` table does not say and for the bitmap font: about where a text

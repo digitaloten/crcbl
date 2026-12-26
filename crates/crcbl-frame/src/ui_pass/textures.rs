@@ -4,10 +4,18 @@
 //! bind groups those draws name.
 
 use core::ops::Range;
-use std::sync::{Mutex, PoisonError};
+use std::sync::{
+    Mutex,
+    PoisonError,
+};
 
 use crcbl_hal::{
-    BindGroupDesc, BindGroupEntry, BindGroupHandle, BindGroupLayoutHandle, BindingResource, Device,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutHandle,
+    BindingResource,
+    Device,
     ImageViewHandle,
 };
 use crcbl_ui::draw_list::TextureRun;

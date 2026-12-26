@@ -1,18 +1,34 @@
 use super::shim::{
-    __crcbl_web_gpu_probe_fill, __crcbl_web_gpu_probe_fill_bytes_len,
-    __crcbl_web_gpu_probe_fill_bytes_ptr, __crcbl_web_gpu_probe_fill_poll,
-    __crcbl_web_gpu_probe_fill_reason_len, __crcbl_web_gpu_probe_fill_reason_ptr,
+    __crcbl_web_gpu_probe_fill,
+    __crcbl_web_gpu_probe_fill_bytes_len,
+    __crcbl_web_gpu_probe_fill_bytes_ptr,
+    __crcbl_web_gpu_probe_fill_poll,
+    __crcbl_web_gpu_probe_fill_reason_len,
+    __crcbl_web_gpu_probe_fill_reason_ptr,
     __crcbl_web_gpu_probe_fill_state,
 };
 use super::*;
-use crate::probe::tests::{deliver, export_reason, open_device, take_frame};
+use crate::probe::tests::{
+    deliver,
+    export_reason,
+    open_device,
+    take_frame,
+};
 use crate::probe::{
-    PROBE, PROBE_COPY_CHAIN_HOST_BUFFER, PROBE_COPY_CHAIN_PIPELINE, PROBE_COPY_CHAIN_READBACK,
-    PROBE_COPY_CHAIN_SHADER_MODULE, PROBE_COPY_CHAIN_STORAGE_BUFFER, ReadbackState,
+    PROBE,
+    PROBE_COPY_CHAIN_HOST_BUFFER,
+    PROBE_COPY_CHAIN_PIPELINE,
+    PROBE_COPY_CHAIN_READBACK,
+    PROBE_COPY_CHAIN_SHADER_MODULE,
+    PROBE_COPY_CHAIN_STORAGE_BUFFER,
+    ReadbackState,
 };
 use crate::reply::Reply;
 use crate::web::shim::__crcbl_web_gpu_stream_len;
-use crate::{Command, ReplyWriter};
+use crate::{
+    Command,
+    ReplyWriter,
+};
 
 /// The fill probe's bytes, read the way JS reads them.
 fn fill_bytes() -> Vec<u8> {

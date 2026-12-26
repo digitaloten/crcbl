@@ -133,18 +133,40 @@ mod compiled;
 mod error;
 mod tracking;
 
-pub use builder::{PassBuilder, RenderGraph};
-pub use compiled::{CompiledGraph, CompiledPass, PassContext};
-pub use error::{GraphError, ImportField};
+pub use builder::{
+    PassBuilder,
+    RenderGraph,
+};
+pub use compiled::{
+    CompiledGraph,
+    CompiledPass,
+    PassContext,
+};
+pub use error::{
+    GraphError,
+    ImportField,
+};
 
 use core::fmt;
 
 use crcbl_hal::{
-    BufferHandle, ClearValue, Format, ImageHandle, ImageSubresourceRange, ImageViewHandle, LoadOp,
-    QueueHandle, QueueTransfer, ResourceState, StoreOp,
+    BufferHandle,
+    ClearValue,
+    Format,
+    ImageHandle,
+    ImageSubresourceRange,
+    ImageViewHandle,
+    LoadOp,
+    QueueHandle,
+    QueueTransfer,
+    ResourceState,
+    StoreOp,
 };
 
-use crate::transient::{TransientBufferDesc, TransientImageDesc};
+use crate::transient::{
+    TransientBufferDesc,
+    TransientImageDesc,
+};
 
 /// A virtual image inside one graph.
 ///

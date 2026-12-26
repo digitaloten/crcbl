@@ -6,15 +6,40 @@
 // `Instance::create_device` is native-only: see the `crcbl_hal::device` module docs.
 #![cfg(not(target_arch = "wasm32"))]
 
-use crcbl_hal::null::{Event, NullInstance, ObjectKind, Recorder};
+use crcbl_hal::null::{
+    Event,
+    NullInstance,
+    ObjectKind,
+    Recorder,
+};
 use crcbl_hal::{
-    CommandEncoderDesc, Device, DeviceDesc, Format, ImageUsage, Instance, QueueKind, ResourceState,
+    CommandEncoderDesc,
+    Device,
+    DeviceDesc,
+    Format,
+    ImageUsage,
+    Instance,
+    QueueKind,
+    ResourceState,
     SubmitInfo,
 };
-use crcbl_render::graph::{ImportedImage, InitialClaim, RenderGraph};
+use crcbl_render::graph::{
+    ImportedImage,
+    InitialClaim,
+    RenderGraph,
+};
 use crcbl_render::transient::TransientPool;
-use crcbl_render::{Camera, DirectionalLight, ForwardRenderer, InstanceDesc, Projection};
-use glam::{Mat4, Vec3};
+use crcbl_render::{
+    Camera,
+    DirectionalLight,
+    ForwardRenderer,
+    InstanceDesc,
+    Projection,
+};
+use glam::{
+    Mat4,
+    Vec3,
+};
 
 const EXTENT: (u32, u32) = (256, 192);
 /// The instance count the GPU-driven rendering plan's criteria name.

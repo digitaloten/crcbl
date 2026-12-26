@@ -88,22 +88,48 @@
 //!   counters — and the status line names their sum. An operation that will
 //!   not decode is refused to its author as malformed, as any refusal is.
 
-use std::net::{Ipv4Addr, SocketAddr};
-use std::path::{Path, PathBuf};
+use std::net::{
+    Ipv4Addr,
+    SocketAddr,
+};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::sync::mpsc::Receiver;
 use std::thread;
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use crcbl::core::FrameClock;
-use crcbl::lan::console::{ConsoleLines, stdin_lines, until_next_tick};
+use crcbl::lan::console::{
+    ConsoleLines,
+    stdin_lines,
+    until_next_tick,
+};
 use crcbl::net::SessionEndReason;
 use crcbl::net::udp::UdpListener;
-use crcbl::scene_edit::serve::{EDIT_PROTOCOL_ID, EDIT_TICK_HZ, edit_compatibility};
-use crcbl::scene_edit::{ChunkWatch, Document, EditServer, OverEdits, SceneLock};
+use crcbl::scene_edit::serve::{
+    EDIT_PROTOCOL_ID,
+    EDIT_TICK_HZ,
+    edit_compatibility,
+};
+use crcbl::scene_edit::{
+    ChunkWatch,
+    Document,
+    EditServer,
+    OverEdits,
+    SceneLock,
+};
 use crcbl::server::HostConfig;
 
 use crate::json::Json;
-use crate::report::{Failure, Outcome};
+use crate::report::{
+    Failure,
+    Outcome,
+};
 use crate::scene_args::ServeArgs;
 use crate::scene_cmd;
 

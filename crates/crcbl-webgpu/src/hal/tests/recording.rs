@@ -2,7 +2,13 @@
 
 use crcbl_core::Handle;
 use crcbl_hal::{
-    BufferHandle, CommandEncoderDesc, Device, HalError, QueueKind, ShaderModuleDesc, SubmitInfo,
+    BufferHandle,
+    CommandEncoderDesc,
+    Device,
+    HalError,
+    QueueKind,
+    ShaderModuleDesc,
+    SubmitInfo,
 };
 
 use crate::decode_stream;

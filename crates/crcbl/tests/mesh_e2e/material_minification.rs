@@ -9,17 +9,43 @@
 
 use crate::harness::Headless;
 use crate::hdr::HdrTarget;
-use crate::mesh_scene::{MESH_EXTENT, render_mesh_lit};
+use crate::mesh_scene::{
+    MESH_EXTENT,
+    render_mesh_lit,
+};
 use crate::vertex_v2::{
-    ORTHO_HALF_HEIGHT, QUAD_HALF, flat_frame, pixel_at, quad_camera, quad_mesh,
+    ORTHO_HALF_HEIGHT,
+    QUAD_HALF,
+    flat_frame,
+    pixel_at,
+    quad_camera,
+    quad_mesh,
 };
-use crcbl::math::{Mat4, Vec3};
-use crcbl::render::scene::{Capacities, PageDesc, PageKind, ProbeGrid, SceneDesc};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
+use crcbl::render::scene::{
+    Capacities,
+    PageDesc,
+    PageKind,
+    ProbeGrid,
+    SceneDesc,
+};
 use crcbl::render::{
-    Antialiasing, DirectionalLight, EffectOverride, EffectRequest, ForwardRenderer, InstanceDesc,
-    RenderEffects, TransientPool,
+    Antialiasing,
+    DirectionalLight,
+    EffectOverride,
+    EffectRequest,
+    ForwardRenderer,
+    InstanceDesc,
+    RenderEffects,
+    TransientPool,
 };
-use crcbl_shaders::mesh::{GpuMaterial, GpuMesh};
+use crcbl_shaders::mesh::{
+    GpuMaterial,
+    GpuMesh,
+};
 
 const EXTENT: u32 = 256;
 const CELL: u32 = 4;

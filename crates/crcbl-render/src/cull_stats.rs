@@ -95,15 +95,30 @@
 //! frustum, and the day something asks it, it asks with a ring of its own.
 
 use std::sync::Arc;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{
+    AtomicU64,
+    Ordering,
+};
 
 use crcbl_hal::{
-    BufferCopy, BufferDesc, BufferHandle, BufferUsage, Device, MemoryLocation, ReadbackDesc,
-    ReadbackHandle, ReadbackState, ResourceState,
+    BufferCopy,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    Device,
+    MemoryLocation,
+    ReadbackDesc,
+    ReadbackHandle,
+    ReadbackState,
+    ResourceState,
 };
 use crcbl_shaders::cull;
 
-use crate::graph::{BufferId, ImportedBuffer, RenderGraph};
+use crate::graph::{
+    BufferId,
+    ImportedBuffer,
+    RenderGraph,
+};
 
 /// Bytes of one slot: the whole statistics buffer, in one copy.
 ///
@@ -693,9 +708,19 @@ fn word(bytes: &[u8; SLOT_BYTES as usize], index: u32) -> u32 {
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod tests {
     use super::*;
-    use crcbl_hal::null::{Command, NullInstance, Recorder};
+    use crcbl_hal::null::{
+        Command,
+        NullInstance,
+        Recorder,
+    };
     use crcbl_hal::{
-        AdapterId, CommandEncoderDesc, DeviceDesc, Instance, QueueHandle, QueueKind, SubmitInfo,
+        AdapterId,
+        CommandEncoderDesc,
+        DeviceDesc,
+        Instance,
+        QueueHandle,
+        QueueKind,
+        SubmitInfo,
     };
 
     use crate::graph::ImportedBuffer;

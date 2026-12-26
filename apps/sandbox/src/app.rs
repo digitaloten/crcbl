@@ -62,23 +62,49 @@ use crcbl::backend::GpuBackend;
 // `MAX_CONSECUTIVE_RECONFIGURES` is what makes `--frames N` terminate when the
 // swapchain never becomes presentable — a budget of *presented* frames cannot.
 use crcbl::engine::{
-    Booted, Clock, FrameInfo, FrameLimit, GpuOptions, HostedGame, LoopConfig, Pacing, RunSummary,
+    Booted,
+    Clock,
+    FrameInfo,
+    FrameLimit,
+    GpuOptions,
+    HostedGame,
+    LoopConfig,
+    Pacing,
+    RunSummary,
     wait_for_configure,
 };
 use crcbl::prelude::*;
 
 #[cfg(not(target_arch = "wasm32"))]
 use crate::lan::LanError;
-use crate::lan::{Lan, SimRoute};
+use crate::lan::{
+    Lan,
+    SimRoute,
+};
 use crate::steam::SteamLink;
 use crcbl::render::RenderEffects;
-use crcbl::shell::{DisplayMode, PhysicalSize, ShellBackend as Backend, open, open_backend};
+use crcbl::shell::{
+    DisplayMode,
+    PhysicalSize,
+    ShellBackend as Backend,
+    open,
+    open_backend,
+};
 use crcbl::ui::draw_list::DrawList;
 
 use crate::gpu::Gpu;
-use crate::menu::{self, MenuKind, Menus, SandboxAction};
+use crate::menu::{
+    self,
+    MenuKind,
+    Menus,
+    SandboxAction,
+};
 use crate::scene::Scene;
-use crate::stress::{Simulation, SimulationTimings, Stress};
+use crate::stress::{
+    Simulation,
+    SimulationTimings,
+    Stress,
+};
 
 /// Which projection the camera uses.
 ///
@@ -992,13 +1018,22 @@ mod tests {
     // true. Only the tests name them now, because the loop that reads them is
     // the engine's.
     use crcbl::engine::{
-        DEBUG_OVERLAY_KEY, ExitReason, FULLSCREEN_KEY, Flow, MENU_ACTIVATE_KEY, MENU_DOWN_KEY,
+        DEBUG_OVERLAY_KEY,
+        ExitReason,
+        FULLSCREEN_KEY,
+        Flow,
+        MENU_ACTIVATE_KEY,
+        MENU_DOWN_KEY,
         PAUSE_KEY,
     };
     use crcbl::shell::HeadlessShell;
 
     use super::*;
-    use crcbl_sample_test::{row_value, ui_images, ui_text};
+    use crcbl_sample_test::{
+        row_value,
+        ui_images,
+        ui_text,
+    };
 
     /// A loop over a *concrete* `HeadlessShell`, so the test can play
     /// compositor. `run` uses `dyn Shell`; both go through the same
@@ -1303,7 +1338,11 @@ mod tests {
     /// frame it was made on, and the rows are the live component's.
     #[test]
     fn a_selected_entity_shows_its_systems_fields_in_the_panel() {
-        use crate::scene::{SELECT_NEXT_KEY, SPIN, SUN};
+        use crate::scene::{
+            SELECT_NEXT_KEY,
+            SPIN,
+            SUN,
+        };
 
         let mut engine = scripted(&Options {
             debug_overlay: Some(true),
@@ -1944,7 +1983,10 @@ mod tests {
     #[test]
     fn a_click_on_resume_resumes() {
         use crcbl::core::input::PointerButton;
-        use crcbl::shell::{ButtonState as PointerState, PhysicalPoint};
+        use crcbl::shell::{
+            ButtonState as PointerState,
+            PhysicalPoint,
+        };
 
         let mut engine = scripted(&headless(60));
         let window = engine.window();
@@ -2125,7 +2167,10 @@ mod tests {
     /// A lobby that is not browsing, hosting on loopback.
     #[cfg(not(target_arch = "wasm32"))]
     fn lobby_alone() -> crate::lobby::Lobby {
-        use crate::lobby::tests::{TICK_HZ, on_loopback};
+        use crate::lobby::tests::{
+            TICK_HZ,
+            on_loopback,
+        };
 
         crate::lobby::Lobby::new(
             crcbl::lan::lobby::Lobby::new(crate::lan::SANDBOX, Err("not looking".to_string())),
@@ -2144,7 +2189,11 @@ mod tests {
         what: &str,
         done: impl Fn(&Loop<HeadlessShell>) -> bool,
     ) {
-        use crate::lobby::tests::{FRAME, MAX_FRAMES, PAUSE};
+        use crate::lobby::tests::{
+            FRAME,
+            MAX_FRAMES,
+            PAUSE,
+        };
 
         let mut now = Duration::ZERO;
         for _ in 0..MAX_FRAMES {
@@ -2207,8 +2256,15 @@ mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn the_lobbys_keys_pick_a_host_it_heard_and_the_sandbox_joins_it() {
-        use crate::lan::{SANDBOX, Standing};
-        use crate::lobby::tests::{address, bare_host, browsing};
+        use crate::lan::{
+            SANDBOX,
+            Standing,
+        };
+        use crate::lobby::tests::{
+            address,
+            bare_host,
+            browsing,
+        };
         use crate::menu::FIRST_LISTED_ID;
 
         let mut host = bare_host(SANDBOX.compatibility);
@@ -2255,7 +2311,10 @@ mod tests {
     #[test]
     fn a_refused_join_leaves_the_lobby_saying_why() {
         use crate::lan::SANDBOX;
-        use crate::lobby::tests::{address, bare_host};
+        use crate::lobby::tests::{
+            address,
+            bare_host,
+        };
 
         let mut host = bare_host(crcbl::net::ProtocolCompatibility {
             engine_build_id: SANDBOX.compatibility.engine_build_id + 1,
@@ -2289,7 +2348,10 @@ mod tests {
     #[test]
     fn a_joined_session_that_ends_returns_to_the_lobby_saying_how() {
         use crate::lan::SANDBOX;
-        use crate::lobby::tests::{address, bare_host};
+        use crate::lobby::tests::{
+            address,
+            bare_host,
+        };
 
         let mut host = bare_host(SANDBOX.compatibility);
         let mut engine = in_a_lobby(lobby_alone());

@@ -48,14 +48,33 @@
 //! shorter, so the missing half is briefer and less conspicuous) and are left
 //! single.
 
-use crcbl::hal::{Device, HalError};
+use crcbl::hal::{
+    Device,
+    HalError,
+};
 use crcbl::math::DVec3;
-use crcbl::render::{Layer, LayerStack, Parallax, SheetId, Sprite, SpriteRenderer};
+use crcbl::render::{
+    Layer,
+    LayerStack,
+    Parallax,
+    SheetId,
+    Sprite,
+    SpriteRenderer,
+};
 use crcbl::sprite::Sheet;
-use crcbl::sprite::load::{Loaded, load_baked};
+use crcbl::sprite::load::{
+    Loaded,
+    load_baked,
+};
 
 use crate::game::{
-    FLASH_LIFE, RenderState, RockSize, RockView, WORLD_HALF_HEIGHT, WORLD_HALF_WIDTH, lerp_angle,
+    FLASH_LIFE,
+    RenderState,
+    RockSize,
+    RockView,
+    WORLD_HALF_HEIGHT,
+    WORLD_HALF_WIDTH,
+    lerp_angle,
 };
 
 // `build.rs` writes this: one `*_PNG` and one `*_JSON` per `assets/*.crpix`,
@@ -509,9 +528,19 @@ fn still(sheet: SheetId, description: &Sheet) -> StillArt {
 mod tests {
     use super::*;
     use crcbl::hal::null::NullInstance;
-    use crcbl::hal::{DeviceDesc, Format, Instance, QueueKind};
+    use crcbl::hal::{
+        DeviceDesc,
+        Format,
+        Instance,
+        QueueKind,
+    };
 
-    use crate::game::{BULLET_RADIUS, BulletView, Flash, SHIP_RADIUS};
+    use crate::game::{
+        BULLET_RADIUS,
+        BulletView,
+        Flash,
+        SHIP_RADIUS,
+    };
 
     /// Runs `body` against a scene built on the null backend.
     ///

@@ -39,7 +39,10 @@
 //! already unwinding, and a second panic aborts the process, destroying the
 //! output this exists to produce.
 
-use core::ops::{Deref, DerefMut};
+use core::ops::{
+    Deref,
+    DerefMut,
+};
 
 use crcbl::screenshot::OffscreenSetup;
 

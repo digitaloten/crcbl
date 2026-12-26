@@ -1,12 +1,26 @@
 use crcbl_ecs::Entity;
 use glam::DVec3;
 
-use crate::collider::{Aabb, Sphere};
-use crate::components::{ColliderComponent, RigidBody, Transform};
+use crate::collider::{
+    Aabb,
+    Sphere,
+};
+use crate::components::{
+    ColliderComponent,
+    RigidBody,
+    Transform,
+};
 use crate::compound_shape::CompoundShape;
 use crate::query::OverlapHit;
-use crate::world::{ALL_LAYERS, QueryFilter, QueryScratch};
-use crate::{Ray, Segment};
+use crate::world::{
+    ALL_LAYERS,
+    QueryFilter,
+    QueryScratch,
+};
+use crate::{
+    Ray,
+    Segment,
+};
 
 use super::PhysicsSystem;
 

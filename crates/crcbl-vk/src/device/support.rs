@@ -1,6 +1,10 @@
 //! What this backend does with each seam behaviour.
 
-use crcbl_hal::{Capability, Features, Support};
+use crcbl_hal::{
+    Capability,
+    Features,
+    Support,
+};
 
 use super::VkDevice;
 

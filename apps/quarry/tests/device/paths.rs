@@ -17,7 +17,13 @@
 
 use crcbl::hal::GeometryPath;
 
-use crate::harness::{DEFAULT_BUDGET, Levels, MIXING_BUDGET, Quarry, backend};
+use crate::harness::{
+    DEFAULT_BUDGET,
+    Levels,
+    MIXING_BUDGET,
+    Quarry,
+    backend,
+};
 
 /// How far two paths' coverage of one frame may differ, in pixels.
 ///

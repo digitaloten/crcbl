@@ -13,10 +13,21 @@
 
 use std::fmt;
 
-use x25519_dalek::{PublicKey, SharedSecret, StaticSecret};
+use x25519_dalek::{
+    PublicKey,
+    SharedSecret,
+    StaticSecret,
+};
 
-use super::keys::{Role, SessionKeys, X25519_BYTES};
-use super::{Opener, Sealer};
+use super::keys::{
+    Role,
+    SessionKeys,
+    X25519_BYTES,
+};
+use super::{
+    Opener,
+    Sealer,
+};
 
 /// Why no channel could be keyed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, crcbl_error::Error)]

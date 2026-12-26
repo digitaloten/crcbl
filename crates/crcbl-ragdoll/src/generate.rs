@@ -30,15 +30,35 @@
 //! whose rest shapes overlap without a joint between them are kept from
 //! colliding.
 
-use crcbl_anim::{Pose, Skeleton};
+use crcbl_anim::{
+    Pose,
+    Skeleton,
+};
 use crcbl_phys::Transform;
-use glam::{DVec3, Mat4};
+use glam::{
+    DVec3,
+    Mat4,
+};
 
-use crate::anatomy::{Humanoid, Profile};
-use crate::frames::{body_worlds, overlapping_pairs, rigid_frames};
+use crate::anatomy::{
+    Humanoid,
+    Profile,
+};
+use crate::frames::{
+    body_worlds,
+    overlapping_pairs,
+    rigid_frames,
+};
 use crate::limits::SwingTwist;
 use crate::rig::{
-    BodyShape, RagdollRig, RigBody, RigError, RigJoint, RigJointKind, compose, inverse,
+    BodyShape,
+    RagdollRig,
+    RigBody,
+    RigError,
+    RigJoint,
+    RigJointKind,
+    compose,
+    inverse,
     rotation_onto,
 };
 

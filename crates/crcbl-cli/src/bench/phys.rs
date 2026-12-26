@@ -133,17 +133,34 @@
 
 use std::time::Instant;
 
-use crcbl::core::rand::{hash_u64, hash_unit, salt};
+use crcbl::core::rand::{
+    hash_u64,
+    hash_unit,
+    salt,
+};
 use crcbl::math::DVec3;
 use crcbl::phys::{
-    BroadphaseStats, ColliderId, PhysicsWorld, QueryScratch, Sphere, sphere_overlap_vs_sphere,
+    BroadphaseStats,
+    ColliderId,
+    PhysicsWorld,
+    QueryScratch,
+    Sphere,
+    sphere_overlap_vs_sphere,
 };
 
 use crate::args::BenchArgs;
 use crate::json::Json;
-use crate::report::{Failure, Outcome};
+use crate::report::{
+    Failure,
+    Outcome,
+};
 
-use super::{base_environment, environment_line, nanos, timing};
+use super::{
+    base_environment,
+    environment_line,
+    nanos,
+    timing,
+};
 
 /// The seed every `phys` run places its crowd from.
 ///

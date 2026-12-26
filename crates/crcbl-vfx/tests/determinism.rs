@@ -7,8 +7,17 @@
 
 mod support;
 
-use crcbl_vfx::{EffectDesc, Modifiers, ParticleSystem, Shape, Spawn};
-use glam::{Vec3, Vec4};
+use crcbl_vfx::{
+    EffectDesc,
+    Modifiers,
+    ParticleSystem,
+    Shape,
+    Spawn,
+};
+use glam::{
+    Vec3,
+    Vec4,
+};
 
 /// The step the whole suite uses. A power of two over one, so `age` advances by
 /// an exactly representable amount and the arithmetic under test is the

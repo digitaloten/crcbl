@@ -133,26 +133,71 @@
 
 use std::collections::VecDeque;
 use std::path::PathBuf;
-use std::sync::{Arc, Condvar, Mutex, PoisonError};
+use std::sync::{
+    Arc,
+    Condvar,
+    Mutex,
+    PoisonError,
+};
 
 use core::time::Duration;
 
 use crcbl_core::input::{
-    ButtonState, ContactId, DeviceId, Keysym, Modifiers, PointerButton, Scancode, ScrollDelta,
+    ButtonState,
+    ContactId,
+    DeviceId,
+    Keysym,
+    Modifiers,
+    PointerButton,
+    Scancode,
+    ScrollDelta,
     TouchPhase,
 };
-use crcbl_core::time::{ManualTime, TimeSource};
-use crcbl_core::{EventTime, Pool, SurfaceTarget};
+use crcbl_core::time::{
+    ManualTime,
+    TimeSource,
+};
+use crcbl_core::{
+    EventTime,
+    Pool,
+    SurfaceTarget,
+};
 
 use crate::frame::FrameRequests;
 use crate::present_hook::PresentSignal;
 use crate::waker::WakeSignal;
 use crate::{
-    ClipboardContent, ClipboardOffer, ClipboardRequestId, CloseReply, CursorIcon, DisplayMode,
-    KeyCode, LogicalRect, LogicalSize, MimeType, MonitorId, MonitorInfo, PhysicalPoint,
-    PhysicalRect, PhysicalSize, PointerMode, PresentHook, ReceivedMime, Shell, ShellBackend,
-    ShellCaps, ShellError, ShellEvent, ShellWaker, SizeConstraints, TextPurpose, WebUrl,
-    WindowConfiguration, WindowDesc, WindowId, WindowState,
+    ClipboardContent,
+    ClipboardOffer,
+    ClipboardRequestId,
+    CloseReply,
+    CursorIcon,
+    DisplayMode,
+    KeyCode,
+    LogicalRect,
+    LogicalSize,
+    MimeType,
+    MonitorId,
+    MonitorInfo,
+    PhysicalPoint,
+    PhysicalRect,
+    PhysicalSize,
+    PointerMode,
+    PresentHook,
+    ReceivedMime,
+    Shell,
+    ShellBackend,
+    ShellCaps,
+    ShellError,
+    ShellEvent,
+    ShellWaker,
+    SizeConstraints,
+    TextPurpose,
+    WebUrl,
+    WindowConfiguration,
+    WindowDesc,
+    WindowId,
+    WindowState,
 };
 
 /// Resolution of the virtual monitor [`HeadlessShell::new`] creates.
@@ -2346,7 +2391,10 @@ impl Shell for HeadlessShell {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{AspectRatio, LogicalSize};
+    use crate::{
+        AspectRatio,
+        LogicalSize,
+    };
 
     /// A shell plus an *unconfigured* window — the state every window starts in.
     fn shell_with_window() -> (HeadlessShell, WindowId) {
@@ -2419,7 +2467,16 @@ mod tests {
     #[cfg(feature = "accesskit")]
     #[test]
     fn a_tree_reaches_the_reader_only_while_it_reads() {
-        use accesskit::{Action, ActionRequest, Node, NodeId, Role, TreeId, TreeInfo, TreeUpdate};
+        use accesskit::{
+            Action,
+            ActionRequest,
+            Node,
+            NodeId,
+            Role,
+            TreeId,
+            TreeInfo,
+            TreeUpdate,
+        };
 
         let (mut shell, window) = shell_with_configured_window();
         let update = |label: &str| TreeUpdate {

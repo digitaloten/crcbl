@@ -9,23 +9,55 @@
 //! signedness.
 
 use super::*;
-use crate::win32::sdk_witness::{Witnessed, witness};
+use crate::win32::sdk_witness::{
+    Witnessed,
+    witness,
+};
 use windows::Win32::Devices::Display::{
-    DISPLAYCONFIG_2DREGION, DISPLAYCONFIG_DEVICE_INFO_HEADER, DISPLAYCONFIG_MODE_INFO,
-    DISPLAYCONFIG_PATH_INFO, DISPLAYCONFIG_PATH_SOURCE_INFO, DISPLAYCONFIG_PATH_TARGET_INFO,
-    DISPLAYCONFIG_RATIONAL, DISPLAYCONFIG_SOURCE_DEVICE_NAME, DISPLAYCONFIG_TARGET_MODE,
+    DISPLAYCONFIG_2DREGION,
+    DISPLAYCONFIG_DEVICE_INFO_HEADER,
+    DISPLAYCONFIG_MODE_INFO,
+    DISPLAYCONFIG_PATH_INFO,
+    DISPLAYCONFIG_PATH_SOURCE_INFO,
+    DISPLAYCONFIG_PATH_TARGET_INFO,
+    DISPLAYCONFIG_RATIONAL,
+    DISPLAYCONFIG_SOURCE_DEVICE_NAME,
+    DISPLAYCONFIG_TARGET_MODE,
     DISPLAYCONFIG_VIDEO_SIGNAL_INFO,
 };
-use windows::Win32::Foundation::{LUID, POINT, POINTL, RECT};
-use windows::Win32::Graphics::Gdi::{DEVMODEW, MONITORINFOEXW};
-use windows::Win32::UI::Input::Ime::{CANDIDATEFORM, COMPOSITIONFORM};
+use windows::Win32::Foundation::{
+    LUID,
+    POINT,
+    POINTL,
+    RECT,
+};
+use windows::Win32::Graphics::Gdi::{
+    DEVMODEW,
+    MONITORINFOEXW,
+};
+use windows::Win32::UI::Input::Ime::{
+    CANDIDATEFORM,
+    COMPOSITIONFORM,
+};
 use windows::Win32::UI::Input::KeyboardAndMouse::TRACKMOUSEEVENT;
 use windows::Win32::UI::Input::{
-    RAWINPUT, RAWINPUT_0, RAWINPUTDEVICE, RAWINPUTHEADER, RAWKEYBOARD, RAWMOUSE,
+    RAWINPUT,
+    RAWINPUT_0,
+    RAWINPUTDEVICE,
+    RAWINPUTHEADER,
+    RAWKEYBOARD,
+    RAWMOUSE,
 };
-use windows::Win32::UI::Shell::{APPBARDATA, DROPFILES};
+use windows::Win32::UI::Shell::{
+    APPBARDATA,
+    DROPFILES,
+};
 use windows::Win32::UI::WindowsAndMessaging::{
-    CREATESTRUCTW, MINMAXINFO, MSG, WINDOWPLACEMENT, WNDCLASSEXW,
+    CREATESTRUCTW,
+    MINMAXINFO,
+    MSG,
+    WINDOWPLACEMENT,
+    WNDCLASSEXW,
 };
 
 witness!(point_matches_the_sdk: struct Point => POINT {

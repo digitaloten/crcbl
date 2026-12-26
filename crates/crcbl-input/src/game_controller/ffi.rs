@@ -22,7 +22,11 @@
 //! `BOOL`, a `float` or an `NSUInteger`, all returned in registers on both
 //! 64-bit Apple ABIs, so no `_stret` or `_fpret` variant is needed.
 
-use core::ffi::{CStr, c_char, c_void};
+use core::ffi::{
+    CStr,
+    c_char,
+    c_void,
+};
 
 /// Any Objective-C object pointer, `Class` included.
 pub(super) type Id = *mut c_void;

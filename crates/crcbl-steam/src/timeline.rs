@@ -11,12 +11,25 @@
 //! [`MAX_TIMELINE_EVENT_SECONDS`], and phase ids up to
 //! [`MAX_PHASE_ID_LENGTH`] bytes.
 
-use std::{marker::PhantomData, sync::Arc, time::Duration};
+use std::{
+    marker::PhantomData,
+    sync::Arc,
+    time::Duration,
+};
 
 use crate::{
-    Steam, SteamCall, SteamError,
-    call::{CallRow, private::Answer},
-    callbacks::{Base, fixed_string, read},
+    Steam,
+    SteamCall,
+    SteamError,
+    call::{
+        CallRow,
+        private::Answer,
+    },
+    callbacks::{
+        Base,
+        fixed_string,
+        read,
+    },
     client::Client,
     error::c_string,
     ffi::structs,

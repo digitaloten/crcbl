@@ -1,10 +1,22 @@
 //! The fake half of `ISteamApps` slice 11 binds, and the fake
 //! `ISteamRemotePlay`: scripted answers, and every buffer size offered.
 
-use std::ffi::{CStr, c_char, c_void};
+use std::ffi::{
+    CStr,
+    c_char,
+    c_void,
+};
 
-use super::{accessor, script};
-use crate::ffi::{ISteamApps, ISteamRemotePlay, SteamApiCall, manifest::RemotePlayFns};
+use super::{
+    accessor,
+    script,
+};
+use crate::ffi::{
+    ISteamApps,
+    ISteamRemotePlay,
+    SteamApiCall,
+    manifest::RemotePlayFns,
+};
 
 /// One scripted beta branch.
 #[derive(Debug, Clone, Default)]

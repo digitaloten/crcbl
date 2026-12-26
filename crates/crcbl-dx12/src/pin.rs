@@ -38,7 +38,11 @@
 //! and their vocabularies differ — `warp` against a device class — so neither
 //! reads as the other.
 
-use crcbl_hal::{AdapterId, AdapterInfo, DeviceType};
+use crcbl_hal::{
+    AdapterId,
+    AdapterInfo,
+    DeviceType,
+};
 
 /// The environment variable `tests/run-dx12-e2e.sh` sets, and the only way to
 /// aim this crate's device tests at a particular adapter.

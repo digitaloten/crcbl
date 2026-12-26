@@ -2,22 +2,48 @@
 //! console's kind and help line for each.
 
 use crcbl_audio::mixer::Bus;
-use crcbl_console::{Flags, Kind};
-use crcbl_render::{MIN_RENDER_SCALE, MIN_SSR_RESOLUTION};
+use crcbl_console::{
+    Flags,
+    Kind,
+};
+use crcbl_render::{
+    MIN_RENDER_SCALE,
+    MIN_SSR_RESOLUTION,
+};
 
 use super::engine_audio::AUDIO_NAMESPACE;
 use super::engine_display::{
-    DISPLAY_MODE_KEY, DISPLAY_MODE_NAMES, PRESENT_MODE_KEY, PRESENT_MODE_NAMES,
+    DISPLAY_MODE_KEY,
+    DISPLAY_MODE_NAMES,
+    PRESENT_MODE_KEY,
+    PRESENT_MODE_NAMES,
 };
 use super::engine_video::{
-    ANISOTROPIC_FILTERING_KEY, ANTIALIASING_KEY, ANTIALIASING_NAMES, FRAME_LIMIT_CEILING,
-    FRAME_LIMIT_KEY, MAX_ANISOTROPIC_FILTERING, MAX_UI_SCALE, MIN_UI_SCALE, RENDER_SCALE_KEY,
-    SHADOW_FILTER_KEY, SHADOW_FILTER_NAMES, SSAO_BENT_NORMALS_KEY, SSAO_BLUR_PASSES_KEY,
-    SSAO_SLICES_KEY, SSR_RESOLUTION_KEY, UI_SCALE_KEY, VIDEO_NAMESPACE, effect_keys,
+    ANISOTROPIC_FILTERING_KEY,
+    ANTIALIASING_KEY,
+    ANTIALIASING_NAMES,
+    FRAME_LIMIT_CEILING,
+    FRAME_LIMIT_KEY,
+    MAX_ANISOTROPIC_FILTERING,
+    MAX_UI_SCALE,
+    MIN_UI_SCALE,
+    RENDER_SCALE_KEY,
+    SHADOW_FILTER_KEY,
+    SHADOW_FILTER_NAMES,
+    SSAO_BENT_NORMALS_KEY,
+    SSAO_BLUR_PASSES_KEY,
+    SSAO_SLICES_KEY,
+    SSR_RESOLUTION_KEY,
+    UI_SCALE_KEY,
+    VIDEO_NAMESPACE,
+    effect_keys,
 };
 
 #[cfg(doc)]
-use super::{VIDEO_KEYS, audio_gains};
+use super::{
+    VIDEO_KEYS,
+    audio_gains,
+};
 #[cfg(doc)]
 use crcbl_console::Binding;
 #[cfg(doc)]
@@ -363,7 +389,10 @@ mod tests {
     use super::*;
 
     use crcbl_console::Value;
-    use crcbl_render::{Antialiasing, shadow::Filter};
+    use crcbl_render::{
+        Antialiasing,
+        shadow::Filter,
+    };
 
     use crate::settings::tests::stack_from;
 

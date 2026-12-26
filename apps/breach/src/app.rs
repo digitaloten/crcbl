@@ -57,23 +57,59 @@
 
 use crcbl::core::input::KeyCode;
 use crcbl::engine::{
-    Booted, Clock, FrameInfo, HostedGame, PointerUpdate, RunSummary, wait_for_configure,
+    Booted,
+    Clock,
+    FrameInfo,
+    HostedGame,
+    PointerUpdate,
+    RunSummary,
+    wait_for_configure,
 };
-use crcbl::input::{ActionDecl, ActionKind, ActionMap, Binding, PadButton};
+use crcbl::input::{
+    ActionDecl,
+    ActionKind,
+    ActionMap,
+    Binding,
+    PadButton,
+};
 use crcbl::inventory::Grid;
-use crcbl::math::{Vec2, Vec3};
+use crcbl::math::{
+    Vec2,
+    Vec3,
+};
 use crcbl::prelude::*;
-use crcbl::shell::{DisplayMode, PointerMode, WindowId};
+use crcbl::shell::{
+    DisplayMode,
+    PointerMode,
+    WindowId,
+};
 use crcbl::ui::grid_drag::DragInput;
 use crcbl::ui::widget::PointerInput;
 
 use crate::camera::Eye;
-use crate::game::{ArenaStats, Controls, Game, RenderState, Scene, Stats};
-use crate::gpu::{Gpu, Paths};
+use crate::game::{
+    ArenaStats,
+    Controls,
+    Game,
+    RenderState,
+    Scene,
+    Stats,
+};
+use crate::gpu::{
+    Gpu,
+    Paths,
+};
 use crate::loadout;
-use crate::menu::{MenuKind, Menus};
+use crate::menu::{
+    MenuKind,
+    Menus,
+};
 use crate::page::PageStats;
-use crate::panel::{PanelMove, PanelState, PanelStats};
+use crate::panel::{
+    PanelMove,
+    PanelState,
+    PanelStats,
+};
 
 pub use crate::args::Options;
 
@@ -1019,12 +1055,22 @@ crcbl::impl_pending_loop!(
 mod tests {
     use super::*;
     use crcbl::core::input::PointerButton;
-    use crcbl::engine::{CONSOLE_KEY, ExitReason, PAUSE_KEY};
+    use crcbl::engine::{
+        CONSOLE_KEY,
+        ExitReason,
+        PAUSE_KEY,
+    };
     use crcbl::inventory::Cell;
     use crcbl::shell::{
-        ButtonState as PointerState, HeadlessShell, PhysicalPoint, ShellBackend as Backend,
+        ButtonState as PointerState,
+        HeadlessShell,
+        PhysicalPoint,
+        ShellBackend as Backend,
     };
-    use crcbl_sample_test::{headless_common, ui_text};
+    use crcbl_sample_test::{
+        headless_common,
+        ui_text,
+    };
 
     fn scripted(options: &Options) -> Loop<HeadlessShell> {
         with_shell(Box::new(HeadlessShell::new()), options).expect("headless always starts")

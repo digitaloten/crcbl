@@ -7,16 +7,40 @@
 //! client. Its events are dispatched by the shell's own pump, so a test pumps
 //! the shell and then asks [`InputMethod::is_active`].
 
-use core::ffi::{CStr, c_int, c_void};
+use core::ffi::{
+    CStr,
+    c_int,
+    c_void,
+};
 use core::ptr;
 
 use crcbl_core::SurfaceTarget;
 
-use super::super::ffi::{self, WlArgument, WlDisplay, WlMessage, WlProxy};
-use super::super::protocol::input_method::{zwp_input_method_manager_v2, zwp_input_method_v2};
-use super::super::protocol::wayland::{wl_display, wl_registry, wl_seat};
-use super::{ignore, registry_global};
-use crate::{Shell, ShellError, WindowId};
+use super::super::ffi::{
+    self,
+    WlArgument,
+    WlDisplay,
+    WlMessage,
+    WlProxy,
+};
+use super::super::protocol::input_method::{
+    zwp_input_method_manager_v2,
+    zwp_input_method_v2,
+};
+use super::super::protocol::wayland::{
+    wl_display,
+    wl_registry,
+    wl_seat,
+};
+use super::{
+    ignore,
+    registry_global,
+};
+use crate::{
+    Shell,
+    ShellError,
+    WindowId,
+};
 
 /// What the registry and the input method have said.
 struct State {

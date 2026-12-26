@@ -1,20 +1,56 @@
 //! Layouts and pipeline sets for the grass generation and raster passes.
 
 use crcbl_hal::{
-    BindGroupLayoutDesc, BindGroupLayoutEntry, BindGroupLayoutHandle, BindingFlags, BindingKind,
-    ColorTargetState, CompareOp, ComputePipelineHandle, DepthBias, DepthStencilState, Device,
-    Format, GraphicsPipelineDesc, GraphicsPipelineHandle, HalError, ImageViewType,
-    MultisampleState, PipelineLayoutDesc, PipelineLayoutHandle, PrimitiveTopology, SampleType,
-    ShaderEntry, ShaderModuleDesc, ShaderStages, check_portable_storage_buffers,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    ColorTargetState,
+    CompareOp,
+    ComputePipelineHandle,
+    DepthBias,
+    DepthStencilState,
+    Device,
+    Format,
+    GraphicsPipelineDesc,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageViewType,
+    MultisampleState,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    PrimitiveTopology,
+    SampleType,
+    ShaderEntry,
+    ShaderModuleDesc,
+    ShaderStages,
+    check_portable_storage_buffers,
 };
-use crcbl_shaders::grass::{BLADE_STRIDE, INSTANCE_STRIDE, WORKGROUP_SIZE};
-use crcbl_shaders::{GRASS, GRASS_GEN, Stage};
+use crcbl_shaders::grass::{
+    BLADE_STRIDE,
+    INSTANCE_STRIDE,
+    WORKGROUP_SIZE,
+};
+use crcbl_shaders::{
+    GRASS,
+    GRASS_GEN,
+    Stage,
+};
 
 use crate::draw_gen::compute_pipeline_entry;
-use crate::layout_entry::{sampled, sampler, storage, uniform};
+use crate::layout_entry::{
+    sampled,
+    sampler,
+    storage,
+    uniform,
+};
 use crate::partial::Partial;
 
-use super::{binding, gen_binding};
+use super::{
+    binding,
+    gen_binding,
+};
 
 /// One draw pipeline of the `grass` pass: its vertex and fragment entry
 /// points in `grass.slang`, and how its vertices assemble.

@@ -28,17 +28,40 @@
 use std::collections::VecDeque;
 use std::time::Duration;
 
-use super::ack::{ACK_BITS, Arrival, ReceivedWindow};
-use super::fragment::{Filed, Reassembly};
+use super::ack::{
+    ACK_BITS,
+    Arrival,
+    ReceivedWindow,
+};
+use super::fragment::{
+    Filed,
+    Reassembly,
+};
 use super::outgoing::SendBuffer;
 use super::packet::{
-    MAX_RELIABLE_MESSAGE_BYTES, MAX_UNRELIABLE_PAYLOAD, PacketAcks, PacketBody, PacketDecodeError,
-    PacketHeader, decode_packet, encode_packet,
+    MAX_RELIABLE_MESSAGE_BYTES,
+    MAX_UNRELIABLE_PAYLOAD,
+    PacketAcks,
+    PacketBody,
+    PacketDecodeError,
+    PacketHeader,
+    decode_packet,
+    encode_packet,
 };
 use super::rtt::RttEstimator;
-use super::sequence::{HALF_RANGE, sequence_greater_than};
-use super::window::{StatsWindow, WindowCounts};
-use crate::{Clock, MessageKind, TransportError};
+use super::sequence::{
+    HALF_RANGE,
+    sequence_greater_than,
+};
+use super::window::{
+    StatsWindow,
+    WindowCounts,
+};
+use crate::{
+    Clock,
+    MessageKind,
+    TransportError,
+};
 
 /// Reliable messages a sender may have unacknowledged, and so the width of the
 /// receiver's reorder window.

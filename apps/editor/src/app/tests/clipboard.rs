@@ -3,7 +3,10 @@
 
 use super::*;
 
-use crcbl::shell::{ClipboardOffer, MimeType};
+use crcbl::shell::{
+    ClipboardOffer,
+    MimeType,
+};
 
 /// The pointer moved to `at`, and a frame for the panels to see it there.
 fn hover(editor: &mut Editor<HeadlessShell>, at: PhysicalPoint) {

@@ -141,7 +141,12 @@ use std::time::Duration;
 
 use crcbl_core::Handle;
 
-use crate::{Format, ImageHandle, ImageViewHandle, SemaphoreHandle};
+use crate::{
+    Format,
+    ImageHandle,
+    ImageViewHandle,
+    SemaphoreHandle,
+};
 
 /// Marker type for surface handles. Uninhabited.
 #[derive(Debug)]
@@ -602,8 +607,19 @@ mod tests {
     fn an_implicit_acquire_frame_carries_no_semaphores() {
         use crate::null::NullInstance;
         use crate::{
-            AdapterId, ClearValue, ColorAttachment, CommandEncoderDesc, DeviceDesc, Features,
-            Instance, LoadOp, QueueKind, Rect2d, RenderPassDesc, StoreOp, SubmitInfo,
+            AdapterId,
+            ClearValue,
+            ColorAttachment,
+            CommandEncoderDesc,
+            DeviceDesc,
+            Features,
+            Instance,
+            LoadOp,
+            QueueKind,
+            Rect2d,
+            RenderPassDesc,
+            StoreOp,
+            SubmitInfo,
             SurfaceTarget,
         };
 

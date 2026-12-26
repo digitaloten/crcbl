@@ -147,19 +147,32 @@
 //! canvas has no size until the document gives it one, and a swapchain needs
 //! one; a shim that never calls `resize` leaves the status at `BOOTING` forever.
 
-use core::cell::{Cell, RefCell};
+use core::cell::{
+    Cell,
+    RefCell,
+};
 
 use crate::engine::GameLoop;
 
 mod exports;
 mod logger;
 
-pub use logger::{install_logger, log_ptr, log_take, set_log_level};
+pub use logger::{
+    install_logger,
+    log_ptr,
+    log_take,
+    set_log_level,
+};
 
 use logger::note_frame_time;
 
 #[cfg(test)]
-use logger::{LOG, LOGGER, MAX_LOG_LINE, MAX_LOG_LINES};
+use logger::{
+    LOG,
+    LOGGER,
+    MAX_LOG_LINE,
+    MAX_LOG_LINES,
+};
 
 // ---------------------------------------------------------------------------
 // Status
@@ -681,7 +694,11 @@ pub use crate::web_exports;
 #[cfg(test)]
 mod tests {
     use std::rc::Rc;
-    use std::sync::{Mutex, MutexGuard, PoisonError};
+    use std::sync::{
+        Mutex,
+        MutexGuard,
+        PoisonError,
+    };
 
     use log::Log as _;
 

@@ -12,21 +12,57 @@
 //! [`crcbl_net::auth`]); a snapshot that does not verify never reaches the
 //! baseline.
 
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::collections::{
+    HashMap,
+    HashSet,
+    VecDeque,
+};
 use std::fmt;
 use std::time::Duration;
 
-use crcbl_core::{FrameClock, PlayerId, TickId};
+use crcbl_core::{
+    FrameClock,
+    PlayerId,
+    TickId,
+};
 use crcbl_ecs::World;
 use crcbl_net::auth::SessionCrypto;
-use crcbl_net::rate_limit::{InboundRateLimitConfig, InboundRateLimiter};
-use crcbl_net::{
-    AuthError, Baseline, ConsoleReply, ConsoleSet, ConsoleTextTooLong, DeltaCodec, EditGesture,
-    EditNotice, EditReply, EditRequest, EditTooLong, HandshakeResult, Hello, Message, MessageKind,
-    ProtocolCompatibility, RejectReason, ResumeToken, SceneAssembly, SectorId, SessionEndReason,
-    SessionId, Transport, TransportError, Trust, replicated_system_id,
+use crcbl_net::rate_limit::{
+    InboundRateLimitConfig,
+    InboundRateLimiter,
 };
-use crcbl_phys::{PhysicsSystem, Transform};
+use crcbl_net::{
+    AuthError,
+    Baseline,
+    ConsoleReply,
+    ConsoleSet,
+    ConsoleTextTooLong,
+    DeltaCodec,
+    EditGesture,
+    EditNotice,
+    EditReply,
+    EditRequest,
+    EditTooLong,
+    HandshakeResult,
+    Hello,
+    Message,
+    MessageKind,
+    ProtocolCompatibility,
+    RejectReason,
+    ResumeToken,
+    SceneAssembly,
+    SectorId,
+    SessionEndReason,
+    SessionId,
+    Transport,
+    TransportError,
+    Trust,
+    replicated_system_id,
+};
+use crcbl_phys::{
+    PhysicsSystem,
+    Transform,
+};
 
 mod handshake;
 pub mod input_lead;
@@ -38,16 +74,29 @@ mod scene_fetch;
 mod send;
 
 #[cfg(test)]
-use handshake::{HANDSHAKE_RETRY_BASE, HANDSHAKE_TIMEOUT, SESSION_PROOF_TIMEOUT};
+use handshake::{
+    HANDSHAKE_RETRY_BASE,
+    HANDSHAKE_TIMEOUT,
+    SESSION_PROOF_TIMEOUT,
+};
 use input_lead::InputLead;
 pub use input_lead::InputLeadStats;
 pub use interpolation::InterpolatedState;
-use interpolation::{Frame, frame_from_baseline};
+use interpolation::{
+    Frame,
+    frame_from_baseline,
+};
 use playout::Playout;
 pub use playout::PlayoutStats;
 pub use query_world::ClientQueryWorld;
-pub use scene_fetch::{SceneFetch, SceneFetchFailed};
-pub use send::{ConsoleSetNotSent, EditNotSent};
+pub use scene_fetch::{
+    SceneFetch,
+    SceneFetchFailed,
+};
+pub use send::{
+    ConsoleSetNotSent,
+    EditNotSent,
+};
 
 /// The most server events held for the game to read. A game reads them every
 /// frame, so the bound is only reached by one that never does — or by a

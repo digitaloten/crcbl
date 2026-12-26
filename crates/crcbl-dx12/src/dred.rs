@@ -66,9 +66,14 @@ use std::sync::OnceLock;
 
 #[cfg(target_os = "windows")]
 use windows::Win32::Graphics::Direct3D12::{
-    D3D12_AUTO_BREADCRUMB_NODE, D3D12_AUTO_BREADCRUMB_OP, D3D12_DRED_ALLOCATION_NODE,
-    D3D12_DRED_ENABLEMENT_FORCED_ON, D3D12GetDebugInterface, ID3D12Device,
-    ID3D12DeviceRemovedExtendedData, ID3D12DeviceRemovedExtendedDataSettings,
+    D3D12_AUTO_BREADCRUMB_NODE,
+    D3D12_AUTO_BREADCRUMB_OP,
+    D3D12_DRED_ALLOCATION_NODE,
+    D3D12_DRED_ENABLEMENT_FORCED_ON,
+    D3D12GetDebugInterface,
+    ID3D12Device,
+    ID3D12DeviceRemovedExtendedData,
+    ID3D12DeviceRemovedExtendedDataSettings,
 };
 #[cfg(target_os = "windows")]
 use windows::core::Interface;

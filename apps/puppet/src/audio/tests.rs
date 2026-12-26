@@ -4,7 +4,10 @@ use crcbl::audio::occlusion::Occlusion;
 use crcbl::math::Vec3;
 use crcbl::phys::PhysicsWorld;
 
-use crate::map::{Map, SPAWN};
+use crate::map::{
+    Map,
+    SPAWN,
+};
 
 /// How high a standing eye is, in metres: the camera at the character's head
 /// with the boom pulled all the way in, which is the lowest the ear goes and

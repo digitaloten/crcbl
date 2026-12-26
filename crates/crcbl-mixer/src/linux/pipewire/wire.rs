@@ -11,7 +11,11 @@
 //! objects it binds, so messages are read with plain reads; a descriptor the
 //! kernel delivered with one would be closed by it, not leaked.
 
-use std::io::{self, Read, Write};
+use std::io::{
+    self,
+    Read,
+    Write,
+};
 use std::os::unix::net::UnixStream;
 use std::path::PathBuf;
 

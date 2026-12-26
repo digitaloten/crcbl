@@ -1,17 +1,41 @@
 //! Opening a device: its features and extensions, its queues and tables.
 
 use core::sync::atomic::AtomicU64;
-use std::sync::{Arc, Mutex, Once};
+use std::sync::{
+    Arc,
+    Mutex,
+    Once,
+};
 
-use ash::{ext, khr, vk};
-use crcbl_hal::{DeviceCaps, DeviceDesc, Features, HalError};
+use ash::{
+    ext,
+    khr,
+    vk,
+};
+use crcbl_hal::{
+    DeviceCaps,
+    DeviceDesc,
+    Features,
+    HalError,
+};
 
 use crate::adapter::AdapterRecord;
 use crate::handle::owner_tag;
-use crate::instance::{InstanceInner, next_owner_id};
-use crate::{conv, present_timing};
+use crate::instance::{
+    InstanceInner,
+    next_owner_id,
+};
+use crate::{
+    conv,
+    present_timing,
+};
 
-use super::{DeviceInner, DeviceState, QueueSlot, VkDevice};
+use super::{
+    DeviceInner,
+    DeviceState,
+    QueueSlot,
+    VkDevice,
+};
 
 impl VkDevice {
     pub(crate) fn open(

@@ -74,7 +74,11 @@ use core::fmt;
 
 use crcbl_core::Handle;
 
-use crate::{BackendKind, Features, HalError};
+use crate::{
+    BackendKind,
+    Features,
+    HalError,
+};
 
 /// Marker type for shader-module handles. Uninhabited.
 #[derive(Debug)]

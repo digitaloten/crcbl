@@ -11,18 +11,41 @@
 #![cfg(windows)]
 
 use std::sync::Arc;
-use std::sync::atomic::{AtomicUsize, Ordering};
-use std::time::{Duration, Instant};
+use std::sync::atomic::{
+    AtomicUsize,
+    Ordering,
+};
+use std::time::{
+    Duration,
+    Instant,
+};
 
-use crcbl_mixer::{Action, Direction, Mixer, MixerState, Target};
+use crcbl_mixer::{
+    Action,
+    Direction,
+    Mixer,
+    MixerState,
+    Target,
+};
 use windows::Win32::Devices::FunctionDiscovery::PKEY_Device_FriendlyName;
 use windows::Win32::Media::Audio::Endpoints::IAudioEndpointVolume;
 use windows::Win32::Media::Audio::{
-    DEVICE_STATE_ACTIVE, EDataFlow, IMMDevice, IMMDeviceEnumerator, MMDeviceEnumerator, eCapture,
-    eConsole, eRender,
+    DEVICE_STATE_ACTIVE,
+    EDataFlow,
+    IMMDevice,
+    IMMDeviceEnumerator,
+    MMDeviceEnumerator,
+    eCapture,
+    eConsole,
+    eRender,
 };
 use windows::Win32::System::Com::{
-    CLSCTX_ALL, COINIT_MULTITHREADED, CoInitializeEx, CoTaskMemFree, CoUninitialize, STGM_READ,
+    CLSCTX_ALL,
+    COINIT_MULTITHREADED,
+    CoInitializeEx,
+    CoTaskMemFree,
+    CoUninitialize,
+    STGM_READ,
 };
 
 /// The test thread's membership of COM's multithreaded apartment.

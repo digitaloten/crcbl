@@ -1,11 +1,22 @@
 use std::borrow::Cow;
 
-use crcbl_core::input::{KeyCode, PointerButton};
+use crcbl_core::input::{
+    KeyCode,
+    PointerButton,
+};
 
 use super::*;
 use crate::{
-    ActionDecl, ActionKind, GamepadEvent, GamepadId, GamepadSnapshot, Modifier, PadButton,
-    PointerAxis, Stick, Trigger,
+    ActionDecl,
+    ActionKind,
+    GamepadEvent,
+    GamepadId,
+    GamepadSnapshot,
+    Modifier,
+    PadButton,
+    PointerAxis,
+    Stick,
+    Trigger,
 };
 
 const PAD: GamepadId = GamepadId(3);

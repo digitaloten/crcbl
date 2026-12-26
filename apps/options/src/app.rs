@@ -54,21 +54,38 @@ use crcbl::audio::mixer::Bus;
 use crcbl::console::Value;
 use crcbl::core::input::KeyCode;
 use crcbl::engine::{
-    Booted, Clock, FrameInfo, FrameLimit, HostedGame, RunSummary, SettingsSource,
+    Booted,
+    Clock,
+    FrameInfo,
+    FrameLimit,
+    HostedGame,
+    RunSummary,
+    SettingsSource,
     wait_for_configure,
 };
 use crcbl::prelude::*;
-use crcbl::render::{Antialiasing, DEFAULT_ANISOTROPY, RenderEffects};
+use crcbl::render::{
+    Antialiasing,
+    DEFAULT_ANISOTROPY,
+    RenderEffects,
+};
 use crcbl::settings::SharedSettings;
 use crcbl::settings::presets::QualityPreset;
-use crcbl::shell::{DisplayMode, WindowId};
+use crcbl::shell::{
+    DisplayMode,
+    WindowId,
+};
 use crcbl::store::profile::ProfileStore;
 use crcbl::store::settings::SettingsStack;
 
 use crate::audio::Audio;
 use crate::controls::Controls;
 use crate::gpu::Gpu;
-use crate::menu::{Action, MenuKind, Menus};
+use crate::menu::{
+    Action,
+    MenuKind,
+    Menus,
+};
 
 pub use crate::args::Options;
 
@@ -3004,8 +3021,18 @@ mod tests {
 
     // ---- the CONTROLS page ---------------------------------------------------
 
-    use crate::controls::{ACTIONS, Capture};
-    use crcbl::input::{Binding, GamepadEvent, GamepadId, GamepadSnapshot, PadButton, PadKind};
+    use crate::controls::{
+        ACTIONS,
+        Capture,
+    };
+    use crcbl::input::{
+        Binding,
+        GamepadEvent,
+        GamepadId,
+        GamepadSnapshot,
+        PadButton,
+        PadKind,
+    };
     use crcbl::rebind::ProfileWrite;
     use crcbl::store::profile::PROFILE_FILE;
     use crcbl::store::record::Backing;
@@ -3315,7 +3342,10 @@ mod tests {
         use crcbl::engine::ExitReason;
         use crcbl::shell::HeadlessShell;
         use crcbl_sample_test::{
-            assert_menu_art_above_the_cut_and_under, headless_common, pass_labels, ui_text,
+            assert_menu_art_above_the_cut_and_under,
+            headless_common,
+            pass_labels,
+            ui_text,
         };
 
         let options = Options {

@@ -8,9 +8,15 @@ use super::*;
 
 use crcbl::math::DQuat;
 use crcbl::registry::Rotation;
-use crcbl::scene_physics::{BODIES, Simulation};
+use crcbl::scene_physics::{
+    BODIES,
+    Simulation,
+};
 
-use crate::scene::{BLOCKS, GREYBOX};
+use crate::scene::{
+    BLOCKS,
+    GREYBOX,
+};
 
 /// The header: the greybox scene's blocks with a bodies chunk beside them.
 const HEADER: &str = "Scene(\n    format: 0,\n    name: \"falling\",\n    systems: [\n        \"blocks\",\n        \"bodies\",\n    ],\n)";

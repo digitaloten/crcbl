@@ -17,8 +17,16 @@
 //!
 //! **The art is a placeholder, written as text** — each sheet says so.
 
-use crcbl::sprite::load::{Loaded, load_baked};
-use crcbl::ui::image::{AtlasError, AtlasImage, ImageAtlas, NineSliceImage};
+use crcbl::sprite::load::{
+    Loaded,
+    load_baked,
+};
+use crcbl::ui::image::{
+    AtlasError,
+    AtlasImage,
+    ImageAtlas,
+    NineSliceImage,
+};
 use crcbl::ui::widget::SkinInsets;
 
 // `build.rs` writes this: a `<STEM>_PNG` and a `<STEM>_JSON` for each sheet in

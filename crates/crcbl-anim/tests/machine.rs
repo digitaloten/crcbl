@@ -6,13 +6,35 @@
 //! two fractions of a second, so normalised time is exact and a test can say
 //! *which* tick a transition or an event lands on rather than "about when".
 
-use std::hash::{DefaultHasher, Hash, Hasher};
+use std::hash::{
+    DefaultHasher,
+    Hash,
+    Hasher,
+};
 
 use crcbl_anim::{
-    Channel, Clip, EventId, Interpolation, Joint, Machine, MachineError, MachineState,
-    ParameterKind, Pose, Sampler, Skeleton, StateMachine, Track, Trs, blend_into,
+    Channel,
+    Clip,
+    EventId,
+    Interpolation,
+    Joint,
+    Machine,
+    MachineError,
+    MachineState,
+    ParameterKind,
+    Pose,
+    Sampler,
+    Skeleton,
+    StateMachine,
+    Track,
+    Trs,
+    blend_into,
 };
-use glam::{Mat4, Quat, Vec3};
+use glam::{
+    Mat4,
+    Quat,
+    Vec3,
+};
 
 /// One step of the tests' fixed timestep: a sixty-fourth of a second, exact in
 /// binary, so a one-second clip is sixty-four steps exactly.

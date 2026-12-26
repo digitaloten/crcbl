@@ -14,22 +14,47 @@
 use super::*;
 
 use std::collections::BTreeMap;
-use std::net::{Ipv4Addr, SocketAddr};
+use std::net::{
+    Ipv4Addr,
+    SocketAddr,
+};
 use std::thread;
 
 use crcbl::client::Client;
 use crcbl::ecs::World;
-use crcbl::net::udp::{UdpListener, UdpTransport};
-use crcbl::net::{ProtocolCompatibility, SessionEndReason};
+use crcbl::net::udp::{
+    UdpListener,
+    UdpTransport,
+};
+use crcbl::net::{
+    ProtocolCompatibility,
+    SessionEndReason,
+};
 use crcbl::registry::Registry;
-use crcbl::scene::edit::{EditOp, encode_op};
-use crcbl::scene_edit::serve::{EDIT_PROTOCOL_ID, EDIT_TICK_HZ, edit_compatibility};
-use crcbl::scene_edit::{EditServer, SceneFollower};
+use crcbl::scene::edit::{
+    EditOp,
+    encode_op,
+};
+use crcbl::scene_edit::serve::{
+    EDIT_PROTOCOL_ID,
+    EDIT_TICK_HZ,
+    edit_compatibility,
+};
+use crcbl::scene_edit::{
+    EditServer,
+    SceneFollower,
+};
 use crcbl::server::HostConfig;
 
-use super::files::{chord, type_and_enter};
+use super::files::{
+    chord,
+    type_and_enter,
+};
 use crate::document::origin_tests::tree;
-use crate::document::{HISTORY, lock_scene};
+use crate::document::{
+    HISTORY,
+    lock_scene,
+};
 
 /// The frames each editor here may run: every wait's worth, many times.
 const FRAMES: u64 = 20_000;

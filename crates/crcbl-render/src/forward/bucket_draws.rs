@@ -3,8 +3,16 @@
 use super::ForwardRenderer;
 use crate::draw_gen::GeneratedDraws;
 use crcbl_hal::{
-    BindGroupHandle, BufferHandle, DeviceCaps, DrawIndirect, DrawIndirectCount, Features,
-    GeometryPath, GraphicsPipelineHandle, IndexFormat, PipelineLayoutHandle,
+    BindGroupHandle,
+    BufferHandle,
+    DeviceCaps,
+    DrawIndirect,
+    DrawIndirectCount,
+    Features,
+    GeometryPath,
+    GraphicsPipelineHandle,
+    IndexFormat,
+    PipelineLayoutHandle,
 };
 
 /// Which indirect call the forward pass records per bucket.
@@ -482,8 +490,17 @@ impl ForwardRenderer {
 mod tests {
     use super::*;
     use crate::scene;
-    use crcbl_hal::null::{NullInstance, Recorder};
-    use crcbl_hal::{AdapterId, DeviceDesc, Format, Instance, QueueKind};
+    use crcbl_hal::null::{
+        NullInstance,
+        Recorder,
+    };
+    use crcbl_hal::{
+        AdapterId,
+        DeviceDesc,
+        Format,
+        Instance,
+        QueueKind,
+    };
     use crcbl_shaders::mesh::GpuMaterial;
 
     /// [`scene::demo`] with a material of every mode in [`super::super::DEPTH_MODES`],

@@ -511,16 +511,43 @@ pub mod screenshot;
 /// deliberately small — vocabulary and seam entry points, never a whole
 /// namespace — so a glob import cannot collide with a game's own types.
 pub mod prelude {
-    pub use crate::backend::{GpuBackend, GpuError};
-    pub use crcbl_core::time::{ManualTime, MonotonicTime, TimeSource};
-    pub use crcbl_core::{FrameClock, SurfaceTarget};
+    pub use crate::backend::{
+        GpuBackend,
+        GpuError,
+    };
+    pub use crcbl_core::time::{
+        ManualTime,
+        MonotonicTime,
+        TimeSource,
+    };
+    pub use crcbl_core::{
+        FrameClock,
+        SurfaceTarget,
+    };
     pub use crcbl_hal::null::NullInstance;
-    pub use crcbl_hal::{Device, HalError, Instance, SurfaceError};
+    pub use crcbl_hal::{
+        Device,
+        HalError,
+        Instance,
+        SurfaceError,
+    };
     pub use crcbl_render::{
-        Camera, DirectionalLight, ForwardRenderer, GraphError, Projection, RenderGraph,
+        Camera,
+        DirectionalLight,
+        ForwardRenderer,
+        GraphError,
+        Projection,
+        RenderGraph,
     };
     pub use crcbl_shell::{
-        CloseReply, PhysicalSize, Shell, ShellBackend, ShellError, ShellEvent, WindowDesc, WindowId,
+        CloseReply,
+        PhysicalSize,
+        Shell,
+        ShellBackend,
+        ShellError,
+        ShellEvent,
+        WindowDesc,
+        WindowId,
     };
 }
 
@@ -686,8 +713,19 @@ mod tests {
     #[cfg(feature = "scene")]
     #[test]
     fn an_application_bakes_its_own_mesh_and_the_renderer_makes_it_resident() {
-        use crcbl_hal::{DeviceDesc, Format, QueueKind};
-        use crcbl_render::scene::{Capacities, Geometry, MeshDesc, PageDesc, ProbeGrid, SceneDesc};
+        use crcbl_hal::{
+            DeviceDesc,
+            Format,
+            QueueKind,
+        };
+        use crcbl_render::scene::{
+            Capacities,
+            Geometry,
+            MeshDesc,
+            PageDesc,
+            ProbeGrid,
+            SceneDesc,
+        };
         use crcbl_shaders::mesh;
         use std::borrow::Cow;
 

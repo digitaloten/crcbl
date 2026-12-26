@@ -49,9 +49,15 @@
 //! | [`__crcbl_tide_camera_ptr`] | `() -> i32` | Address of that name. |
 //! | [`__crcbl_tide_reset`] | `()` | Every knob back to where a fresh run opens — the `R` key. |
 
-use crate::app::{Loop, PendingLoop};
+use crate::app::{
+    Loop,
+    PendingLoop,
+};
 use crate::args::Options;
-use crate::knobs::{self, Knobs};
+use crate::knobs::{
+    self,
+    Knobs,
+};
 
 // ---------------------------------------------------------------------------
 // This sample's half of the lifecycle

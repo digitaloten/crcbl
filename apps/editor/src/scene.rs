@@ -33,9 +33,22 @@ use crcbl::assets::MemorySource;
 use crcbl::ecs::ComponentHash;
 use crcbl::math::DVec3;
 use crcbl::reflect::Reflect;
-use crcbl::registry::{FieldError, OrientedBox, Placement, Registry, Rotation, Validate};
-use crcbl::scene_edit::{Document, EditError};
-use crcbl::serde::{Deserialize, Serialize};
+use crcbl::registry::{
+    FieldError,
+    OrientedBox,
+    Placement,
+    Registry,
+    Rotation,
+    Validate,
+};
+use crcbl::scene_edit::{
+    Document,
+    EditError,
+};
+use crcbl::serde::{
+    Deserialize,
+    Serialize,
+};
 
 /// The one system this vocabulary is made of: the manifest entry, the chunk
 /// file's stem, and the name [`Block`]'s codec and system are registered under.
@@ -262,7 +275,11 @@ pub fn built_in_document() -> Result<Document, EditError> {
 mod tests {
     use super::*;
 
-    use crcbl::reflect::{Kind, Value, get_path};
+    use crcbl::reflect::{
+        Kind,
+        Value,
+        get_path,
+    };
 
     /// **The compiled-in scene is what the writer writes**, byte for byte.
     ///

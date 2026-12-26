@@ -5,8 +5,14 @@ use crcbl_phys::Aabb;
 use glam::DVec3;
 
 use super::{
-    AcousticObstacle, AcousticPathBuildError, AcousticPathConfig, AcousticPathConfigError,
-    AcousticRoute, SoundPath, build_acoustic_path, validate_acoustic_path_config,
+    AcousticObstacle,
+    AcousticPathBuildError,
+    AcousticPathConfig,
+    AcousticPathConfigError,
+    AcousticRoute,
+    SoundPath,
+    build_acoustic_path,
+    validate_acoustic_path_config,
 };
 
 const EPSILON: f64 = 1e-12;

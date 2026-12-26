@@ -10,9 +10,16 @@
 
 use std::time::Duration;
 
-use super::tests::{PROTOCOL, STEP, accept};
+use super::tests::{
+    PROTOCOL,
+    STEP,
+    accept,
+};
 use super::*;
-use crate::{Clock, ManualClock};
+use crate::{
+    Clock,
+    ManualClock,
+};
 
 /// What becomes of a datagram: delivered after this long, or `None` to drop
 /// it. Asked with the datagram's index on its wire, counting from zero, and

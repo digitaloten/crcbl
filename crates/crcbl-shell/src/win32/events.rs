@@ -62,7 +62,12 @@
 //! belongs to a *later* message — the whole point of a timestamp is that it is
 //! not the moment the queue was drained.
 
-use crcbl_core::input::{ButtonState, Modifiers, PointerButton, TouchPhase};
+use crcbl_core::input::{
+    ButtonState,
+    Modifiers,
+    PointerButton,
+    TouchPhase,
+};
 
 use crate::PhysicalSize;
 

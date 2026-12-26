@@ -1,13 +1,27 @@
 //! A stage saved between waves, written to a scratch directory, read back
 //! and resumed — and the resumed run held to the original, tick for tick.
 
-use std::hash::{DefaultHasher, Hasher as _};
+use std::hash::{
+    DefaultHasher,
+    Hasher as _,
+};
 
-use super::super::{DEFAULT_TICK_HZ, Intent, run_tick};
+use super::super::{
+    DEFAULT_TICK_HZ,
+    Intent,
+    run_tick,
+};
 use super::*;
 use crate::map::Map;
-use crate::save::{PLAYER_FILE, Vault};
-use crate::tower::Kind::{Bolt, Slow, Splash};
+use crate::save::{
+    PLAYER_FILE,
+    Vault,
+};
+use crate::tower::Kind::{
+    Bolt,
+    Slow,
+    Splash,
+};
 
 /// One tick at the default rate.
 const DT: f64 = 1.0 / DEFAULT_TICK_HZ as f64;

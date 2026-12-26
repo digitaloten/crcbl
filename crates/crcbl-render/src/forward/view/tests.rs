@@ -1,6 +1,10 @@
 use super::*;
 use crate::forward::tests::{
-    open, place_cube, ssao_blur_switch, ssao_split_switch, swapchain_image_at,
+    open,
+    place_cube,
+    ssao_blur_switch,
+    ssao_split_switch,
+    swapchain_image_at,
 };
 
 /// A renderer over the demo scene, and a view of it that asks for every effect.
@@ -1165,7 +1169,11 @@ fn a_fixed_view_records_no_pass_that_brings_the_frames_light_in() {
 /// hold.
 #[test]
 fn a_fixed_view_draws_water_and_grass_by_its_own_light() {
-    use crate::forward::tests::lazy_content::{drawn, lawn, pond};
+    use crate::forward::tests::lazy_content::{
+        drawn,
+        lawn,
+        pond,
+    };
 
     let (recorder, device, queue) = open();
     let device = device.as_ref();

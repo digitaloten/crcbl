@@ -17,19 +17,50 @@
 //! too: the serial walk wrapped, and integer addition wraps the same whichever
 //! way it is grouped.
 
-use crate::harness::{Headless, poisoned};
+use crate::harness::{
+    Headless,
+    poisoned,
+};
 use crcbl::hal::{
-    Barriers, BindGroupEntry, BindGroupLayoutEntry, BindingFlags, BindingKind, BindingResource,
-    BufferBarrier, BufferCopy, BufferDesc, BufferHandle, BufferUsage, CommandEncoderDesc,
-    ComputePassDesc, Features, MemoryLocation, ResourceState, ShaderStages, SubmitInfo,
+    Barriers,
+    BindGroupEntry,
+    BindGroupLayoutEntry,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    BufferBarrier,
+    BufferCopy,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    CommandEncoderDesc,
+    ComputePassDesc,
+    Features,
+    MemoryLocation,
+    ResourceState,
+    ShaderStages,
+    SubmitInfo,
 };
 use crcbl::shaders::cull::FACE_COUNT;
 use crcbl::shaders::draw_gen::{
-    DRAW_ARGS_WORDS, DrawMode, EARLY_REGION, FACE_REGION_BASE, LATE_REGION, MESH_ARGS_WORDS,
-    MeshTasksArgs, Params, STARTS_WORKGROUP_SIZE, face_runs_at, run_start_word, runs_at,
+    DRAW_ARGS_WORDS,
+    DrawMode,
+    EARLY_REGION,
+    FACE_REGION_BASE,
+    LATE_REGION,
+    MESH_ARGS_WORDS,
+    MeshTasksArgs,
+    Params,
+    STARTS_WORKGROUP_SIZE,
+    face_runs_at,
+    run_start_word,
+    runs_at,
     runs_words,
 };
-use crcbl::shaders::mesh::{INSTANCE_STRIDE, MESH_ENTRY_STRIDE};
+use crcbl::shaders::mesh::{
+    INSTANCE_STRIDE,
+    MESH_ENTRY_STRIDE,
+};
 
 /// The probe's ring. Nothing is drawn; the fixture needs an extent.
 const EXTENT: (u32, u32) = (64, 48);

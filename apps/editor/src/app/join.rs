@@ -79,17 +79,39 @@ use std::net::SocketAddr;
 use std::time::Duration;
 
 use crcbl::assets::DirSource;
-use crcbl::client::{Client, Ended};
+use crcbl::client::{
+    Client,
+    Ended,
+};
 use crcbl::ecs::World;
-use crcbl::net::{EditGesture, EditOutcome, SessionEndReason, Transport};
-use crcbl::scene::edit::{EditOp, Gesture, encode_op};
+use crcbl::net::{
+    EditGesture,
+    EditOutcome,
+    SessionEndReason,
+    Transport,
+};
+use crcbl::scene::edit::{
+    EditOp,
+    Gesture,
+    encode_op,
+};
 use crcbl::scene::scn::SceneEntityId;
-use crcbl::scene_edit::serve::{EDIT_TICK_HZ, edit_compatibility};
-use crcbl::scene_edit::{RoutedEdit, SceneFollower};
+use crcbl::scene_edit::serve::{
+    EDIT_TICK_HZ,
+    edit_compatibility,
+};
+use crcbl::scene_edit::{
+    RoutedEdit,
+    SceneFollower,
+};
 use crcbl::shell::Shell;
 
 use super::Editor;
-use crate::document::{Document, EditError, PlayState};
+use crate::document::{
+    Document,
+    EditError,
+    PlayState,
+};
 use crate::keys::Action;
 use crate::panel::Tone;
 

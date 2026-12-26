@@ -67,14 +67,23 @@ impl Inspector {
 
 #[cfg(test)]
 mod tests {
-    use std::sync::{Arc, Mutex, PoisonError};
+    use std::sync::{
+        Arc,
+        Mutex,
+        PoisonError,
+    };
     use std::time::Duration;
 
     use crcbl_core::time::TimeSource;
 
     use super::*;
     use crate::tick_time::TICK_TIME_WINDOW;
-    use crate::{DebugCtx, Entity, System, SystemTrait};
+    use crate::{
+        DebugCtx,
+        Entity,
+        System,
+        SystemTrait,
+    };
 
     /// A clock the test's systems move: reading it costs nothing, and a tick
     /// takes exactly as long as the system says it did.
@@ -298,7 +307,10 @@ mod tests {
     /// entry — and not the reader it shares only a read with.
     #[test]
     fn each_system_names_the_earlier_systems_it_must_run_after() {
-        use crate::{Access, Shared};
+        use crate::{
+            Access,
+            Shared,
+        };
 
         let mut world = World::new();
         for name in ["wind", "score"] {

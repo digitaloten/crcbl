@@ -287,8 +287,19 @@ impl ExposureParams {
 #[cfg(test)]
 mod tests {
     use super::{
-        BIN_CENTRE, BIN_COUNT, BINS_PER_OCTAVE, HIGH_FRACTION, KEY, MAX_EXPOSURE, MIN_EXPONENT,
-        MIN_EXPOSURE, adapt, bin_luminance, bin_of, luma, measure,
+        BIN_CENTRE,
+        BIN_COUNT,
+        BINS_PER_OCTAVE,
+        HIGH_FRACTION,
+        KEY,
+        MAX_EXPOSURE,
+        MIN_EXPONENT,
+        MIN_EXPOSURE,
+        adapt,
+        bin_luminance,
+        bin_of,
+        luma,
+        measure,
     };
 
     /// The shader this module mirrors, read at test time.

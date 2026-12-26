@@ -39,12 +39,30 @@
 use std::net::SocketAddr;
 
 use crcbl::lan::LanBind;
-use crcbl::lan::lobby::{self, LobbyChoice, LobbyNotice, LobbyPick, PickRefused};
+use crcbl::lan::lobby::{
+    self,
+    LobbyChoice,
+    LobbyNotice,
+    LobbyPick,
+    PickRefused,
+};
 use crcbl::net::PlayerId;
-use crcbl::ui::menu::{Caption, Menu, MenuItem};
+use crcbl::ui::menu::{
+    Caption,
+    Menu,
+    MenuItem,
+};
 
-use crate::lan::{Lan, SANDBOX};
-use crate::menu::{CONNECT_ID, FIRST_LISTED_ID, HOST_ID, OFFLINE_ID};
+use crate::lan::{
+    Lan,
+    SANDBOX,
+};
+use crate::menu::{
+    CONNECT_ID,
+    FIRST_LISTED_ID,
+    HOST_ID,
+    OFFLINE_ID,
+};
 
 /// The lobby's heading.
 pub const TITLE: &str = "LAN";

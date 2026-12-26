@@ -30,9 +30,16 @@
 //! the generator still fails the build on those runners, where it would
 //! otherwise hide until someone tried a Linux build.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
-use crcbl_wl_scanner::{Options, Source, parse_protocol};
+use crcbl_wl_scanner::{
+    Options,
+    Source,
+    parse_protocol,
+};
 
 /// The protocols this build generates, as `(Rust module name, XML path)`.
 ///

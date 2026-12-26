@@ -14,8 +14,15 @@
 //!
 //! [`Document`]: crate::scene_edit::Document
 
-use std::process::{Command, Output, Stdio};
-use std::sync::{PoisonError, RwLock};
+use std::process::{
+    Command,
+    Output,
+    Stdio,
+};
+use std::sync::{
+    PoisonError,
+    RwLock,
+};
 
 /// Read across every child [`output`] starts, and written by [`no_spawns`].
 static SPAWNING: RwLock<()> = RwLock::new(());

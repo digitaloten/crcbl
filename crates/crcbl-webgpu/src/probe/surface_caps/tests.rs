@@ -1,20 +1,42 @@
-use crcbl_hal::{CompositeAlpha, Format, PresentMode};
+use crcbl_hal::{
+    CompositeAlpha,
+    Format,
+    PresentMode,
+};
 
 use super::shim::{
-    __crcbl_web_gpu_probe_surface_caps, __crcbl_web_gpu_probe_surface_caps_cause,
-    __crcbl_web_gpu_probe_surface_caps_format, __crcbl_web_gpu_probe_surface_caps_has_extent,
+    __crcbl_web_gpu_probe_surface_caps,
+    __crcbl_web_gpu_probe_surface_caps_cause,
+    __crcbl_web_gpu_probe_surface_caps_format,
+    __crcbl_web_gpu_probe_surface_caps_has_extent,
     __crcbl_web_gpu_probe_surface_caps_present_modes,
-    __crcbl_web_gpu_probe_surface_caps_reason_len, __crcbl_web_gpu_probe_surface_caps_reason_ptr,
+    __crcbl_web_gpu_probe_surface_caps_reason_len,
+    __crcbl_web_gpu_probe_surface_caps_reason_ptr,
     __crcbl_web_gpu_probe_surface_caps_state,
 };
 use super::*;
 use crate::probe::shim::{
-    __crcbl_web_gpu_probe_adapter_state, __crcbl_web_gpu_probe_device,
+    __crcbl_web_gpu_probe_adapter_state,
+    __crcbl_web_gpu_probe_device,
     __crcbl_web_gpu_probe_device_state,
 };
-use crate::probe::tests::{deliver, device_caps, grant, granted, take_frame, waiting_replies};
-use crate::probe::{ADAPTER_UNASKED, DEVICE_OPENED};
-use crate::{Command, ReplyWriter, tag};
+use crate::probe::tests::{
+    deliver,
+    device_caps,
+    grant,
+    granted,
+    take_frame,
+    waiting_replies,
+};
+use crate::probe::{
+    ADAPTER_UNASKED,
+    DEVICE_OPENED,
+};
+use crate::{
+    Command,
+    ReplyWriter,
+    tag,
+};
 
 /// The reason the last `caps_state` call left, read the way JS reads it.
 fn caps_reason() -> String {

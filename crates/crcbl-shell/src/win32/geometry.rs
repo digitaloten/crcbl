@@ -35,10 +35,23 @@
 //! system computes rather than one to derive: the border width depends on the
 //! style, the DPI and the user's theme.
 
-use super::ffi::{Point, Rect, dwm, style, value};
+use super::ffi::{
+    Point,
+    Rect,
+    dwm,
+    style,
+    value,
+};
 use crate::{
-    AspectRatio, DisplayMode, PanelAnchor, PanelKeyboard, PanelLayer, PhysicalRect, PhysicalSize,
-    PopupInput, SizeConstraints,
+    AspectRatio,
+    DisplayMode,
+    PanelAnchor,
+    PanelKeyboard,
+    PanelLayer,
+    PhysicalRect,
+    PhysicalSize,
+    PopupInput,
+    SizeConstraints,
 };
 
 /// On every window this backend makes: without them the system may draw over

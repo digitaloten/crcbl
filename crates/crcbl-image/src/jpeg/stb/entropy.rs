@@ -6,8 +6,14 @@
 //!
 //! Each failure here is one of stb_image's, and it refuses the file for it.
 
-use super::stream::{FAST_BITS, Stream};
-use crate::jpeg::{mark, nonzero_between};
+use super::stream::{
+    FAST_BITS,
+    Stream,
+};
+use crate::jpeg::{
+    mark,
+    nonzero_between,
+};
 
 const FAST_SIZE: usize = 1 << FAST_BITS;
 

@@ -1,6 +1,9 @@
 use super::*;
 use crcbl_audio::mixer::Voice;
-use crcbl_phys::{BoxCollider, PhysicsWorld};
+use crcbl_phys::{
+    BoxCollider,
+    PhysicsWorld,
+};
 
 /// A wall across the `X` axis at `x`, a decimetre thick and wide enough that a
 /// ray along the axis cannot miss it.

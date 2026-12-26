@@ -80,18 +80,42 @@
 //! length are lit identically; but nothing about a light crosses the wire,
 //! because a light is not something the server owns.
 
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+};
 use std::time::Duration;
 
-use crcbl::ecs::{ClientInputs, GameModule, World};
-use crcbl::inventory::{Cell, Grid, InventoryError, SlotId, Stack};
+use crcbl::ecs::{
+    ClientInputs,
+    GameModule,
+    World,
+};
+use crcbl::inventory::{
+    Cell,
+    Grid,
+    InventoryError,
+    SlotId,
+    Stack,
+};
 use crcbl::math::DVec3;
 use crcbl::net::ProtocolCompatibility;
-use crcbl::phys::{CharacterConfig, CharacterController, MoveOutcome, PhysicsWorld};
+use crcbl::phys::{
+    CharacterConfig,
+    CharacterController,
+    MoveOutcome,
+    PhysicsWorld,
+};
 use crcbl::render::OrbitCamera;
 use crcbl::session::Loopback;
 
-use crate::foe::{self, Foe, FoeView, Kind};
+use crate::foe::{
+    self,
+    Foe,
+    FoeView,
+    Kind,
+};
 use crate::level;
 use crate::loot;
 use crate::zone;

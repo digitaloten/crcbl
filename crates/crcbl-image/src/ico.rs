@@ -11,7 +11,14 @@
 //! alone ([`png::decode_stored`]): the directory entry sizes the frame, and
 //! the frame is picked by that size.
 
-use crate::{ImageError, Limits, Rgba8Image, bmp, png, resize};
+use crate::{
+    ImageError,
+    Limits,
+    Rgba8Image,
+    bmp,
+    png,
+    resize,
+};
 
 /// The bytes of the directory header, before its entries.
 const HEADER: usize = 6;

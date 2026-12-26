@@ -13,7 +13,12 @@
 //! that too. Nor are XMP or a `Raw profile type exif` text chunk, which
 //! Pillow falls back to ([EXIF only](crate::orientation#exif-only)).
 
-use crate::{ImageError, Limits, Orientation, Rgba8Image};
+use crate::{
+    ImageError,
+    Limits,
+    Orientation,
+    Rgba8Image,
+};
 
 /// The PNG signature.
 const SIGNATURE: &[u8] = b"\x89PNG\r\n\x1a\n";
@@ -223,7 +228,10 @@ mod tests {
 
     #[test]
     fn every_storage_comes_out_as_rgba8() {
-        use ::png::{BitDepth, ColorType};
+        use ::png::{
+            BitDepth,
+            ColorType,
+        };
         let grey = png_of(2, 1, ColorType::Grayscale, BitDepth::Eight, &[10, 200]);
         assert_eq!(
             decode(&grey, &Limits::DEFAULT).expect("decodes").pixels(),
@@ -308,7 +316,10 @@ mod tests {
 
     #[test]
     fn dimensions_are_the_size_decode_returns() {
-        use ::png::{BitDepth, ColorType};
+        use ::png::{
+            BitDepth,
+            ColorType,
+        };
         let rgba = Rgba8Image::new(3, 2, vec![7; 24]).expect("sized");
         for bytes in [
             encode(&rgba).expect("encodes"),

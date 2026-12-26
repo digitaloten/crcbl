@@ -12,7 +12,10 @@ use crcbl_core::TickId;
 
 use crate::budget::PriorityAccumulator;
 use crate::delta::BaselineStore;
-use crate::types::{SectorId, SessionId};
+use crate::types::{
+    SectorId,
+    SessionId,
+};
 
 // ── SessionState ──────────────────────────────────────────────────────────────
 

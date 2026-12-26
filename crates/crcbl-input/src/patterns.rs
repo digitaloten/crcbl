@@ -68,7 +68,11 @@
 //! it is off zero. Unlike the repeat pattern, a change of an axis's direction is
 //! not a new press — the patterns time the press, not where it points.
 
-use super::{ActionMap, ActionMapError, ActionValue};
+use super::{
+    ActionMap,
+    ActionMapError,
+    ActionValue,
+};
 use crate::Pattern;
 use crate::repeat::Held;
 
@@ -537,7 +541,12 @@ impl ActionMap {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{ActionDecl, ActionKind, Binding, Repeat};
+    use crate::{
+        ActionDecl,
+        ActionKind,
+        Binding,
+        Repeat,
+    };
     use crcbl_core::input::KeyCode;
 
     /// Sixteen ticks a second: `0.0625` is exact in binary, so a clock summed

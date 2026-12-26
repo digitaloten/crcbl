@@ -73,17 +73,34 @@
 //!
 //! [`HISTORY`]: super::HISTORY
 
-use std::collections::{BTreeMap, BTreeSet};
-use std::fs::{File, OpenOptions, TryLockError};
-use std::io::{Read as _, Write as _};
-use std::path::{Path, PathBuf};
+use std::collections::{
+    BTreeMap,
+    BTreeSet,
+};
+use std::fs::{
+    File,
+    OpenOptions,
+    TryLockError,
+};
+use std::io::{
+    Read as _,
+    Write as _,
+};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 use crate::registry::Registry;
 
 use crate::shaders::sha256::sha256;
 
 use super::history::DIGEST_BYTES;
-use super::{Document, EditError, ownership};
+use super::{
+    Document,
+    EditError,
+    ownership,
+};
 
 /// The lock file's name in the scene directory.
 pub const SCENE_LOCK: &str = ".crcbl-lock";

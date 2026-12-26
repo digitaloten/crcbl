@@ -21,7 +21,12 @@
 //! is horizontal only when `|x| > |y|`, and a new direction resets its repeat
 //! count — so a keyboard diagonal navigates vertically there and here.
 
-use super::{ActionMap, ActionMapError, ActionValue, ButtonState};
+use super::{
+    ActionMap,
+    ActionMapError,
+    ActionValue,
+    ButtonState,
+};
 
 /// How long an action is held before its first repeat, in seconds.
 ///
@@ -229,7 +234,11 @@ impl ActionMap {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{ActionDecl, ActionKind, Binding};
+    use crate::{
+        ActionDecl,
+        ActionKind,
+        Binding,
+    };
     use crcbl_core::input::KeyCode;
 
     /// Twenty ticks a second, so the delay is ten ticks and the interval two.

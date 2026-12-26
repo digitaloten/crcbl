@@ -104,24 +104,65 @@
 
 use std::sync::mpsc::Receiver;
 use std::thread;
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use std::path::Path;
 
 use crcbl::core::FrameClock;
-use crcbl::lan::console::{ConsoleLines, stdin_lines, until_next_tick};
+use crcbl::lan::console::{
+    ConsoleLines,
+    stdin_lines,
+    until_next_tick,
+};
 use crcbl::lan::netgraph::Link;
-use crcbl::lan::{LanBind, LanError, LanHost};
-use crcbl::net::{PlayerId, SessionEndReason};
-use crcbl::replay_record::{RecordError, RecordSummary};
+use crcbl::lan::{
+    LanBind,
+    LanError,
+    LanHost,
+};
+use crcbl::net::{
+    PlayerId,
+    SessionEndReason,
+};
+use crcbl::replay_record::{
+    RecordError,
+    RecordSummary,
+};
 use crcbl::server::PeerId;
 
-use super::{APP, MAX_PLAYERS, SESSION, event, tell, welcome};
-use crate::game::{Autosave, Field, GameError, Stats};
+use super::{
+    APP,
+    MAX_PLAYERS,
+    SESSION,
+    event,
+    tell,
+    welcome,
+};
+use crate::game::{
+    Autosave,
+    Field,
+    GameError,
+    Stats,
+};
 use crate::map::Map;
-use crate::save::{SaveError, Vault};
-use crate::wave::{Outcome, WAVES};
-use crcbl::save::{SaveDesk, SaveFailure, SaveRequest, SaveTrigger, Saved};
+use crate::save::{
+    SaveError,
+    Vault,
+};
+use crate::wave::{
+    Outcome,
+    WAVES,
+};
+use crcbl::save::{
+    SaveDesk,
+    SaveFailure,
+    SaveRequest,
+    SaveTrigger,
+    Saved,
+};
 
 /// The file a dedicated server keeps its denylist in, beside its run in the
 /// data directory.

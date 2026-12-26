@@ -26,9 +26,15 @@
 //! still owes — a way to hold a render path below what the device offers —
 //! which is where it will go.
 
-use std::sync::atomic::{AtomicU8, Ordering};
+use std::sync::atomic::{
+    AtomicU8,
+    Ordering,
+};
 
-use crcbl::args::{Common, Consumed};
+use crcbl::args::{
+    Common,
+    Consumed,
+};
 
 use crate::map::MapChoice;
 

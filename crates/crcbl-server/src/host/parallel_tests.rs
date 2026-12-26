@@ -4,10 +4,24 @@
 
 use std::hash::Hasher;
 
-use crcbl_ecs::{Access, DebugCtx, Entity, Shared, System, SystemTrait};
-use crcbl_jobs::{Pool, default_spawner};
+use crcbl_ecs::{
+    Access,
+    DebugCtx,
+    Entity,
+    Shared,
+    System,
+    SystemTrait,
+};
+use crcbl_jobs::{
+    Pool,
+    default_spawner,
+};
 
-use super::tests::{COMPATIBILITY, TICK, TICK_HZ};
+use super::tests::{
+    COMPATIBILITY,
+    TICK,
+    TICK_HZ,
+};
 use super::*;
 use crate::sim_hash::hash_world;
 

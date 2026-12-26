@@ -154,9 +154,34 @@ pub mod rig;
 #[cfg(target_arch = "wasm32")]
 pub mod web;
 
-pub use app::{Loop, PendingLoop, Puppet, PuppetError, Summary, run, start, with_shell};
-pub use args::{Invocation, Options, USAGE, parse};
+pub use app::{
+    Loop,
+    PendingLoop,
+    Puppet,
+    PuppetError,
+    Summary,
+    run,
+    start,
+    with_shell,
+};
+pub use args::{
+    Invocation,
+    Options,
+    USAGE,
+    parse,
+};
 pub use camera::Follow;
-pub use game::{Controls, DEFAULT_TICK_HZ, Game, GameError, RenderState, Stats};
-pub use menu::{MenuKind, Menus, PuppetAction};
+pub use game::{
+    Controls,
+    DEFAULT_TICK_HZ,
+    Game,
+    GameError,
+    RenderState,
+    Stats,
+};
+pub use menu::{
+    MenuKind,
+    Menus,
+    PuppetAction,
+};
 pub use page::PageStats;

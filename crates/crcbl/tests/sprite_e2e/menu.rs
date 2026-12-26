@@ -26,7 +26,13 @@
 
 use crate::harness::Headless;
 use crate::sprite::{
-    background_rgb, close, render_ui, report_goldens, rgb, sprite_golden, srgb_byte,
+    background_rgb,
+    close,
+    render_ui,
+    report_goldens,
+    rgb,
+    sprite_golden,
+    srgb_byte,
 };
 use crcbl::ui::draw_list::DrawList;
 

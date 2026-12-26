@@ -43,8 +43,17 @@
 use ash::vk;
 
 use crcbl_hal::{
-    AcquiredFrame, CompositeAlpha, Format, HalError, ImageHandle, ImageViewHandle, PresentMode,
-    SemaphoreHandle, SurfaceCaps, SurfaceError, SwapchainDesc,
+    AcquiredFrame,
+    CompositeAlpha,
+    Format,
+    HalError,
+    ImageHandle,
+    ImageViewHandle,
+    PresentMode,
+    SemaphoreHandle,
+    SurfaceCaps,
+    SurfaceError,
+    SwapchainDesc,
 };
 
 use crate::conv;

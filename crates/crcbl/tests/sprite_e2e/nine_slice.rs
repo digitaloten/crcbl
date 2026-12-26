@@ -20,8 +20,16 @@
 
 use crate::harness::Headless;
 use crate::sprite::{
-    SPRITE_EXTENT, assert_background, assert_the_camera_maps_a_world_unit_to_a_pixel, close,
-    register_sheet, render_sprites, report_goldens, rgb, sprite_golden, world_to_pixel,
+    SPRITE_EXTENT,
+    assert_background,
+    assert_the_camera_maps_a_world_unit_to_a_pixel,
+    close,
+    register_sheet,
+    render_sprites,
+    report_goldens,
+    rgb,
+    sprite_golden,
+    world_to_pixel,
 };
 
 /// The nine-slice test sheet: 48×48 texels, a 3×3 grid of 16-texel blocks, and

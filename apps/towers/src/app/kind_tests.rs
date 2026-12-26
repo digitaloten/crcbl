@@ -16,14 +16,35 @@ use crcbl::input::Binding;
 use crcbl::math::DVec3;
 use crcbl::ui::image::ImageAtlas;
 
-use super::{ACTION_KINDS, KIND_KEYS, action_map, built_on_the_hud_line};
+use super::{
+    ACTION_KINDS,
+    KIND_KEYS,
+    action_map,
+    built_on_the_hud_line,
+};
 use crate::art::Icons;
 use crate::audio::Audio;
-use crate::cue::{Cue, Sound};
-use crate::map::{self, Map};
-use crate::save::{PLAYER_FILE, Vault};
-use crate::tower::{self, Tier};
-use crate::{Controls, DEFAULT_TICK_HZ, Game};
+use crate::cue::{
+    Cue,
+    Sound,
+};
+use crate::map::{
+    self,
+    Map,
+};
+use crate::save::{
+    PLAYER_FILE,
+    Vault,
+};
+use crate::tower::{
+    self,
+    Tier,
+};
+use crate::{
+    Controls,
+    DEFAULT_TICK_HZ,
+    Game,
+};
 
 /// The plot each kind is built on: the committed field's first.
 const PLOT: u8 = 0;

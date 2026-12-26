@@ -104,15 +104,40 @@ use core::ptr::NonNull;
 use std::sync::Arc;
 
 use crcbl_hal::{
-    Barriers, BindGroupHandle, BufferCopy, BufferHandle, BufferImageCopy, CommandBufferHandle,
-    CommandEncoder, CommandEncoderDesc, ComputePassDesc, ComputePipelineHandle, DrawIndirect,
-    DrawIndirectCount, Features, GraphicsPipelineHandle, HalError, ImageCopy,
-    ImageSubresourceLayers, ImageType, IndexFormat, PassTimestampWrites, PipelineLayoutHandle,
-    QuerySetHandle, Rect2d, RenderPassDesc, ShaderStages, Viewport,
+    Barriers,
+    BindGroupHandle,
+    BufferCopy,
+    BufferHandle,
+    BufferImageCopy,
+    CommandBufferHandle,
+    CommandEncoder,
+    CommandEncoderDesc,
+    ComputePassDesc,
+    ComputePipelineHandle,
+    DrawIndirect,
+    DrawIndirectCount,
+    Features,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageCopy,
+    ImageSubresourceLayers,
+    ImageType,
+    IndexFormat,
+    PassTimestampWrites,
+    PipelineLayoutHandle,
+    QuerySetHandle,
+    Rect2d,
+    RenderPassDesc,
+    ShaderStages,
+    Viewport,
 };
 use objc2::rc::Retained;
 use objc2::runtime::ProtocolObject;
-use objc2_foundation::{NSRange, NSString, NSUInteger};
+use objc2_foundation::{
+    NSRange,
+    NSString,
+    NSUInteger,
+};
 use objc2_metal::{
     MTLBlitCommandEncoder,
     MTLBuffer,
@@ -143,10 +168,22 @@ use objc2_metal::{
     MTLViewport,
 };
 
-use crate::bind_cache::{BindCache, Stage};
-use crate::binding_mask::{BindingMask, Table};
+use crate::bind_cache::{
+    BindCache,
+    Stage,
+};
+use crate::binding_mask::{
+    BindingMask,
+    Table,
+};
 use crate::conv;
-use crate::device::{CommandBufferEntry, DeviceInner, QuerySetRaw, ResolvedImage, to_ns};
+use crate::device::{
+    CommandBufferEntry,
+    DeviceInner,
+    QuerySetRaw,
+    ResolvedImage,
+    to_ns,
+};
 
 /// What a command buffer and its encoders are called when the seam gave no
 /// label, and the name the copy encoder always carries.
@@ -3607,9 +3644,17 @@ mod render_replay_tests {
 mod timestamp_tests {
     use super::*;
     use objc2_metal::{
-        MTLCommandBufferStatus, MTLCommandQueue as _, MTLCounterSampleBufferDescriptor,
-        MTLLibrary as _, MTLLoadAction, MTLPixelFormat, MTLPrimitiveType,
-        MTLRenderPipelineDescriptor, MTLStorageMode, MTLStoreAction, MTLTextureDescriptor,
+        MTLCommandBufferStatus,
+        MTLCommandQueue as _,
+        MTLCounterSampleBufferDescriptor,
+        MTLLibrary as _,
+        MTLLoadAction,
+        MTLPixelFormat,
+        MTLPrimitiveType,
+        MTLRenderPipelineDescriptor,
+        MTLStorageMode,
+        MTLStoreAction,
+        MTLTextureDescriptor,
         MTLTextureUsage,
     };
 

@@ -17,10 +17,21 @@
 //! soft zone ([`crate::joint`]'s soft zones) is a row of its own, before the
 //! hard one, along the same axis.
 
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
 use super::math;
-use super::{Common, Impulses, Prepared as Joint, Velocities, limit_bias, motion, soft_zone};
+use super::{
+    Common,
+    Impulses,
+    Prepared as Joint,
+    Velocities,
+    limit_bias,
+    motion,
+    soft_zone,
+};
 use crate::components::RigidBody;
 use crate::contact::solver::SolverBody;
 use crate::joint::SphericalJoint;

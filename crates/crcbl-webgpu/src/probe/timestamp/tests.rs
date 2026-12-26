@@ -1,15 +1,30 @@
 use crcbl_hal::DeviceCaps;
 
 use super::shim::{
-    __crcbl_web_gpu_probe_timestamp, __crcbl_web_gpu_probe_timestamp_len,
-    __crcbl_web_gpu_probe_timestamp_ptr, __crcbl_web_gpu_probe_timestamp_state,
+    __crcbl_web_gpu_probe_timestamp,
+    __crcbl_web_gpu_probe_timestamp_len,
+    __crcbl_web_gpu_probe_timestamp_ptr,
+    __crcbl_web_gpu_probe_timestamp_state,
     __crcbl_web_gpu_probe_timestamp_supported,
 };
 use super::*;
 use crate::probe::DEVICE_OPENED;
-use crate::probe::shim::{__crcbl_web_gpu_probe_device, __crcbl_web_gpu_probe_device_state};
-use crate::probe::tests::{deliver, device_caps, grant, granted, open_device, take_frame};
-use crate::{Command, ReplyWriter};
+use crate::probe::shim::{
+    __crcbl_web_gpu_probe_device,
+    __crcbl_web_gpu_probe_device_state,
+};
+use crate::probe::tests::{
+    deliver,
+    device_caps,
+    grant,
+    granted,
+    open_device,
+    take_frame,
+};
+use crate::{
+    Command,
+    ReplyWriter,
+};
 
 /// **A device without `timestamp-query` encodes nothing at all**, and says
 /// which of the two reasons that was.

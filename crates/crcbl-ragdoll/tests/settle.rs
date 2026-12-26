@@ -3,13 +3,33 @@
 
 mod common;
 
-use common::{entities, model, names, skeleton, world};
-use crcbl_anim::Pose;
-use crcbl_phys::{PhysicsSystem, QueryFilter, Transform, rotation_from_scaled_axis};
-use crcbl_ragdoll::{
-    GenerateSettings, Handoff, Ragdoll, RagdollRig, SettleBudget, SettleError, SettledPose,
+use common::{
+    entities,
+    model,
+    names,
+    skeleton,
+    world,
 };
-use glam::{DQuat, DVec3};
+use crcbl_anim::Pose;
+use crcbl_phys::{
+    PhysicsSystem,
+    QueryFilter,
+    Transform,
+    rotation_from_scaled_axis,
+};
+use crcbl_ragdoll::{
+    GenerateSettings,
+    Handoff,
+    Ragdoll,
+    RagdollRig,
+    SettleBudget,
+    SettleError,
+    SettledPose,
+};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
 const DT: f64 = 1.0 / 60.0;
 

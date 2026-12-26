@@ -56,7 +56,10 @@ use std::time::Duration;
 use hmac::Mac;
 use hmac::digest::zeroize::Zeroizing;
 
-use crate::seal::kdf::{HmacSha256, keyed};
+use crate::seal::kdf::{
+    HmacSha256,
+    keyed,
+};
 
 /// Bytes of a token: kind, expiry, serial and MAC.
 pub const TOKEN_BYTES: usize = 1 + size_of::<u64>() + size_of::<u64>() + TOKEN_MAC_BYTES;

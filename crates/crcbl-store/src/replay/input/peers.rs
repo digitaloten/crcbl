@@ -2,11 +2,18 @@
 //! host's roster — each join with the player it names — and the input frames
 //! each peer's module was handed. The layout is in `replay`'s module docs.
 
-use crcbl_core::{PlayerId, TickId};
+use crcbl_core::{
+    PlayerId,
+    TickId,
+};
 use crcbl_net::MAX_CLIENT_INPUTS_PER_TICK;
 use crcbl_net::codec::MAX_FIELD_BYTES;
 
-use super::{InputSectionError, Reader, count};
+use super::{
+    InputSectionError,
+    Reader,
+    count,
+};
 
 /// The smallest `PeerTickEntry`: a tick and two zero counts.
 const MIN_PEER_TICK_BYTES: usize = 8 + 4 + 4;

@@ -130,16 +130,35 @@
 //! corner it went round.
 
 use crcbl_core::Pool;
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
 use super::broadphase::ProxyId;
 use super::island::Islands;
-use super::manifold::{LINEAR_SLOP, gap};
+use super::manifold::{
+    LINEAR_SLOP,
+    gap,
+};
 use super::shape::ContactShape;
-use super::{Bodies, ContactPipeline, Owner, bodies_may_touch, owner_side};
+use super::{
+    Bodies,
+    ContactPipeline,
+    Owner,
+    bodies_may_touch,
+    owner_side,
+};
 use crate::collider::Aabb;
-use crate::components::{ColliderComponent, Transform};
-use crate::system::{AwakeSet, BodyRecord, StaticSet};
+use crate::components::{
+    ColliderComponent,
+    Transform,
+};
+use crate::system::{
+    AwakeSet,
+    BodyRecord,
+    StaticSet,
+};
 
 /// How far a body must go over a tick, as a share of its inner radius, to be
 /// swept: Box2D's safety factor.

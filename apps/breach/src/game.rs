@@ -77,23 +77,59 @@
 //! [`RenderState::imposed_aim`] — because a first-person camera that did not
 //! would be showing a different room from the one being shot at.
 
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+};
 use std::time::Duration;
 
-use crcbl::ecs::{ClientInputs, GameModule, World};
-use crcbl::inventory::{Applied, Cell, ContainerId, Grid, Inventory, Refusal, SlotId};
+use crcbl::ecs::{
+    ClientInputs,
+    GameModule,
+    World,
+};
+use crcbl::inventory::{
+    Applied,
+    Cell,
+    ContainerId,
+    Grid,
+    Inventory,
+    Refusal,
+    SlotId,
+};
 use crcbl::math::DVec3;
 use crcbl::net::ProtocolCompatibility;
 use crcbl::phys::{
-    CharacterConfig, CharacterController, ColliderId, MoveOutcome, PhysicsWorld, Ray,
+    CharacterConfig,
+    CharacterController,
+    ColliderId,
+    MoveOutcome,
+    PhysicsWorld,
+    Ray,
 };
 use crcbl::session::Loopback;
 
-use crate::bots::{self, Bot};
-use crate::camera::{EYE_HEIGHT, forward, walk_direction};
+use crate::bots::{
+    self,
+    Bot,
+};
+use crate::camera::{
+    EYE_HEIGHT,
+    forward,
+    walk_direction,
+};
 use crate::loadout;
-use crate::map::practice::{BOTS, BotView};
-use crate::map::{self, LANE_LIST, LANES, MapChoice};
+use crate::map::practice::{
+    BOTS,
+    BotView,
+};
+use crate::map::{
+    self,
+    LANE_LIST,
+    LANES,
+    MapChoice,
+};
 
 /// Distinct from every other sample's, because they are distinct protocols: a
 /// client built for one must not hand-shake with a server running another. The

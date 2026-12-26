@@ -49,15 +49,25 @@ use std::cell::RefCell;
 use std::collections::BTreeMap;
 
 use proptest::prelude::*;
-use proptest::test_runner::{TestCaseError, TestCaseResult, TestRunner};
+use proptest::test_runner::{
+    TestCaseError,
+    TestCaseResult,
+    TestRunner,
+};
 
 use super::Document;
 use super::mesh_tests::assets;
 use super::systems_tests::two_systems;
 use crate::command::EditCommand;
 
-use ops::{EVERY_OP, Op};
-use play::{Outcome, Reached};
+use ops::{
+    EVERY_OP,
+    Op,
+};
+use play::{
+    Outcome,
+    Reached,
+};
 use state::State;
 
 /// How many histories a run plays, each a fresh document.

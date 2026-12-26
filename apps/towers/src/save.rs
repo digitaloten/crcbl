@@ -129,14 +129,32 @@ use std::path::Path;
 
 use crcbl::core::TickId;
 use crcbl::net::types::SectorId;
-use crcbl::save::{SaveDesk, SaveFailure, SaveRequest, Saved};
-use crcbl::store::save::{SaveBacking, SaveHeader, SaveReader, SaveWriter, SectorSave};
-use crcbl::store::{StorageError, StorageSource};
+use crcbl::save::{
+    SaveDesk,
+    SaveFailure,
+    SaveRequest,
+    Saved,
+};
+use crcbl::store::save::{
+    SaveBacking,
+    SaveHeader,
+    SaveReader,
+    SaveWriter,
+    SectorSave,
+};
+use crcbl::store::{
+    StorageError,
+    StorageSource,
+};
 
 use crcbl::math::DVec3;
 
 use crate::map::Map;
-use crate::tower::{self, Kind, Tier};
+use crate::tower::{
+    self,
+    Kind,
+    Tier,
+};
 
 mod payload;
 

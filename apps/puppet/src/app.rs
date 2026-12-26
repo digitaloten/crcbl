@@ -35,21 +35,45 @@
 
 use crcbl::client::ClientQueryWorld;
 use crcbl::core::input::KeyCode;
-use crcbl::engine::{Booted, Clock, FrameInfo, HostedGame, RunSummary, wait_for_configure};
-use crcbl::input::{ActionMap, GamepadEvent};
+use crcbl::engine::{
+    Booted,
+    Clock,
+    FrameInfo,
+    HostedGame,
+    RunSummary,
+    wait_for_configure,
+};
+use crcbl::input::{
+    ActionMap,
+    GamepadEvent,
+};
 use crcbl::math::Vec3;
 use crcbl::prelude::*;
-use crcbl::rebind::{Capture, Rebinder};
-use crcbl::shell::{DisplayMode, WindowId};
+use crcbl::rebind::{
+    Capture,
+    Rebinder,
+};
+use crcbl::shell::{
+    DisplayMode,
+    WindowId,
+};
 use crcbl::store::profile::ProfileStore;
 
 use crate::anim::Animator;
 use crate::audio::Audio;
 use crate::camera::Follow;
-use crate::game::{Game, RenderState, Stats};
+use crate::game::{
+    Game,
+    RenderState,
+    Stats,
+};
 use crate::gpu::Gpu;
 use crate::map::Map;
-use crate::menu::{MenuKind, Menus, PuppetAction};
+use crate::menu::{
+    MenuKind,
+    Menus,
+    PuppetAction,
+};
 use crate::page::PageStats;
 
 pub use crate::args::Options;
@@ -667,9 +691,18 @@ crcbl::impl_pending_loop!(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl::engine::{ExitReason, PAUSE_KEY};
-    use crcbl::shell::{HeadlessShell, ShellBackend as Backend};
-    use crcbl_sample_test::{headless_common, ui_text};
+    use crcbl::engine::{
+        ExitReason,
+        PAUSE_KEY,
+    };
+    use crcbl::shell::{
+        HeadlessShell,
+        ShellBackend as Backend,
+    };
+    use crcbl_sample_test::{
+        headless_common,
+        ui_text,
+    };
 
     fn scripted(options: &Options) -> Loop<HeadlessShell> {
         with_shell(Box::new(HeadlessShell::new()), options).expect("headless always starts")
@@ -988,7 +1021,14 @@ mod tests {
     // ---- the pad, the prompt and the controls overlay ------------------------
 
     use crate::menu::PuppetAction;
-    use crcbl::input::{Binding, GamepadId, GamepadSnapshot, PadAxis, PadButton, PadKind};
+    use crcbl::input::{
+        Binding,
+        GamepadId,
+        GamepadSnapshot,
+        PadAxis,
+        PadButton,
+        PadKind,
+    };
     use crcbl::rebind::ProfileWrite;
     use crcbl::store::profile::PROFILE_FILE;
     use crcbl::store::record::Backing;

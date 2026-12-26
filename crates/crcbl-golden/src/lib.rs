@@ -220,14 +220,33 @@ pub mod compare;
 pub mod image;
 pub mod srgb;
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 pub use compare::{
-    Comparison, Failure, PixelDelta, Tolerance, compare, diff_image, differing_bounds, ssim,
+    Comparison,
+    Failure,
+    PixelDelta,
+    Tolerance,
+    compare,
+    diff_image,
+    differing_bounds,
+    ssim,
     worst_pixels,
 };
-pub use image::{ChannelOrder, Image, ImageError, MAX_PIXELS};
-pub use srgb::{decode as srgb_decode, encode as srgb_encode, encode_level as srgb_encode_level};
+pub use image::{
+    ChannelOrder,
+    Image,
+    ImageError,
+    MAX_PIXELS,
+};
+pub use srgb::{
+    decode as srgb_decode,
+    encode as srgb_encode,
+    encode_level as srgb_encode_level,
+};
 
 /// The environment variable that turns a comparison into a regeneration.
 pub const BLESS_ENV: &str = "CRCBL_BLESS";

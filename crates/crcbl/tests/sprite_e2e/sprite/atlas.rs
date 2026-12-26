@@ -16,13 +16,34 @@
 
 use crate::harness::Headless;
 use crate::sprite::{
-    FrameStaging, SPRITE_CLEAR, SPRITE_EXTENT, assert_background,
-    assert_the_camera_maps_a_world_unit_to_a_pixel, background_rgb, close, rgb, sprite_camera,
-    srgb_byte, world_to_pixel,
+    FrameStaging,
+    SPRITE_CLEAR,
+    SPRITE_EXTENT,
+    assert_background,
+    assert_the_camera_maps_a_world_unit_to_a_pixel,
+    background_rgb,
+    close,
+    rgb,
+    sprite_camera,
+    srgb_byte,
+    world_to_pixel,
 };
-use crcbl::hal::{CommandEncoderDesc, Format, ImageUsage, PresentInfo, ResourceState, SubmitInfo};
+use crcbl::hal::{
+    CommandEncoderDesc,
+    Format,
+    ImageUsage,
+    PresentInfo,
+    ResourceState,
+    SubmitInfo,
+};
 use crcbl::render::{
-    ATLAS_FORMAT, AtlasDesc, AtlasSlot, RenderGraph, SlotCopy, Sprite, TransientImageDesc,
+    ATLAS_FORMAT,
+    AtlasDesc,
+    AtlasSlot,
+    RenderGraph,
+    SlotCopy,
+    Sprite,
+    TransientImageDesc,
 };
 
 /// One cell, in texels. Drawn at twice that in world units, which is two

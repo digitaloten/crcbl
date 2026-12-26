@@ -69,13 +69,36 @@
 use std::ops::Range;
 
 use accesskit::{
-    Action, ActionRequest, Node, NodeId, Rect, Role, TextPosition, TextSelection, Toggled, TreeId,
-    TreeInfo, TreeUpdate,
+    Action,
+    ActionRequest,
+    Node,
+    NodeId,
+    Rect,
+    Role,
+    TextPosition,
+    TextSelection,
+    Toggled,
+    TreeId,
+    TreeInfo,
+    TreeUpdate,
 };
 
-use super::focus::{self, Scope};
-use super::widgets::{MASK, WidgetKind, WidgetState};
-use super::{Content, KeySource, NodeKey, ROOT_KEY, Ui};
+use super::focus::{
+    self,
+    Scope,
+};
+use super::widgets::{
+    MASK,
+    WidgetKind,
+    WidgetState,
+};
+use super::{
+    Content,
+    KeySource,
+    NodeKey,
+    ROOT_KEY,
+    Ui,
+};
 use crate::style::PseudoClasses;
 
 impl Ui {

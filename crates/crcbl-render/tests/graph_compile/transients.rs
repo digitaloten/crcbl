@@ -1,10 +1,27 @@
 //! Transient pool persistence across frames, aliasing and leak checks.
 
-use super::{Harness, scene_color, scene_depth};
-use crcbl_hal::null::{Command, ObjectKind};
-use crcbl_hal::{Format, ResourceState};
-use crcbl_render::graph::{GraphBarriers, ImageId, ImportedImage};
-use crcbl_render::transient::{TransientBufferDesc, TransientPool};
+use super::{
+    Harness,
+    scene_color,
+    scene_depth,
+};
+use crcbl_hal::null::{
+    Command,
+    ObjectKind,
+};
+use crcbl_hal::{
+    Format,
+    ResourceState,
+};
+use crcbl_render::graph::{
+    GraphBarriers,
+    ImageId,
+    ImportedImage,
+};
+use crcbl_render::transient::{
+    TransientBufferDesc,
+    TransientPool,
+};
 
 /// Builds the sandbox frame — forward into an HDR target plus depth, then
 /// tonemap into an imported target — against `pool`, and returns what compiled.

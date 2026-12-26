@@ -5,10 +5,26 @@
 
 use std::collections::HashSet;
 
-use crate::handshake::{HandshakeResult, Hello, RejectReason};
-use crate::messages::{ClientToServer, ServerToClient, SessionEndReason, SystemSnapshot};
-use crate::types::{ResumeToken, SectorId, SessionId};
-use crcbl_core::{PlayerId, TickId};
+use crate::handshake::{
+    HandshakeResult,
+    Hello,
+    RejectReason,
+};
+use crate::messages::{
+    ClientToServer,
+    ServerToClient,
+    SessionEndReason,
+    SystemSnapshot,
+};
+use crate::types::{
+    ResumeToken,
+    SectorId,
+    SessionId,
+};
+use crcbl_core::{
+    PlayerId,
+    TickId,
+};
 
 // ── Error type ────────────────────────────────────────────────────────────────
 

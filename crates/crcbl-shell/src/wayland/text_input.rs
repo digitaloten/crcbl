@@ -36,11 +36,26 @@
 //!   state after the input method acts, which this backend never does; the
 //!   protocol applies the events whatever the serial.
 
-use crate::{PhysicalRect, ShellError, ShellEvent, TextPurpose, WindowId};
+use crate::{
+    PhysicalRect,
+    ShellError,
+    ShellEvent,
+    TextPurpose,
+    WindowId,
+};
 
-use super::ffi::{WlArgument, WlProxy};
-use super::protocol::text_input::{zwp_text_input_manager_v3, zwp_text_input_v3};
-use super::{ObjectKind, WaylandShell};
+use super::ffi::{
+    WlArgument,
+    WlProxy,
+};
+use super::protocol::text_input::{
+    zwp_text_input_manager_v3,
+    zwp_text_input_v3,
+};
+use super::{
+    ObjectKind,
+    WaylandShell,
+};
 
 /// See [`COMPOSITOR_VERSION`](super::COMPOSITOR_VERSION). Version 2 adds input
 /// panel requests and action events this backend does not use.
@@ -138,7 +153,10 @@ fn caret(text: &str, cursor_begin: i32) -> Option<usize> {
 /// sensitive field is `hidden_text` and `sensitive_data` as well, which is
 /// what tells an input method not to learn from or suggest on what is typed.
 fn content_type(purpose: TextPurpose) -> (u32, u32) {
-    use zwp_text_input_v3::{content_hint, content_purpose};
+    use zwp_text_input_v3::{
+        content_hint,
+        content_purpose,
+    };
     let hint = if purpose.is_sensitive() {
         content_hint::HIDDEN_TEXT | content_hint::SENSITIVE_DATA
     } else {

@@ -51,16 +51,42 @@
 //! destroys it on drop, and every string read out of a pattern is copied
 //! before the pattern can go.
 
-use core::ffi::{CStr, c_char, c_int, c_void};
-use core::ptr::{self, NonNull};
-use std::ffi::{CString, OsStr};
+use core::ffi::{
+    CStr,
+    c_char,
+    c_int,
+    c_void,
+};
+use core::ptr::{
+    self,
+    NonNull,
+};
+use std::ffi::{
+    CString,
+    OsStr,
+};
 use std::os::unix::ffi::OsStrExt;
 use std::path::PathBuf;
-use std::sync::{Mutex, OnceLock, PoisonError};
+use std::sync::{
+    Mutex,
+    OnceLock,
+    PoisonError,
+};
 
-use crate::face::{self, same_family};
+use crate::face::{
+    self,
+    same_family,
+};
 use crate::scan::Catalog;
-use crate::{Defaults, FontMatch, FontQuery, FontStyle, Generic, Source, ordered};
+use crate::{
+    Defaults,
+    FontMatch,
+    FontQuery,
+    FontStyle,
+    Generic,
+    Source,
+    ordered,
+};
 
 unsafe extern "C" {
     fn dlopen(filename: *const c_char, flags: c_int) -> *mut c_void;
@@ -146,7 +172,15 @@ union FcValueUnion {
 /// The C prototypes this module asserts about fontconfig, each copied from
 /// `fontconfig/fontconfig.h`; the ABI is stable across 2.x.
 mod prototype {
-    use super::{FcCharSet, FcConfig, FcFontSet, FcPattern, FcValue, c_char, c_int};
+    use super::{
+        FcCharSet,
+        FcConfig,
+        FcFontSet,
+        FcPattern,
+        FcValue,
+        c_char,
+        c_int,
+    };
 
     /// `FcConfig *FcInitLoadConfigAndFonts(void)`
     pub type InitLoadConfigAndFonts = unsafe extern "C" fn() -> *mut FcConfig;

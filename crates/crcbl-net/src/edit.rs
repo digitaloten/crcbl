@@ -56,7 +56,13 @@
 
 use std::fmt;
 
-use crate::codec::{ByteReader, DecodeError, EDIT_NOTICE_TAG, EDIT_REPLY_TAG, MAX_FIELD_BYTES};
+use crate::codec::{
+    ByteReader,
+    DecodeError,
+    EDIT_NOTICE_TAG,
+    EDIT_REPLY_TAG,
+    MAX_FIELD_BYTES,
+};
 
 /// The kind byte of an edit request, the first thing in a command's `data`
 /// after [`CONSOLE_SET_KIND`](crate::command::CONSOLE_SET_KIND).
@@ -520,10 +526,27 @@ fn invalid_length(len: usize) -> DecodeError {
 pub mod fetch;
 
 pub use fetch::{
-    FetchedScene, MAX_SCENE_BYTES, MAX_SCENE_FILES, MAX_SCENE_PART_BYTES, MAX_SCENE_PARTS,
-    MAX_SCENE_PATH_BYTES, SCENE_FETCH_KIND, SceneAssembly, SceneAssemblyError, SceneFilesError,
-    SceneOutcome, ScenePart, SceneReply, SceneTooLarge, decode_scene_fetch, decode_scene_files,
-    decode_scene_reply, encode_scene_fetch, encode_scene_files, encode_scene_reply, scene_part,
+    FetchedScene,
+    MAX_SCENE_BYTES,
+    MAX_SCENE_FILES,
+    MAX_SCENE_PART_BYTES,
+    MAX_SCENE_PARTS,
+    MAX_SCENE_PATH_BYTES,
+    SCENE_FETCH_KIND,
+    SceneAssembly,
+    SceneAssemblyError,
+    SceneFilesError,
+    SceneOutcome,
+    ScenePart,
+    SceneReply,
+    SceneTooLarge,
+    decode_scene_fetch,
+    decode_scene_files,
+    decode_scene_reply,
+    encode_scene_fetch,
+    encode_scene_files,
+    encode_scene_reply,
+    scene_part,
 };
 
 #[cfg(test)]

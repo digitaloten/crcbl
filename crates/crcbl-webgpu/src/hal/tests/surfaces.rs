@@ -1,7 +1,10 @@
 //! Surface creation, destruction, and capability query tests.
 
 use crcbl_core::SurfaceTarget;
-use crcbl_hal::{HalError, Instance};
+use crcbl_hal::{
+    HalError,
+    Instance,
+};
 
 use crate::decode_stream;
 

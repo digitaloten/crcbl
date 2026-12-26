@@ -42,12 +42,22 @@
 //! always in CI, it fails with exit 1 and names `--force`. `--force` is what
 //! makes the prompt never required.
 
-use std::io::{IsTerminal, Write};
-use std::path::{Component, Path, PathBuf};
+use std::io::{
+    IsTerminal,
+    Write,
+};
+use std::path::{
+    Component,
+    Path,
+    PathBuf,
+};
 
 use crate::args::NewArgs;
 use crate::json::Json;
-use crate::report::{Failure, Outcome};
+use crate::report::{
+    Failure,
+    Outcome,
+};
 
 /// The files a scaffolded project is made of.
 ///

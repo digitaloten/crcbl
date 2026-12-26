@@ -20,14 +20,36 @@
 //! reads picks the room on screen, which the simulation never sees.
 
 use crcbl::core::input::KeyCode;
-use crcbl::engine::{Booted, Clock, FrameInfo, HostedGame, RunSummary, wait_for_configure};
+use crcbl::engine::{
+    Booted,
+    Clock,
+    FrameInfo,
+    HostedGame,
+    RunSummary,
+    wait_for_configure,
+};
 use crcbl::prelude::*;
-use crcbl::shell::{DisplayMode, WindowId};
-use crcbl::ui::{DebugModule, DebugSection};
+use crcbl::shell::{
+    DisplayMode,
+    WindowId,
+};
+use crcbl::ui::{
+    DebugModule,
+    DebugSection,
+};
 
 use crate::gpu::Gpu;
-use crate::menu::{MenuKind, Menus};
-use crate::scene::{CHECK_TICK, PINNED_HASH, Reading, Scenes, View};
+use crate::menu::{
+    MenuKind,
+    Menus,
+};
+use crate::scene::{
+    CHECK_TICK,
+    PINNED_HASH,
+    Reading,
+    Scenes,
+    View,
+};
 
 pub use crate::args::Options;
 

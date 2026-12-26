@@ -56,15 +56,30 @@
 //! length is bounded by the bytes that follow it before anything is read for
 //! it, so a hostile length reserves nothing.
 
-use std::io::{self, BufReader, Read, Seek, SeekFrom, Write};
+use std::io::{
+    self,
+    BufReader,
+    Read,
+    Seek,
+    SeekFrom,
+    Write,
+};
 
 use crcbl_core::TickId;
 
 use super::input::{
-    self, InputSectionError, Reader, RecordedPeerTick, RecordedSimSet, RecordedStateHash,
+    self,
+    InputSectionError,
+    Reader,
+    RecordedPeerTick,
+    RecordedSimSet,
+    RecordedStateHash,
 };
 use crate::StorageError;
-use crate::crc32::{crc32, crc32_continue};
+use crate::crc32::{
+    crc32,
+    crc32_continue,
+};
 
 /// Magic bytes identifying a replay spool.
 pub const SPOOL_MAGIC: &[u8; 8] = b"CRBLSPOL";

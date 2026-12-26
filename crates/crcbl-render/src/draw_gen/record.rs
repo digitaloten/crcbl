@@ -2,13 +2,30 @@
 
 use std::sync::atomic::Ordering;
 
-use crcbl_hal::{ComputePipelineHandle, PipelineLayoutHandle, ResourceState};
+use crcbl_hal::{
+    ComputePipelineHandle,
+    PipelineLayoutHandle,
+    ResourceState,
+};
 use crcbl_shaders::draw_gen::DrawMode;
-use crcbl_shaders::{clear_counters, cull as cull_shader, draw_gen};
+use crcbl_shaders::{
+    clear_counters,
+    cull as cull_shader,
+    draw_gen,
+};
 
-use crate::graph::{BufferId, ImportedBuffer, RenderGraph};
+use crate::graph::{
+    BufferId,
+    ImportedBuffer,
+    RenderGraph,
+};
 
-use super::{DrawGen, GeneratedDraws, PyramidInputs, SMALL_FEATURE_ONLY};
+use super::{
+    DrawGen,
+    GeneratedDraws,
+    PyramidInputs,
+    SMALL_FEATURE_ONLY,
+};
 
 impl DrawGen {
     /// The maximum number of passes [`add_passes`](Self::add_passes) adds to a

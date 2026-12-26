@@ -59,21 +59,50 @@
 //! pinned object however far the timeline has run, so the `vkDestroy*` waits
 //! for the first pass after the compile has finished. See `crate::deletion`.
 
-use std::sync::{Arc, MutexGuard};
+use std::sync::{
+    Arc,
+    MutexGuard,
+};
 
 use ash::vk;
 use ash::vk::Handle as _;
 
 use crcbl_hal::{
-    BindGroupDesc, BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource, ComputePipelineDesc,
-    ComputePipelineHandle, DeviceCaps, Features, GraphicsPipelineDesc, GraphicsPipelineHandle,
-    HalError, MemoryLocation, PipelineLayoutDesc, PipelineLayoutHandle, SamplerDesc, SamplerHandle,
-    ShaderEntry, ShaderModuleDesc, ShaderModuleHandle, ShaderSources, ShaderStages,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    ComputePipelineDesc,
+    ComputePipelineHandle,
+    DeviceCaps,
+    Features,
+    GraphicsPipelineDesc,
+    GraphicsPipelineHandle,
+    HalError,
+    MemoryLocation,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    SamplerDesc,
+    SamplerHandle,
+    ShaderEntry,
+    ShaderModuleDesc,
+    ShaderModuleHandle,
+    ShaderSources,
+    ShaderStages,
 };
 
 use crate::conv;
-use crate::device::{DeviceInner, DeviceState, VkDevice, lookup};
+use crate::device::{
+    DeviceInner,
+    DeviceState,
+    VkDevice,
+    lookup,
+};
 use crate::spirv;
 
 /// A compiled shader module, and what it contains.
@@ -1536,7 +1565,10 @@ fn write_descriptors(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl_hal::{ImageViewType, SampleType};
+    use crcbl_hal::{
+        ImageViewType,
+        SampleType,
+    };
 
     // The layout rules themselves are tested where they now live —
     // `BindGroupLayoutDesc::check_entries` in `crcbl-hal`. That this backend

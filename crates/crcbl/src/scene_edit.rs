@@ -52,27 +52,92 @@
 //! **clean**, which a flag could not say and which this module's
 //! `the_dirty_marker_follows_the_logs_position` holds.
 
-use std::collections::{BTreeMap, BTreeSet, HashSet, btree_map};
+use std::collections::{
+    BTreeMap,
+    BTreeSet,
+    HashSet,
+    btree_map,
+};
 use std::fmt;
-use std::path::{Path, PathBuf};
-
-use crate::assets::{AssetSource, MemorySource};
-use crate::ecs::{Entity, World};
-use crate::math::{DVec3, Vec3};
-use crate::phys::{ColliderComponent, PhysicsSystem, Ray, RigidBody, Transform};
-use crate::reflect::{PathError, Reflect, Value, get_path, restore_path, set_path};
-use crate::registry::{FieldError, OrientedBox, Registry};
-use crate::render::ViewRay;
-use crate::scene::scn::{EntityName, IdMap, NameError, Scene, SceneEntityId, ScnError};
-use crate::scene_mesh::{MeshLibrary, MeshProblem};
-use crate::store::{NativeStorage, StorageError, StorageSource};
-use crate::ui::tree::{FieldEdit, VariantEdit};
-
-use crate::scene::edit::{
-    EditCommand, EditOp, Gesture, SystemRow, UndoLog, offset_value, set_property, set_variant,
+use std::path::{
+    Path,
+    PathBuf,
 };
 
-use loading::{load, memory_source, narrow, sync_colliders, sync_scene_colliders, widen};
+use crate::assets::{
+    AssetSource,
+    MemorySource,
+};
+use crate::ecs::{
+    Entity,
+    World,
+};
+use crate::math::{
+    DVec3,
+    Vec3,
+};
+use crate::phys::{
+    ColliderComponent,
+    PhysicsSystem,
+    Ray,
+    RigidBody,
+    Transform,
+};
+use crate::reflect::{
+    PathError,
+    Reflect,
+    Value,
+    get_path,
+    restore_path,
+    set_path,
+};
+use crate::registry::{
+    FieldError,
+    OrientedBox,
+    Registry,
+};
+use crate::render::ViewRay;
+use crate::scene::scn::{
+    EntityName,
+    IdMap,
+    NameError,
+    Scene,
+    SceneEntityId,
+    ScnError,
+};
+use crate::scene_mesh::{
+    MeshLibrary,
+    MeshProblem,
+};
+use crate::store::{
+    NativeStorage,
+    StorageError,
+    StorageSource,
+};
+use crate::ui::tree::{
+    FieldEdit,
+    VariantEdit,
+};
+
+use crate::scene::edit::{
+    EditCommand,
+    EditOp,
+    Gesture,
+    SystemRow,
+    UndoLog,
+    offset_value,
+    set_property,
+    set_variant,
+};
+
+use loading::{
+    load,
+    memory_source,
+    narrow,
+    sync_colliders,
+    sync_scene_colliders,
+    widen,
+};
 use perform::Performed;
 
 pub mod clipboard;
@@ -105,19 +170,58 @@ pub use environment::Environment;
 pub use error::EditError;
 pub use field::text_of;
 pub use follow::SceneFollower;
-pub use history::{HISTORY, HistoryError, MAX_HISTORY_BYTES, MAX_HISTORY_ENTRIES};
-pub use loading::asset_root;
-pub use lock::{SCENE_LOCK, SceneLock, lock_scene};
-pub use origin::{NEW_SCENE_ENV_RON, UNTITLED, empty_source, open_target, save_target};
-pub use play::{Hit, PlayState};
-pub use recovery::{
-    IN_USE_SUFFIX, InUse, KEEP_NEWEST, MAX_AGE, Pruned, RECOVERY_DIR, RecoveryCopy, SIDECAR,
-    list_copies, mark_in_use, prune_copies, remove_copy,
+pub use history::{
+    HISTORY,
+    HistoryError,
+    MAX_HISTORY_BYTES,
+    MAX_HISTORY_ENTRIES,
 };
-pub use reload::{OverEdits, Reloaded};
+pub use loading::asset_root;
+pub use lock::{
+    SCENE_LOCK,
+    SceneLock,
+    lock_scene,
+};
+pub use origin::{
+    NEW_SCENE_ENV_RON,
+    UNTITLED,
+    empty_source,
+    open_target,
+    save_target,
+};
+pub use play::{
+    Hit,
+    PlayState,
+};
+pub use recovery::{
+    IN_USE_SUFFIX,
+    InUse,
+    KEEP_NEWEST,
+    MAX_AGE,
+    Pruned,
+    RECOVERY_DIR,
+    RecoveryCopy,
+    SIDECAR,
+    list_copies,
+    mark_in_use,
+    prune_copies,
+    remove_copy,
+};
+pub use reload::{
+    OverEdits,
+    Reloaded,
+};
 pub use route::RoutedEdit;
-pub use serve::{EditServer, SERVER_AUTHOR, refusal_of};
-pub use systems::{IN_SCENE, SystemGroup, UNGROUPED};
+pub use serve::{
+    EditServer,
+    SERVER_AUTHOR,
+    refusal_of,
+};
+pub use systems::{
+    IN_SCENE,
+    SystemGroup,
+    UNGROUPED,
+};
 #[cfg(not(target_arch = "wasm32"))]
 pub use watch::ChunkWatch;
 

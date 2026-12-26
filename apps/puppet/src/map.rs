@@ -103,20 +103,71 @@
 use std::borrow::Cow;
 use std::path::Path;
 
-use crcbl::assets::{AssetSource, DirSource, MemorySource};
-use crcbl::ecs::{ComponentHash, System, World};
-use crcbl::greybox::{GREYBOX_TILE_M, cube, grid_material, grid_page, platform, sphere};
-use crcbl::math::{DVec3, Mat4, Vec3};
-use crcbl::phys::{BoxCollider, ColliderId, PhysicsWorld, Sphere};
-use crcbl::reflect::Reflect;
-use crcbl::registry::{FieldError, OrientedBox, Placement, Registry, Validate};
-use crcbl::render::scene::{Capacities, Geometry, InstanceDesc, MeshDesc, ProbeGrid, SceneDesc};
-use crcbl::render::{
-    DirectionalLight, ForwardRenderer, InstanceHandle, InstancePoolError, MeshPoolError, SkinRange,
-    SkinnedInstanceDesc, SkinnedMesh,
+use crcbl::assets::{
+    AssetSource,
+    DirSource,
+    MemorySource,
 };
-use crcbl::scene::scn::{Env, IdMap, Scene, ScnError};
-use crcbl::serde::{Deserialize, Serialize};
+use crcbl::ecs::{
+    ComponentHash,
+    System,
+    World,
+};
+use crcbl::greybox::{
+    GREYBOX_TILE_M,
+    cube,
+    grid_material,
+    grid_page,
+    platform,
+    sphere,
+};
+use crcbl::math::{
+    DVec3,
+    Mat4,
+    Vec3,
+};
+use crcbl::phys::{
+    BoxCollider,
+    ColliderId,
+    PhysicsWorld,
+    Sphere,
+};
+use crcbl::reflect::Reflect;
+use crcbl::registry::{
+    FieldError,
+    OrientedBox,
+    Placement,
+    Registry,
+    Validate,
+};
+use crcbl::render::scene::{
+    Capacities,
+    Geometry,
+    InstanceDesc,
+    MeshDesc,
+    ProbeGrid,
+    SceneDesc,
+};
+use crcbl::render::{
+    DirectionalLight,
+    ForwardRenderer,
+    InstanceHandle,
+    InstancePoolError,
+    MeshPoolError,
+    SkinRange,
+    SkinnedInstanceDesc,
+    SkinnedMesh,
+};
+use crcbl::scene::scn::{
+    Env,
+    IdMap,
+    Scene,
+    ScnError,
+};
+use crcbl::serde::{
+    Deserialize,
+    Serialize,
+};
 use crcbl::shaders::mesh::GpuMaterial;
 use crcbl::shaders::skinning::SkinBinding;
 
@@ -1487,7 +1538,12 @@ mod tests {
     use crcbl::scene::scn::SystemChunk;
 
     use crcbl::phys::Aabb;
-    use crcbl::reflect::{Kind, Value, get_path, set_path};
+    use crcbl::reflect::{
+        Kind,
+        Value,
+        get_path,
+        set_path,
+    };
     use crcbl::scene::scn::EnvCamera;
 
     /// **The blockout as this module built it before it was a file**, written in
@@ -2307,8 +2363,14 @@ mod tests {
         use crcbl::ui::style::Declaration;
         use crcbl::ui::text::FontAtlas;
         use crcbl::ui::tree::{
-            AvailableSpace, FlexDirection, Inspection, InspectorOptions, LengthAuto, NavInput,
-            Overrides, Ui,
+            AvailableSpace,
+            FlexDirection,
+            Inspection,
+            InspectorOptions,
+            LengthAuto,
+            NavInput,
+            Overrides,
+            Ui,
         };
         use crcbl::ui::widget::PointerInput;
 

@@ -8,11 +8,30 @@ use crcbl::math::DVec3;
 use crcbl::net::types::SectorId;
 use crcbl::store::save::SaveData;
 
-use super::{Checkpoint, SaveError, SavedBolt, SavedBurst, SavedCreep, SavedTower};
+use super::{
+    Checkpoint,
+    SaveError,
+    SavedBolt,
+    SavedBurst,
+    SavedCreep,
+    SavedTower,
+};
 use crate::creep;
 use crate::map::Map;
-use crate::tower::{self, Kind, TOWERS, Tier};
-use crate::wave::{self, MAX_CREEPS, STARTING_GOLD, STARTING_LIVES, TOTAL_BOUNTY, WAVES};
+use crate::tower::{
+    self,
+    Kind,
+    TOWERS,
+    Tier,
+};
+use crate::wave::{
+    self,
+    MAX_CREEPS,
+    STARTING_GOLD,
+    STARTING_LIVES,
+    TOTAL_BOUNTY,
+    WAVES,
+};
 
 /// What a towers payload starts with, so a file from something else is
 /// refused before its bytes are read as numbers. It spells `TWRS`, as the

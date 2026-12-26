@@ -15,9 +15,18 @@
 use std::hash::Hash;
 use std::panic::Location;
 
-use super::{Ui, WidgetKind, WidgetState};
+use super::{
+    Ui,
+    WidgetKind,
+    WidgetState,
+};
 use crate::style::PseudoClasses;
-use crate::tree::{Behavior, Direction, NodeKey, Response};
+use crate::tree::{
+    Behavior,
+    Direction,
+    NodeKey,
+    Response,
+};
 
 /// Which of the rows this module builds.
 #[derive(Clone, Copy, PartialEq, Eq)]

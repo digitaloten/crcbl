@@ -31,7 +31,11 @@
 //! anything or takes any width, and neither does any other variation selector
 //! or a zero-width joiner: the shaper removes them.
 
-use super::{Font, GlyphId, shape};
+use super::{
+    Font,
+    GlyphId,
+    shape,
+};
 
 /// U+FE0E VARIATION SELECTOR-15: text presentation.
 pub const TEXT_PRESENTATION: char = '\u{FE0E}';
@@ -115,7 +119,10 @@ mod tests {
     #[test]
     fn a_lazy_face_is_read_only_when_every_face_before_it_misses() {
         use std::sync::Arc;
-        use std::sync::atomic::{AtomicUsize, Ordering};
+        use std::sync::atomic::{
+            AtomicUsize,
+            Ordering,
+        };
 
         let reads = Arc::new(AtomicUsize::new(0));
         let lazy = |bytes: &'static [u8]| {

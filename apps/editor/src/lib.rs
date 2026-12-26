@@ -68,8 +68,28 @@ pub mod panel;
 pub mod scene;
 pub mod serve;
 
-pub use app::{Editor, EditorError, Summary, run};
-pub use args::{Invocation, Options, USAGE, parse};
-pub use command::{EditCommand, UndoLog};
-pub use document::{Document, EditError};
-pub use panel::{PanelFrame, PanelInput, Panels};
+pub use app::{
+    Editor,
+    EditorError,
+    Summary,
+    run,
+};
+pub use args::{
+    Invocation,
+    Options,
+    USAGE,
+    parse,
+};
+pub use command::{
+    EditCommand,
+    UndoLog,
+};
+pub use document::{
+    Document,
+    EditError,
+};
+pub use panel::{
+    PanelFrame,
+    PanelInput,
+    Panels,
+};

@@ -1,16 +1,33 @@
 //! `impl Instance for WebGpuInstance` — adapters, surfaces, the device request.
 
-use std::sync::{Arc, Mutex};
+use std::sync::{
+    Arc,
+    Mutex,
+};
 
 use crcbl_core::SurfaceTarget;
 use crcbl_hal::{
-    AdapterId, AdapterInfo, BackendKind, CompositeAlpha, DeviceCaps, DeviceDesc, Format, HalError,
-    Instance, PendingDevice, PresentMode, SurfaceCaps, SurfaceHandle,
+    AdapterId,
+    AdapterInfo,
+    BackendKind,
+    CompositeAlpha,
+    DeviceCaps,
+    DeviceDesc,
+    Format,
+    HalError,
+    Instance,
+    PendingDevice,
+    PresentMode,
+    SurfaceCaps,
+    SurfaceHandle,
 };
 
 use crate::device::DeviceRequest;
 
-use super::channel::{HandlePool, SharedChannel};
+use super::channel::{
+    HandlePool,
+    SharedChannel,
+};
 use super::device::WebGpuPendingDevice;
 
 /// The opened instance: the adapters the browser granted, and the channel every

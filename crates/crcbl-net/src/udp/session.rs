@@ -1,11 +1,18 @@
 //! A keyed link: the sealer, opener and endpoint one peer's traffic goes
 //! through once the hello is done.
 
-use std::net::{SocketAddr, UdpSocket};
+use std::net::{
+    SocketAddr,
+    UdpSocket,
+};
 
 use crate::Clock;
 use crate::reliable::Endpoint;
-use crate::seal::{Opener, SealError, Sealer};
+use crate::seal::{
+    Opener,
+    SealError,
+    Sealer,
+};
 
 /// Datagrams a [`Session`] refused, by why.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]

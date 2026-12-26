@@ -30,25 +30,86 @@
 //! reintroduces the hazard and must reintroduce the queue with it.
 
 use std::collections::VecDeque;
-use std::sync::{Arc, Mutex, MutexGuard, Once};
-use std::time::{Duration, Instant};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+    Once,
+};
+use std::time::{
+    Duration,
+    Instant,
+};
 
-use crcbl_core::{Handle, Pool};
+use crcbl_core::{
+    Handle,
+    Pool,
+};
 use crcbl_hal::{
-    AcquiredFrame, BackendKind, BindGroupDesc, BindGroupEntry, BindGroupHandle,
-    BindGroupLayoutDesc, BindGroupLayoutHandle, BufferDesc, BufferHandle, BufferUsage, Capability,
-    CommandBufferHandle, CommandEncoder, CommandEncoderDesc, ComputePipelineDesc,
-    ComputePipelineHandle, Device, DeviceCaps, DeviceDesc, DisplayTiming, Features, Format,
-    GraphicsPipelineDesc, GraphicsPipelineHandle, HalError, ImageDesc, ImageHandle, ImageType,
-    ImageViewDesc, ImageViewHandle, MemoryLocation, PipelineLayoutDesc, PipelineLayoutHandle,
-    PresentInfo, QueryKind, QuerySetDesc, QuerySetHandle, QueueHandle, QueueKind, ReadbackDesc,
-    ReadbackHandle, ReadbackState, SamplerDesc, SamplerHandle, SemaphoreDesc, SemaphoreHandle,
-    SemaphoreKind, SemaphoreWait, ShaderModuleDesc, ShaderModuleHandle, SubmitInfo, Support,
-    SurfaceError, SwapchainDesc, SwapchainHandle,
+    AcquiredFrame,
+    BackendKind,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutHandle,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    Capability,
+    CommandBufferHandle,
+    CommandEncoder,
+    CommandEncoderDesc,
+    ComputePipelineDesc,
+    ComputePipelineHandle,
+    Device,
+    DeviceCaps,
+    DeviceDesc,
+    DisplayTiming,
+    Features,
+    Format,
+    GraphicsPipelineDesc,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageDesc,
+    ImageHandle,
+    ImageType,
+    ImageViewDesc,
+    ImageViewHandle,
+    MemoryLocation,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    PresentInfo,
+    QueryKind,
+    QuerySetDesc,
+    QuerySetHandle,
+    QueueHandle,
+    QueueKind,
+    ReadbackDesc,
+    ReadbackHandle,
+    ReadbackState,
+    SamplerDesc,
+    SamplerHandle,
+    SemaphoreDesc,
+    SemaphoreHandle,
+    SemaphoreKind,
+    SemaphoreWait,
+    ShaderModuleDesc,
+    ShaderModuleHandle,
+    SubmitInfo,
+    Support,
+    SurfaceError,
+    SwapchainDesc,
+    SwapchainHandle,
 };
 use objc2::rc::Retained;
 use objc2::runtime::ProtocolObject;
-use objc2_foundation::{NSError, NSRange, NSString, NSUInteger};
+use objc2_foundation::{
+    NSError,
+    NSRange,
+    NSString,
+    NSUInteger,
+};
 use objc2_metal::{
     MTLArgumentBuffersTier,
     MTLBuffer,
@@ -83,7 +144,11 @@ use objc2_metal::{
 
 use crate::command::MetalCommandEncoder;
 use crate::conv;
-use crate::instance::{AdapterRecord, InstanceInner, next_owner_id};
+use crate::instance::{
+    AdapterRecord,
+    InstanceInner,
+    next_owner_id,
+};
 
 /// Largest anisotropy `MTLSamplerDescriptor::maxAnisotropy` accepts.
 ///
@@ -3423,10 +3488,28 @@ pub(crate) mod tests {
     use std::time::Duration;
 
     use crcbl_hal::{
-        BufferCopy, BufferImageCopy, ClearValue, ColorAttachment, ColorTargetState,
-        DepthStencilState, Extent3d, ImageAspect, ImageSubresourceLayers, ImageSubresourceRange,
-        ImageUsage, ImageViewType, Instance, LoadOp, MultisampleState, Offset3d, PrimitiveState,
-        Rect2d, RenderPassDesc, SemaphoreSignal, ShaderEntry, StoreOp,
+        BufferCopy,
+        BufferImageCopy,
+        ClearValue,
+        ColorAttachment,
+        ColorTargetState,
+        DepthStencilState,
+        Extent3d,
+        ImageAspect,
+        ImageSubresourceLayers,
+        ImageSubresourceRange,
+        ImageUsage,
+        ImageViewType,
+        Instance,
+        LoadOp,
+        MultisampleState,
+        Offset3d,
+        PrimitiveState,
+        Rect2d,
+        RenderPassDesc,
+        SemaphoreSignal,
+        ShaderEntry,
+        StoreOp,
     };
     // Only `draw_canvas_over` transitions an image, and it draws — so these
     // three follow the hardware suite exactly as the four below do. Ungated,
@@ -3434,14 +3517,26 @@ pub(crate) mod tests {
     // three unused imports, in a configuration no CI job runs and every
     // developer can.
     #[cfg(feature = "mtl-e2e")]
-    use crcbl_hal::{Barriers, ImageBarrier, ResourceState};
+    use crcbl_hal::{
+        Barriers,
+        ImageBarrier,
+        ResourceState,
+    };
     use objc2_metal::MTLHazardTrackingMode;
 
-    use crate::instance::tests::{desc as device_desc, open as open_instance};
+    use crate::instance::tests::{
+        desc as device_desc,
+        open as open_instance,
+    };
     // Only the hardware suite draws, and only a draw sets a viewport, carries a
     // depth attachment or names a comparison for one.
     #[cfg(feature = "mtl-e2e")]
-    use crcbl_hal::{CompareOp, DepthBias, DepthStencilAttachment, Viewport};
+    use crcbl_hal::{
+        CompareOp,
+        DepthBias,
+        DepthStencilAttachment,
+        Viewport,
+    };
     // The indirect-command-buffer draw is the one test in this crate that
     // hand-encodes a render pass rather than going through the seam, because
     // neither `executeCommandsInBuffer:withRange:` nor a pipeline built with
@@ -3455,12 +3550,26 @@ pub(crate) mod tests {
     // `MTLResourceID` for the handle the argument buffer carries.
     #[cfg(feature = "mtl-e2e")]
     use objc2_metal::{
-        MTLBlitCommandEncoder, MTLCommandEncoder as _, MTLComputeCommandEncoder,
-        MTLComputePipelineState, MTLGPUFamily, MTLIndirectCommandBuffer,
-        MTLIndirectCommandBufferDescriptor, MTLIndirectCommandType, MTLIndirectRenderCommand,
-        MTLLibrary, MTLPrimitiveType, MTLRenderCommandEncoder, MTLRenderPassDescriptor,
-        MTLRenderPipelineDescriptor, MTLRenderPipelineState, MTLResourceID, MTLResourceUsage,
-        MTLScissorRect, MTLSize, MTLViewport,
+        MTLBlitCommandEncoder,
+        MTLCommandEncoder as _,
+        MTLComputeCommandEncoder,
+        MTLComputePipelineState,
+        MTLGPUFamily,
+        MTLIndirectCommandBuffer,
+        MTLIndirectCommandBufferDescriptor,
+        MTLIndirectCommandType,
+        MTLIndirectRenderCommand,
+        MTLLibrary,
+        MTLPrimitiveType,
+        MTLRenderCommandEncoder,
+        MTLRenderPassDescriptor,
+        MTLRenderPipelineDescriptor,
+        MTLRenderPipelineState,
+        MTLResourceID,
+        MTLResourceUsage,
+        MTLScissorRect,
+        MTLSize,
+        MTLViewport,
     };
 
     /// Every [`MemoryLocation`] the seam has, so the buffer tests cover all
@@ -4567,7 +4676,10 @@ pub(crate) mod tests {
     #[test]
     #[ignore = "needs a real Metal device; run tests/run-mtl-e2e.sh"]
     fn the_engines_own_triangle_artifact_builds_a_real_pipeline() {
-        use crcbl_shaders::{Stage as ShaderStage, TRIANGLE};
+        use crcbl_shaders::{
+            Stage as ShaderStage,
+            TRIANGLE,
+        };
 
         let (_instance, device) = open_device();
         let msl = TRIANGLE.msl().expect("the triangle ships an MSL artifact");
@@ -6647,7 +6759,10 @@ using namespace metal;\n\
     #[test]
     #[ignore = "executes a shader on a real Metal device; run tests/run-mtl-e2e.sh"]
     fn the_engines_own_triangle_draws_through_a_bind_group() {
-        use crcbl_shaders::{Stage as ShaderStage, TRIANGLE};
+        use crcbl_shaders::{
+            Stage as ShaderStage,
+            TRIANGLE,
+        };
 
         let (_instance, device) = open_device();
         assert_ne!(

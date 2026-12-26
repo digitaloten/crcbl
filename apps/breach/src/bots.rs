@@ -52,11 +52,22 @@
 
 use crcbl::math::DVec3;
 use crcbl::phys::{
-    Capsule, CharacterConfig, CharacterController, ColliderId, MoveOutcome, PhysicsWorld, Ray,
+    Capsule,
+    CharacterConfig,
+    CharacterController,
+    ColliderId,
+    MoveOutcome,
+    PhysicsWorld,
+    Ray,
 };
 
 use crate::camera::EYE_HEIGHT;
-use crate::map::practice::{BOTS, BotView, ROUTES, Route};
+use crate::map::practice::{
+    BOTS,
+    BotView,
+    ROUTES,
+    Route,
+};
 
 /// How fast a bot walks, in metres a second.
 ///
@@ -369,7 +380,11 @@ pub fn views(bots: &[Bot], now: f64) -> [BotView; BOTS] {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::map::practice::{self, COVER, PILLAR};
+    use crate::map::practice::{
+        self,
+        COVER,
+        PILLAR,
+    };
 
     /// The spawn's eye, which every sighting on this map is cast from.
     fn spawn_eye() -> DVec3 {

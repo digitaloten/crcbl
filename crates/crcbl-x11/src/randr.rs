@@ -10,8 +10,20 @@
 
 use core::ops::BitOr;
 
-use crate::connection::{Atom, Connection, Error, RandrVersion, Reply, Timestamp, Window};
-use crate::ffi::{self, RandrModeInfo, RenderTransform};
+use crate::connection::{
+    Atom,
+    Connection,
+    Error,
+    RandrVersion,
+    Reply,
+    Timestamp,
+    Window,
+};
+use crate::ffi::{
+    self,
+    RandrModeInfo,
+    RenderTransform,
+};
 
 /// A RandR CRTC id.
 pub type Crtc = u32;

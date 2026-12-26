@@ -3,12 +3,24 @@
 //! [`Steam::take`].
 
 use crate::{
-    Steam, SteamCall, SteamId,
-    call::{CallRow, private::Answer},
-    callbacks::{Base, read},
+    Steam,
+    SteamCall,
+    SteamId,
+    call::{
+        CallRow,
+        private::Answer,
+    },
+    callbacks::{
+        Base,
+        read,
+    },
     client::Client,
     error::SteamError,
-    ffi::structs::{self, LeaderboardEntry, steam_id},
+    ffi::structs::{
+        self,
+        LeaderboardEntry,
+        steam_id,
+    },
 };
 
 /// The longest leaderboard name, in bytes: `k_cchLeaderboardNameMax`

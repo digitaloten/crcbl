@@ -3,8 +3,16 @@
 
 use glam::Vec3;
 
-use super::asset::{MAX_PARAMETERS, Motion};
-use super::{Advance, Machine, MachineState, Span};
+use super::asset::{
+    MAX_PARAMETERS,
+    Motion,
+};
+use super::{
+    Advance,
+    Machine,
+    MachineState,
+    Span,
+};
 use crate::Clip;
 use crate::blend::locate;
 

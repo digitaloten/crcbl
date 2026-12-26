@@ -2,8 +2,17 @@
 //! box its asset is measured at.
 
 use crcbl_assets::MemorySource;
-use crcbl_reflect::{Value, get_path, set_path};
-use crcbl_scene::scn::{IdMap, Scene, SceneEntityId, ScnError};
+use crcbl_reflect::{
+    Value,
+    get_path,
+    set_path,
+};
+use crcbl_scene::scn::{
+    IdMap,
+    Scene,
+    SceneEntityId,
+    ScnError,
+};
 
 use super::*;
 
@@ -232,7 +241,12 @@ fn a_mesh_standing_on_a_point_has_its_foot_there() {
 mod measured {
     use super::*;
 
-    use crcbl_scene::gltf_fixture::{BIN_CHUNK_BUFFER, glb, triangle_bin, triangle_json};
+    use crcbl_scene::gltf_fixture::{
+        BIN_CHUNK_BUFFER,
+        glb,
+        triangle_bin,
+        triangle_json,
+    };
 
     /// The fixture triangle: its vertices are `(0,0,0)`, `(1,0,0)` and
     /// `(0,1,0)` under a node at `(10,0,0)` holding one at `(0,5,0)`.

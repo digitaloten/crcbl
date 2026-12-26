@@ -10,9 +10,16 @@
 //! host begins and ends the sessions ([`AuthSession`](crate::AuthSession)),
 //! feeds the gate the events, and asks it for expiries on its own clock.
 
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
-use crate::{AuthResponse, SteamEvent, SteamId};
+use crate::{
+    AuthResponse,
+    SteamEvent,
+    SteamId,
+};
 
 /// What happened to a user the gate was tracking.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

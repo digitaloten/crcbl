@@ -23,15 +23,35 @@
 //! coordinates, its length and a SHA-256 of its bytes, which is enough to tell
 //! two saves apart, and `--hex` previews its first bytes; nothing decodes them.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 use crcbl::shaders::sha256::sha256_hex;
-use crcbl_store::save::{SAVE_FORMAT_VERSION, SaveData, SaveHeader, SaveReader, SectorSave};
-use crcbl_store::{NativeStorage, StorageError};
+use crcbl_store::save::{
+    SAVE_FORMAT_VERSION,
+    SaveData,
+    SaveHeader,
+    SaveReader,
+    SectorSave,
+};
+use crcbl_store::{
+    NativeStorage,
+    StorageError,
+};
 
 use crate::json::Json;
-use crate::report::{EXIT_OK, Failure, Outcome};
-use crate::save_args::{SaveAction, SaveArgs, SaveDir};
+use crate::report::{
+    EXIT_OK,
+    Failure,
+    Outcome,
+};
+use crate::save_args::{
+    SaveAction,
+    SaveArgs,
+    SaveDir,
+};
 
 mod diff;
 

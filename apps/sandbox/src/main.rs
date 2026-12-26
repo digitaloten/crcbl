@@ -33,7 +33,10 @@ mod stress;
 
 use std::process::ExitCode;
 
-use crate::args::{Invocation, parse};
+use crate::args::{
+    Invocation,
+    parse,
+};
 
 fn main() -> ExitCode {
     // `CRCBL_LOG=debug` turns on the per-event lines; the default is warnings.

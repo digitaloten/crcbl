@@ -5,16 +5,40 @@
 //! maintains a lazily-rebuilt BVH over their AABBs, and dispatches rays and
 //! sweeps to the shape-level intersection functions.
 
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
-use crate::broadphase::{Bvh, BvhHit, Ray, Segment};
-use crate::collider::{Aabb, BoxCollider, Capsule, LyingCapsule, Sphere};
+use crate::broadphase::{
+    Bvh,
+    BvhHit,
+    Ray,
+    Segment,
+};
+use crate::collider::{
+    Aabb,
+    BoxCollider,
+    Capsule,
+    LyingCapsule,
+    Sphere,
+};
 use crate::components::Transform;
 use crate::compound_shape::CompoundShape;
 use crate::contact::manifold::gap;
 use crate::contact::shape::ContactShape;
-use crate::mesh::{MeshScratch, PlacedMesh, TriangleMesh};
-use crate::query::{self, OverlapHit, Penetration, ShapeHit, TurnedCapsule};
+use crate::mesh::{
+    MeshScratch,
+    PlacedMesh,
+    TriangleMesh,
+};
+use crate::query::{
+    self,
+    OverlapHit,
+    Penetration,
+    ShapeHit,
+    TurnedCapsule,
+};
 
 mod arc_sweep;
 mod candidate_sweeps;
@@ -23,7 +47,11 @@ pub(crate) use capsule_sweep::CapsuleSweepShape;
 mod entry;
 mod placement;
 
-use entry::{ColliderEntry, PlacedCompound, Primitive};
+use entry::{
+    ColliderEntry,
+    PlacedCompound,
+    Primitive,
+};
 
 /// Opaque identifier for a registered collider.
 ///

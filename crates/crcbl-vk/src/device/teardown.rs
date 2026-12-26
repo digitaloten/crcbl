@@ -4,7 +4,10 @@ use ash::vk;
 use crcbl_hal::Format;
 
 use super::reclaim::destroy_trash;
-use super::{DeviceInner, Trash};
+use super::{
+    DeviceInner,
+    Trash,
+};
 
 impl Drop for DeviceInner {
     fn drop(&mut self) {

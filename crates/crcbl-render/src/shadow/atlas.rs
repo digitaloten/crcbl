@@ -46,7 +46,12 @@
 //! same order therefore get the same rectangles, which is what makes a shadow
 //! atlas comparable across runs at all.
 
-use super::{TILE, TILES, atlas_extent, tile_origin};
+use super::{
+    TILE,
+    TILES,
+    atlas_extent,
+    tile_origin,
+};
 
 /// Sizes the allocator hands out: [`TILE`] and each halving below it, so the
 /// finest is [`MIN_TILE`].
@@ -355,7 +360,10 @@ impl AtlasAllocator {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::shadow::{ATLAS_COLUMNS, ATLAS_ROWS};
+    use crate::shadow::{
+        ATLAS_COLUMNS,
+        ATLAS_ROWS,
+    };
 
     /// Every rectangle the allocator hands out is inside the atlas, and no two
     /// of them overlap — **at four different sizes at once**, which is the

@@ -28,9 +28,16 @@
 //! `f64` boxes; the widening is the caller's, one `as_dvec3()` per corner, and
 //! is exact, since every `f32` is an `f64`.
 
-use glam::{Mat4, Vec3};
+use glam::{
+    Mat4,
+    Vec3,
+};
 
-use super::{Geometry, InstanceDesc, SceneDesc};
+use super::{
+    Geometry,
+    InstanceDesc,
+    SceneDesc,
+};
 use crate::cull::Aabb;
 use crate::mesh_pool::vertex_positions;
 use crcbl_shaders::mesh::VERTEX_STRIDE;
@@ -217,16 +224,34 @@ impl SceneDesc<'_> {
 #[cfg(test)]
 mod tests {
     use std::borrow::Cow;
-    use std::f32::consts::{FRAC_1_SQRT_2, FRAC_PI_2, FRAC_PI_4};
+    use std::f32::consts::{
+        FRAC_1_SQRT_2,
+        FRAC_PI_2,
+        FRAC_PI_4,
+    };
 
-    use crcbl_phys::{AabbCompound, Ray, Transform};
-    use crcbl_shaders::mesh::{self, MeshVertex};
+    use crcbl_phys::{
+        AabbCompound,
+        Ray,
+        Transform,
+    };
+    use crcbl_shaders::mesh::{
+        self,
+        MeshVertex,
+    };
     use crcbl_shaders::meshlet::MeshClusters;
     use crcbl_shaders::vertex::UvRange;
-    use glam::{DQuat, DVec3};
+    use glam::{
+        DQuat,
+        DVec3,
+    };
 
     use super::*;
-    use crate::scene::{DEMO_CUBE, MeshDesc, demo};
+    use crate::scene::{
+        DEMO_CUBE,
+        MeshDesc,
+        demo,
+    };
 
     fn cube(transform: Mat4) -> InstanceDesc {
         InstanceDesc {

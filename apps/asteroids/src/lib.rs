@@ -66,13 +66,52 @@ mod menu;
 #[cfg(target_arch = "wasm32")]
 pub mod web;
 
-pub use app::{Asteroids, AsteroidsError, Loop, PendingLoop, Summary, run};
-pub use args::{Invocation, Options, USAGE, parse};
-pub use balance::{Balance, BalanceError};
-pub use game::{
-    BULLET_RADIUS, BulletView, DEFAULT_SEED, DEFAULT_TICK_HZ, FieldStats, Game, GameError,
-    GameState, RenderState, RockSize, RockView, SHIP_RADIUS, WORLD_HALF_HEIGHT, WORLD_HALF_WIDTH,
-    hash_unit, heading_vector, lerp_angle, wave_rock_position, wave_rock_velocity, wrap_axis,
-    wrap_position, wrap_to_pi,
+pub use app::{
+    Asteroids,
+    AsteroidsError,
+    Loop,
+    PendingLoop,
+    Summary,
+    run,
 };
-pub use menu::{FIRE_ID, Fire, MenuKind, Menus, fire_from_id};
+pub use args::{
+    Invocation,
+    Options,
+    USAGE,
+    parse,
+};
+pub use balance::{
+    Balance,
+    BalanceError,
+};
+pub use game::{
+    BULLET_RADIUS,
+    BulletView,
+    DEFAULT_SEED,
+    DEFAULT_TICK_HZ,
+    FieldStats,
+    Game,
+    GameError,
+    GameState,
+    RenderState,
+    RockSize,
+    RockView,
+    SHIP_RADIUS,
+    WORLD_HALF_HEIGHT,
+    WORLD_HALF_WIDTH,
+    hash_unit,
+    heading_vector,
+    lerp_angle,
+    wave_rock_position,
+    wave_rock_velocity,
+    wrap_axis,
+    wrap_position,
+    wrap_to_pi,
+};
+pub use menu::{
+    FIRE_ID,
+    Fire,
+    MenuKind,
+    Menus,
+    fire_from_id,
+};

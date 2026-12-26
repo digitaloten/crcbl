@@ -38,8 +38,17 @@
 
 use glam::Vec2;
 
-use crate::ui::draw_list::{Border, CornerRadii, DrawList};
-use crate::ui::image::{AtlasError, AtlasImage, ImageAtlas, NineSliceImage};
+use crate::ui::draw_list::{
+    Border,
+    CornerRadii,
+    DrawList,
+};
+use crate::ui::image::{
+    AtlasError,
+    AtlasImage,
+    ImageAtlas,
+    NineSliceImage,
+};
 use crate::ui::widget::SkinInsets;
 
 /// The extent the layout is written at. A frame at a whole multiple of it on

@@ -6,10 +6,17 @@
 
 use core::f64::consts::FRAC_PI_2;
 
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
 use crate::broadphase::Ray;
-use crate::components::{ColliderComponent, RigidBody, Transform};
+use crate::components::{
+    ColliderComponent,
+    RigidBody,
+    Transform,
+};
 use crate::system::PhysicsSystem;
 
 /// A quarter turn about `+Z`.

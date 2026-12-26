@@ -17,7 +17,12 @@
 //! padded to a four-byte boundary. Each record keeps the checksum its source
 //! directory gave.
 
-use std::io::{self, Read, Seek, SeekFrom};
+use std::io::{
+    self,
+    Read,
+    Seek,
+    SeekFrom,
+};
 
 use skrifa::raw::FileRef;
 
@@ -286,7 +291,11 @@ fn invalid(error: impl Into<Box<dyn std::error::Error + Send + Sync>>) -> io::Er
 pub(crate) mod tests {
     use std::io::Cursor;
 
-    use skrifa::{FontRef, MetadataProvider, Tag};
+    use skrifa::{
+        FontRef,
+        MetadataProvider,
+        Tag,
+    };
 
     use super::*;
 

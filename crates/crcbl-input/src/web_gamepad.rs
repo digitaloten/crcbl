@@ -109,8 +109,19 @@
 mod map;
 pub mod shim;
 
-use crate::{GamepadEvent, GamepadId, GamepadSnapshot, PadKind};
-pub use map::{STANDARD_AXES, STANDARD_BUTTONS, VALUES, stick_axis, trigger_axis};
+use crate::{
+    GamepadEvent,
+    GamepadId,
+    GamepadSnapshot,
+    PadKind,
+};
+pub use map::{
+    STANDARD_AXES,
+    STANDARD_BUTTONS,
+    VALUES,
+    stick_axis,
+    trigger_axis,
+};
 
 /// How many bytes of `Gamepad.id` a report carries. The shim sends a longer id
 /// as an empty one, which costs only the family's name ([`PadKind::Generic`]);
@@ -314,7 +325,14 @@ impl WebGamepads {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{ActionDecl, ActionKind, ActionMap, Binding, PadAxis, PadButton};
+    use crate::{
+        ActionDecl,
+        ActionKind,
+        ActionMap,
+        Binding,
+        PadAxis,
+        PadButton,
+    };
     use map::tests::AT_REST;
 
     /// A connected, standard-mapped report at rest.
@@ -572,9 +590,14 @@ mod tests {
     #[test]
     fn the_entry_points_carry_a_pad_into_the_poll() {
         use shim::{
-            __crcbl_web_pad, __crcbl_web_pad_begin, __crcbl_web_pad_id_capacity,
-            __crcbl_web_pad_id_ptr, __crcbl_web_pad_values_capacity, __crcbl_web_pad_values_ptr,
-            PAD_CONNECTED, PAD_STANDARD,
+            __crcbl_web_pad,
+            __crcbl_web_pad_begin,
+            __crcbl_web_pad_id_capacity,
+            __crcbl_web_pad_id_ptr,
+            __crcbl_web_pad_values_capacity,
+            __crcbl_web_pad_values_ptr,
+            PAD_CONNECTED,
+            PAD_STANDARD,
         };
 
         let mut pads = WebGamepads::new();

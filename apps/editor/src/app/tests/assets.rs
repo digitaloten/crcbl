@@ -6,9 +6,15 @@ use super::*;
 
 use crcbl::math::DVec3;
 use crcbl::phys::Ray;
-use crcbl::scene_mesh::{MESHES, MIN_HALF_EXTENT};
+use crcbl::scene_mesh::{
+    MESHES,
+    MIN_HALF_EXTENT,
+};
 
-use crate::document::mesh_tests::{TRIANGLE, props};
+use crate::document::mesh_tests::{
+    TRIANGLE,
+    props,
+};
 
 /// An editor over [`props`], its browser listing the props' assets and its
 /// camera framing them.

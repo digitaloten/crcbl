@@ -42,14 +42,38 @@
 use crate::harness::Headless;
 use crate::hdr::HdrTarget;
 use crate::mesh_scene::render_mesh_lit;
-use crate::vertex_v2::{flat_frame, pixel_at, quad_camera, quad_mesh};
-use crcbl::math::{Mat4, Vec3};
-use crcbl::render::scene::{Capacities, PageDesc, ProbeGrid, SceneDesc};
-use crcbl::render::{
-    Antialiasing, DirectionalLight, EffectOverride, EffectRequest, ForwardRenderer, InstanceDesc,
-    Light, RectLight, RenderEffects, TransientPool,
+use crate::vertex_v2::{
+    flat_frame,
+    pixel_at,
+    quad_camera,
+    quad_mesh,
 };
-use crcbl_shaders::mesh::{GpuMaterial, GpuMesh};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
+use crcbl::render::scene::{
+    Capacities,
+    PageDesc,
+    ProbeGrid,
+    SceneDesc,
+};
+use crcbl::render::{
+    Antialiasing,
+    DirectionalLight,
+    EffectOverride,
+    EffectRequest,
+    ForwardRenderer,
+    InstanceDesc,
+    Light,
+    RectLight,
+    RenderEffects,
+    TransientPool,
+};
+use crcbl_shaders::mesh::{
+    GpuMaterial,
+    GpuMesh,
+};
 
 /// The UVs the quad carries. Unread — no row names a page — and given for
 /// [`quad_mesh`]'s signature.

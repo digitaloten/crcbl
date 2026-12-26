@@ -23,17 +23,36 @@
 //! A stub scene has no body, and a renderer with no body records neither pass,
 //! so its row says so rather than printing two zeros.
 
-pub use crcbl::engine::{FrameOutcome, GpuError};
+pub use crcbl::engine::{
+    FrameOutcome,
+    GpuError,
+};
 
 use crcbl::engine::{
-    DevicePathRows, ForcedPaths, GpuContext, GpuContextDesc, GpuOptions, Pacing, PendingGpuContext,
+    DevicePathRows,
+    ForcedPaths,
+    GpuContext,
+    GpuContextDesc,
+    GpuOptions,
+    Pacing,
+    PendingGpuContext,
 };
 use crcbl::hal::{
-    BindingModel, CommandEncoderDesc, DeviceCaps, GeometryPath, LightingPath, downgrades,
+    BindingModel,
+    CommandEncoderDesc,
+    DeviceCaps,
+    GeometryPath,
+    LightingPath,
+    downgrades,
 };
 use crcbl::prelude::*;
 use crcbl::render::{
-    ForwardRenderer, MAX_TIMED_PASSES, PassTimers, RenderEffects, RenderGraph, TransientPool,
+    ForwardRenderer,
+    MAX_TIMED_PASSES,
+    PassTimers,
+    RenderEffects,
+    RenderGraph,
+    TransientPool,
     UiRenderer,
 };
 use crcbl::shell::WindowId;
@@ -42,7 +61,11 @@ use crcbl::ui::menu::MenuSkin;
 use crcbl::ui::text::FontAtlas;
 
 use crate::medium::Preset;
-use crate::scene::{self, Scene, Stage};
+use crate::scene::{
+    self,
+    Scene,
+    Stage,
+};
 
 const FRAMES_IN_FLIGHT: usize = crcbl::engine::FRAMES_IN_FLIGHT;
 
@@ -643,7 +666,10 @@ mod tests {
         );
         assert_eq!(paths.geometry, GeometryPath::IndirectPerBatch);
         assert_eq!(paths.binding, BindingModel::ArrayPages);
-        use crcbl::ui::{DebugModule, DebugSection};
+        use crcbl::ui::{
+            DebugModule,
+            DebugSection,
+        };
         let mut section = DebugSection::new("");
         paths.debug_section(&mut section);
         assert_eq!(

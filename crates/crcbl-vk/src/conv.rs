@@ -18,7 +18,12 @@
 use ash::vk;
 
 use crcbl_hal::{
-    CompositeAlpha, Format, ImageAspect, ImageSubresourceRange, PresentMode, ResourceState,
+    CompositeAlpha,
+    Format,
+    ImageAspect,
+    ImageSubresourceRange,
+    PresentMode,
+    ResourceState,
 };
 
 /// Maps a seam format onto a Vulkan format.
@@ -1055,7 +1060,10 @@ mod tests {
     /// like a flickering pass rather than a mapping bug.
     #[test]
     fn attachment_ops_map_to_distinct_vulkan_ops() {
-        use crcbl_hal::{LoadOp, StoreOp};
+        use crcbl_hal::{
+            LoadOp,
+            StoreOp,
+        };
 
         assert_eq!(load_op(LoadOp::Load), vk::AttachmentLoadOp::LOAD);
         assert_eq!(load_op(LoadOp::Clear), vk::AttachmentLoadOp::CLEAR);
@@ -1090,7 +1098,10 @@ mod tests {
     /// is the test that goes red when one does.
     #[test]
     fn a_read_only_depth_attachment_does_not_store() {
-        use crcbl_hal::{ResourceState, StoreOp};
+        use crcbl_hal::{
+            ResourceState,
+            StoreOp,
+        };
 
         for asked in [StoreOp::Store, StoreOp::Discard] {
             assert_eq!(
@@ -1134,7 +1145,10 @@ mod tests {
     /// a shared mapping would have to invent one.
     #[test]
     fn image_and_view_types_map_to_distinct_vulkan_enums() {
-        use crcbl_hal::{ImageType, ImageViewType};
+        use crcbl_hal::{
+            ImageType,
+            ImageViewType,
+        };
 
         assert_eq!(image_type(ImageType::D1), vk::ImageType::TYPE_1D);
         assert_eq!(image_type(ImageType::D2), vk::ImageType::TYPE_2D);
@@ -1165,7 +1179,10 @@ mod tests {
     /// Confusing the two is how a whole-image copy becomes a one-layer copy.
     #[test]
     fn subresource_layers_pass_through_without_the_range_sentinel() {
-        use crcbl_hal::{ImageAspect, ImageSubresourceLayers};
+        use crcbl_hal::{
+            ImageAspect,
+            ImageSubresourceLayers,
+        };
 
         let layers = subresource_layers(ImageSubresourceLayers {
             aspect: ImageAspect::DEPTH,
@@ -1221,7 +1238,12 @@ mod tests {
     /// baked field must stay at zero rather than acquire a meaning.
     #[test]
     fn stencil_faces_keep_their_own_ops_and_share_the_masks() {
-        use crcbl_hal::{CompareOp, StencilFaceState, StencilOp, StencilState};
+        use crcbl_hal::{
+            CompareOp,
+            StencilFaceState,
+            StencilOp,
+            StencilState,
+        };
 
         let state = StencilState {
             read_mask: 0x0F,
@@ -1441,7 +1463,11 @@ mod tests {
 
     #[test]
     fn every_stencil_and_blend_operation_maps_somewhere_distinct() {
-        use crcbl_hal::{BlendFactor as B, BlendOp as O, StencilOp as S};
+        use crcbl_hal::{
+            BlendFactor as B,
+            BlendOp as O,
+            StencilOp as S,
+        };
         let stencils = [
             S::Keep,
             S::Zero,

@@ -8,7 +8,11 @@
 //! text properties on shapes and groups as well, so only text that would
 //! be drawn under one of their other values refuses the file.
 
-use super::{Length, length, number_or_percent};
+use super::{
+    Length,
+    length,
+    number_or_percent,
+};
 use crate::svg::path::number_prefix;
 
 /// The font size text takes when nothing sets one, in user units: resvg's

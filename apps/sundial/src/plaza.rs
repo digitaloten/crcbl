@@ -61,10 +61,23 @@
 //!
 //! [`PageDesc::empty`]: crcbl::render::scene::PageDesc::empty
 
-use crcbl::math::{Mat4, Vec3};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
 use crcbl::render::{
-    Camera, Capacities, ForwardRenderer, InstanceDesc, InstancePoolError, Light, MeshDesc,
-    PageDesc, PointLight, Projection, SceneDesc, SpotLight,
+    Camera,
+    Capacities,
+    ForwardRenderer,
+    InstanceDesc,
+    InstancePoolError,
+    Light,
+    MeshDesc,
+    PageDesc,
+    PointLight,
+    Projection,
+    SceneDesc,
+    SpotLight,
 };
 use crcbl::scene::QuadMesh;
 use crcbl::shaders::mesh::GpuMaterial;
@@ -876,7 +889,12 @@ mod tests {
     use crcbl::shaders::mesh;
 
     use super::*;
-    use crate::sun::{FIXTURE_TICK, NOON_TICK, SWEEP_TICKS, Sky};
+    use crate::sun::{
+        FIXTURE_TICK,
+        NOON_TICK,
+        SWEEP_TICKS,
+        Sky,
+    };
 
     /// What fraction of a cascade's reach the shader fades into the next one
     /// over.
@@ -1354,7 +1372,11 @@ mod tests {
     /// that has stopped being about every light in it.
     #[test]
     fn every_light_in_the_plaza_is_given_a_run_of_tiles() {
-        use crcbl::render::shadow::{LIGHT_TILES, POINT_FACES, Selection};
+        use crcbl::render::shadow::{
+            LIGHT_TILES,
+            POINT_FACES,
+            Selection,
+        };
 
         let plaza_lights = lights();
         let points = plaza_lights

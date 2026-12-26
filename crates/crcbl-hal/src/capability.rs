@@ -147,7 +147,10 @@
 
 use core::fmt;
 
-use crate::{BackendKind, Features};
+use crate::{
+    BackendKind,
+    Features,
+};
 
 /// Declares [`Capability`] and everything derived from it from one variant list.
 ///

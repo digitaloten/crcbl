@@ -13,8 +13,15 @@
 
 use crate::harness::Headless;
 use crcbl_hal::{
-    CommandBufferHandle, CommandEncoderDesc, Device, QueueHandle, SemaphoreDesc, SemaphoreKind,
-    SemaphoreSignal, SemaphoreWait, SubmitInfo,
+    CommandBufferHandle,
+    CommandEncoderDesc,
+    Device,
+    QueueHandle,
+    SemaphoreDesc,
+    SemaphoreKind,
+    SemaphoreSignal,
+    SemaphoreWait,
+    SubmitInfo,
 };
 
 /// Records a command buffer that touches no memory, so consecutive

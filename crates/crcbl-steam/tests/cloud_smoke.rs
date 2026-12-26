@@ -22,8 +22,17 @@
 
 use std::path::Path;
 
-use crcbl_steam::{AppId, Steam, SteamCloudStorage};
-use crcbl_store::{MemoryStorage, StorageError, StorageSource, synced::SyncedFile};
+use crcbl_steam::{
+    AppId,
+    Steam,
+    SteamCloudStorage,
+};
+use crcbl_store::{
+    MemoryStorage,
+    StorageError,
+    StorageSource,
+    synced::SyncedFile,
+};
 
 #[test]
 #[ignore = "needs a running Steam client, the redistributable and steam_appid.txt"]

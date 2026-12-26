@@ -50,10 +50,24 @@
 use std::hint::black_box;
 
 use crcbl_anim::{
-    Channel, Clip, Interpolation, Joint, Palette, Pose, Skeleton, Track, Trs, blend_into,
-    rotate_joints, solve_two_bone,
+    Channel,
+    Clip,
+    Interpolation,
+    Joint,
+    Palette,
+    Pose,
+    Skeleton,
+    Track,
+    Trs,
+    blend_into,
+    rotate_joints,
+    solve_two_bone,
 };
-use glam::{Mat4, Quat, Vec3};
+use glam::{
+    Mat4,
+    Quat,
+    Vec3,
+};
 
 /// The joints, as `(parent, rest offset from it)`, in palette order.
 struct Builder {

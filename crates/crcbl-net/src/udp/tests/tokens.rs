@@ -6,7 +6,10 @@
 //! the real client taking the same path end to end.
 
 use super::*;
-use crate::seal::{Role, agree_channel};
+use crate::seal::{
+    Role,
+    agree_channel,
+};
 
 /// What reaches `socket` within [`SETTLE_TIME`] while `listener` is read:
 /// for proving a listener sent nothing, where there is nothing to wait for.

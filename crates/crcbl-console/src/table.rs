@@ -1,7 +1,10 @@
 //! The one list a crate's console entries join.
 
 use crate::command::ConCommand;
-use crate::var::{Binding, ConVar};
+use crate::var::{
+    Binding,
+    ConVar,
+};
 
 /// Everything one crate exposes to the console.
 ///

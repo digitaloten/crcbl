@@ -385,7 +385,10 @@ fn check_resource_kind(
     resource: &crate::BindingResource,
     binding: u32,
 ) -> Result<(), HalError> {
-    use crate::{BindingKind as K, BindingResource as R};
+    use crate::{
+        BindingKind as K,
+        BindingResource as R,
+    };
     let ok = matches!(
         (kind, resource),
         (

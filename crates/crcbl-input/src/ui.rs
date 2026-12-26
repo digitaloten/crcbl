@@ -34,8 +34,16 @@
 //! bound here is one a pushed context takes from the game beneath.
 
 use super::{
-    ActionDecl, ActionKind, ActionMap, ActionMapError, Binding, Modifier, PAD_ACTIVITY_THRESHOLD,
-    PadButton, Repeat, Stick,
+    ActionDecl,
+    ActionKind,
+    ActionMap,
+    ActionMapError,
+    Binding,
+    Modifier,
+    PAD_ACTIVITY_THRESHOLD,
+    PadButton,
+    Repeat,
+    Stick,
 };
 use crcbl_core::input::KeyCode;
 
@@ -163,7 +171,10 @@ pub fn declare(map: &mut ActionMap) -> Result<(), ActionMapError> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{Cardinal, GAMEPLAY_CONTEXT};
+    use crate::{
+        Cardinal,
+        GAMEPLAY_CONTEXT,
+    };
 
     const TICK: f32 = 1.0 / 60.0;
 
@@ -267,7 +278,13 @@ mod tests {
     /// East backs out.
     #[test]
     fn pushed_it_drives_the_reserved_actions_from_a_pad() {
-        use crate::{GamepadEvent, GamepadId, GamepadSnapshot, PadAxis, PadKind};
+        use crate::{
+            GamepadEvent,
+            GamepadId,
+            GamepadSnapshot,
+            PadAxis,
+            PadKind,
+        };
         let pad = GamepadId(3);
         let at_rest = GamepadSnapshot::neutral(PadKind::Xbox);
         let state = |snapshot| GamepadEvent::State { id: pad, snapshot };

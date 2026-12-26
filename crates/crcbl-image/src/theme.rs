@@ -47,11 +47,24 @@
 //! What a found file holds is the caller's to cache:
 //! [`FileVersion`] is the key that says when it changed.
 
-use std::collections::{HashMap, HashSet};
-use std::ffi::{OsStr, OsString};
-use std::path::{Path, PathBuf};
+use std::collections::{
+    HashMap,
+    HashSet,
+};
+use std::ffi::{
+    OsStr,
+    OsString,
+};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::sync::Arc;
-use std::time::{Duration, Instant, SystemTime};
+use std::time::{
+    Duration,
+    Instant,
+    SystemTime,
+};
 
 /// The theme every theme falls back to, by the specification.
 pub const HICOLOR: &str = "hicolor";
@@ -492,7 +505,11 @@ impl GtkCache {
     /// arithmetic on the file's `u32` offsets cannot overflow: a corrupt
     /// offset lands past the end instead.
     fn bytes_at<const N: usize>(&self, offset: u64) -> Option<[u8; N]> {
-        use std::io::{Read, Seek, SeekFrom};
+        use std::io::{
+            Read,
+            Seek,
+            SeekFrom,
+        };
         if offset.saturating_add(N as u64) > self.len {
             return None;
         }
@@ -514,7 +531,11 @@ impl GtkCache {
     /// The NUL-terminated string at `offset`, without its NUL; `None` when it
     /// runs past the end or past [`GTK_CACHE_MAX_NAME`].
     fn string_at(&self, offset: u64) -> Option<Vec<u8>> {
-        use std::io::{Read, Seek, SeekFrom};
+        use std::io::{
+            Read,
+            Seek,
+            SeekFrom,
+        };
         let room = self.len.checked_sub(offset)?;
         let wanted = room.min(GTK_CACHE_MAX_NAME as u64 + 1);
         let mut bytes = vec![0; usize::try_from(wanted).ok()?];
@@ -882,7 +903,10 @@ fn lookup_in(query: Query<'_>, theme: &Theme, index: &Index) -> Option<PathBuf> 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::sync::atomic::{AtomicU32, Ordering};
+    use std::sync::atomic::{
+        AtomicU32,
+        Ordering,
+    };
 
     /// A fresh directory under the system's temporary directory, removed when
     /// dropped.

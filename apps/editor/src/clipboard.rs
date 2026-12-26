@@ -21,10 +21,21 @@
 
 use crate::panel::FieldTarget;
 use crcbl::shell::{
-    ClipboardContent, ClipboardRequestId, MimeType, Shell, ShellError, ShellEvent, WindowId,
+    ClipboardContent,
+    ClipboardRequestId,
+    MimeType,
+    Shell,
+    ShellError,
+    ShellEvent,
+    WindowId,
 };
 
-pub use crcbl::scene_edit::clipboard::{Clipped, ClippedRow, decode, encode};
+pub use crcbl::scene_edit::clipboard::{
+    Clipped,
+    ClippedRow,
+    decode,
+    encode,
+};
 
 /// What a paste was asked for: see the module docs.
 #[derive(Clone, Debug, PartialEq, Eq)]

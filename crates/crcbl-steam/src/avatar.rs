@@ -7,7 +7,12 @@
 //! A download that finishes arrives as
 //! [`SteamEvent::AvatarLoaded`](crate::SteamEvent::AvatarLoaded).
 
-use crate::{Friends, SteamId, error::SteamError, matchmaking::refused_unless};
+use crate::{
+    Friends,
+    SteamId,
+    error::SteamError,
+    matchmaking::refused_unless,
+};
 
 /// Which of the three avatar sizes Steam keeps.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -91,7 +96,11 @@ impl Friends<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{AppId, client::init_on, testing};
+    use crate::{
+        AppId,
+        client::init_on,
+        testing,
+    };
 
     #[test]
     fn the_buffer_is_four_bytes_a_pixel_and_overflow_is_none() {

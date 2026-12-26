@@ -9,7 +9,11 @@
 //! decoded are the image's alpha as they stand. libwebp's default decode
 //! does the same, smoothing them only when asked to dither alpha.
 
-use super::{lossless, malformed, unsupported};
+use super::{
+    lossless,
+    malformed,
+    unsupported,
+};
 use crate::ImageError;
 
 /// The alpha header's compression methods.

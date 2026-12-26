@@ -13,7 +13,12 @@
 //! The input is engaged once it is first laid out, so the next key typed is
 //! the path's. One line serves both, so opening one replaces the other.
 
-use crcbl::ui::tree::{Engagement, NodeKey, TextInputOptions, Ui};
+use crcbl::ui::tree::{
+    Engagement,
+    NodeKey,
+    TextInputOptions,
+    Ui,
+};
 
 /// What a directory is being asked for.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

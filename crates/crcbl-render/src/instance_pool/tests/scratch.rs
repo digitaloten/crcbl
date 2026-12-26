@@ -45,8 +45,16 @@ fn frame_scratch_keeps_capacity_after_motion_and_settling() {
 
 #[test]
 fn failed_upload_keeps_committed_prefix_and_retries_dirty_suffix() {
-    use crcbl_hal::null::{Event, NullInstance, Recorder};
-    use crcbl_hal::{AdapterId, DeviceDesc, Instance as _};
+    use crcbl_hal::null::{
+        Event,
+        NullInstance,
+        Recorder,
+    };
+    use crcbl_hal::{
+        AdapterId,
+        DeviceDesc,
+        Instance as _,
+    };
     for fail_at in [0usize, 1, 2] {
         let rec = Recorder::new();
         let backend = NullInstance::gpu_driven().with_recorder(rec.clone());

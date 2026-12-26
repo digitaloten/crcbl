@@ -71,7 +71,14 @@
 //! grid is exactly the set of felled foes, and `crate::save`'s decoder refuses
 //! a payload claiming a stack no foe could have left.
 
-use crcbl::inventory::{Catalog, Grid, InventoryError, ItemId, Stack, StackId};
+use crcbl::inventory::{
+    Catalog,
+    Grid,
+    InventoryError,
+    ItemId,
+    Stack,
+    StackId,
+};
 
 /// The item table, compiled in. See the module docs for why it is not an asset.
 const ITEMS_RON: &str = include_str!("../data/items.ron");

@@ -1,15 +1,23 @@
 //! Bind group layouts and bind groups.
 
 use crcbl_hal::{
-    BindGroupDesc, BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutHandle,
-    BindingResource, HalError,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutHandle,
+    BindingResource,
+    HalError,
 };
 use windows::Win32::Graphics::Direct3D12::ID3D12Resource;
 use windows::core::Interface;
 
 use super::Dx12Device;
 use crate::binding::BindGroupRecord;
-use crate::{binding, handle};
+use crate::{
+    binding,
+    handle,
+};
 
 #[cfg(doc)]
 use std::sync::Mutex;

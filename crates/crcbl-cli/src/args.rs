@@ -53,8 +53,17 @@ use std::path::PathBuf;
 use clap::ValueEnum as _;
 use clap_complete::Shell;
 
-use crate::save_args::{SaveArgs, parse_save};
-use crate::scene_args::{EditArgs, SceneArgs, ServeArgs, parse_edit, parse_scene};
+use crate::save_args::{
+    SaveArgs,
+    parse_save,
+};
+use crate::scene_args::{
+    EditArgs,
+    SceneArgs,
+    ServeArgs,
+    parse_edit,
+    parse_scene,
+};
 
 mod bench;
 mod capture;
@@ -66,32 +75,93 @@ mod settings;
 mod sim;
 
 use bench::parse_bench;
-use capture::{parse_profile, parse_replay};
+use capture::{
+    parse_profile,
+    parse_replay,
+};
 use crpix::parse_crpix;
-use lod::{parse_import, parse_lod};
-use project::{parse_build, parse_new, parse_run};
+use lod::{
+    parse_import,
+    parse_lod,
+};
+use project::{
+    parse_build,
+    parse_new,
+    parse_run,
+};
 use screenshot::parse_screenshot;
 use settings::parse_settings;
 use sim::parse_sim;
 
-pub use bench::{BENCH_USAGE, BenchArgs, BenchScenario, SCENARIO_FLAGS, SCENARIOS};
+pub use bench::{
+    BENCH_USAGE,
+    BenchArgs,
+    BenchScenario,
+    SCENARIO_FLAGS,
+    SCENARIOS,
+};
 #[cfg(test)]
 pub use bench::{
-    DEFAULT_BENCH_BODIES, DEFAULT_BENCH_ENTITIES, DEFAULT_BENCH_EXTENT, DEFAULT_BENCH_TICKS,
+    DEFAULT_BENCH_BODIES,
+    DEFAULT_BENCH_ENTITIES,
+    DEFAULT_BENCH_EXTENT,
+    DEFAULT_BENCH_TICKS,
 };
 #[cfg(test)]
 use bench::{
-    DEFAULT_BENCH_CHUNK, DEFAULT_BENCH_ITEMS, DEFAULT_BENCH_ITERATIONS, DEFAULT_BENCH_WARMUP,
+    DEFAULT_BENCH_CHUNK,
+    DEFAULT_BENCH_ITEMS,
+    DEFAULT_BENCH_ITERATIONS,
+    DEFAULT_BENCH_WARMUP,
 };
-pub use capture::{PROFILE_USAGE, ProfileArgs, REPLAY_USAGE, ReplayArgs};
-pub use crpix::{CRPIX_USAGE, CrpixArgs};
-pub use lod::{IMPORT_USAGE, ImportArgs, LOD_USAGE, LodAction, LodArgs};
-pub use project::{BUILD_USAGE, BuildArgs, NEW_USAGE, NewArgs, RUN_USAGE, RunArgs, Target};
-pub use screenshot::{SCENES, SCREENSHOT_USAGE, ScreenshotArgs, scene_name};
-pub use settings::{SETTINGS_USAGE, SettingsAction, SettingsArgs};
+pub use capture::{
+    PROFILE_USAGE,
+    ProfileArgs,
+    REPLAY_USAGE,
+    ReplayArgs,
+};
+pub use crpix::{
+    CRPIX_USAGE,
+    CrpixArgs,
+};
+pub use lod::{
+    IMPORT_USAGE,
+    ImportArgs,
+    LOD_USAGE,
+    LodAction,
+    LodArgs,
+};
+pub use project::{
+    BUILD_USAGE,
+    BuildArgs,
+    NEW_USAGE,
+    NewArgs,
+    RUN_USAGE,
+    RunArgs,
+    Target,
+};
+pub use screenshot::{
+    SCENES,
+    SCREENSHOT_USAGE,
+    ScreenshotArgs,
+    scene_name,
+};
+pub use settings::{
+    SETTINGS_USAGE,
+    SettingsAction,
+    SettingsArgs,
+};
 #[cfg(test)]
-pub use sim::{DEFAULT_SIM_SEED, DEFAULT_SIM_THREADS, DEFAULT_SIM_TICK_HZ, DEFAULT_SIM_TICKS};
-pub use sim::{SIM_USAGE, SimArgs};
+pub use sim::{
+    DEFAULT_SIM_SEED,
+    DEFAULT_SIM_THREADS,
+    DEFAULT_SIM_TICK_HZ,
+    DEFAULT_SIM_TICKS,
+};
+pub use sim::{
+    SIM_USAGE,
+    SimArgs,
+};
 
 /// Top-level `--help`. Its first line's summary is the package `description`
 /// in `Cargo.toml`.

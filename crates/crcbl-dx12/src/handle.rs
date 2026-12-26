@@ -34,8 +34,15 @@
 //! * **Another device's** — [`HalError::ForeignObject`]: "you crossed two
 //!   objects that never met".
 
-use crcbl_core::{Handle, Pool};
-use crcbl_hal::{HalError, QueueHandle, QueueKind};
+use crcbl_core::{
+    Handle,
+    Pool,
+};
+use crcbl_hal::{
+    HalError,
+    QueueHandle,
+    QueueKind,
+};
 
 /// Bits of a handle's index half given over to the owning device's tag.
 const DEVICE_TAG_SHIFT: u32 = 24;

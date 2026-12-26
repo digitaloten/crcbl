@@ -2,7 +2,12 @@
 //! by its skin, measured along the path.
 
 use crcbl_ecs::Entity;
-use crcbl_phys::{ColliderComponent, PhysicsSystem, QueryFilter, Transform};
+use crcbl_phys::{
+    ColliderComponent,
+    PhysicsSystem,
+    QueryFilter,
+    Transform,
+};
 use glam::DVec3;
 
 const RADIUS: f64 = 0.2;

@@ -2,15 +2,28 @@
 //! bodies every bundle's `apply_video` and `set_debug_view` call, and the
 //! process-global video convars a live write moves beside them.
 
-use crcbl_console::{Kind, Value};
+use crcbl_console::{
+    Kind,
+    Value,
+};
 use crcbl_render::{
-    MIN_SSR_RESOLUTION, r_ssao_bent_normals, r_ssao_blur_passes, r_ssao_slices, r_ssr_resolution,
+    MIN_SSR_RESOLUTION,
+    r_ssao_bent_normals,
+    r_ssao_blur_passes,
+    r_ssao_slices,
+    r_ssr_resolution,
     shadow::r_shadow_filter,
 };
 
 use super::engine_video::{
-    ANISOTROPIC_FILTERING_KEY, SSAO_BLUR_PASSES_KEY, SSAO_BLUR_PASSES_KIND, SSAO_SLICES_KEY,
-    SSAO_SLICES_KIND, VIDEO_NAMESPACE, VideoSettings, ssao_blur_passes_default,
+    ANISOTROPIC_FILTERING_KEY,
+    SSAO_BLUR_PASSES_KEY,
+    SSAO_BLUR_PASSES_KIND,
+    SSAO_SLICES_KEY,
+    SSAO_SLICES_KIND,
+    VIDEO_NAMESPACE,
+    VideoSettings,
+    ssao_blur_passes_default,
     ssao_slices_default,
 };
 use super::stage::Unsupported;
@@ -396,7 +409,12 @@ mod tests {
     #[test]
     fn applying_video_to_a_renderer_leaves_the_process_convars_alone() {
         use crate::hal::null::NullInstance;
-        use crate::hal::{DeviceDesc, Format, Instance as _, QueueKind};
+        use crate::hal::{
+            DeviceDesc,
+            Format,
+            Instance as _,
+            QueueKind,
+        };
 
         let _process_video = process_video_test_guard();
         let instance = NullInstance::gpu_driven();
@@ -462,7 +480,12 @@ mod tests {
     #[test]
     fn every_debug_view_set_on_a_renderer_reads_back_as_itself() {
         use crate::hal::null::NullInstance;
-        use crate::hal::{DeviceDesc, Format, Instance as _, QueueKind};
+        use crate::hal::{
+            DeviceDesc,
+            Format,
+            Instance as _,
+            QueueKind,
+        };
         use crcbl_render::DebugView as V;
 
         let instance = NullInstance::gpu_driven();

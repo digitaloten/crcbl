@@ -30,11 +30,19 @@
 //! `Pixels`: the device is reporting detents, and the lines-to-pixels factor is
 //! a policy decision `crcbl_core::input` puts above this crate.
 
-use crcbl_core::input::{ButtonState, PointerButton, ScrollDelta, TouchPhase};
+use crcbl_core::input::{
+    ButtonState,
+    PointerButton,
+    ScrollDelta,
+    TouchPhase,
+};
 
 use crate::CursorIcon;
 
-use super::ffi::{msg, value};
+use super::ffi::{
+    msg,
+    value,
+};
 
 /// The `(x, y)` a mouse message's `lParam` packs, **sign-extended**.
 ///

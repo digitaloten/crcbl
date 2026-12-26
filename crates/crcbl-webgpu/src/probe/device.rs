@@ -1,6 +1,10 @@
 //! Device request probe: state codes, descriptor fixture, [`Probe`] methods, and wasm exports.
 
-use crcbl_hal::{AdapterId, DeviceDesc, Features};
+use crcbl_hal::{
+    AdapterId,
+    DeviceDesc,
+    Features,
+};
 
 use super::Probe;
 use crate::device::DeviceRequest;

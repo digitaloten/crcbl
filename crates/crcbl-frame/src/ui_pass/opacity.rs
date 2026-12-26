@@ -42,7 +42,11 @@
 use core::ops::Range;
 
 use crcbl_hal::Format;
-use crcbl_ui::draw_list::{OpacityRun, QUAD_INDICES, TextureRun};
+use crcbl_ui::draw_list::{
+    OpacityRun,
+    QUAD_INDICES,
+    TextureRun,
+};
 use crcbl_ui::image::TextureId;
 
 use super::textures::draws;

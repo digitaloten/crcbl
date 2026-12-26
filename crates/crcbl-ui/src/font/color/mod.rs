@@ -49,13 +49,27 @@ mod cache;
 #[cfg(feature = "parsed-font")]
 pub mod colr;
 
-pub use cache::{ColorGlyph, ColorGlyphCache, ColorGlyphKey, ColorGlyphStats};
+pub use cache::{
+    ColorGlyph,
+    ColorGlyphCache,
+    ColorGlyphKey,
+    ColorGlyphStats,
+};
 #[cfg(feature = "parsed-font")]
-use skrifa::bitmap::{BitmapFormat, BitmapStrikes};
+use skrifa::bitmap::{
+    BitmapFormat,
+    BitmapStrikes,
+};
 #[cfg(feature = "parsed-font")]
-use skrifa::{FontRef, MetadataProvider};
+use skrifa::{
+    FontRef,
+    MetadataProvider,
+};
 
-use super::{Font, GlyphId};
+use super::{
+    Font,
+    GlyphId,
+};
 
 /// The widest and tallest colour glyph drawn, in pixels: half the image
 /// atlas's page, so one glyph never fills it.
@@ -118,7 +132,11 @@ pub(crate) fn rasterize(font: &Font, glyph: GlyphId, size: f32) -> Option<ColorB
 #[cfg(all(test, feature = "parsed-font"))]
 mod tests {
     use crcbl_image::resize::resize;
-    use crcbl_image::{Limits, Rgba8Image, png};
+    use crcbl_image::{
+        Limits,
+        Rgba8Image,
+        png,
+    };
 
     use super::*;
     use crate::font::fixtures;

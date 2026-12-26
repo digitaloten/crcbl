@@ -20,9 +20,18 @@
 
 use crcbl_audio::AudioSource;
 use crcbl_audio::event::AudioEvent;
-use crcbl_audio::mixer::{Mixer, SoundBank};
-use crcbl_audio::spatial::{CueGrammar, compute_cue};
-use crcbl_audio::{AudioSample, CHANNELS};
+use crcbl_audio::mixer::{
+    Mixer,
+    SoundBank,
+};
+use crcbl_audio::spatial::{
+    CueGrammar,
+    compute_cue,
+};
+use crcbl_audio::{
+    AudioSample,
+    CHANNELS,
+};
 
 /// Generate a 220 Hz monotone sine wave — easy to spot in golden output.
 fn tone_220hz(sample_rate: u32, duration_samples: usize) -> Vec<AudioSample> {

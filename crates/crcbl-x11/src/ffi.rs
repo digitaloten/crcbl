@@ -54,7 +54,14 @@
 //! libxcb-cursor, SHAPE and DRI3 — are loaded by `crcbl-shell`, with
 //! [`open_library`] from here.
 
-use core::ffi::{CStr, c_char, c_int, c_short, c_uint, c_void};
+use core::ffi::{
+    CStr,
+    c_char,
+    c_int,
+    c_short,
+    c_uint,
+    c_void,
+};
 use core::ptr;
 use std::sync::OnceLock;
 
@@ -1696,13 +1703,39 @@ mod prototype {
     #[cfg(feature = "query-tree")]
     use super::QueryTreeReply;
     use super::{
-        Connection, Cookie, Depth, DepthIterator, Extension, GenericError, GenericEvent,
-        GetGeometryReply, GetPropertyReply, GetSelectionOwnerReply, GrabPointerReply,
-        InternAtomReply, QueryExtensionReply, QueryPointerReply, RandrCrtcInfoReply,
-        RandrGetMonitorsReply, RandrModeInfo, RandrMonitorInfoIterator, RandrOutputInfoReply,
-        RandrOutputPrimaryReply, RandrQueryVersionReply, RandrScreenResourcesReply, Rectangle,
-        RenderTransform, Screen, ScreenIterator, Setup, TranslateCoordinatesReply,
-        VisualTypeIterator, c_char, c_int, c_uint, c_void,
+        Connection,
+        Cookie,
+        Depth,
+        DepthIterator,
+        Extension,
+        GenericError,
+        GenericEvent,
+        GetGeometryReply,
+        GetPropertyReply,
+        GetSelectionOwnerReply,
+        GrabPointerReply,
+        InternAtomReply,
+        QueryExtensionReply,
+        QueryPointerReply,
+        RandrCrtcInfoReply,
+        RandrGetMonitorsReply,
+        RandrModeInfo,
+        RandrMonitorInfoIterator,
+        RandrOutputInfoReply,
+        RandrOutputPrimaryReply,
+        RandrQueryVersionReply,
+        RandrScreenResourcesReply,
+        Rectangle,
+        RenderTransform,
+        Screen,
+        ScreenIterator,
+        Setup,
+        TranslateCoordinatesReply,
+        VisualTypeIterator,
+        c_char,
+        c_int,
+        c_uint,
+        c_void,
     };
 
     /// `void *xcb_wait_for_reply(xcb_connection_t *, unsigned int request,

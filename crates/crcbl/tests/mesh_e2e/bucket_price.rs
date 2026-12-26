@@ -41,16 +41,37 @@
 
 use std::time::Instant;
 
-use crate::area_light::{GATE_FRAMES, GATE_WARMUP, PRICE_WARMUP, price_frame, timed};
+use crate::area_light::{
+    GATE_FRAMES,
+    GATE_WARMUP,
+    PRICE_WARMUP,
+    price_frame,
+    timed,
+};
 use crate::harness::Headless;
 use crate::shadow_cache::turning_sun;
 use crcbl::hal::{
-    CommandEncoderDesc, Features, GeometryPath, PresentInfo, ResourceState, SubmitInfo,
+    CommandEncoderDesc,
+    Features,
+    GeometryPath,
+    PresentInfo,
+    ResourceState,
+    SubmitInfo,
 };
-use crcbl::math::{Mat4, Vec3};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
 use crcbl::render::shadow::Cadence;
 use crcbl::render::{
-    Camera, ForwardRenderer, InstanceDesc, Light, PassStats, PassTimers, PointLight, Projection,
+    Camera,
+    ForwardRenderer,
+    InstanceDesc,
+    Light,
+    PassStats,
+    PassTimers,
+    PointLight,
+    Projection,
     TransientPool,
 };
 

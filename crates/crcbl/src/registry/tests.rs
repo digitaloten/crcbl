@@ -4,8 +4,15 @@
 use std::hash::Hasher;
 
 use crcbl_assets::MemorySource;
-use crcbl_reflect::{Value, get_path};
-use crcbl_scene::scn::{Scene, SceneEntityId, ScnError};
+use crcbl_reflect::{
+    Value,
+    get_path,
+};
+use crcbl_scene::scn::{
+    Scene,
+    SceneEntityId,
+    ScnError,
+};
 use serde::Deserialize;
 
 use super::*;
@@ -223,7 +230,10 @@ fn a_check_runs_only_on_scenes_listing_its_system() {
 /// starts.
 #[test]
 fn modules_are_built_fresh_for_scenes_listing_their_system() {
-    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::atomic::{
+        AtomicUsize,
+        Ordering,
+    };
 
     /// How many modules the factories below have built.
     static BUILT: AtomicUsize = AtomicUsize::new(0);

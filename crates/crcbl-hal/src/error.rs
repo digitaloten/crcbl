@@ -165,8 +165,14 @@ impl HalError {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{BackendKind, Buffer};
-    use crcbl_core::{Handle, Pool};
+    use crate::{
+        BackendKind,
+        Buffer,
+    };
+    use crcbl_core::{
+        Handle,
+        Pool,
+    };
 
     #[test]
     fn messages_name_the_specific_problem() {

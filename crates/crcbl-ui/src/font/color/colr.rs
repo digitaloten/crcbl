@@ -35,14 +35,37 @@
 //! whose fills would touch more than [`MAX_FILLED_PIXELS`] is not drawn in
 //! colour at all: its run draws its outline instead.
 
-use skrifa::color::{Brush, ColorPainter, ColorStop, CompositeMode, Extend, Transform};
-use skrifa::instance::{LocationRef, Size};
-use skrifa::outline::{DrawSettings, OutlinePen};
+use skrifa::color::{
+    Brush,
+    ColorPainter,
+    ColorStop,
+    CompositeMode,
+    Extend,
+    Transform,
+};
+use skrifa::instance::{
+    LocationRef,
+    Size,
+};
+use skrifa::outline::{
+    DrawSettings,
+    OutlinePen,
+};
 use skrifa::raw::types::BoundingBox;
-use skrifa::{FontRef, MetadataProvider};
+use skrifa::{
+    FontRef,
+    MetadataProvider,
+};
 
-use super::{ColorBitmap, MAX_COLOR_GLYPH_SIDE};
-use crate::font::raster::{FillRule, Point, Rasterizer};
+use super::{
+    ColorBitmap,
+    MAX_COLOR_GLYPH_SIDE,
+};
+use crate::font::raster::{
+    FillRule,
+    Point,
+    Rasterizer,
+};
 
 /// How deep a COLR glyph's transforms, clips and layers may nest, together.
 pub const MAX_PAINT_DEPTH: usize = 32;
@@ -960,7 +983,10 @@ fn set_sat(c: [f32; 3], s: f32) -> [f32; 3] {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::font::{Font, fixtures};
+    use crate::font::{
+        Font,
+        fixtures,
+    };
 
     /// The fixtures' em: at this size a font unit is a pixel.
     const SIZE: f32 = 16.0;

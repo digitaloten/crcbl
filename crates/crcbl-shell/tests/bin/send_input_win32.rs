@@ -84,7 +84,10 @@
 //! the failure this harness exists to avoid.
 
 #[cfg(target_os = "windows")]
-use std::io::{BufRead, Write};
+use std::io::{
+    BufRead,
+    Write,
+};
 use std::process::ExitCode;
 
 #[cfg(not(target_os = "windows"))]
@@ -887,13 +890,34 @@ mod sdk_witness;
 /// it; see `sdk_witness` for the rows.
 #[cfg(all(test, target_os = "windows"))]
 mod sdk_layout {
-    use crate::sdk_witness::{Witnessed, witness};
-    use crate::win32::{
-        Input, InputBody, KeybdInput, MouseInput, Point, PointerInfo, PointerTouchInfo, Rect,
+    use crate::sdk_witness::{
+        Witnessed,
+        witness,
     };
-    use windows::Win32::Foundation::{POINT, RECT};
-    use windows::Win32::UI::Input::KeyboardAndMouse::{INPUT, INPUT_0, KEYBDINPUT, MOUSEINPUT};
-    use windows::Win32::UI::Input::Pointer::{POINTER_INFO, POINTER_TOUCH_INFO};
+    use crate::win32::{
+        Input,
+        InputBody,
+        KeybdInput,
+        MouseInput,
+        Point,
+        PointerInfo,
+        PointerTouchInfo,
+        Rect,
+    };
+    use windows::Win32::Foundation::{
+        POINT,
+        RECT,
+    };
+    use windows::Win32::UI::Input::KeyboardAndMouse::{
+        INPUT,
+        INPUT_0,
+        KEYBDINPUT,
+        MOUSEINPUT,
+    };
+    use windows::Win32::UI::Input::Pointer::{
+        POINTER_INFO,
+        POINTER_TOUCH_INFO,
+    };
 
     witness!(mouse_input_matches_the_sdk: struct MouseInput => MOUSEINPUT {
         dx: is dx;

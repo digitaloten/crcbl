@@ -1,9 +1,15 @@
 use glam::DVec3;
 
 use crate::collider::BoxCollider;
-use crate::world::{ColliderId, PhysicsWorld};
+use crate::world::{
+    ColliderId,
+    PhysicsWorld,
+};
 
-use super::{CharacterConfig, CharacterController};
+use super::{
+    CharacterConfig,
+    CharacterController,
+};
 
 /// The layer the fixtures put their item on.
 const ITEMS: u32 = 1 << 3;

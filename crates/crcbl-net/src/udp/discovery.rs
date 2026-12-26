@@ -92,10 +92,23 @@ mod tests;
 
 use std::time::Duration;
 
-pub use announcer::{Announcer, AnnouncerStats};
-pub use browser::{Browser, BrowserConfig, BrowserStats, HostEntry};
+pub use announcer::{
+    Announcer,
+    AnnouncerStats,
+};
+pub use browser::{
+    Browser,
+    BrowserConfig,
+    BrowserStats,
+    HostEntry,
+};
 pub use wire::{
-    ANNOUNCE_BYTES, ANNOUNCE_TAG, Announcement, DISCOVERY_VERSION, MAX_NAME_BYTES, QUERY_BYTES,
+    ANNOUNCE_BYTES,
+    ANNOUNCE_TAG,
+    Announcement,
+    DISCOVERY_VERSION,
+    MAX_NAME_BYTES,
+    QUERY_BYTES,
     QUERY_TAG,
 };
 

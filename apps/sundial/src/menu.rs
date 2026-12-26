@@ -23,8 +23,16 @@
 //! run nobody has paused.
 
 use crcbl::engine::FIRST_GAME_ID;
-use crcbl::render::{DebugView, EffectRequest, RenderEffects};
-use crcbl::ui::menu::{Menu, MenuItem, MenuSet};
+use crcbl::render::{
+    DebugView,
+    EffectRequest,
+    RenderEffects,
+};
+use crcbl::ui::menu::{
+    Menu,
+    MenuItem,
+    MenuSet,
+};
 
 use crate::filter::Knobs;
 use crate::sun::Clock;
@@ -289,7 +297,11 @@ pub fn pause_menu(
     clock: Clock,
     view: DebugView,
 ) -> Menu {
-    use crcbl::engine::{DEBUG_OVERLAY_ID, FULLSCREEN_ID, RESUME_ID};
+    use crcbl::engine::{
+        DEBUG_OVERLAY_ID,
+        FULLSCREEN_ID,
+        RESUME_ID,
+    };
     let resolved = request.resolve(device);
     let items = vec![
         MenuItem::new(RESUME_ID, "RESUME", "ESC"),
@@ -407,7 +419,10 @@ pub fn menus() -> Menus {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::sun::{FIXTURE_TICK, SCRUB_STEP};
+    use crate::sun::{
+        FIXTURE_TICK,
+        SCRUB_STEP,
+    };
 
     /// Sundial's whole menu vocabulary: the loop's three, plus its own rows.
     type MenuAction = crcbl::engine::MenuAction<SundialAction>;

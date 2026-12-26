@@ -14,27 +14,55 @@ pub use crcbl::scene_edit::*;
 #[cfg(test)]
 use std::collections::BTreeMap;
 #[cfg(test)]
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 #[cfg(test)]
-use crcbl::assets::{AssetSource, MemorySource};
+use crcbl::assets::{
+    AssetSource,
+    MemorySource,
+};
 #[cfg(test)]
-use crcbl::ecs::{Entity, World};
+use crcbl::ecs::{
+    Entity,
+    World,
+};
 #[cfg(test)]
-use crcbl::math::{DVec3, Vec3};
+use crcbl::math::{
+    DVec3,
+    Vec3,
+};
 #[cfg(test)]
-use crcbl::phys::{PhysicsSystem, Ray};
+use crcbl::phys::{
+    PhysicsSystem,
+    Ray,
+};
 #[cfg(test)]
-use crcbl::reflect::{Value, set_path};
+use crcbl::reflect::{
+    Value,
+    set_path,
+};
 #[cfg(test)]
 use crcbl::registry::Registry;
 #[cfg(test)]
-use crcbl::scene::scn::{NameError, SceneEntityId, ScnError};
+use crcbl::scene::scn::{
+    NameError,
+    SceneEntityId,
+    ScnError,
+};
 #[cfg(test)]
-use crcbl::ui::tree::{FieldEdit, VariantEdit};
+use crcbl::ui::tree::{
+    FieldEdit,
+    VariantEdit,
+};
 
 #[cfg(test)]
-use crate::command::{EditCommand, SystemRow};
+use crate::command::{
+    EditCommand,
+    SystemRow,
+};
 
 /// Simulation space's `f64`, from render space's `f32` — the document's own
 /// widening, which a test spells its expected values in.

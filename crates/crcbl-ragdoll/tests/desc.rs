@@ -2,10 +2,25 @@
 
 mod common;
 
-use common::{LEG, entities, index, model, names, skeleton, world};
+use common::{
+    LEG,
+    entities,
+    index,
+    model,
+    names,
+    skeleton,
+    world,
+};
 use crcbl_anim::Pose;
 use crcbl_phys::JointKind;
-use crcbl_ragdoll::{DescError, Handoff, Ragdoll, RagdollDesc, RigError, RigJointKind};
+use crcbl_ragdoll::{
+    DescError,
+    Handoff,
+    Ragdoll,
+    RagdollDesc,
+    RigError,
+    RigJointKind,
+};
 use glam::Mat4;
 
 fn resolve(text: &str) -> Result<crcbl_ragdoll::RagdollRig, DescError> {

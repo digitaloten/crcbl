@@ -27,10 +27,24 @@
 
 use crate::cull_readback::read_stats_word;
 use crate::harness::Headless;
-use crate::mesh_scene::{mesh_camera, place, place_cube, render_mesh};
+use crate::mesh_scene::{
+    mesh_camera,
+    place,
+    place_cube,
+    render_mesh,
+};
 use crcbl::hal::Features;
-use crcbl::math::{Mat4, Vec3};
-use crcbl::render::{ForwardRenderer, InstanceDesc, InstanceHandle, Projection, TransientPool};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
+use crcbl::render::{
+    ForwardRenderer,
+    InstanceDesc,
+    InstanceHandle,
+    Projection,
+    TransientPool,
+};
 
 /// The frames [`ForwardRenderer::counters`]' culling half cannot have arrived
 /// in.

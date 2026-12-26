@@ -1,7 +1,12 @@
 //! Instance discovery, device request, and presentation encoders on [`StreamWriter`].
 
 use crcbl_hal::{
-    DeviceDesc, ImageHandle, ImageViewHandle, PresentInfo, SwapchainDesc, SwapchainHandle,
+    DeviceDesc,
+    ImageHandle,
+    ImageViewHandle,
+    PresentInfo,
+    SwapchainDesc,
+    SwapchainHandle,
 };
 
 use super::StreamWriter;

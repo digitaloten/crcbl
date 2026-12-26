@@ -13,15 +13,35 @@
 use crcbl_core::rand::hash_unit;
 use glam::DVec3;
 
-use crate::broadphase::{Ray, Segment};
-use crate::collider::{Aabb, BoxCollider, Capsule, LyingCapsule, Sphere};
-use crate::components::{ColliderComponent, RigidBody, Transform};
+use crate::broadphase::{
+    Ray,
+    Segment,
+};
+use crate::collider::{
+    Aabb,
+    BoxCollider,
+    Capsule,
+    LyingCapsule,
+    Sphere,
+};
+use crate::components::{
+    ColliderComponent,
+    RigidBody,
+    Transform,
+};
 use crate::integrator::rotation_from_scaled_axis;
 use crate::mesh::TriangleMesh;
-use crate::query::{OverlapHit, ShapeHit};
+use crate::query::{
+    OverlapHit,
+    ShapeHit,
+};
 use crate::system::PhysicsSystem;
 
-use super::{ColliderId, PhysicsWorld, QueryFilter};
+use super::{
+    ColliderId,
+    PhysicsWorld,
+    QueryFilter,
+};
 
 /// What [`every_answer_on_unturned_scenes_is_where_it_was`] digests to.
 ///

@@ -2,7 +2,10 @@
 //! socket binds `127.0.0.1:0`, and the browser queries the host's announcer
 //! directly, as `crate::lan::tests` does — whose helpers these are.
 
-use std::net::{Ipv4Addr, SocketAddr};
+use std::net::{
+    Ipv4Addr,
+    SocketAddr,
+};
 use std::thread;
 use std::time::Duration;
 
@@ -15,9 +18,19 @@ use crcbl::ui::menu::CaptionTone;
 
 use super::*;
 use crate::lan::tests::{
-    FRAME, MAX_FRAMES, PAUSE, TICK_HZ, another_map, loopback_browser, next_player, on_loopback,
+    FRAME,
+    MAX_FRAMES,
+    PAUSE,
+    TICK_HZ,
+    another_map,
+    loopback_browser,
+    next_player,
+    on_loopback,
 };
-use crate::lan::{Progress, SESSION};
+use crate::lan::{
+    Progress,
+    SESSION,
+};
 
 /// A host on loopback playing `map`, with a player of its own.
 fn host_on(map: &Map) -> Game {

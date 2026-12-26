@@ -1,15 +1,30 @@
 use super::shim::{
-    __crcbl_web_gpu_probe_stencil, __crcbl_web_gpu_probe_stencil_bytes_len,
-    __crcbl_web_gpu_probe_stencil_bytes_ptr, __crcbl_web_gpu_probe_stencil_poll,
-    __crcbl_web_gpu_probe_stencil_reason_len, __crcbl_web_gpu_probe_stencil_reason_ptr,
+    __crcbl_web_gpu_probe_stencil,
+    __crcbl_web_gpu_probe_stencil_bytes_len,
+    __crcbl_web_gpu_probe_stencil_bytes_ptr,
+    __crcbl_web_gpu_probe_stencil_poll,
+    __crcbl_web_gpu_probe_stencil_reason_len,
+    __crcbl_web_gpu_probe_stencil_reason_ptr,
     __crcbl_web_gpu_probe_stencil_state,
 };
 use super::*;
-use crate::probe::tests::{deliver, export_reason, open_device, take_frame, wgsl_colour};
-use crate::probe::{PROBE, PROBE_DEPTH_IMAGE};
+use crate::probe::tests::{
+    deliver,
+    export_reason,
+    open_device,
+    take_frame,
+    wgsl_colour,
+};
+use crate::probe::{
+    PROBE,
+    PROBE_DEPTH_IMAGE,
+};
 use crate::reply::Reply;
 use crate::web::shim::__crcbl_web_gpu_stream_len;
-use crate::{Command, ReplyWriter};
+use crate::{
+    Command,
+    ReplyWriter,
+};
 
 /// The stencil probe's bytes, read the way JS reads them.
 fn stencil_bytes() -> Vec<u8> {

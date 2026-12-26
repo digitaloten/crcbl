@@ -56,10 +56,20 @@
 
 use core::ops::Deref;
 
-use crcbl_sprite::{NineSlice, Rect, Sheet};
-use crcbl_ui::image::{slice_bands, slice_cuts};
+use crcbl_sprite::{
+    NineSlice,
+    Rect,
+    Sheet,
+};
+use crcbl_ui::image::{
+    slice_bands,
+    slice_cuts,
+};
 
-use crate::sprite_pass::{SheetId, Sprite};
+use crate::sprite_pass::{
+    SheetId,
+    Sprite,
+};
 
 /// One quad of an expanded nine-slice: where to draw, and what to sample.
 ///
@@ -386,7 +396,10 @@ impl NineSliceSource {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl_sprite::{Frame, SampleMode};
+    use crcbl_sprite::{
+        Frame,
+        SampleMode,
+    };
 
     /// A 32×16 sheet with the frame **not** at the origin and **not** filling
     /// it: an expansion that ignored `frame.x`/`frame.y`, or that divided by the

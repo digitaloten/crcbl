@@ -9,9 +9,20 @@
 //! started one with `dbus-run-session` and said so.
 
 use accesskit::{
-    Action, Node, NodeId, Role, TextPosition, TextSelection, TreeId, TreeInfo, TreeUpdate,
+    Action,
+    Node,
+    NodeId,
+    Role,
+    TextPosition,
+    TextSelection,
+    TreeId,
+    TreeInfo,
+    TreeUpdate,
 };
-use crcbl_shell::{ShellEvent, WindowId};
+use crcbl_shell::{
+    ShellEvent,
+    WindowId,
+};
 
 /// The tree's root, the window itself.
 const ROOT: NodeId = NodeId(1);

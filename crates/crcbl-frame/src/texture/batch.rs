@@ -1,17 +1,46 @@
 //! Batched and deferred startup uploads, plus in-frame region staging.
 
 use crcbl_hal::{
-    BufferCopy, BufferDesc, BufferImageCopy, BufferUsage, CommandEncoder, CommandEncoderDesc,
-    Device, Extent3d, Features, Format, HalError, ImageAspect, ImageDesc, ImageHandle,
-    ImageSubresourceLayers, ImageSubresourceRange, ImageType, ImageUsage, ImageViewDesc,
-    ImageViewType, MemoryLocation, QueueHandle, QueueKind, ResourceState, SemaphoreDesc,
-    SemaphoreKind, SemaphoreSignal, SubmitInfo,
+    BufferCopy,
+    BufferDesc,
+    BufferImageCopy,
+    BufferUsage,
+    CommandEncoder,
+    CommandEncoderDesc,
+    Device,
+    Extent3d,
+    Features,
+    Format,
+    HalError,
+    ImageAspect,
+    ImageDesc,
+    ImageHandle,
+    ImageSubresourceLayers,
+    ImageSubresourceRange,
+    ImageType,
+    ImageUsage,
+    ImageViewDesc,
+    ImageViewType,
+    MemoryLocation,
+    QueueHandle,
+    QueueKind,
+    ResourceState,
+    SemaphoreDesc,
+    SemaphoreKind,
+    SemaphoreSignal,
+    SubmitInfo,
 };
 
 use super::cleared::stage_cleared_texture;
 use super::{
-    ClearedTextureDesc, UploadArgs, UploadedTexture, color_range, create_staging, padded_row_pitch,
-    stage_rows, stage_texture,
+    ClearedTextureDesc,
+    UploadArgs,
+    UploadedTexture,
+    color_range,
+    create_staging,
+    padded_row_pitch,
+    stage_rows,
+    stage_texture,
 };
 
 /// A tightly packed region of `format` texels staged for an in-frame copy: a

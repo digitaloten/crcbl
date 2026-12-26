@@ -66,10 +66,24 @@
 //! [`ForwardRenderer`]: crate::forward::ForwardRenderer
 
 use crcbl_hal::{
-    Barriers, BufferBarrier, BufferCopy, BufferDesc, BufferHandle, BufferUsage, CommandEncoderDesc,
-    Device, HalError, MemoryLocation, QueueHandle, ResourceState, SubmitInfo,
+    Barriers,
+    BufferBarrier,
+    BufferCopy,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    CommandEncoderDesc,
+    Device,
+    HalError,
+    MemoryLocation,
+    QueueHandle,
+    ResourceState,
+    SubmitInfo,
 };
-use crcbl_shaders::probe::{GpuProbe, PROBE_STRIDE};
+use crcbl_shaders::probe::{
+    GpuProbe,
+    PROBE_STRIDE,
+};
 
 /// How large a [`ProbeTable`] is, and what to call it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -327,8 +341,17 @@ impl ProbeTable {
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod tests {
     use super::*;
-    use crcbl_hal::null::{Command, Event, NullInstance, Recorder};
-    use crcbl_hal::{DeviceDesc, Instance, QueueKind};
+    use crcbl_hal::null::{
+        Command,
+        Event,
+        NullInstance,
+        Recorder,
+    };
+    use crcbl_hal::{
+        DeviceDesc,
+        Instance,
+        QueueKind,
+    };
 
     /// Frames the tests build their rings over. Three rather than
     /// [`crate::forward::FRAMES_IN_FLIGHT`]'s two, so a loop that filled only

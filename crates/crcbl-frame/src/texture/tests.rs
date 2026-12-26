@@ -1,7 +1,18 @@
 use super::*;
-use crcbl_hal::null::{Command, Event, NullInstance, Recorder};
+use crcbl_hal::null::{
+    Command,
+    Event,
+    NullInstance,
+    Recorder,
+};
 use crcbl_hal::{
-    BufferImageCopy, CommandEncoderDesc, DeviceDesc, Features, Instance, QueueKind, ResourceState,
+    BufferImageCopy,
+    CommandEncoderDesc,
+    DeviceDesc,
+    Features,
+    Instance,
+    QueueKind,
+    ResourceState,
     SubmitInfo,
 };
 

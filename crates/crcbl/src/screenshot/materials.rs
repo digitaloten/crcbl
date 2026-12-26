@@ -445,7 +445,10 @@ fn double_sided_mirror() -> glam::Mat4 {
 /// fixture that draws the same frame whether or not that predicate exists.
 fn double_sided_quad_mesh() -> crate::render::scene::MeshDesc<'static> {
     use crate::shaders::mesh::MeshVertex;
-    use crate::shaders::meshlet::{MeshClusters, Meshlet};
+    use crate::shaders::meshlet::{
+        MeshClusters,
+        Meshlet,
+    };
 
     let range = crate::shaders::mesh::demo_uv_range();
     let tint = [1.0, 1.0, 1.0, 1.0];

@@ -1,8 +1,17 @@
-use crcbl_core::input::{KeyCode, PointerButton};
+use crcbl_core::input::{
+    KeyCode,
+    PointerButton,
+};
 
 use super::*;
 use crate::{
-    ActionDecl, GamepadEvent, GamepadId, GamepadSnapshot, InputTickState, PadAxis, PadKind,
+    ActionDecl,
+    GamepadEvent,
+    GamepadId,
+    GamepadSnapshot,
+    InputTickState,
+    PadAxis,
+    PadKind,
     PointerAxis,
 };
 

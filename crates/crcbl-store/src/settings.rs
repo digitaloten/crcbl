@@ -55,7 +55,10 @@ use std::path::Path;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 
-use crate::{StorageError, StorageSource};
+use crate::{
+    StorageError,
+    StorageSource,
+};
 
 /// The file the user settings layer lives in, inside an application's own
 /// storage.

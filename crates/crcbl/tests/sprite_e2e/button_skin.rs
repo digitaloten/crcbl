@@ -15,7 +15,13 @@
 
 use crate::harness::Headless;
 use crate::sprite::{
-    SPRITE_EXTENT, assert_background, close, render_ui, report_goldens, rgb, sprite_golden,
+    SPRITE_EXTENT,
+    assert_background,
+    close,
+    render_ui,
+    report_goldens,
+    rgb,
+    sprite_golden,
 };
 
 /// The button sheet: 96×32, three 32×32 frames side by side, one per

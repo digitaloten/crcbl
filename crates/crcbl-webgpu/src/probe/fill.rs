@@ -1,15 +1,42 @@
 //! Buffer-fill (`clearBuffer`) readback probe: state codes, fixtures, [`Probe`] methods, and wasm exports.
 
 use crcbl_hal::{
-    BindGroupDesc, BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource, BufferCopy, BufferDesc,
-    BufferHandle, BufferUsage, CommandBufferHandle, CommandEncoderDesc, ComputePassDesc,
-    ComputePipelineDesc, ComputePipelineHandle, MemoryLocation, PipelineLayoutDesc,
-    PipelineLayoutHandle, QueueHandle, ReadbackDesc, ReadbackHandle, ShaderEntry, ShaderModuleDesc,
-    ShaderModuleHandle, ShaderStages, SubmitInfo,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    BufferCopy,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    CommandBufferHandle,
+    CommandEncoderDesc,
+    ComputePassDesc,
+    ComputePipelineDesc,
+    ComputePipelineHandle,
+    MemoryLocation,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    QueueHandle,
+    ReadbackDesc,
+    ReadbackHandle,
+    ShaderEntry,
+    ShaderModuleDesc,
+    ShaderModuleHandle,
+    ShaderStages,
+    SubmitInfo,
 };
 
-use super::{Probe, ReadbackState, probe_handle};
+use super::{
+    Probe,
+    ReadbackState,
+    probe_handle,
+};
 
 /// Nothing has been asked, or there is no channel to ask through.
 pub const FILL_UNASKED: u32 = 0;

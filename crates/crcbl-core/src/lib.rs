@@ -82,9 +82,19 @@ pub fn console_table() -> crcbl_console::Table {
 }
 
 pub use alloc::FrameArena;
-pub use handle::{Handle, Pool};
+pub use handle::{
+    Handle,
+    Pool,
+};
 pub use input::KeyCode;
 pub use player::PlayerId;
 pub use surface::SurfaceTarget;
-pub use time::{EventTime, FrameClock, TickId};
-pub use world::{SECTOR_SIZE, WorldPos};
+pub use time::{
+    EventTime,
+    FrameClock,
+    TickId,
+};
+pub use world::{
+    SECTOR_SIZE,
+    WorldPos,
+};

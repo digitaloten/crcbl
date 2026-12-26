@@ -7,7 +7,10 @@ use glam::DVec3;
 use crate::collider::BoxCollider;
 use crate::world::PhysicsWorld;
 
-use super::{CharacterConfig, CharacterController};
+use super::{
+    CharacterConfig,
+    CharacterController,
+};
 
 /// One tick of a character under gravity, moving `walk` sideways.
 fn tick(
@@ -95,7 +98,10 @@ fn a_character_slightly_past_a_box_edge_still_stands() {
 /// a rounded edge at all.
 #[test]
 fn a_mesh_step_is_climbed() {
-    use crate::{Transform, TriangleMesh};
+    use crate::{
+        Transform,
+        TriangleMesh,
+    };
 
     let height = 0.3;
     let mesh = TriangleMesh::new(

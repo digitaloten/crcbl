@@ -29,12 +29,26 @@
 //! [`AccessibilityDeactivated`](ShellEvent::AccessibilityDeactivated) is
 //! raised here.
 
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{
+    Arc,
+    Mutex,
+    PoisonError,
+};
 
-use accesskit::{ActionHandler, ActionRequest, ActivationHandler, DeactivationHandler, TreeUpdate};
+use accesskit::{
+    ActionHandler,
+    ActionRequest,
+    ActivationHandler,
+    DeactivationHandler,
+    TreeUpdate,
+};
 use accesskit_unix::Adapter;
 
-use crate::{ShellEvent, ShellWaker, WindowId};
+use crate::{
+    ShellEvent,
+    ShellWaker,
+    WindowId,
+};
 
 /// What a handler raised, kept small and `Send` until the pump turns it into a
 /// [`ShellEvent`].

@@ -2,15 +2,36 @@
 
 use ash::vk;
 use crcbl_hal::{
-    BackendKind, BufferDesc, BufferHandle, HalError, ImageDesc, ImageHandle, ImageViewDesc,
-    ImageViewHandle, MemoryLocation,
+    BackendKind,
+    BufferDesc,
+    BufferHandle,
+    HalError,
+    ImageDesc,
+    ImageHandle,
+    ImageViewDesc,
+    ImageViewHandle,
+    MemoryLocation,
 };
 
-use crate::handle::{local_handle, lookup, take_owned};
+use crate::handle::{
+    local_handle,
+    lookup,
+    take_owned,
+};
 use crate::mem::MemoryRequest;
-use crate::{conv, mem};
+use crate::{
+    conv,
+    mem,
+};
 
-use super::{BufferEntry, DeviceInner, ImageEntry, Trash, ViewEntry, VkDevice};
+use super::{
+    BufferEntry,
+    DeviceInner,
+    ImageEntry,
+    Trash,
+    ViewEntry,
+    VkDevice,
+};
 
 #[cfg(doc)]
 use crcbl_hal::Device;

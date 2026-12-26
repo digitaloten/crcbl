@@ -41,13 +41,29 @@ mod text;
 
 pub(super) use text::TextStyle;
 #[cfg(feature = "svg-text")]
-pub(super) use text::{Anchor, Family, Slant};
+pub(super) use text::{
+    Anchor,
+    Family,
+    Slant,
+};
 
 use self::text::TextProperty;
-use super::color::{self, Color, ColorValue};
-use super::css::{self, Declaration, Rule};
+use super::color::{
+    self,
+    Color,
+    ColorValue,
+};
+use super::css::{
+    self,
+    Declaration,
+    Rule,
+};
 use super::path::number_prefix;
-use super::xml::{Document, Element, Namespace};
+use super::xml::{
+    Document,
+    Element,
+    Namespace,
+};
 use crate::ImageError;
 use crate::raster::FillRule;
 

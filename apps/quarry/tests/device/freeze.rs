@@ -25,7 +25,14 @@
 
 use crcbl::render::Camera;
 
-use crate::harness::{DOLLY_END, DOLLY_START, Levels, MIXING_BUDGET, Quarry, dolly};
+use crate::harness::{
+    DOLLY_END,
+    DOLLY_START,
+    Levels,
+    MIXING_BUDGET,
+    Quarry,
+    dolly,
+};
 
 /// How many stops the camera is flown through while the selection is pinned.
 ///

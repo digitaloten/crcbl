@@ -18,7 +18,10 @@
 
 use crcbl_client::Client;
 use crcbl_core::TickId;
-use crcbl_ecs::{System, World};
+use crcbl_ecs::{
+    System,
+    World,
+};
 use crcbl_net::InMemoryTransport;
 use crcbl_server::Server;
 
@@ -686,7 +689,10 @@ fn physics_transforms_replicate_and_interpolate_end_to_end() {
 /// declared bounds of what the client holds.
 #[test]
 fn a_client_converges_to_the_servers_quantized_transforms() {
-    use crcbl_phys::{PhysicsSystem, Transform};
+    use crcbl_phys::{
+        PhysicsSystem,
+        Transform,
+    };
 
     let mut world = World::new();
     let mut phys = PhysicsSystem::new();

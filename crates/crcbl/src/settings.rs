@@ -129,7 +129,11 @@
 //! other key is [`apply`]'s, written at once.
 
 #[cfg(doc)]
-use crcbl_render::{Antialiasing, DEFAULT_ANISOTROPY, RenderEffects};
+use crcbl_render::{
+    Antialiasing,
+    DEFAULT_ANISOTROPY,
+    RenderEffects,
+};
 
 #[cfg(doc)]
 use crate::engine::FrameLimit;
@@ -146,30 +150,99 @@ mod renderer;
 mod stage;
 
 pub use console::{
-    ConsoleHost, SharedSettings, catalogue_value, console_bindings, dump, writeconfig,
+    ConsoleHost,
+    SharedSettings,
+    catalogue_value,
+    console_bindings,
+    dump,
+    writeconfig,
 };
-pub use engine_audio::{AUDIO_NAMESPACE, audio_gains, set_audio_gain};
+pub use engine_audio::{
+    AUDIO_NAMESPACE,
+    audio_gains,
+    set_audio_gain,
+};
 pub use engine_display::{
-    DISPLAY_MODE_KEY, DISPLAY_MODE_NAMES, PRESENT_MODE_KEY, PRESENT_MODE_NAMES, display_mode,
-    display_mode_from_name, display_mode_name, present_mode, set_display_mode, set_present_mode,
+    DISPLAY_MODE_KEY,
+    DISPLAY_MODE_NAMES,
+    PRESENT_MODE_KEY,
+    PRESENT_MODE_NAMES,
+    display_mode,
+    display_mode_from_name,
+    display_mode_name,
+    present_mode,
+    set_display_mode,
+    set_present_mode,
 };
 pub use engine_video::{
-    ANISOTROPIC_FILTERING_KEY, ANTIALIASING_KEY, ANTIALIASING_NAMES, FRAME_LIMIT_CEILING,
-    FRAME_LIMIT_KEY, MAX_ANISOTROPIC_FILTERING, MAX_UI_SCALE, MIN_UI_SCALE, RENDER_SCALE_KEY,
-    SHADOW_FILTER_KEY, SHADOW_FILTER_NAMES, SSAO_BENT_NORMALS_KEY, SSAO_BLUR_PASSES_KEY,
-    SSAO_SLICES_KEY, SSR_RESOLUTION_KEY, TIER_VIDEO_KEYS, UI_SCALE_KEY, VIDEO_KEYS,
-    VIDEO_NAMESPACE, VideoSettings, anisotropic_filtering, antialiasing, frame_limit, render_scale,
-    set_anisotropic_filtering, set_antialiasing, set_frame_limit, set_render_scale,
-    set_shadow_filter, set_ssao_bent_normals, set_ssao_blur_passes, set_ssao_slices,
-    set_ssr_resolution, set_ui_scale, set_video, set_video_effects, shadow_filter,
-    ssao_bent_normals, ssao_blur_passes, ssao_slices, ssr_resolution, ui_scale, video,
+    ANISOTROPIC_FILTERING_KEY,
+    ANTIALIASING_KEY,
+    ANTIALIASING_NAMES,
+    FRAME_LIMIT_CEILING,
+    FRAME_LIMIT_KEY,
+    MAX_ANISOTROPIC_FILTERING,
+    MAX_UI_SCALE,
+    MIN_UI_SCALE,
+    RENDER_SCALE_KEY,
+    SHADOW_FILTER_KEY,
+    SHADOW_FILTER_NAMES,
+    SSAO_BENT_NORMALS_KEY,
+    SSAO_BLUR_PASSES_KEY,
+    SSAO_SLICES_KEY,
+    SSR_RESOLUTION_KEY,
+    TIER_VIDEO_KEYS,
+    UI_SCALE_KEY,
+    VIDEO_KEYS,
+    VIDEO_NAMESPACE,
+    VideoSettings,
+    anisotropic_filtering,
+    antialiasing,
+    frame_limit,
+    render_scale,
+    set_anisotropic_filtering,
+    set_antialiasing,
+    set_frame_limit,
+    set_render_scale,
+    set_shadow_filter,
+    set_ssao_bent_normals,
+    set_ssao_blur_passes,
+    set_ssao_slices,
+    set_ssr_resolution,
+    set_ui_scale,
+    set_video,
+    set_video_effects,
+    shadow_filter,
+    ssao_bent_normals,
+    ssao_blur_passes,
+    ssao_slices,
+    ssr_resolution,
+    ui_scale,
+    video,
     video_effects,
 };
-pub use key_catalogue::{CatalogueKey, KeyStatus, catalogue, catalogued};
+pub use key_catalogue::{
+    CatalogueKey,
+    KeyStatus,
+    catalogue,
+    catalogued,
+};
 #[cfg(test)]
 pub(crate) use renderer::process_video_test_guard;
-pub use renderer::{apply_process_video, apply_video_to, debug_view_switches, set_debug_view_on};
-pub use stage::{Applied, Deferred, GpuStage, Landed, Stage, Unsupported, apply};
+pub use renderer::{
+    apply_process_video,
+    apply_video_to,
+    debug_view_switches,
+    set_debug_view_on,
+};
+pub use stage::{
+    Applied,
+    Deferred,
+    GpuStage,
+    Landed,
+    Stage,
+    Unsupported,
+    apply,
+};
 
 // Re-imported for `presets`, which reads the same tier fallback the console's
 // row reads.
@@ -182,7 +255,10 @@ mod tests {
     use crcbl_audio::mixer::Bus;
     use crcbl_store::MemoryStorage;
     use crcbl_store::StorageSource;
-    use crcbl_store::settings::{SETTINGS_FILE, SettingsStack};
+    use crcbl_store::settings::{
+        SETTINGS_FILE,
+        SettingsStack,
+    };
 
     use crate::engine::FrameLimit;
 

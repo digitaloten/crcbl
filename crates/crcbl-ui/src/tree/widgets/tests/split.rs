@@ -2,7 +2,12 @@
 //! and state across rebuilds.
 
 use super::*;
-use crate::tree::{Engagement, Response, SPLIT_NAV_STEP, SplitAxis};
+use crate::tree::{
+    Engagement,
+    Response,
+    SPLIT_NAV_STEP,
+    SplitAxis,
+};
 
 /// How wide the split is, in pixels.
 const WIDTH: f32 = 200.0;

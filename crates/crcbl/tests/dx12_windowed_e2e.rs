@@ -68,14 +68,39 @@ use std::time::Instant;
 use crcbl::backend::GpuBackend;
 use crcbl::core::log::Capture;
 use crcbl::hal::{
-    AcquiredFrame, BackendKind, Barriers, ClearValue, ColorAttachment, CommandEncoderDesc,
-    ImageBarrier, ImageSubresourceRange, LoadOp, Rect2d, RenderPassDesc, ResourceState, StoreOp,
+    AcquiredFrame,
+    BackendKind,
+    Barriers,
+    ClearValue,
+    ColorAttachment,
+    CommandEncoderDesc,
+    ImageBarrier,
+    ImageSubresourceRange,
+    LoadOp,
+    Rect2d,
+    RenderPassDesc,
+    ResourceState,
+    StoreOp,
 };
 use crcbl::shell::{
-    LogicalSize, PanelAnchor, PanelDesc, PhysicalSize, Shell, ShellBackend, ShellCaps, ShellEvent,
-    SurfaceTarget, WindowDesc, WindowId, WindowRole,
+    LogicalSize,
+    PanelAnchor,
+    PanelDesc,
+    PhysicalSize,
+    Shell,
+    ShellBackend,
+    ShellCaps,
+    ShellEvent,
+    SurfaceTarget,
+    WindowDesc,
+    WindowId,
+    WindowRole,
 };
-use crcbl_app::present::{FrameOutcome, Presenter, PresenterDesc};
+use crcbl_app::present::{
+    FrameOutcome,
+    Presenter,
+    PresenterDesc,
+};
 
 /// `SetWindowPos` from outside the shell, shared with `tests/windowed_e2e.rs`.
 #[path = "win32/outside_resize.rs"]

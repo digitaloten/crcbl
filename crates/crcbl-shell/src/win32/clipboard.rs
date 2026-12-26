@@ -351,17 +351,30 @@ pub const OPEN_BUDGET: Duration = match OPEN_RETRY.checked_mul(OPEN_ATTEMPTS - 1
 };
 
 #[cfg(target_os = "windows")]
-pub(super) use system::{Clipboard, Opened, format_id};
+pub(super) use system::{
+    Clipboard,
+    Opened,
+    format_id,
+};
 
 /// The half that calls `user32` and `kernel32`.
 #[cfg(target_os = "windows")]
 mod system {
     use core::ptr;
 
-    use super::{Encoding, OPEN_ATTEMPTS, OPEN_RETRY, encoding_for};
+    use super::{
+        Encoding,
+        OPEN_ATTEMPTS,
+        OPEN_RETRY,
+        encoding_for,
+    };
     use crate::MimeType;
 
-    use super::super::ffi::{self, Handle, value};
+    use super::super::ffi::{
+        self,
+        Handle,
+        value,
+    };
 
     /// How an [`Clipboard::open`] ended.
     ///

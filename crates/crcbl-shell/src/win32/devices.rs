@@ -46,7 +46,11 @@
 
 use std::collections::VecDeque;
 
-use crcbl_core::input::{ButtonState, DeviceId, PointerButton};
+use crcbl_core::input::{
+    ButtonState,
+    DeviceId,
+    PointerButton,
+};
 
 use super::ffi::value;
 

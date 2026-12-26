@@ -22,9 +22,24 @@
 
 use std::ffi::c_void;
 
-use windows::Win32::Media::Audio::{ERole, eConsole, eMultimedia};
-use windows::Win32::System::Com::{CLSCTX_ALL, CoCreateInstance};
-use windows::core::{BOOL, GUID, HRESULT, HSTRING, IUnknown, IUnknown_Vtbl, PCWSTR};
+use windows::Win32::Media::Audio::{
+    ERole,
+    eConsole,
+    eMultimedia,
+};
+use windows::Win32::System::Com::{
+    CLSCTX_ALL,
+    CoCreateInstance,
+};
+use windows::core::{
+    BOOL,
+    GUID,
+    HRESULT,
+    HSTRING,
+    IUnknown,
+    IUnknown_Vtbl,
+    PCWSTR,
+};
 use windows_core::interface;
 
 use super::com;

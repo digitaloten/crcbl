@@ -4,15 +4,31 @@ use core::sync::atomic::Ordering;
 use std::sync::Arc;
 
 use ash::vk::Handle as _;
-use ash::{khr, vk};
-use crcbl_core::{Handle, Pool};
+use ash::{
+    khr,
+    vk,
+};
+use crcbl_core::{
+    Handle,
+    Pool,
+};
 use crcbl_hal::HalError;
 
 use crate::conv;
-use crate::handle::{Owned, take_owned};
+use crate::handle::{
+    Owned,
+    take_owned,
+};
 use crate::instance::InstanceInner;
 
-use super::{DeviceInner, DeviceState, KeptPool, Trash, TrashSwapchain, VkDevice};
+use super::{
+    DeviceInner,
+    DeviceState,
+    KeptPool,
+    Trash,
+    TrashSwapchain,
+    VkDevice,
+};
 
 /// The raw handle value this parked object carries, for matching a command
 /// buffer's recorded references. `Swapchain` is never parked in the queue

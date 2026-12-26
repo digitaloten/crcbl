@@ -11,7 +11,10 @@ use std::fs;
 use std::path::PathBuf;
 use std::sync::OnceLock;
 
-use crate::face::{self, Face};
+use crate::face::{
+    self,
+    Face,
+};
 
 /// The faces under a set of directories, indexed on first use.
 #[derive(Debug)]
@@ -84,8 +87,15 @@ mod tests {
 
     use super::*;
     use crate::face::tests::restyled;
-    use crate::sfnt::tests::{EMOJI_TEXT, SANS, collection};
-    use crate::{FontStyle, matching};
+    use crate::sfnt::tests::{
+        EMOJI_TEXT,
+        SANS,
+        collection,
+    };
+    use crate::{
+        FontStyle,
+        matching,
+    };
 
     #[test]
     fn a_walk_finds_every_face_under_nested_directories_and_skips_the_rest() {

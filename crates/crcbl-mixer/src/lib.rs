@@ -53,7 +53,17 @@ use unsupported as platform;
 
 use std::fmt;
 
-pub use model::{Card, CardId, Choice, Device, DeviceId, Direction, MixerState, Stream, StreamId};
+pub use model::{
+    Card,
+    CardId,
+    Choice,
+    Device,
+    DeviceId,
+    Direction,
+    MixerState,
+    Stream,
+    StreamId,
+};
 
 /// What an [`Action`] is applied to.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

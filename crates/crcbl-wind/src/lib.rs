@@ -47,11 +47,31 @@ pub mod load;
 pub mod scroll;
 pub mod weather;
 
-pub use field::{MIN_DIRECTION_LENGTH_SQUARED, WindField, smooth_triangle};
-pub use layers::{DirectionLayer, IntensityLayer, LayerGrid, MAX_TEXELS};
-pub use load::{load_direction_layer, load_intensity_layer};
-pub use scroll::{FRACTION_BITS, ScrollOffset, UNITS_PER_METRE};
-pub use weather::{Beaufort, DEFAULT_GUST_WAVELENGTH, Weather};
+pub use field::{
+    MIN_DIRECTION_LENGTH_SQUARED,
+    WindField,
+    smooth_triangle,
+};
+pub use layers::{
+    DirectionLayer,
+    IntensityLayer,
+    LayerGrid,
+    MAX_TEXELS,
+};
+pub use load::{
+    load_direction_layer,
+    load_intensity_layer,
+};
+pub use scroll::{
+    FRACTION_BITS,
+    ScrollOffset,
+    UNITS_PER_METRE,
+};
+pub use weather::{
+    Beaufort,
+    DEFAULT_GUST_WAVELENGTH,
+    Weather,
+};
 
 use glam::DVec2;
 

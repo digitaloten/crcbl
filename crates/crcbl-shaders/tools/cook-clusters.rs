@@ -27,7 +27,10 @@
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use crcbl_scene::cluster_dag::{ClusterDag as BuiltDag, build_cluster_dag};
+use crcbl_scene::cluster_dag::{
+    ClusterDag as BuiltDag,
+    build_cluster_dag,
+};
 use crcbl_shaders::cluster_dag::ClusterDag;
 use crcbl_shaders::dunes;
 

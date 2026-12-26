@@ -50,11 +50,17 @@
 //! below discharges: `#[repr(C)]`, `s_type` first, `p_next` second, so
 //! `ash`'s chain walker reads the right two words.
 
-use core::ffi::{CStr, c_void};
+use core::ffi::{
+    CStr,
+    c_void,
+};
 use core::mem::offset_of;
 
 use ash::vk;
-use crcbl_hal::{DisplayTiming, display_timing_from_refresh_nanos};
+use crcbl_hal::{
+    DisplayTiming,
+    display_timing_from_refresh_nanos,
+};
 
 /// `VK_EXT_PRESENT_TIMING_EXTENSION_NAME`, `vulkan_core.h` line 18457.
 pub(crate) const PRESENT_TIMING_NAME: &CStr = c"VK_EXT_present_timing";

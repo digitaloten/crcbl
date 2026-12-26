@@ -52,20 +52,65 @@
 #![cfg(feature = "hal-seam-e2e")]
 
 use core::ops::Deref;
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use crcbl::adapter::ADAPTER_ENV_VAR;
-use crcbl::backend::{BACKEND_ENV_VAR, GpuBackend};
+use crcbl::backend::{
+    BACKEND_ENV_VAR,
+    GpuBackend,
+};
 use crcbl::core::SurfaceTarget;
 use crcbl::hal::{
-    Barriers, BufferDesc, BufferImageCopy, BufferUsage, ClearValue, ColorAttachment,
-    CommandEncoderDesc, CompositeAlpha, DepthStencilAttachment, Device, DeviceDesc, DrawIndirect,
-    Extent3d, Features, Format, HalError, ImageAspect, ImageBarrier, ImageCopy, ImageDesc,
-    ImageSubresourceLayers, ImageSubresourceRange, ImageType, ImageUsage, ImageViewDesc,
-    ImageViewType, Instance, LoadOp, MemoryLocation, Offset3d, PolygonMode, PresentInfo,
-    PresentMode, PrimitiveState, QueryKind, QuerySetDesc, QuerySetHandle, ReadbackDesc,
-    ReadbackState, Rect2d, RenderPassDesc, ResourceState, SamplerDesc, StoreOp, SubmitInfo,
-    SurfaceError, SwapchainDesc,
+    Barriers,
+    BufferDesc,
+    BufferImageCopy,
+    BufferUsage,
+    ClearValue,
+    ColorAttachment,
+    CommandEncoderDesc,
+    CompositeAlpha,
+    DepthStencilAttachment,
+    Device,
+    DeviceDesc,
+    DrawIndirect,
+    Extent3d,
+    Features,
+    Format,
+    HalError,
+    ImageAspect,
+    ImageBarrier,
+    ImageCopy,
+    ImageDesc,
+    ImageSubresourceLayers,
+    ImageSubresourceRange,
+    ImageType,
+    ImageUsage,
+    ImageViewDesc,
+    ImageViewType,
+    Instance,
+    LoadOp,
+    MemoryLocation,
+    Offset3d,
+    PolygonMode,
+    PresentInfo,
+    PresentMode,
+    PrimitiveState,
+    QueryKind,
+    QuerySetDesc,
+    QuerySetHandle,
+    ReadbackDesc,
+    ReadbackState,
+    Rect2d,
+    RenderPassDesc,
+    ResourceState,
+    SamplerDesc,
+    StoreOp,
+    SubmitInfo,
+    SurfaceError,
+    SwapchainDesc,
 };
 use crcbl_golden::srgb_encode;
 
@@ -6353,7 +6398,11 @@ fn exercise_push_constants(headless: &Headless) -> Exercise {
 /// **Do not put the index back.** It reads more naturally and it is the form
 /// that was measured wrong.
 fn exercise_push_constants_on_compute(headless: &Headless, order: PushOrder) -> Exercise {
-    use crcbl::shaders::push_constant_probe::{CONSTANTS_BYTES, WORD_COUNT, WORKGROUP_SIZE};
+    use crcbl::shaders::push_constant_probe::{
+        CONSTANTS_BYTES,
+        WORD_COUNT,
+        WORKGROUP_SIZE,
+    };
 
     let device = headless.device.as_ref();
     let bytes = u64::from(CONSTANTS_BYTES);
@@ -6538,7 +6587,10 @@ enum PushOrder {
 #[test]
 #[ignore = "needs a real GPU and a backend pin; run tests/run-hal-seam-e2e.sh"]
 fn push_constants_recorded_before_their_pipeline_reach_the_dispatch() {
-    use crcbl::hal::{Capability, Support};
+    use crcbl::hal::{
+        Capability,
+        Support,
+    };
 
     let headless = Headless::open_with_every_optional_feature();
     match headless.device.supports(Capability::PushConstants) {
@@ -6853,7 +6905,11 @@ impl BandRead {
 /// for compute and not for the graphics stages refuses *here* and is reported
 /// rather than hidden. That is the whole point of the second half.
 fn exercise_push_constants_on_graphics(headless: &Headless) -> Exercise {
-    use crcbl::shaders::push_constant_raster::{CONSTANTS_BYTES, Constants, VERTEX_COUNT};
+    use crcbl::shaders::push_constant_raster::{
+        CONSTANTS_BYTES,
+        Constants,
+        VERTEX_COUNT,
+    };
 
     let device = headless.device.as_ref();
 
@@ -8751,7 +8807,10 @@ const _: () = {
 /// What the destination must hold when every descriptor was read from the buffer
 /// the group put in it.
 fn bindless_expected() -> Vec<u32> {
-    use crcbl::shaders::bindless_probe::{SOURCE_COUNT, WORDS_PER_SOURCE};
+    use crcbl::shaders::bindless_probe::{
+        SOURCE_COUNT,
+        WORDS_PER_SOURCE,
+    };
     (0..SOURCE_COUNT)
         .flat_map(|source| (0..WORDS_PER_SOURCE).map(move |word| bindless_word(source, word)))
         .collect()
@@ -8817,7 +8876,11 @@ fn bindless_expected() -> Vec<u32> {
 /// [`exercise_push_constants_on_compute`]'s reason: it is reached only after the
 /// layout was accepted, which no backend without descriptor arrays gets to.
 fn exercise_bindless_descriptor_array(headless: &Headless) -> Exercise {
-    use crcbl::shaders::bindless_probe::{DESTINATION_BYTES, SOURCE_BYTES, SOURCE_COUNT};
+    use crcbl::shaders::bindless_probe::{
+        DESTINATION_BYTES,
+        SOURCE_BYTES,
+        SOURCE_COUNT,
+    };
 
     let device = headless.device.as_ref();
 
@@ -9053,7 +9116,11 @@ fn bindless_dispatch(
     destination: crcbl::hal::BufferHandle,
     staging: crcbl::hal::BufferHandle,
 ) -> Exercise {
-    use crcbl::shaders::bindless_probe::{DESTINATION_BYTES, SOURCE_COUNT, WORKGROUP_SIZE};
+    use crcbl::shaders::bindless_probe::{
+        DESTINATION_BYTES,
+        SOURCE_COUNT,
+        WORKGROUP_SIZE,
+    };
 
     let device = headless.device.as_ref();
     // Set 0 then set 1, in the order the artifacts number them: the
@@ -9492,7 +9559,10 @@ fn report_failures_and_device_loss(
 #[test]
 #[ignore = "needs a real GPU and a backend pin; run tests/run-hal-seam-e2e.sh"]
 fn every_declared_capability_behaves_the_way_it_was_declared() {
-    use crcbl::hal::{Capability, Support};
+    use crcbl::hal::{
+        Capability,
+        Support,
+    };
 
     let headless = Headless::open_with_every_optional_feature();
     let backend = headless.device.backend();
@@ -9655,7 +9725,12 @@ fn every_declared_capability_behaves_the_way_it_was_declared() {
 #[test]
 #[ignore = "needs a real GPU and a backend pin; run tests/run-hal-seam-e2e.sh"]
 fn the_parity_report_matches_the_reviewed_divergence_list() {
-    use crcbl::hal::{Capability, ParityVerdict, divergence, parity_verdict};
+    use crcbl::hal::{
+        Capability,
+        ParityVerdict,
+        divergence,
+        parity_verdict,
+    };
 
     let headless = Headless::open_with_every_optional_feature();
     let backend = headless.device.backend();

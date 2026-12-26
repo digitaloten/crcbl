@@ -102,14 +102,48 @@ pub mod room;
 #[cfg(target_arch = "wasm32")]
 pub mod web;
 
-pub use app::{Lantern, LanternError, Loop, PendingLoop, Summary, run, start, with_shell};
-pub use args::{DEFAULT_TICK_HZ, Invocation, Options, USAGE, built_in_stack, parse};
+pub use app::{
+    Lantern,
+    LanternError,
+    Loop,
+    PendingLoop,
+    Summary,
+    run,
+    start,
+    with_shell,
+};
+pub use args::{
+    DEFAULT_TICK_HZ,
+    Invocation,
+    Options,
+    USAGE,
+    built_in_stack,
+    parse,
+};
 /// Re-exported rather than defined here: the free-fly camera moved into
 /// `crcbl-render` so a second sample could fly the same one, and this keeps
 /// `crcbl_lantern::Flyer` resolving for anything that already named it.
-pub use crcbl::render::{Flyer, SPEED, TURN};
-pub use gpu::{Gpu, GpuError, Paths, Unbuilt};
+pub use crcbl::render::{
+    Flyer,
+    SPEED,
+    TURN,
+};
+pub use gpu::{
+    Gpu,
+    GpuError,
+    Paths,
+    Unbuilt,
+};
 pub use menu::{
-    AO_ID, CAMERA_ID, CameraMode, LanternAction, Menus, REFLECTIONS_ID, SHADOWS_ID, action_for,
-    menus, pause_menu, toggled_effect,
+    AO_ID,
+    CAMERA_ID,
+    CameraMode,
+    LanternAction,
+    Menus,
+    REFLECTIONS_ID,
+    SHADOWS_ID,
+    action_for,
+    menus,
+    pause_menu,
+    toggled_effect,
 };

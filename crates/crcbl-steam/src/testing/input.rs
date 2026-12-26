@@ -3,15 +3,29 @@
 
 use std::{
     collections::HashMap,
-    ffi::{CStr, c_char, c_void},
+    ffi::{
+        CStr,
+        c_char,
+        c_void,
+    },
 };
 
-use super::{accessor, fake_string, script};
+use super::{
+    accessor,
+    fake_string,
+    script,
+};
 use crate::ffi::{
-    ISteamInput, InputActionSetHandle, InputAnalogActionHandle, InputDigitalActionHandle,
+    ISteamInput,
+    InputActionSetHandle,
+    InputAnalogActionHandle,
+    InputDigitalActionHandle,
     InputHandle,
     manifest::InputFns,
-    structs::{InputAnalogActionData, InputDigitalActionData},
+    structs::{
+        InputAnalogActionData,
+        InputDigitalActionData,
+    },
 };
 
 /// One scripted controller.

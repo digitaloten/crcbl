@@ -11,12 +11,30 @@
 use std::time::Duration;
 
 use crcbl_hal::{
-    Barriers, BufferDesc, BufferHandle, BufferImageCopy, BufferUsage, CommandEncoder, Device,
-    Extent3d, Format, HalError, ImageAspect, ImageBarrier, ImageHandle, ImageSubresourceLayers,
-    ImageSubresourceRange, MemoryLocation, Offset3d, ResourceState,
+    Barriers,
+    BufferDesc,
+    BufferHandle,
+    BufferImageCopy,
+    BufferUsage,
+    CommandEncoder,
+    Device,
+    Extent3d,
+    Format,
+    HalError,
+    ImageAspect,
+    ImageBarrier,
+    ImageHandle,
+    ImageSubresourceLayers,
+    ImageSubresourceRange,
+    MemoryLocation,
+    Offset3d,
+    ResourceState,
 };
 
-use crate::present::{FrameOutcome, PresentError};
+use crate::present::{
+    FrameOutcome,
+    PresentError,
+};
 
 /// How long a blocking read-back waits for its copy to land.
 ///

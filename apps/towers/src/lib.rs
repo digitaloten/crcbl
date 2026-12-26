@@ -140,24 +140,92 @@ pub mod web;
 
 #[cfg(not(target_arch = "wasm32"))]
 pub use app::serve;
-pub use app::{Loop, PendingLoop, Summary, Towers, TowersError, run, start, with_shell};
-pub use args::{Invocation, Options, USAGE, parse};
-pub use creep::{CREEPS, Creep, CreepSpec, CreepView};
-pub use game::{Controls, DEFAULT_TICK_HZ, Game, GameError, NotSaved, RenderState, Stats};
-pub use gpu::{Gpu, Paths};
-pub use map::{Map, MapError, MapWireError};
-pub use menu::{MenuAction, MenuKind, Menus};
+pub use app::{
+    Loop,
+    PendingLoop,
+    Summary,
+    Towers,
+    TowersError,
+    run,
+    start,
+    with_shell,
+};
+pub use args::{
+    Invocation,
+    Options,
+    USAGE,
+    parse,
+};
+pub use creep::{
+    CREEPS,
+    Creep,
+    CreepSpec,
+    CreepView,
+};
+pub use game::{
+    Controls,
+    DEFAULT_TICK_HZ,
+    Game,
+    GameError,
+    NotSaved,
+    RenderState,
+    Stats,
+};
+pub use gpu::{
+    Gpu,
+    Paths,
+};
+pub use map::{
+    Map,
+    MapError,
+    MapWireError,
+};
+pub use menu::{
+    MenuAction,
+    MenuKind,
+    Menus,
+};
 pub use page::PageStats;
-pub use save::{Checkpoint, SaveError, Vault};
-pub use scene::{FIELD, Plot, Waypoint, built_in_source, register_components};
-pub use tower::{Bolt, BoltOutcome, BurstView, TOWERS, Tier, Tower, TowerSpec, TowerView};
-pub use wave::{Outcome, Release, WAVES, Wave, Waves};
+pub use save::{
+    Checkpoint,
+    SaveError,
+    Vault,
+};
+pub use scene::{
+    FIELD,
+    Plot,
+    Waypoint,
+    built_in_source,
+    register_components,
+};
+pub use tower::{
+    Bolt,
+    BoltOutcome,
+    BurstView,
+    TOWERS,
+    Tier,
+    Tower,
+    TowerSpec,
+    TowerView,
+};
+pub use wave::{
+    Outcome,
+    Release,
+    WAVES,
+    Wave,
+    Waves,
+};
 
 #[cfg(test)]
 mod tests {
     use crcbl_sample_test::browser_gate_expectation as gate;
 
-    use crate::{creep, game, map, tower};
+    use crate::{
+        creep,
+        game,
+        map,
+        tower,
+    };
 
     /// **Every game constant `web/tools/browser-e2e.mjs` writes out is this
     /// crate's, and drift is a red test rather than a red browser row.**
@@ -175,7 +243,10 @@ mod tests {
     /// same kind of mirror for their own rows.
     #[test]
     fn the_browser_gates_game_constants_are_the_ones_this_crate_declares() {
-        use tower::Tier::{Base, Upgraded};
+        use tower::Tier::{
+            Base,
+            Upgraded,
+        };
 
         assert_eq!(
             gate("loop", "cost"),

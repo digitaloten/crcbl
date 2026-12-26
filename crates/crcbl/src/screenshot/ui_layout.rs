@@ -59,8 +59,18 @@ use crate::ui::draw_list::DrawList;
 use crate::ui::style::Declaration;
 use crate::ui::text::FontAtlas;
 use crate::ui::tree::{
-    AvailableSpace, DockLayout, LengthAuto, NavInput, NodeKey, OutlinerBuilder, OutlinerId,
-    OutlinerOptions, OutlinerState, SelectMode, SplitAxis, Ui,
+    AvailableSpace,
+    DockLayout,
+    LengthAuto,
+    NavInput,
+    NodeKey,
+    OutlinerBuilder,
+    OutlinerId,
+    OutlinerOptions,
+    OutlinerState,
+    SelectMode,
+    SplitAxis,
+    Ui,
 };
 use crate::ui::widget::PointerInput;
 

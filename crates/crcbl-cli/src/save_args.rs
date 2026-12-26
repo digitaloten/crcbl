@@ -7,7 +7,11 @@
 use std::ffi::OsString;
 use std::path::PathBuf;
 
-use crate::args::{Command, Invocation, check_app_name};
+use crate::args::{
+    Command,
+    Invocation,
+    check_app_name,
+};
 
 /// `crcbl save --help`.
 ///

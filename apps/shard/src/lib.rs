@@ -155,25 +155,76 @@ pub mod zone;
 #[cfg(target_arch = "wasm32")]
 pub mod web;
 
-pub use app::{Loop, PendingLoop, Shard, ShardError, Summary, run, start, with_shell};
-pub use args::{Invocation, Options, USAGE, parse};
+pub use app::{
+    Loop,
+    PendingLoop,
+    Shard,
+    ShardError,
+    Summary,
+    run,
+    start,
+    with_shell,
+};
+pub use args::{
+    Invocation,
+    Options,
+    USAGE,
+    parse,
+};
 pub use camera::Iso;
-pub use foe::{Foe, FoeView, Kind};
-pub use game::{Controls, DEFAULT_TICK_HZ, Dropped, Game, GameError, RenderState, Stats};
-pub use gpu::{EXPOSURE, Gpu, Paths};
-pub use level::{MAX_LEVEL, THRESHOLDS};
-pub use loot::{DEFAULT_SEED, GRID_H, GRID_W, LOOT_REACH_M, Rarity};
-pub use menu::{MenuKind, Menus};
+pub use foe::{
+    Foe,
+    FoeView,
+    Kind,
+};
+pub use game::{
+    Controls,
+    DEFAULT_TICK_HZ,
+    Dropped,
+    Game,
+    GameError,
+    RenderState,
+    Stats,
+};
+pub use gpu::{
+    EXPOSURE,
+    Gpu,
+    Paths,
+};
+pub use level::{
+    MAX_LEVEL,
+    THRESHOLDS,
+};
+pub use loot::{
+    DEFAULT_SEED,
+    GRID_H,
+    GRID_W,
+    LOOT_REACH_M,
+    Rarity,
+};
+pub use menu::{
+    MenuKind,
+    Menus,
+};
 pub use page::PageStats;
 pub use panel::PanelStats;
-pub use save::{Character, SaveStats, Vault};
+pub use save::{
+    Character,
+    SaveStats,
+    Vault,
+};
 pub use zone::Cell;
 
 #[cfg(test)]
 mod tests {
     use crcbl_sample_test::browser_gate_expectation as gate;
 
-    use crate::{foe, level, loot, zone};
+    use crate::{
+        foe,
+        level,
+        loot,
+        zone,
+    };
 
     /// **Every game constant `web/tools/browser-e2e.mjs` writes out is this
     /// crate's, and drift is a red test rather than a red browser row.**

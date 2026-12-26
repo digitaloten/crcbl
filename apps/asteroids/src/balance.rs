@@ -77,7 +77,12 @@
 
 use std::path::Path;
 
-use crcbl::assets::{AssetSource, DirSource, MemorySource, StorageError};
+use crcbl::assets::{
+    AssetSource,
+    DirSource,
+    MemorySource,
+    StorageError,
+};
 use crcbl::serde::Deserialize;
 
 /// The key the committed table is filed under, and the name `--balance`

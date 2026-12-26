@@ -15,7 +15,10 @@
 //! Still a wrapper rather than a bare alias for `Common`, because the *next*
 //! flag orbit grows goes here without changing its callers' types.
 
-use crcbl::args::{Common, Consumed};
+use crcbl::args::{
+    Common,
+    Consumed,
+};
 
 /// The `--help` text.
 ///

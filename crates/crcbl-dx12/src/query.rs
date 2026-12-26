@@ -33,7 +33,11 @@
 
 use std::num::NonZeroU64;
 
-use crcbl_hal::{HalError, PipelineStatistics, QueryKind};
+use crcbl_hal::{
+    HalError,
+    PipelineStatistics,
+    QueryKind,
+};
 
 /// Counters `D3D12_QUERY_DATA_PIPELINE_STATISTICS` holds.
 ///

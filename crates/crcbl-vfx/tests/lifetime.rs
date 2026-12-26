@@ -1,6 +1,12 @@
 //! When a particle goes, and what happens to the slot it leaves.
 
-use crcbl_vfx::{EffectDesc, Modifiers, ParticleSystem, Shape, Spawn};
+use crcbl_vfx::{
+    EffectDesc,
+    Modifiers,
+    ParticleSystem,
+    Shape,
+    Spawn,
+};
 use glam::Vec3;
 
 /// A quarter second. Exact in binary, so `age` after four steps is exactly one

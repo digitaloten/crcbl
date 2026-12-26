@@ -3,13 +3,24 @@
 
 use std::collections::HashMap;
 
-use crcbl_input::{ActionDecl, ActionKind, ActionMap, Binding, PadButtons};
+use crcbl_input::{
+    ActionDecl,
+    ActionKind,
+    ActionMap,
+    Binding,
+    PadButtons,
+};
 
 use super::*;
 use crate::{
     AppId,
     client::init_on,
-    testing::{self, FakeInput, FakeMsg, FakePad},
+    testing::{
+        self,
+        FakeInput,
+        FakeMsg,
+        FakePad,
+    },
 };
 
 const MANIFEST: &CStr = c"/games/ew/crcbl_pad.vdf";

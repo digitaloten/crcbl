@@ -1,6 +1,12 @@
-use super::codec::{MAGIC, check_indices_are_in_range};
+use super::codec::{
+    MAGIC,
+    check_indices_are_in_range,
+};
 use super::*;
-use crate::meshlet::{ClusterBounds, Meshlet};
+use crate::meshlet::{
+    ClusterBounds,
+    Meshlet,
+};
 
 /// How many pixels one unit of length subtends one unit from the eye, for
 /// the frames this workspace's goldens are drawn at: a 192-pixel-high

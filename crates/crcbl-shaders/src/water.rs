@@ -158,7 +158,11 @@ impl WaterMedium {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::volumetric::tests::{one_declaration, one_function, shader_scalar};
+    use crate::volumetric::tests::{
+        one_declaration,
+        one_function,
+        shader_scalar,
+    };
 
     const WATER: &str = include_str!("../shaders/water.slang");
     const MESH: &str = include_str!("../shaders/mesh.slang");

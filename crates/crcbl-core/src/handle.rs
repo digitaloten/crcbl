@@ -27,7 +27,10 @@
 //! on `T: Clone`/`T: Copy`/`T: Eq`, which is wrong for a plain index.
 
 use core::fmt;
-use core::hash::{Hash, Hasher};
+use core::hash::{
+    Hash,
+    Hasher,
+};
 use core::marker::PhantomData;
 use core::mem;
 use core::num::NonZeroU32;

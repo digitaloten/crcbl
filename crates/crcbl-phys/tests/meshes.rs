@@ -10,13 +10,32 @@
 //! before it was written down, and each check that guards a fix is run with
 //! the fix off too, to show it can fail.
 
-use crcbl_ecs::{Entity, SystemTrait as _};
-use crcbl_phys::{
-    ColliderComponent, CompoundPart, CompoundShape, ContactBody, ContactSettings, GravityForce,
-    MassProperties, PhysicsSystem, QueryFilter, Ray, RigidBody, Segment, SurfaceMaterial,
-    Transform, TriangleMesh,
+use crcbl_ecs::{
+    Entity,
+    SystemTrait as _,
 };
-use glam::{DMat3, DQuat, DVec3};
+use crcbl_phys::{
+    ColliderComponent,
+    CompoundPart,
+    CompoundShape,
+    ContactBody,
+    ContactSettings,
+    GravityForce,
+    MassProperties,
+    PhysicsSystem,
+    QueryFilter,
+    Ray,
+    RigidBody,
+    Segment,
+    SurfaceMaterial,
+    Transform,
+    TriangleMesh,
+};
+use glam::{
+    DMat3,
+    DQuat,
+    DVec3,
+};
 
 /// The tick every test steps by: the engine's default 60 Hz.
 const DT: f64 = 1.0 / 60.0;

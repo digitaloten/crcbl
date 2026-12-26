@@ -4,8 +4,16 @@
 
 use crcbl_ecs::Entity;
 use crcbl_phys::{
-    CONTACT_NORMAL_LENGTH, ColliderComponent, ContactSettings, GravityForce, MassProperties,
-    PhysicsDebugLine, PhysicsSystem, RigidBody, SurfaceMaterial, Transform,
+    CONTACT_NORMAL_LENGTH,
+    ColliderComponent,
+    ContactSettings,
+    GravityForce,
+    MassProperties,
+    PhysicsDebugLine,
+    PhysicsSystem,
+    RigidBody,
+    SurfaceMaterial,
+    Transform,
 };
 use glam::DVec3;
 

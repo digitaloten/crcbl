@@ -73,7 +73,11 @@
 
 use std::collections::BTreeMap;
 
-use crate::cluster_dag::{ClusterDag, ClusterDagError, build_cluster_dag};
+use crate::cluster_dag::{
+    ClusterDag,
+    ClusterDagError,
+    build_cluster_dag,
+};
 use crate::gltf_import::GltfScene;
 
 /// The separator between a base name and its level number, per the `name_LOD1`
@@ -478,7 +482,11 @@ fn strip_level(name: &str) -> Option<(&str, usize)> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::gltf_fixture::{LodNode, import_glb_bytes, lod_glb};
+    use crate::gltf_fixture::{
+        LodNode,
+        import_glb_bytes,
+        lod_glb,
+    };
     use crate::simplify::tests::torus;
     use crcbl_assets::StorageError;
 

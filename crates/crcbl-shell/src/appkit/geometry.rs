@@ -48,12 +48,28 @@
 //! seam's request space, and [`content_limits`] is where that shows.
 
 use crate::{
-    AspectRatio, DisplayMode, LogicalSize, Margins, PanelAnchor, PanelLayer, PhysicalRect,
-    PhysicalSize, PopupPlacement, SizeConstraints,
+    AspectRatio,
+    DisplayMode,
+    LogicalSize,
+    Margins,
+    PanelAnchor,
+    PanelLayer,
+    PhysicalRect,
+    PhysicalSize,
+    PopupPlacement,
+    SizeConstraints,
 };
 
 use super::ffi::{
-    NSInteger, NSPoint, NSRect, NSSize, NSUInteger, collection, level_key, style, value,
+    NSInteger,
+    NSPoint,
+    NSRect,
+    NSSize,
+    NSUInteger,
+    collection,
+    level_key,
+    style,
+    value,
 };
 
 /// The conversion between AppKit's Y-up screen space and the seam's Y-down

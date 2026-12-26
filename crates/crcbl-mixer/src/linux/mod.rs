@@ -8,7 +8,13 @@
 pub(crate) mod pipewire;
 mod pulse;
 
-use crate::{Action, Interest, MixerError, MixerState, Target};
+use crate::{
+    Action,
+    Interest,
+    MixerError,
+    MixerState,
+    Target,
+};
 
 /// The sound server this mixer is connected to.
 #[derive(Debug)]

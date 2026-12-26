@@ -39,9 +39,16 @@
 //! returns, exactly as it does inside `SetWindowPos`. Nothing here holds a
 //! borrow across the call.
 
-use crate::{ShellError, WebUrl};
+use crate::{
+    ShellError,
+    WebUrl,
+};
 
-use super::ffi::{self, Handle, value};
+use super::ffi::{
+    self,
+    Handle,
+    value,
+};
 
 /// The largest `ShellExecuteW` answer that is an error code; anything above is
 /// success.

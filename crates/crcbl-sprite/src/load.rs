@@ -34,7 +34,16 @@
 //! * **A clip's frame list becomes contiguous.** A frame tag is a range in the
 //!   schema, so `from..=to` is all there is to recover.
 
-use crate::{Clip, Direction, Frame, NineSlice, Rect, SampleMode, Sheet, SheetError};
+use crate::{
+    Clip,
+    Direction,
+    Frame,
+    NineSlice,
+    Rect,
+    SampleMode,
+    Sheet,
+    SheetError,
+};
 use core::fmt;
 
 /// Tightly packed RGBA8 pixels, and the size they cover.

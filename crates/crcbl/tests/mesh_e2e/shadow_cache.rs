@@ -27,13 +27,27 @@
 //! more.
 
 use crate::harness::Headless;
-use crate::mesh_scene::{place, render_mesh_lit};
+use crate::mesh_scene::{
+    place,
+    render_mesh_lit,
+};
 use crcbl::hal::Features;
-use crcbl::math::{Mat4, Vec3};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
 use crcbl::render::shadow::Cadence;
 use crcbl::render::{
-    Camera, DirectionalLight, ForwardRenderer, InstanceDesc, InstanceHandle, Light, PointLight,
-    Projection, SpotLight, TransientPool,
+    Camera,
+    DirectionalLight,
+    ForwardRenderer,
+    InstanceDesc,
+    InstanceHandle,
+    Light,
+    PointLight,
+    Projection,
+    SpotLight,
+    TransientPool,
 };
 
 /// The frame this file renders at.
@@ -542,7 +556,12 @@ struct MovingCameraPrice {
 /// the camera, so a cache keyed on what they are drawn from holds them while
 /// the cascades, which are fitted to the eye, redraw.
 fn moving_camera_price(extent: (u32, u32), frames: usize, stirred: bool) -> MovingCameraPrice {
-    use crcbl::hal::{CommandEncoderDesc, PresentInfo, ResourceState, SubmitInfo};
+    use crcbl::hal::{
+        CommandEncoderDesc,
+        PresentInfo,
+        ResourceState,
+        SubmitInfo,
+    };
 
     let headless = Headless::open_at(
         extent,

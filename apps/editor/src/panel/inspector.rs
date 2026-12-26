@@ -49,12 +49,22 @@
 
 use std::cell::RefCell;
 
-use crcbl::math::{DQuat, EulerRot};
+use crcbl::math::{
+    DQuat,
+    EulerRot,
+};
 use crcbl::reflect::Value;
 use crcbl::registry::Rotation;
 use crcbl::scene::scn::SceneEntityId;
 use crcbl::ui::tree::{
-    AXES, FieldEdit, FieldRow, InspectorOptions, NodeKey, Overrides, Ui, VariantEdit,
+    AXES,
+    FieldEdit,
+    FieldRow,
+    InspectorOptions,
+    NodeKey,
+    Overrides,
+    Ui,
+    VariantEdit,
 };
 
 use crate::document::Document;

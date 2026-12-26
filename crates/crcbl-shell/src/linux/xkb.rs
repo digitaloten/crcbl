@@ -81,17 +81,33 @@
 //! A library too old to have the compose module, or a locale with no compose
 //! file, leaves dead keys typing nothing and every other key as before.
 
-use core::ffi::{CStr, c_char, c_int, c_void};
+use core::ffi::{
+    CStr,
+    c_char,
+    c_int,
+    c_void,
+};
 use core::ptr;
-use std::os::fd::{AsRawFd, FromRawFd};
+use std::os::fd::{
+    AsRawFd,
+    FromRawFd,
+};
 use std::sync::OnceLock;
 
 use crcbl_core::KeyCode;
-use crcbl_core::input::{Keysym, Modifiers};
+use crcbl_core::input::{
+    Keysym,
+    Modifiers,
+};
 
 mod compose;
 
-use compose::{Compose, ComposeLib, Composed, load_compose};
+use compose::{
+    Compose,
+    ComposeLib,
+    Composed,
+    load_compose,
+};
 
 // `mmap`/`munmap` are how the keymap gets out of the file descriptor the
 // compositor sent. Declared here rather than pulled from a crate for the same
@@ -177,7 +193,13 @@ const TEXT_BUFFER: usize = 64;
 /// copied from `xkbcommon/xkbcommon.h` and is ABI-stable across libxkbcommon
 /// 1.x.
 mod prototype {
-    use super::{XkbContext, XkbKeymap, XkbState, c_char, c_int};
+    use super::{
+        XkbContext,
+        XkbKeymap,
+        XkbState,
+        c_char,
+        c_int,
+    };
 
     /// `struct xkb_context *xkb_context_new(enum xkb_context_flags)`
     pub type ContextNew = unsafe extern "C" fn(c_int) -> *mut XkbContext;
@@ -232,7 +254,13 @@ mod prototype {
 ///
 /// Copied from `xkbcommon/xkbcommon-x11.h`.
 mod x11_prototype {
-    use super::{XkbContext, XkbKeymap, XkbState, c_int, c_void};
+    use super::{
+        XkbContext,
+        XkbKeymap,
+        XkbState,
+        c_int,
+        c_void,
+    };
 
     /// `int xkb_x11_setup_xkb_extension(xcb_connection_t *, uint16_t major,
     /// uint16_t minor, enum xkb_x11_setup_xkb_extension_flags, uint16_t

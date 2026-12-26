@@ -27,14 +27,31 @@
 
 mod gate;
 
-pub use gate::{AuthGate, Verdict};
+pub use gate::{
+    AuthGate,
+    Verdict,
+};
 
-use std::{marker::PhantomData, sync::Arc};
+use std::{
+    marker::PhantomData,
+    sync::Arc,
+};
 
 use crate::{
-    AppId, EResult, Steam, SteamCall, SteamError, SteamId,
-    call::{CallRow, private::Answer},
-    callbacks::{Base, read},
+    AppId,
+    EResult,
+    Steam,
+    SteamCall,
+    SteamError,
+    SteamId,
+    call::{
+        CallRow,
+        private::Answer,
+    },
+    callbacks::{
+        Base,
+        read,
+    },
     client::Client,
     error::c_string,
     ffi::structs,

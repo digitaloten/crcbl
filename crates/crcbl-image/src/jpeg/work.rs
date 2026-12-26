@@ -25,8 +25,14 @@
 //! count of blocks covers them all. Elsewhere it passes at most a run's
 //! zero coefficients between one read and the next.
 
-use super::{Frame, past_fill};
-use crate::{ImageError, WorkBound};
+use super::{
+    Frame,
+    past_fill,
+};
+use crate::{
+    ImageError,
+    WorkBound,
+};
 
 /// The most scans a JPEG may have, beyond which both decoders refuse it as
 /// [`ImageError::TooMuchWork`]: what jpegtran's scan scripts allow

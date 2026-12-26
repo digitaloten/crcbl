@@ -52,31 +52,70 @@ mod ignored_contacts;
 mod joints;
 
 pub use collision_filter::CollisionFilter;
-pub use debug::{CONTACT_NORMAL_LENGTH, PhysicsDebugLine};
+pub use debug::{
+    CONTACT_NORMAL_LENGTH,
+    PhysicsDebugLine,
+};
 pub use ignored_contacts::ContactPairError;
 
 use std::collections::HashMap;
 
-use crcbl_core::{Handle, Pool};
-use crcbl_ecs::{Access, DebugCtx, Entity, SystemTrait};
+use crcbl_core::{
+    Handle,
+    Pool,
+};
+use crcbl_ecs::{
+    Access,
+    DebugCtx,
+    Entity,
+    SystemTrait,
+};
 use glam::DVec3;
 
 use crate::collider::Aabb;
-use crate::components::{ColliderComponent, RigidBody, Transform};
+use crate::components::{
+    ColliderComponent,
+    RigidBody,
+    Transform,
+};
 use crate::contact::broadphase::ProxyId;
-use crate::contact::island::{self, IslandId, Islands};
+use crate::contact::island::{
+    self,
+    IslandId,
+    Islands,
+};
 use crate::contact::{
-    Bodies, ContactCounters, ContactPipeline, ContactReport, ContactSettings, KineticContact,
-    PlaneId, StageTimes,
+    Bodies,
+    ContactCounters,
+    ContactPipeline,
+    ContactReport,
+    ContactSettings,
+    KineticContact,
+    PlaneId,
+    StageTimes,
 };
 use crate::forces::ForceProvider;
-use crate::integrator::{Integrator as _, SemiImplicitEuler};
-use crate::material::SurfaceMaterial;
-use crate::query::{OverlapHit, ShapeHit};
-use crate::world::{
-    ALL_LAYERS, ColliderId, OverlapQueries, PhysicsWorld, QueryFilter, QueryScratch,
+use crate::integrator::{
+    Integrator as _,
+    SemiImplicitEuler,
 };
-use crate::{Ray, Segment};
+use crate::material::SurfaceMaterial;
+use crate::query::{
+    OverlapHit,
+    ShapeHit,
+};
+use crate::world::{
+    ALL_LAYERS,
+    ColliderId,
+    OverlapQueries,
+    PhysicsWorld,
+    QueryFilter,
+    QueryScratch,
+};
+use crate::{
+    Ray,
+    Segment,
+};
 
 // ---------------------------------------------------------------------------
 // Body storage
@@ -2899,7 +2938,10 @@ mod tests {
         use std::collections::hash_map::DefaultHasher;
         use std::hash::Hasher as _;
         use std::sync::Arc;
-        use std::sync::atomic::{AtomicUsize, Ordering};
+        use std::sync::atomic::{
+            AtomicUsize,
+            Ordering,
+        };
 
         #[derive(Debug)]
         struct CountingGravity(Arc<AtomicUsize>);

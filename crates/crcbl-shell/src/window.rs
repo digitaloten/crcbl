@@ -41,7 +41,12 @@
 
 use core::fmt;
 
-use crate::{AspectRatio, LogicalSize, MonitorId, PhysicalSize};
+use crate::{
+    AspectRatio,
+    LogicalSize,
+    MonitorId,
+    PhysicalSize,
+};
 
 /// Marker type for the [`Handle`](crcbl_core::Handle) that names a window.
 ///

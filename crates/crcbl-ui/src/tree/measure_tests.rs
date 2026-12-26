@@ -2,8 +2,15 @@
 //! layouts while the text comes back, within its caps while it churns, and not
 //! past its retention window once it stops.
 
-use super::layout::{RETENTION_CYCLES, SWEEP_EVERY, TEXTS_KEPT};
-use super::tests::{frame, idle};
+use super::layout::{
+    RETENTION_CYCLES,
+    SWEEP_EVERY,
+    TEXTS_KEPT,
+};
+use super::tests::{
+    frame,
+    idle,
+};
 use super::*;
 
 /// One layout of one span of `text`, in the bitmap font.

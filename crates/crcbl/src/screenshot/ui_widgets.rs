@@ -47,7 +47,14 @@ use glam::Vec2;
 use crate::ui::draw_list::DrawList;
 use crate::ui::style::Declaration;
 use crate::ui::text::FontAtlas;
-use crate::ui::tree::{AvailableSpace, LengthAuto, NavInput, NodeKey, SplitAxis, Ui};
+use crate::ui::tree::{
+    AvailableSpace,
+    LengthAuto,
+    NavInput,
+    NodeKey,
+    SplitAxis,
+    Ui,
+};
 use crate::ui::widget::PointerInput;
 
 /// The page's fill, as the stylesheet writes it: sRGB bytes.

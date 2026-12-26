@@ -1,8 +1,14 @@
 //! Exclusive desktop ownership for libtest's concurrent shell fixtures.
 
 use super::Win32Shell;
-use std::ops::{Deref, DerefMut};
-use std::sync::{Mutex, MutexGuard};
+use std::ops::{
+    Deref,
+    DerefMut,
+};
+use std::sync::{
+    Mutex,
+    MutexGuard,
+};
 
 // nextest's windows-desktop group serializes processes; libtest needs the
 // same exclusion among threads in its shared process.

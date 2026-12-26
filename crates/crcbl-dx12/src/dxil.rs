@@ -50,7 +50,13 @@
 //! the bindings its own SPIR-V declares, so the rule is measured rather than
 //! asserted.
 
-use crcbl_hal::{BindingKind, HalError, ShaderModuleDesc, ShaderSources, ShaderStages};
+use crcbl_hal::{
+    BindingKind,
+    HalError,
+    ShaderModuleDesc,
+    ShaderSources,
+    ShaderStages,
+};
 #[cfg(target_os = "windows")]
 use windows::Win32::Graphics::Direct3D12::D3D12_SHADER_BYTECODE;
 

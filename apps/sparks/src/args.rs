@@ -21,7 +21,10 @@
 //! golden-frame testing on, and a run nobody can name the seed of cannot be
 //! compared with another.
 
-use crcbl::args::{Common, Consumed};
+use crcbl::args::{
+    Common,
+    Consumed,
+};
 
 /// The `--help` text.
 ///

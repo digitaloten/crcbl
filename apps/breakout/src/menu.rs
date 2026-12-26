@@ -47,9 +47,18 @@
 //! centre.
 
 use crcbl::ui::WidgetId;
-use crcbl::ui::menu::{Menu, MenuItem, MenuSet};
+use crcbl::ui::menu::{
+    Menu,
+    MenuItem,
+    MenuSet,
+};
 
-use crate::game::{BRICK_COUNT, GameState, RenderState, STARTING_LIVES};
+use crate::game::{
+    BRICK_COUNT,
+    GameState,
+    RenderState,
+    STARTING_LIVES,
+};
 
 /// What only breakout's menus do.
 ///
@@ -150,7 +159,11 @@ pub type Menus = MenuSet<MenuKind>;
 /// Every menu, with nothing shown.
 #[must_use]
 pub fn menus() -> Menus {
-    use crcbl::engine::{DEBUG_OVERLAY_ID, FULLSCREEN_ID, RESUME_ID};
+    use crcbl::engine::{
+        DEBUG_OVERLAY_ID,
+        FULLSCREEN_ID,
+        RESUME_ID,
+    };
     MenuSet::new(
         MenuKind::None,
         vec![
@@ -211,9 +224,15 @@ mod tests {
     /// loop keeps its own three and hands `Breakout::apply` the [`Launch`] it
     /// could not answer itself.
     type MenuAction = crcbl::engine::MenuAction<Launch>;
-    use crcbl::math::{DVec3, Vec2};
+    use crcbl::math::{
+        DVec3,
+        Vec2,
+    };
     use crcbl::ui::text::FontAtlas;
-    use crcbl::ui::{ButtonState, PointerInput};
+    use crcbl::ui::{
+        ButtonState,
+        PointerInput,
+    };
 
     /// The action the highlighted button carries, which is what the loop reads.
     ///

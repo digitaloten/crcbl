@@ -2,11 +2,30 @@
 
 mod common;
 
-use common::{index, model, names, skeleton};
-use crcbl_anim::{Joint as Bone, Skeleton, Trs};
+use common::{
+    index,
+    model,
+    names,
+    skeleton,
+};
+use crcbl_anim::{
+    Joint as Bone,
+    Skeleton,
+    Trs,
+};
 use crcbl_phys::Transform;
-use crcbl_ragdoll::{BodyShape, GenerateError, GenerateSettings, RagdollRig, RigJointKind};
-use glam::{DVec3, Mat4, Vec3};
+use crcbl_ragdoll::{
+    BodyShape,
+    GenerateError,
+    GenerateSettings,
+    RagdollRig,
+    RigJointKind,
+};
+use glam::{
+    DVec3,
+    Mat4,
+    Vec3,
+};
 
 const TOLERANCE: f64 = 1e-5;
 

@@ -18,7 +18,13 @@
 
 use std::collections::HashSet;
 
-use crcbl_phys::{Aabb, Bvh, PhysicsWorld, Segment, Sphere};
+use crcbl_phys::{
+    Aabb,
+    Bvh,
+    PhysicsWorld,
+    Segment,
+    Sphere,
+};
 use glam::DVec3;
 
 // ---------------------------------------------------------------------------
@@ -31,7 +37,10 @@ use glam::DVec3;
 /// churn test as to a game: the value depends only on the index, never on how
 /// much of the test has run, so a failure at operation 431 is reproducible by
 /// replaying the seed rather than by having kept the whole history.
-use crcbl_core::rand::{hash_u64 as mix, hash_unit as unit};
+use crcbl_core::rand::{
+    hash_u64 as mix,
+    hash_unit as unit,
+};
 
 /// A box of half-extent `half` somewhere in a cube `span` across.
 fn random_box(seed: u64, index: u64, span: f64, half: f64) -> Aabb {

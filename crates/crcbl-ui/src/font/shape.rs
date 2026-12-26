@@ -36,9 +36,18 @@ use core::ops::Range;
 use glam::Vec2;
 
 #[cfg(feature = "parsed-font")]
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{
+    Arc,
+    Mutex,
+    PoisonError,
+};
 
-use super::{Font, GlyphId, cluster, fallback};
+use super::{
+    Font,
+    GlyphId,
+    cluster,
+    fallback,
+};
 
 /// One glyph as [`shape`] placed it.
 #[derive(Clone, Copy, Debug, PartialEq)]

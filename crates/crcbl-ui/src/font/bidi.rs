@@ -20,7 +20,11 @@
 
 use core::ops::Range;
 
-use unicode_bidi::{Level, ParagraphBidiInfo, level};
+use unicode_bidi::{
+    Level,
+    ParagraphBidiInfo,
+    level,
+};
 
 /// One paragraph's levels: only ever made for one with a right-to-left
 /// level in it.

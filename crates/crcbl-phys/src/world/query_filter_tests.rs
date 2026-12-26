@@ -1,10 +1,25 @@
 use glam::DVec3;
 
-use crate::broadphase::{Ray, Segment};
-use crate::collider::{Aabb, BoxCollider, Capsule, Sphere};
+use crate::broadphase::{
+    Ray,
+    Segment,
+};
+use crate::collider::{
+    Aabb,
+    BoxCollider,
+    Capsule,
+    Sphere,
+};
 
 use super::tests::ids_of;
-use super::{ALL_LAYERS, ColliderId, LayerMatch, PhysicsWorld, QueryFilter, QueryScratch};
+use super::{
+    ALL_LAYERS,
+    ColliderId,
+    LayerMatch,
+    PhysicsWorld,
+    QueryFilter,
+    QueryScratch,
+};
 
 /// The layer the fixtures put their item on.
 const ITEMS: u32 = 1 << 2;

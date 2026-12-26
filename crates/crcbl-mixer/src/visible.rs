@@ -8,7 +8,12 @@
 //! back where it started does not wake anyone.
 
 use crate::Interest;
-use crate::model::{Card, Device, MixerState, Stream};
+use crate::model::{
+    Card,
+    Device,
+    MixerState,
+    Stream,
+};
 
 /// The part of the state an app with `interest` watches: the streams only
 /// when it asked for them.
@@ -32,7 +37,11 @@ impl Visible {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::model::{DeviceId, Direction, StreamId};
+    use crate::model::{
+        DeviceId,
+        Direction,
+        StreamId,
+    };
 
     fn device(volume: u32) -> Device {
         Device {

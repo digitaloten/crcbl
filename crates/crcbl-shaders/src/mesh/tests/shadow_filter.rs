@@ -1,7 +1,10 @@
 //! Shadow filter tables and lookup bias.
 
 use super::super::*;
-use super::{shader_float, shader_table};
+use super::{
+    shader_float,
+    shader_table,
+};
 
 /// **Both shadow lookups move the receiver along its own facet normal, and
 /// only the constant term moves it towards the light.**

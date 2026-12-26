@@ -1,8 +1,22 @@
 //! The palette, against a two-joint chain composed by hand, and the three
 //! sampling cases that are shapes rather than errors.
 
-use crcbl_anim::{Channel, Clip, Interpolation, Joint, Palette, Pose, Skeleton, Track, Trs};
-use glam::{Mat4, Quat, Vec3};
+use crcbl_anim::{
+    Channel,
+    Clip,
+    Interpolation,
+    Joint,
+    Palette,
+    Pose,
+    Skeleton,
+    Track,
+    Trs,
+};
+use glam::{
+    Mat4,
+    Quat,
+    Vec3,
+};
 
 /// Every entry of two matrices within `1e-5`.
 fn assert_close(actual: Mat4, expected: Mat4, what: &str) {

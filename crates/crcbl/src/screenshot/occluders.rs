@@ -29,16 +29,39 @@
 //!
 //! [`occluders_camera`] is the path: a strafe, a cut, and a fast turn.
 
-use glam::{Mat4, Vec3};
+use glam::{
+    Mat4,
+    Vec3,
+};
 
-use crate::hal::{Device, Format, GeometryPath, QueueHandle};
-use crate::render::scene::{DEMO_CUBE, DEMO_PYRAMID, DEMO_TINTED, DEMO_UNTINTED, demo};
+use crate::hal::{
+    Device,
+    Format,
+    GeometryPath,
+    QueueHandle,
+};
+use crate::render::scene::{
+    DEMO_CUBE,
+    DEMO_PYRAMID,
+    DEMO_TINTED,
+    DEMO_UNTINTED,
+    demo,
+};
 use crate::render::{
-    Camera, DirectionalLight, ForwardRenderer, InstanceDesc, InstanceHandle, OcclusionCulling,
+    Camera,
+    DirectionalLight,
+    ForwardRenderer,
+    InstanceDesc,
+    InstanceHandle,
+    OcclusionCulling,
     Projection,
 };
 
-use super::{ForwardScene, OffscreenError, SceneState};
+use super::{
+    ForwardScene,
+    OffscreenError,
+    SceneState,
+};
 
 /// Frames along [`occluders_camera`]'s path.
 pub const OCCLUDERS_PATH_FRAMES: usize = 32;

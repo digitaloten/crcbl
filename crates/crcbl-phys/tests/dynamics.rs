@@ -12,8 +12,15 @@
 //! the BVH and the overlap queries.
 
 use crcbl_phys::{
-    DampingForce, DragForce, ForceProvider, GravityForce, PhysicsSystem, RigidBody, ThrustForce,
-    Transform, rotation_from_scaled_axis,
+    DampingForce,
+    DragForce,
+    ForceProvider,
+    GravityForce,
+    PhysicsSystem,
+    RigidBody,
+    ThrustForce,
+    Transform,
+    rotation_from_scaled_axis,
 };
 use glam::DVec3;
 
@@ -427,7 +434,10 @@ fn energy_drift_is_bounded_for_oscillator() {
 /// verification.
 fn hash_physics_state(phys: &PhysicsSystem, count: usize) -> u64 {
     use std::collections::hash_map::DefaultHasher;
-    use std::hash::{Hash, Hasher};
+    use std::hash::{
+        Hash,
+        Hasher,
+    };
 
     let mut hasher = DefaultHasher::new();
     for i in 0..count {

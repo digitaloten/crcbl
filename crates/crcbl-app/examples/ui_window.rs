@@ -14,11 +14,31 @@
 use std::time::Duration;
 
 use crcbl_app::backend::GpuBackend;
-use crcbl_app::present::{FrameOutcome, Presenter, PresenterDesc};
-use crcbl_app::window::{open_window, wait_for_configure};
-use crcbl_frame::{ImportedImage, InitialClaim, RenderGraph, TransientPool, UiRenderer};
-use crcbl_hal::{CommandEncoderDesc, ResourceState};
-use crcbl_shell::{HeadlessShell, Shell, WindowDesc};
+use crcbl_app::present::{
+    FrameOutcome,
+    Presenter,
+    PresenterDesc,
+};
+use crcbl_app::window::{
+    open_window,
+    wait_for_configure,
+};
+use crcbl_frame::{
+    ImportedImage,
+    InitialClaim,
+    RenderGraph,
+    TransientPool,
+    UiRenderer,
+};
+use crcbl_hal::{
+    CommandEncoderDesc,
+    ResourceState,
+};
+use crcbl_shell::{
+    HeadlessShell,
+    Shell,
+    WindowDesc,
+};
 use crcbl_ui::draw_list::DrawList;
 use crcbl_ui::image::ImageAtlas;
 use crcbl_ui::text::FontAtlas;

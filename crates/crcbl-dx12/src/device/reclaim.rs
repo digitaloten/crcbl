@@ -4,13 +4,27 @@
 use std::time::Duration;
 
 use crcbl_hal::HalError;
-use windows::Win32::Foundation::{CloseHandle, WAIT_OBJECT_0, WAIT_TIMEOUT};
+use windows::Win32::Foundation::{
+    CloseHandle,
+    WAIT_OBJECT_0,
+    WAIT_TIMEOUT,
+};
 use windows::Win32::Graphics::Direct3D12::ID3D12Fence;
-use windows::Win32::System::Threading::{CreateEventW, WaitForSingleObject};
+use windows::Win32::System::Threading::{
+    CreateEventW,
+    WaitForSingleObject,
+};
 use windows::core::PCWSTR;
 
-use super::{DeviceInner, DeviceState};
-use crate::{debug, present, sync};
+use super::{
+    DeviceInner,
+    DeviceState,
+};
+use crate::{
+    debug,
+    present,
+    sync,
+};
 
 #[cfg(doc)]
 use crcbl_hal::Device;

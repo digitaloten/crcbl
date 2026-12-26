@@ -77,11 +77,21 @@
 
 use std::cell::RefCell;
 use std::cmp::Ordering;
-use std::collections::{BTreeMap, BinaryHeap, VecDeque};
+use std::collections::{
+    BTreeMap,
+    BinaryHeap,
+    VecDeque,
+};
 
-use glam::{DVec2, DVec3};
+use glam::{
+    DVec2,
+    DVec3,
+};
 
-use crate::grid::{GroundRoute, GroundRouteError};
+use crate::grid::{
+    GroundRoute,
+    GroundRouteError,
+};
 
 /// The most columns a [`SpanGrid`] may cover.
 ///

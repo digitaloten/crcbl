@@ -15,13 +15,33 @@ mod input_buffer;
 mod peer;
 pub mod sim_hash;
 
-pub use bans::{Denylist, DenylistError, MAX_BAN_REASON_CHARS};
+pub use bans::{
+    Denylist,
+    DenylistError,
+    MAX_BAN_REASON_CHARS,
+};
 pub use host::{
-    AppliedSimSet, EventNotSent, FramesFault, Host, HostConfig, HostModule, PeerEvent, PeerFrames,
-    PeerId, PeerInputs, ResimError, RosterChange, RosterFault, SCENE_FETCH_BYTES_PER_SECOND,
+    AppliedSimSet,
+    EventNotSent,
+    FramesFault,
+    Host,
+    HostConfig,
+    HostModule,
+    PeerEvent,
+    PeerFrames,
+    PeerId,
+    PeerInputs,
+    ResimError,
+    RosterChange,
+    RosterFault,
+    SCENE_FETCH_BYTES_PER_SECOND,
     TickInputs,
 };
-pub use peer::{PeerStats, SnapshotTooLarge, UpdateTooLarge};
+pub use peer::{
+    PeerStats,
+    SnapshotTooLarge,
+    UpdateTooLarge,
+};
 
 pub use crcbl_net::rate_limit;
 // Moved to `crcbl-net`, where the client can reach it too; kept here so
@@ -35,15 +55,32 @@ pub use crcbl_net::MAX_CLIENT_INPUTS_PER_TICK;
 use std::fmt;
 use std::time::Duration;
 
-use crcbl_core::{FrameClock, PlayerId, TickId};
-use crcbl_ecs::{ClientInputs, GameModule, World};
+use crcbl_core::{
+    FrameClock,
+    PlayerId,
+    TickId,
+};
+use crcbl_ecs::{
+    ClientInputs,
+    GameModule,
+    World,
+};
 use crcbl_net::reliable::EndpointStats;
 use crcbl_net::{
-    HandshakeGate, HandshakeResult, ProtocolCompatibility, SectorId, SessionConfig, SessionId,
-    SessionState, Transport,
+    HandshakeGate,
+    HandshakeResult,
+    ProtocolCompatibility,
+    SectorId,
+    SessionConfig,
+    SessionId,
+    SessionState,
+    Transport,
 };
 
-use peer::{Counters, PeerSession};
+use peer::{
+    Counters,
+    PeerSession,
+};
 
 /// Snapshots the server will keep delta-encoding against the same acked
 /// baseline before it gives up and sends a keyframe.

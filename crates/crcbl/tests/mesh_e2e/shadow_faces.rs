@@ -24,17 +24,53 @@
 //! half of the same claim, not a separate one.
 
 use crate::harness::Headless;
-use crate::mesh_scene::{place, render_mesh_lit};
-use crate::occlusion_cull::{ReadBack, Readable, read_back};
-use crcbl::hal::{Capability, Features, ResourceState};
-use crcbl::math::{Mat4, Vec3};
-use crcbl::render::cull::{face_entries, face_planes};
-use crcbl::render::scene::{DEMO_CUBE, DEMO_PYRAMID, DEMO_TINTED, DEMO_UNTINTED};
-use crcbl::render::{
-    Camera, DirectionalLight, ForwardRenderer, Light, PointLight, Projection, TransientPool,
+use crate::mesh_scene::{
+    place,
+    render_mesh_lit,
 };
-use crcbl::shaders::cull::{ENTRY_FACE_SHIFT, FACE_COUNT, INSTANCE_SURVIVOR_WORD, STATS_WORDS};
-use crcbl::shaders::draw_gen::{DRAW_INDEXED_ARGS_BYTES, FACE_REGION_BASE};
+use crate::occlusion_cull::{
+    ReadBack,
+    Readable,
+    read_back,
+};
+use crcbl::hal::{
+    Capability,
+    Features,
+    ResourceState,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
+use crcbl::render::cull::{
+    face_entries,
+    face_planes,
+};
+use crcbl::render::scene::{
+    DEMO_CUBE,
+    DEMO_PYRAMID,
+    DEMO_TINTED,
+    DEMO_UNTINTED,
+};
+use crcbl::render::{
+    Camera,
+    DirectionalLight,
+    ForwardRenderer,
+    Light,
+    PointLight,
+    Projection,
+    TransientPool,
+};
+use crcbl::shaders::cull::{
+    ENTRY_FACE_SHIFT,
+    FACE_COUNT,
+    INSTANCE_SURVIVOR_WORD,
+    STATS_WORDS,
+};
+use crcbl::shaders::draw_gen::{
+    DRAW_INDEXED_ARGS_BYTES,
+    FACE_REGION_BASE,
+};
 
 /// The frame this file renders at: the suite's own.
 const EXTENT: (u32, u32) = crate::mesh_scene::MESH_EXTENT;

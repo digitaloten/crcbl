@@ -1,14 +1,30 @@
-use std::f64::consts::{FRAC_PI_2, PI};
+use std::f64::consts::{
+    FRAC_PI_2,
+    PI,
+};
 
 use glam::DVec3;
 
-use crate::collider::{BoxCollider, Capsule, LyingCapsule, Sphere};
+use crate::collider::{
+    BoxCollider,
+    Capsule,
+    LyingCapsule,
+    Sphere,
+};
 use crate::components::Transform;
-use crate::compound_shape::{CompoundPart, CompoundShape};
+use crate::compound_shape::{
+    CompoundPart,
+    CompoundShape,
+};
 use crate::integrator::rotation_from_scaled_axis;
 use crate::mesh::TriangleMesh;
 
-use super::{ALL_LAYERS, ColliderId, PhysicsWorld, QueryFilter};
+use super::{
+    ALL_LAYERS,
+    ColliderId,
+    PhysicsWorld,
+    QueryFilter,
+};
 
 /// The fixtures' capsule radius. A power of two, like every coordinate the
 /// resting-height tests place, so "exactly a radius above the floor" is exact

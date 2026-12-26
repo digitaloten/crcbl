@@ -5,10 +5,19 @@ use super::*;
 use crcbl_ecs::Inspector;
 use crcbl_ecs::System;
 use crcbl_net::auth::SessionCrypto;
-use crcbl_net::auth::{AUTH_OVERHEAD, AUTH_TAG};
+use crcbl_net::auth::{
+    AUTH_OVERHEAD,
+    AUTH_TAG,
+};
 use crcbl_net::{
-    Baseline, DeltaCodec, InMemoryTransport, MAX_IN_MEMORY_MESSAGE_BYTES, Message, MessageKind,
-    ResumeToken, Trust,
+    Baseline,
+    DeltaCodec,
+    InMemoryTransport,
+    MAX_IN_MEMORY_MESSAGE_BYTES,
+    Message,
+    MessageKind,
+    ResumeToken,
+    Trust,
 };
 
 // ── Helpers ────────────────────────────────────────────────────────────

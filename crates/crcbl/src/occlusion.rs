@@ -57,10 +57,21 @@
 
 use std::collections::HashMap;
 
-use crcbl_audio::mixer::{Mixer, VoiceId};
-use crcbl_audio::occlusion::{AcousticMaterial, Occlusion};
+use crcbl_audio::mixer::{
+    Mixer,
+    VoiceId,
+};
+use crcbl_audio::occlusion::{
+    AcousticMaterial,
+    Occlusion,
+};
 use crcbl_client::ClientQueryWorld;
-use crcbl_phys::{ColliderId, QueryFilter, Ray, ShapeHit};
+use crcbl_phys::{
+    ColliderId,
+    QueryFilter,
+    Ray,
+    ShapeHit,
+};
 use glam::DVec3;
 
 /// The most colliders one walk counts between an ear and an emitter, and so

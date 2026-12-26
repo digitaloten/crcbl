@@ -1,18 +1,47 @@
 //! The [`Shell`] implementation, and the window lifecycle it drives.
 
-use core::ffi::{c_int, c_void};
+use core::ffi::{
+    c_int,
+    c_void,
+};
 use core::time::Duration;
 use std::ffi::CString;
 
 use crcbl_core::SurfaceTarget;
 
 use super::{
-    ClipboardOffer, ClipboardRequestId, CloseReply, CursorIcon, DisplayMode, MimeType, MonitorInfo,
-    PhysicalPoint, PhysicalRect, PointerMode, Shell, ShellBackend, ShellCaps, ShellError,
-    ShellEvent, SizeConstraints, TRANSFER_POLL, WindowConfiguration, WindowDesc, WindowId,
-    WindowState, X11Shell, XWindow, ffi,
+    ClipboardOffer,
+    ClipboardRequestId,
+    CloseReply,
+    CursorIcon,
+    DisplayMode,
+    MimeType,
+    MonitorInfo,
+    PhysicalPoint,
+    PhysicalRect,
+    PointerMode,
+    Shell,
+    ShellBackend,
+    ShellCaps,
+    ShellError,
+    ShellEvent,
+    SizeConstraints,
+    TRANSFER_POLL,
+    WindowConfiguration,
+    WindowDesc,
+    WindowId,
+    WindowState,
+    X11Shell,
+    XWindow,
+    ffi,
 };
-use crate::{LogicalRect, LogicalSize, PanelDesc, PopupInput, WindowRole};
+use crate::{
+    LogicalRect,
+    LogicalSize,
+    PanelDesc,
+    PopupInput,
+    WindowRole,
+};
 
 /// Everything a window wants to hear about.
 ///

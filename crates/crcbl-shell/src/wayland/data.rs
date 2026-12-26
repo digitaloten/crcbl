@@ -20,7 +20,11 @@
 //! serves both, and [`super::WaylandShell`] runs one transfer list.
 
 use super::ffi::WlProxy;
-use crate::{MimeType, PhysicalPoint, WindowId};
+use crate::{
+    MimeType,
+    PhysicalPoint,
+    WindowId,
+};
 
 /// A `wl_data_offer` a peer made, and the formats it advertises.
 ///

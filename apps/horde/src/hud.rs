@@ -3,11 +3,19 @@
 
 use std::borrow::Cow;
 
-use crcbl::input::{ActionMap, Device, HintLabels};
+use crcbl::input::{
+    ActionMap,
+    Device,
+    HintLabels,
+};
 use crcbl::math::Vec2;
 use crcbl::ui::draw_list::DrawList;
 
-use crate::game::{ACTION_MOVE, GameState, RenderState};
+use crate::game::{
+    ACTION_MOVE,
+    GameState,
+    RenderState,
+};
 
 /// The HUD's lines, rebuilt only when the numbers behind them change.
 ///
@@ -193,7 +201,13 @@ const HUD_STATE_SIZE: f32 = 14.0;
 #[cfg(test)]
 mod tests {
     use crcbl::core::input::KeyCode;
-    use crcbl::input::{GamepadEvent, GamepadId, GamepadSnapshot, PadAxis, PadKind};
+    use crcbl::input::{
+        GamepadEvent,
+        GamepadId,
+        GamepadSnapshot,
+        PadAxis,
+        PadKind,
+    };
 
     use super::*;
     use crate::game;

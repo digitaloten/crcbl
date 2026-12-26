@@ -49,10 +49,21 @@
 use std::collections::VecDeque;
 use std::time::Duration;
 
-use crate::client::{Client, InputLeadStats, PlayoutStats};
+use crate::client::{
+    Client,
+    InputLeadStats,
+    PlayoutStats,
+};
 use crate::net::Transport;
-use crate::net::reliable::{EndpointStats, MAX_UNRELIABLE_PAYLOAD, STATS_WINDOW};
-use crate::ui::{DebugModule, DebugSection};
+use crate::net::reliable::{
+    EndpointStats,
+    MAX_UNRELIABLE_PAYLOAD,
+    STATS_WINDOW,
+};
+use crate::ui::{
+    DebugModule,
+    DebugSection,
+};
 
 /// How often a link's history takes a sample. Frames come faster; a graph
 /// of every frame would scroll by in a second.

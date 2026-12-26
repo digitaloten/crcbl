@@ -71,7 +71,10 @@ fn a_traced_frame_records_the_loops_phases_in_order_and_at_their_depths() {
     in_a_traced_process(
         "engine::tests::traced::a_traced_frame_records_the_loops_phases_in_order_and_at_their_depths",
         || {
-            use crcbl_core::trace::RecordKind::{SpanBegin, SpanEnd};
+            use crcbl_core::trace::RecordKind::{
+                SpanBegin,
+                SpanEnd,
+            };
 
             let mut engine = hosted(None);
             assert_eq!(

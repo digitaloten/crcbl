@@ -1,8 +1,24 @@
 use crate::itd::ITD_RAMP_FRAMES;
-use crate::itd::tests::{BLOCK, PERIOD, STEP_MARGIN, digest, largest_step, tone, tone_slope};
+use crate::itd::tests::{
+    BLOCK,
+    PERIOD,
+    STEP_MARGIN,
+    digest,
+    largest_step,
+    tone,
+    tone_slope,
+};
 use crate::mix_ramp::tests::peak_tone;
-use crate::mixer::{Bus, Mixer, Voice};
-use crate::{AudioSource, CHANNELS, INTERNAL_SAMPLE_RATE};
+use crate::mixer::{
+    Bus,
+    Mixer,
+    Voice,
+};
+use crate::{
+    AudioSource,
+    CHANNELS,
+    INTERNAL_SAMPLE_RATE,
+};
 
 /// The frame the gain changes at, a block boundary.
 const CHANGE_FRAME: usize = 8 * BLOCK;

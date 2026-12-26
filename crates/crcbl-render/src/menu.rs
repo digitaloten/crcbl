@@ -60,9 +60,17 @@
 #[cfg(test)]
 use crcbl_sprite::load::Loaded;
 use crcbl_sprite::load::load_baked;
-use crcbl_ui::image::{AtlasError, AtlasImage, ImageAtlas, NineSliceImage};
+use crcbl_ui::image::{
+    AtlasError,
+    AtlasImage,
+    ImageAtlas,
+    NineSliceImage,
+};
 use crcbl_ui::menu::MenuSkin;
-use crcbl_ui::{ButtonSkin, SkinInsets};
+use crcbl_ui::{
+    ButtonSkin,
+    SkinInsets,
+};
 
 // `build.rs` writes this: one `*_PNG` and one `*_JSON` per `assets/*.crpix`.
 include!(concat!(env!("OUT_DIR"), "/menu_art.rs"));

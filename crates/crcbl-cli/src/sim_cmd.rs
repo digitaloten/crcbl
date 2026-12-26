@@ -47,15 +47,36 @@ use std::hash::Hasher;
 use std::time::Duration;
 
 use crcbl::core::FrameClock;
-use crcbl::core::rand::{hash_unit, salt};
-use crcbl::core::time::{ManualTime, TimeSource};
-use crcbl::ecs::{Access, ComponentHash, DebugCtx, Entity, Shared, System, SystemTrait, World};
-use crcbl::jobs::{Pool, default_spawner};
+use crcbl::core::rand::{
+    hash_unit,
+    salt,
+};
+use crcbl::core::time::{
+    ManualTime,
+    TimeSource,
+};
+use crcbl::ecs::{
+    Access,
+    ComponentHash,
+    DebugCtx,
+    Entity,
+    Shared,
+    System,
+    SystemTrait,
+    World,
+};
+use crcbl::jobs::{
+    Pool,
+    default_spawner,
+};
 use crcbl::server::sim_hash::hash_world;
 
 use crate::args::SimArgs;
 use crate::json::Json;
-use crate::report::{Failure, Outcome};
+use crate::report::{
+    Failure,
+    Outcome,
+};
 
 /// Runs `crcbl sim`.
 ///
@@ -451,7 +472,10 @@ impl SystemTrait for CounterSystem {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::args::{DEFAULT_SIM_THREADS, DEFAULT_SIM_TICK_HZ};
+    use crate::args::{
+        DEFAULT_SIM_THREADS,
+        DEFAULT_SIM_TICK_HZ,
+    };
     use crcbl::args::MAX_TICK_HZ;
     use crcbl::core::TickId;
 

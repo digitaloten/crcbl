@@ -116,14 +116,47 @@ pub mod web;
 #[cfg(test)]
 mod fixture;
 
-pub use anim::{Playable, Player, playable_of};
-pub use app::{
-    LISTING_KEY, Loop, PendingLoop, REFRAME_KEY, SKELETON_KEY, Summary, Viewer, ViewerError, run,
-    start, with_shell,
+pub use anim::{
+    Playable,
+    Player,
+    playable_of,
 };
-pub use args::{DEFAULT_TICK_HZ, Invocation, Options, USAGE, parse};
+pub use app::{
+    LISTING_KEY,
+    Loop,
+    PendingLoop,
+    REFRAME_KEY,
+    SKELETON_KEY,
+    Summary,
+    Viewer,
+    ViewerError,
+    run,
+    start,
+    with_shell,
+};
+pub use args::{
+    DEFAULT_TICK_HZ,
+    Invocation,
+    Options,
+    USAGE,
+    parse,
+};
 pub use controls::Controls;
 pub use listing::Listing;
-pub use menu::{MenuKind, Menus};
-pub use model::{LoadError, Model, Rig, load, load_bytes, load_from, world_bounds};
-pub use shelf::{SHELF, ShelfModel};
+pub use menu::{
+    MenuKind,
+    Menus,
+};
+pub use model::{
+    LoadError,
+    Model,
+    Rig,
+    load,
+    load_bytes,
+    load_from,
+    world_bounds,
+};
+pub use shelf::{
+    SHELF,
+    ShelfModel,
+};

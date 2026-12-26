@@ -227,7 +227,10 @@ const COMPILE_WINDOW_BOUND: Duration = Duration::from_secs(30);
 #[test]
 #[ignore = "needs a real D3D12 device; run tests/run-dx12-e2e.sh"]
 fn a_pipeline_compile_releases_the_device_lock_and_keeps_what_it_reads() {
-    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::atomic::{
+        AtomicBool,
+        Ordering,
+    };
     use std::sync::mpsc;
 
     let (_instance, device) = open_device();

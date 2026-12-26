@@ -31,6 +31,23 @@ pub mod sim;
 #[cfg(target_arch = "wasm32")]
 pub mod web;
 
-pub use app::{Bracket, BracketError, Loop, PendingLoop, Summary, run, start, with_shell};
-pub use args::{Invocation, Options, USAGE, parse};
-pub use menu::{MenuKind, Menus};
+pub use app::{
+    Bracket,
+    BracketError,
+    Loop,
+    PendingLoop,
+    Summary,
+    run,
+    start,
+    with_shell,
+};
+pub use args::{
+    Invocation,
+    Options,
+    USAGE,
+    parse,
+};
+pub use menu::{
+    MenuKind,
+    Menus,
+};

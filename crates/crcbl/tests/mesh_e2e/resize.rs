@@ -7,12 +7,27 @@
 //! dragged does not leak one set of scene targets per size it passed through.
 
 use crate::harness::Headless;
-use crate::mesh_scene::{MESH_EXTENT, mesh_camera, place_cube};
+use crate::mesh_scene::{
+    MESH_EXTENT,
+    mesh_camera,
+    place_cube,
+};
 use crate::shadow_cache::turning_sun;
 use crcbl::hal::{
-    CommandEncoderDesc, CompositeAlpha, PresentInfo, PresentMode, SubmitInfo, SwapchainDesc,
+    CommandEncoderDesc,
+    CompositeAlpha,
+    PresentInfo,
+    PresentMode,
+    SubmitInfo,
+    SwapchainDesc,
 };
-use crcbl::render::{ForwardRenderer, PassKind, Projection, RenderGraph, TransientPool};
+use crcbl::render::{
+    ForwardRenderer,
+    PassKind,
+    Projection,
+    RenderGraph,
+    TransientPool,
+};
 
 /// A resize storm, driven through the **render graph** rather than around it.
 ///

@@ -1,6 +1,13 @@
 use super::*;
-use crate::{ActionOverride, ActionValue, Repeat};
-use crcbl_core::input::{KeyCode, PointerButton};
+use crate::{
+    ActionOverride,
+    ActionValue,
+    Repeat,
+};
+use crcbl_core::input::{
+    KeyCode,
+    PointerButton,
+};
 
 /// An asset in the form [`ActionMap::to_ron`] writes: one field a line, empty
 /// lists left out, the device lists in [`DEVICE_LISTS`] order.

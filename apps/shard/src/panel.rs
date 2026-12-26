@@ -68,16 +68,43 @@
 //! stack carries, which is why [`draw`] takes a seed. `crate::loot` argues why
 //! nothing stores it.
 
-use crcbl::core::input::{ContactId, TouchPhase};
-use crcbl::inventory::{Cell, Grid, InventoryError, Placement, SlotId};
-use crcbl::math::{UVec2, Vec2};
+use crcbl::core::input::{
+    ContactId,
+    TouchPhase,
+};
+use crcbl::inventory::{
+    Cell,
+    Grid,
+    InventoryError,
+    Placement,
+    SlotId,
+};
+use crcbl::math::{
+    UVec2,
+    Vec2,
+};
 use crcbl::ui::draw_list::DrawList;
-use crcbl::ui::grid_drag::{CellGrid, DragInput, DropFeedback, Ghost, GridDrag, Grip};
+use crcbl::ui::grid_drag::{
+    CellGrid,
+    DragInput,
+    DropFeedback,
+    Ghost,
+    GridDrag,
+    Grip,
+};
 use crcbl::ui::text::FontAtlas;
-use crcbl::ui::widget::{ButtonState, NATURAL_FONT_SIZE, UiState, WidgetId};
+use crcbl::ui::widget::{
+    ButtonState,
+    NATURAL_FONT_SIZE,
+    UiState,
+    WidgetId,
+};
 
 use crate::foe::FOES;
-use crate::loot::{self, Rarity};
+use crate::loot::{
+    self,
+    Rarity,
+};
 
 /// The panel's own background, a shade darker than [`crate::page`]'s so the two
 /// read as different surfaces when they overlap.
@@ -468,10 +495,16 @@ fn summary(grid: &Grid) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl::inventory::{Rotation, Stack};
+    use crcbl::inventory::{
+        Rotation,
+        Stack,
+    };
     use crcbl::ui::draw_list::DrawCommand;
     use crcbl::ui::grid_drag::LONG_PRESS;
-    use crcbl::ui::tree::{Direction, NavInput};
+    use crcbl::ui::tree::{
+        Direction,
+        NavInput,
+    };
     use crcbl::ui::widget::PointerInput;
     use std::time::Duration;
 

@@ -143,7 +143,10 @@ struct Arm {
 /// whose rotations are all unit.
 #[test]
 fn the_walk_finds_every_rotation_off_unit_by_its_path() {
-    use crcbl_reflect::{Value, set_path};
+    use crcbl_reflect::{
+        Value,
+        set_path,
+    };
 
     let mut rig = Rig::default();
     assert_eq!(fault_in(&rig), None);

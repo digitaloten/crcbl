@@ -151,7 +151,11 @@ fn the_loop_keeps_one_frame_executing_while_it_records_the_next() {
 /// present wait use, not the default.
 #[test]
 fn a_deeper_ring_keeps_more_frames_in_flight() {
-    use crcbl_hal::null::{Event, NullInstance, Recorder};
+    use crcbl_hal::null::{
+        Event,
+        NullInstance,
+        Recorder,
+    };
 
     const DEPTH: usize = FRAMES_IN_FLIGHT + 1;
     let (shell, window) = shell();

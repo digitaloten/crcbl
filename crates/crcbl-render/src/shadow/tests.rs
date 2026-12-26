@@ -1,6 +1,11 @@
 use super::filter::FILTERS;
 use super::selection::{
-    HOLD_RATIO, LEVEL_HOLD_RATIO, WHOLE_CELL_COVERAGE, coverage, level_threshold, map_extent,
+    HOLD_RATIO,
+    LEVEL_HOLD_RATIO,
+    WHOLE_CELL_COVERAGE,
+    coverage,
+    level_threshold,
+    map_extent,
     tile_level,
 };
 use super::*;

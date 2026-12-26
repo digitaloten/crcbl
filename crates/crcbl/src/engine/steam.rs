@@ -32,9 +32,15 @@
 //! types they name, do not exist.
 
 use crcbl_input::GamepadEvent;
-use crcbl_steam::{SteamEvent, SteamPads};
+use crcbl_steam::{
+    SteamEvent,
+    SteamPads,
+};
 
-use super::{HostedGame, PadSource};
+use super::{
+    HostedGame,
+    PadSource,
+};
 
 /// Steam as the loop pumps it: [`crcbl_steam::Steam`], or a test's script.
 pub trait SteamSource {
@@ -136,7 +142,10 @@ impl<A: PadSource> PadSource for Beside<A> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl_input::{GamepadId, PadKind};
+    use crcbl_input::{
+        GamepadId,
+        PadKind,
+    };
 
     /// A pad source that reports one connection under its own id.
     struct One(u32);

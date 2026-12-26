@@ -2,8 +2,22 @@
 //! rejection and thin-sliver nearest-sample fallback.
 
 use super::harness::{
-    Chain, EXTENT, FOV_Y, HALO_LINE_Y, Knobs, MESSAGE_SAMPLES, NEAR, PLATE_COLUMNS, PLATE_LIFT,
-    RADIUS, Run, WALL_Z, depth_image, depth_of, lifted_depth, run_passes,
+    Chain,
+    EXTENT,
+    FOV_Y,
+    HALO_LINE_Y,
+    Knobs,
+    MESSAGE_SAMPLES,
+    NEAR,
+    PLATE_COLUMNS,
+    PLATE_LIFT,
+    RADIUS,
+    Run,
+    WALL_Z,
+    depth_image,
+    depth_of,
+    lifted_depth,
+    run_passes,
 };
 use crate::harness::Headless;
 use crcbl::hal::Features;

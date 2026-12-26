@@ -1,12 +1,27 @@
 //! Occlusion-query readback probe: state codes, fixtures, [`Probe`] methods, and wasm exports.
 
 use crcbl_hal::{
-    BufferCopy, BufferDesc, BufferHandle, BufferUsage, CommandBufferHandle, CommandEncoderDesc,
-    MemoryLocation, QueryKind, QuerySetDesc, QuerySetHandle, QueueHandle, ReadbackDesc,
-    ReadbackHandle, SubmitInfo,
+    BufferCopy,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    CommandBufferHandle,
+    CommandEncoderDesc,
+    MemoryLocation,
+    QueryKind,
+    QuerySetDesc,
+    QuerySetHandle,
+    QueueHandle,
+    ReadbackDesc,
+    ReadbackHandle,
+    SubmitInfo,
 };
 
-use super::{Probe, ReadbackState, probe_handle};
+use super::{
+    Probe,
+    ReadbackState,
+    probe_handle,
+};
 use crate::reply::Reply;
 
 /// Nothing has been asked, or there is no channel to ask through.

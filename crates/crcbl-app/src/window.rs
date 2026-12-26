@@ -3,8 +3,16 @@
 
 use std::time::Duration;
 
-use crcbl_core::time::{MonotonicTime, TimeSource};
-use crcbl_shell::{Shell, ShellError, ShellEvent, WindowId};
+use crcbl_core::time::{
+    MonotonicTime,
+    TimeSource,
+};
+use crcbl_shell::{
+    Shell,
+    ShellError,
+    ShellEvent,
+    WindowId,
+};
 
 /// How long to wait for the window to configure before giving up.
 pub const CONFIGURE_TIMEOUT: Duration = Duration::from_secs(10);
@@ -134,7 +142,10 @@ pub fn wait_for_configure<S: Shell + ?Sized>(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl_shell::{HeadlessShell, WindowDesc};
+    use crcbl_shell::{
+        HeadlessShell,
+        WindowDesc,
+    };
 
     /// **What arrives before the first size reaches the caller**, in order,
     /// rather than being counted and dropped: the refused launch a launcher

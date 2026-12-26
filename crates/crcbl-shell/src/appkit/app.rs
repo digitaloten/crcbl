@@ -48,14 +48,35 @@
 
 use core::ffi::CStr;
 use core::ptr;
-use std::cell::{Cell, RefCell};
+use std::cell::{
+    Cell,
+    RefCell,
+};
 use std::path::PathBuf;
 use std::sync::OnceLock;
 
-use crate::{PhysicalRect, ShellBackend, ShellError, TextPurpose};
+use crate::{
+    PhysicalRect,
+    ShellBackend,
+    ShellError,
+    TextPurpose,
+};
 
-use super::events::{RawEvent, enqueue};
-use super::ffi::{self, Class, Id, Imp, ObjcBool, Pool, Sel, YES, value};
+use super::events::{
+    RawEvent,
+    enqueue,
+};
+use super::ffi::{
+    self,
+    Class,
+    Id,
+    Imp,
+    ObjcBool,
+    Pool,
+    Sel,
+    YES,
+    value,
+};
 
 /// Everything the delegate and view callbacks write into, and the pump reads out
 /// of.

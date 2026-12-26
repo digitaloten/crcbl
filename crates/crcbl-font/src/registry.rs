@@ -17,7 +17,10 @@
 //! links to it for the chars it lacks, one `file,face[,scale,scale]` string
 //! per face.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 use crate::face;
 

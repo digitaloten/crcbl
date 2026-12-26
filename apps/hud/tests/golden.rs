@@ -59,7 +59,11 @@
 #![cfg(feature = "golden-e2e")]
 
 use crcbl_golden::Image;
-use crcbl_sample_test::{Block, SampleRun, required_backend};
+use crcbl_sample_test::{
+    Block,
+    SampleRun,
+    required_backend,
+};
 
 /// How many frames the run presents before the one that gets written.
 ///

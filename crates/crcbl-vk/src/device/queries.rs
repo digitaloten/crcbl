@@ -1,12 +1,28 @@
 //! Query sets, their results and the GPU clock.
 
 use ash::vk;
-use crcbl_hal::{BackendKind, Features, HalError, QueryKind, QuerySetDesc, QuerySetHandle};
+use crcbl_hal::{
+    BackendKind,
+    Features,
+    HalError,
+    QueryKind,
+    QuerySetDesc,
+    QuerySetHandle,
+};
 
 use crate::conv;
-use crate::handle::{lookup, take_owned};
+use crate::handle::{
+    lookup,
+    take_owned,
+};
 
-use super::{DeviceInner, QuerySetEntry, Trash, VkDevice, not_yet};
+use super::{
+    DeviceInner,
+    QuerySetEntry,
+    Trash,
+    VkDevice,
+    not_yet,
+};
 
 impl VkDevice {
     /// Reads `count` queries of one statistics pool with their availability:

@@ -2,7 +2,12 @@
 
 use glam::DVec3;
 
-use super::arc::{ARC_TIME_TOLERANCE, AcceleratedPath, ArcHit, earliest_contact};
+use super::arc::{
+    ARC_TIME_TOLERANCE,
+    AcceleratedPath,
+    ArcHit,
+    earliest_contact,
+};
 
 /// Relative coordinate allowance when separating from a rejected contact.
 /// The signed gap and supporting-plane height use different arithmetic;

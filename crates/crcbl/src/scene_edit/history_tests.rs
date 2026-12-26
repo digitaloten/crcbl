@@ -1,7 +1,11 @@
 //! The history beside a scene on disk: read back across documents, bound to
 //! the scene's bytes, bounded, and refused whole when anything in it is off.
 
-use super::tests::{BLOCKS, one_block, vocabulary};
+use super::tests::{
+    BLOCKS,
+    one_block,
+    vocabulary,
+};
 use super::*;
 use crate::shaders::sha256::sha256;
 

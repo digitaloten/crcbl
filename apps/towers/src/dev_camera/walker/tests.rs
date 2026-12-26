@@ -4,8 +4,15 @@
 
 use super::*;
 use crate::game::DEFAULT_TICK_HZ;
-use crate::map::{LANE_HEIGHT, PAD_HEIGHT, TOWER_RADIUS};
-use crate::tower::{Kind, TowerView};
+use crate::map::{
+    LANE_HEIGHT,
+    PAD_HEIGHT,
+    TOWER_RADIUS,
+};
+use crate::tower::{
+    Kind,
+    TowerView,
+};
 
 /// One tick at the default rate.
 const DT: f64 = 1.0 / DEFAULT_TICK_HZ as f64;

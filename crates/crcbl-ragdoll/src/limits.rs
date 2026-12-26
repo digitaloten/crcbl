@@ -9,9 +9,18 @@
 
 use core::f64::consts::PI;
 
-use crcbl_phys::{Spring, rotation_from_scaled_axis};
-use glam::{DQuat, DVec3};
-use serde::{Deserialize, Serialize};
+use crcbl_phys::{
+    Spring,
+    rotation_from_scaled_axis,
+};
+use glam::{
+    DQuat,
+    DVec3,
+};
+use serde::{
+    Deserialize,
+    Serialize,
+};
 
 /// A soft zone on one axis: free between `lower` and `upper`, resisted from
 /// each out to the hard limit on its side.

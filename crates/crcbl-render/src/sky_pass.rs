@@ -64,15 +64,41 @@
 //! *change* to those frames rather than an absence.
 
 use crcbl_hal::{
-    BindGroupDesc, BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindingFlags, BindingKind, BindingResource, BufferDesc, BufferHandle, BufferUsage, ClearValue,
-    ColorTargetState, Device, Format, GraphicsPipelineHandle, HalError, LoadOp, MemoryLocation,
-    PipelineLayoutDesc, PipelineLayoutHandle, ShaderStages, StoreOp,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    ClearValue,
+    ColorTargetState,
+    Device,
+    Format,
+    GraphicsPipelineHandle,
+    HalError,
+    LoadOp,
+    MemoryLocation,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    ShaderStages,
+    StoreOp,
     check_portable_storage_buffers,
 };
-use crcbl_shaders::{SKY, atmosphere, sky};
+use crcbl_shaders::{
+    SKY,
+    atmosphere,
+    sky,
+};
 
-use crate::graph::{ImageId, RenderGraph};
+use crate::graph::{
+    ImageId,
+    RenderGraph,
+};
 use crate::partial::Partial;
 
 /// Vertices in the over-sized full-screen triangle `sky.slang` generates from

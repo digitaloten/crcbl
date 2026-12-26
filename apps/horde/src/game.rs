@@ -99,19 +99,48 @@
 //! that starts the run on the opening frame would be one the simulation never
 //! heard about.
 
-use std::cell::{Cell, RefCell};
+use std::cell::{
+    Cell,
+    RefCell,
+};
 use std::collections::HashMap;
-use std::sync::atomic::{AtomicU32, Ordering};
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::atomic::{
+    AtomicU32,
+    Ordering,
+};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+};
 use std::time::Duration;
 
 use crcbl::core::input::KeyCode;
-use crcbl::ecs::{ClientInputs, Entity, GameModule, World};
-use crcbl::input::{ActionMap, GamepadEvent};
-use crcbl::jobs::{Inline, Pool, Spawn, default_spawner};
+use crcbl::ecs::{
+    ClientInputs,
+    Entity,
+    GameModule,
+    World,
+};
+use crcbl::input::{
+    ActionMap,
+    GamepadEvent,
+};
+use crcbl::jobs::{
+    Inline,
+    Pool,
+    Spawn,
+    default_spawner,
+};
 use crcbl::math::DVec3;
 use crcbl::net::ProtocolCompatibility;
-use crcbl::phys::{ColliderComponent, PhysicsSystem, QueryScratch, RigidBody, Transform};
+use crcbl::phys::{
+    ColliderComponent,
+    PhysicsSystem,
+    QueryScratch,
+    RigidBody,
+    Transform,
+};
 use crcbl::session::Loopback;
 
 /// Distinct from breakout's, flappy's and asteroids', because they are distinct

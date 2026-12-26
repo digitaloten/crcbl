@@ -49,17 +49,46 @@
 //! [`OCCLUSION_MAX_LEVELS`]: crcbl_shaders::cull::OCCLUSION_MAX_LEVELS
 
 use crcbl_hal::{
-    BindGroupDesc, BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource, ClearValue, Device, Format,
-    GraphicsPipelineHandle, HalError, ImageDesc, ImageHandle, ImageSubresourceRange, ImageType,
-    ImageUsage, ImageViewDesc, ImageViewHandle, ImageViewType, LoadOp, PipelineLayoutDesc,
-    PipelineLayoutHandle, ResourceState, SampleType, ShaderStages, StoreOp,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    ClearValue,
+    Device,
+    Format,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageDesc,
+    ImageHandle,
+    ImageSubresourceRange,
+    ImageType,
+    ImageUsage,
+    ImageViewDesc,
+    ImageViewHandle,
+    ImageViewType,
+    LoadOp,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    ResourceState,
+    SampleType,
+    ShaderStages,
+    StoreOp,
     check_portable_storage_buffers,
 };
 use crcbl_shaders::HIZ;
 use crcbl_shaders::cull::OCCLUSION_MAX_LEVELS;
 
-use crate::graph::{ImageId, ImportedImage, InitialClaim, RenderGraph};
+use crate::graph::{
+    ImageId,
+    ImportedImage,
+    InitialClaim,
+    RenderGraph,
+};
 use crate::partial::Partial;
 use crate::ssao::cached_group;
 use crate::transient::TransientPool;

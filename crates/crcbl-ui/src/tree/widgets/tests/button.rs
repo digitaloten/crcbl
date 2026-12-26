@@ -1,7 +1,10 @@
 //! The button and the checkbox: instant activation by pointer and by pad.
 
 use super::*;
-use crate::tree::{Engagement, Response};
+use crate::tree::{
+    Engagement,
+    Response,
+};
 
 /// **A button fires on a click and on accept through the one `clicked`, and
 /// never engages** — for one frame each time, and a press that slides off it

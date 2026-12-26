@@ -6,7 +6,11 @@
 
 use crate::draw_list::DrawList;
 use crate::image::NineSliceImage;
-use crate::text::{FontAtlas, GLYPH_HEIGHT, LINE_HEIGHT};
+use crate::text::{
+    FontAtlas,
+    GLYPH_HEIGHT,
+    LINE_HEIGHT,
+};
 use glam::Vec2;
 
 /// The font size at which the built-in atlas renders 1:1.

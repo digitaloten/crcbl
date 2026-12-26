@@ -27,7 +27,10 @@
 //! As the engine's watch: a browser has no filesystem to look at, so this is
 //! absent on `wasm32` rather than present and silent.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::time::Duration;
 
 use crate::assets::watch::PolledWatch;

@@ -239,7 +239,8 @@ fn d3d12_buffers_of_every_memory_location_create_and_then_stop_resolving() {
 #[ignore = "needs a real D3D12 device; run tests/run-dx12-e2e.sh"]
 fn an_upload_buffer_is_on_the_gpu_upload_heap_where_the_device_has_one() {
     use windows::Win32::Graphics::Direct3D12::{
-        D3D12_FEATURE_D3D12_OPTIONS16, D3D12_FEATURE_DATA_D3D12_OPTIONS16,
+        D3D12_FEATURE_D3D12_OPTIONS16,
+        D3D12_FEATURE_DATA_D3D12_OPTIONS16,
     };
 
     let (_instance, device) = open_device();

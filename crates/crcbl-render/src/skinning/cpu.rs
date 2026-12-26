@@ -1,9 +1,20 @@
 //! CPU skinning oracle matching `crates/crcbl-shaders/shaders/skinning.slang`.
 
 use crcbl_shaders::mesh::MeshVertex;
-use crcbl_shaders::skinning::{JOINTS_PER_VERTEX, SkinBinding};
-use crcbl_shaders::vertex::{QTangent, TangentFrame};
-use glam::{Mat3, Mat4, Vec3, Vec4};
+use crcbl_shaders::skinning::{
+    JOINTS_PER_VERTEX,
+    SkinBinding,
+};
+use crcbl_shaders::vertex::{
+    QTangent,
+    TangentFrame,
+};
+use glam::{
+    Mat3,
+    Mat4,
+    Vec3,
+    Vec4,
+};
 
 /// The matrix `computeMain` blends before it transforms anything: the four
 /// palette matrices scaled by the four weights and summed.

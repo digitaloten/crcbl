@@ -14,13 +14,32 @@
 //! Every bound was measured before it was written down, on 2026-09-23.
 
 use crcbl_core::trig;
-use crcbl_ecs::{Entity, SystemTrait as _};
-use crcbl_phys::{
-    ColliderComponent, CollisionFilter, CompoundPart, CompoundShape, ContactSettings,
-    DistanceJoint, GravityForce, Joint, JointKind, MassProperties, PhysicsSystem, RigidBody,
-    SurfaceMaterial, Transform, rotation_from_scaled_axis,
+use crcbl_ecs::{
+    Entity,
+    SystemTrait as _,
 };
-use glam::{DMat3, DQuat, DVec3};
+use crcbl_phys::{
+    ColliderComponent,
+    CollisionFilter,
+    CompoundPart,
+    CompoundShape,
+    ContactSettings,
+    DistanceJoint,
+    GravityForce,
+    Joint,
+    JointKind,
+    MassProperties,
+    PhysicsSystem,
+    RigidBody,
+    SurfaceMaterial,
+    Transform,
+    rotation_from_scaled_axis,
+};
+use glam::{
+    DMat3,
+    DQuat,
+    DVec3,
+};
 
 /// The tick every test steps by: the engine's default 60 Hz.
 const DT: f64 = 1.0 / 60.0;

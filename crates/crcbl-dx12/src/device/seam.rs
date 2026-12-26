@@ -5,15 +5,52 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use crcbl_hal::{
-    AcquiredFrame, BackendKind, BindGroupDesc, BindGroupEntry, BindGroupHandle,
-    BindGroupLayoutDesc, BindGroupLayoutHandle, BufferDesc, BufferHandle, Capability,
-    CommandBufferHandle, CommandEncoder, CommandEncoderDesc, ComputePipelineDesc,
-    ComputePipelineHandle, Device, DeviceCaps, DisplayTiming, GraphicsPipelineDesc,
-    GraphicsPipelineHandle, HalError, ImageDesc, ImageHandle, ImageViewDesc, ImageViewHandle,
-    PipelineLayoutDesc, PipelineLayoutHandle, PresentInfo, QuerySetDesc, QuerySetHandle,
-    QueueHandle, QueueKind, ReadbackDesc, ReadbackHandle, ReadbackState, SamplerDesc,
-    SamplerHandle, SemaphoreDesc, SemaphoreHandle, ShaderModuleDesc, ShaderModuleHandle,
-    SubmitInfo, Support, SurfaceError, SwapchainDesc, SwapchainHandle,
+    AcquiredFrame,
+    BackendKind,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutHandle,
+    BufferDesc,
+    BufferHandle,
+    Capability,
+    CommandBufferHandle,
+    CommandEncoder,
+    CommandEncoderDesc,
+    ComputePipelineDesc,
+    ComputePipelineHandle,
+    Device,
+    DeviceCaps,
+    DisplayTiming,
+    GraphicsPipelineDesc,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageDesc,
+    ImageHandle,
+    ImageViewDesc,
+    ImageViewHandle,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    PresentInfo,
+    QuerySetDesc,
+    QuerySetHandle,
+    QueueHandle,
+    QueueKind,
+    ReadbackDesc,
+    ReadbackHandle,
+    ReadbackState,
+    SamplerDesc,
+    SamplerHandle,
+    SemaphoreDesc,
+    SemaphoreHandle,
+    ShaderModuleDesc,
+    ShaderModuleHandle,
+    SubmitInfo,
+    Support,
+    SurfaceError,
+    SwapchainDesc,
+    SwapchainHandle,
 };
 
 use super::Dx12Device;
@@ -21,13 +58,26 @@ use crate::command::Dx12CommandEncoder;
 use crate::handle;
 
 #[cfg(doc)]
-use super::{DeviceInner, QuerySetEntry, ReadbackWait, SemaphoreEntry};
+use super::{
+    DeviceInner,
+    QuerySetEntry,
+    ReadbackWait,
+    SemaphoreEntry,
+};
 #[cfg(doc)]
 use crate::query::QueryLayout;
 #[cfg(doc)]
-use crate::{present, query, sync};
+use crate::{
+    present,
+    query,
+    sync,
+};
 #[cfg(doc)]
-use crcbl_hal::{Features, MemoryLocation, SemaphoreKind};
+use crcbl_hal::{
+    Features,
+    MemoryLocation,
+    SemaphoreKind,
+};
 #[cfg(doc)]
 use std::sync::Mutex;
 

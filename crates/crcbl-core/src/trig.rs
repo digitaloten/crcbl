@@ -65,7 +65,11 @@
 //! and [`MAX_ATAN2_ULP`] its measured bound.
 
 mod atan;
-pub use atan::{MAX_ATAN2_ULP, atan, atan2};
+pub use atan::{
+    MAX_ATAN2_ULP,
+    atan,
+    atan2,
+};
 
 /// `2/π`. Turns an angle into quarter turns, so the nearest whole number of
 /// them can be taken out of it.

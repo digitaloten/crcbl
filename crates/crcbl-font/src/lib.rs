@@ -125,7 +125,10 @@ mod platform;
 mod platform;
 
 pub use bytes::FaceBytes;
-use face::{Face, same_family};
+use face::{
+    Face,
+    same_family,
+};
 
 /// `font-weight: normal`.
 pub const NORMAL_WEIGHT: u16 = 400;

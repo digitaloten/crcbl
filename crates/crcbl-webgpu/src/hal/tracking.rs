@@ -3,7 +3,12 @@
 
 use std::collections::VecDeque;
 
-use crcbl_hal::{ImageHandle, ImageViewHandle, MemoryLocation, QuerySetHandle};
+use crcbl_hal::{
+    ImageHandle,
+    ImageViewHandle,
+    MemoryLocation,
+    QuerySetHandle,
+};
 
 use crate::reply::Reply;
 

@@ -19,16 +19,27 @@ pub(crate) mod identity;
 mod listener;
 mod transport;
 
-use std::{cell::RefCell, collections::VecDeque, rc::Weak};
+use std::{
+    cell::RefCell,
+    collections::VecDeque,
+    rc::Weak,
+};
 
 pub use end_reason::EndReason;
 pub use listener::SteamListener;
-pub use transport::{MAX_MESSAGE_BYTES, SteamTransport};
+pub use transport::{
+    MAX_MESSAGE_BYTES,
+    SteamTransport,
+};
 
 use crate::{
-    Steam, SteamId,
+    Steam,
+    SteamId,
     callbacks::fixed_string,
-    ffi::structs::{SteamNetworkingIdentity, SteamRelayNetworkStatus},
+    ffi::structs::{
+        SteamNetworkingIdentity,
+        SteamRelayNetworkStatus,
+    },
 };
 
 /// The Steam id an identity from a callback names, if it names one.
@@ -217,7 +228,11 @@ impl Networking<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{AppId, client::init_on, testing};
+    use crate::{
+        AppId,
+        client::init_on,
+        testing,
+    };
 
     #[test]
     fn availability_maps_valves_values_and_keeps_the_rest() {

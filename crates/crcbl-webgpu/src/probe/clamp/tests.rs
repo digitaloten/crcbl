@@ -1,18 +1,39 @@
 use crcbl_hal::DeviceCaps;
 
 use super::shim::{
-    __crcbl_web_gpu_probe_clamp, __crcbl_web_gpu_probe_clamp_bytes_len,
-    __crcbl_web_gpu_probe_clamp_bytes_ptr, __crcbl_web_gpu_probe_clamp_poll,
-    __crcbl_web_gpu_probe_clamp_reason_len, __crcbl_web_gpu_probe_clamp_reason_ptr,
-    __crcbl_web_gpu_probe_clamp_state, __crcbl_web_gpu_probe_clamp_supported,
+    __crcbl_web_gpu_probe_clamp,
+    __crcbl_web_gpu_probe_clamp_bytes_len,
+    __crcbl_web_gpu_probe_clamp_bytes_ptr,
+    __crcbl_web_gpu_probe_clamp_poll,
+    __crcbl_web_gpu_probe_clamp_reason_len,
+    __crcbl_web_gpu_probe_clamp_reason_ptr,
+    __crcbl_web_gpu_probe_clamp_state,
+    __crcbl_web_gpu_probe_clamp_supported,
 };
 use super::*;
-use crate::probe::shim::{__crcbl_web_gpu_probe_device, __crcbl_web_gpu_probe_device_state};
-use crate::probe::tests::{
-    deliver, device_caps, export_reason, grant, granted, open_device, take_frame, wgsl_colour,
+use crate::probe::shim::{
+    __crcbl_web_gpu_probe_device,
+    __crcbl_web_gpu_probe_device_state,
 };
-use crate::probe::{DEVICE_OPENED, PROBE, PROBE_DISPATCH_INDIRECT_HOST_BUFFER};
-use crate::{Command, ReplyWriter};
+use crate::probe::tests::{
+    deliver,
+    device_caps,
+    export_reason,
+    grant,
+    granted,
+    open_device,
+    take_frame,
+    wgsl_colour,
+};
+use crate::probe::{
+    DEVICE_OPENED,
+    PROBE,
+    PROBE_DISPATCH_INDIRECT_HOST_BUFFER,
+};
+use crate::{
+    Command,
+    ReplyWriter,
+};
 
 /// **The shader paints the colour the gate calls "the triangle rasterised".**
 #[test]

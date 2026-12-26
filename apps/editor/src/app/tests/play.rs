@@ -9,7 +9,12 @@
 
 use super::*;
 
-use crate::document::play_tests::{DRIFT_M, TICK, drifting, drifting_document};
+use crate::document::play_tests::{
+    DRIFT_M,
+    TICK,
+    drifting,
+    drifting_document,
+};
 
 /// An editor on the compiled-in scene and the drifting vocabulary, whose
 /// frames are each one of the module's ticks long — so a frame of play is a
@@ -483,7 +488,10 @@ fn the_play_strip_places_a_tower_and_a_taken_plot_is_refused_on_the_status_line(
 /// after costs that kind's price.
 #[test]
 fn the_strips_kind_choice_steps_and_the_build_takes_it() {
-    use crcbl_towers::tower::{ALL, Kind};
+    use crcbl_towers::tower::{
+        ALL,
+        Kind,
+    };
 
     let (_field, mut editor) = towers_editor(40, 1);
     tap(&mut editor, KeyCode::F5);

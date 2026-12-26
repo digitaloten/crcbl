@@ -15,10 +15,20 @@
 //! `the_ranged_field_stopped_at_its_maximum_and_is_shown_at_its_steps_decimals`.
 
 use crcbl::screenshot::{
-    Scene, UI_INSPECTOR_ENGAGED, UI_INSPECTOR_GAUGE_FILL, UI_INSPECTOR_GAUGE_TRACK,
-    UI_INSPECTOR_GAUGE_WIDTH, UI_INSPECTOR_HEIGHT_MAX, UI_INSPECTOR_NESTED,
-    UI_INSPECTOR_NESTED_ROWS, UI_INSPECTOR_ROW, UI_INSPECTOR_SHUT_ROWS, UI_INSPECTOR_TOP_ROWS,
-    UiInspectorLayout, ui_inspector_gauge, ui_inspector_layout,
+    Scene,
+    UI_INSPECTOR_ENGAGED,
+    UI_INSPECTOR_GAUGE_FILL,
+    UI_INSPECTOR_GAUGE_TRACK,
+    UI_INSPECTOR_GAUGE_WIDTH,
+    UI_INSPECTOR_HEIGHT_MAX,
+    UI_INSPECTOR_NESTED,
+    UI_INSPECTOR_NESTED_ROWS,
+    UI_INSPECTOR_ROW,
+    UI_INSPECTOR_SHUT_ROWS,
+    UI_INSPECTOR_TOP_ROWS,
+    UiInspectorLayout,
+    ui_inspector_gauge,
+    ui_inspector_layout,
 };
 use crcbl_golden::Image;
 use glam::Vec2;

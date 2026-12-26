@@ -10,12 +10,25 @@
 use std::collections::BTreeSet;
 
 use crcbl::screenshot::{
-    Scene, UI_TEXT_INPUT_CARET, UI_TEXT_INPUT_CARET_WIDTH, UI_TEXT_INPUT_INSET_X,
-    UI_TEXT_INPUT_INSET_Y, UI_TEXT_INPUT_LONG, UI_TEXT_INPUT_PICK, UI_TEXT_INPUT_PICKED,
-    UI_TEXT_INPUT_PLACEHOLDER, UI_TEXT_INPUT_SECRET, UI_TEXT_INPUT_SELECTION, UI_TEXT_INPUT_TEXT,
-    UiTextInputLayout, ui_text_input_layout,
+    Scene,
+    UI_TEXT_INPUT_CARET,
+    UI_TEXT_INPUT_CARET_WIDTH,
+    UI_TEXT_INPUT_INSET_X,
+    UI_TEXT_INPUT_INSET_Y,
+    UI_TEXT_INPUT_LONG,
+    UI_TEXT_INPUT_PICK,
+    UI_TEXT_INPUT_PICKED,
+    UI_TEXT_INPUT_PLACEHOLDER,
+    UI_TEXT_INPUT_SECRET,
+    UI_TEXT_INPUT_SELECTION,
+    UI_TEXT_INPUT_TEXT,
+    UiTextInputLayout,
+    ui_text_input_layout,
 };
-use crcbl::ui::{GLYPH_ADVANCE, LINE_HEIGHT};
+use crcbl::ui::{
+    GLYPH_ADVANCE,
+    LINE_HEIGHT,
+};
 use crcbl_golden::Image;
 use glam::Vec2;
 

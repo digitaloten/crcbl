@@ -3,11 +3,23 @@
 //! that a headless run hears nothing — and the bars over the creeps.
 
 use crcbl::core::input::KeyCode;
-use crcbl::engine::{ExitReason, HostedGame};
+use crcbl::engine::{
+    ExitReason,
+    HostedGame,
+};
 use crcbl::shell::HeadlessShell;
 
-use super::tests::{frames, headless, scripted, tap};
-use super::{CAMERA_KEY, KIND_KEYS, Loop};
+use super::tests::{
+    frames,
+    headless,
+    scripted,
+    tap,
+};
+use super::{
+    CAMERA_KEY,
+    KIND_KEYS,
+    Loop,
+};
 use crate::audio::Audio;
 use crate::cue::Sound;
 use crate::dev_camera::Mode;

@@ -22,7 +22,10 @@
 //! proves nothing about who sent it. That is the AEAD layer's job — see the
 //! [`super`] module docs.
 
-use crate::codec::{ByteReader, DecodeError};
+use crate::codec::{
+    ByteReader,
+    DecodeError,
+};
 
 /// The datagram budget the whole stack is sized against: small enough to pass
 /// unfragmented over any path a LAN session will meet, which is why the

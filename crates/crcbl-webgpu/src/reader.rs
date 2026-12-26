@@ -19,10 +19,23 @@
 
 mod fields;
 
-use crcbl_hal::{AdapterId, BufferCopy, BufferImageCopy, BufferUsage, ImageCopy, Viewport};
+use crcbl_hal::{
+    AdapterId,
+    BufferCopy,
+    BufferImageCopy,
+    BufferUsage,
+    ImageCopy,
+    Viewport,
+};
 
-use crate::bytes::{ByteReader, DecodeError};
-use crate::{Command, tag};
+use crate::bytes::{
+    ByteReader,
+    DecodeError,
+};
+use crate::{
+    Command,
+    tag,
+};
 
 // ── StreamReader ──────────────────────────────────────────────────────────────
 

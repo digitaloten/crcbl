@@ -336,7 +336,10 @@ pub struct StorageBuffer {
 ///
 /// As [`walk`], plus an instruction too short for its opcode's operands.
 pub fn storage_buffers(words: &[u32]) -> Result<Vec<StorageBuffer>, String> {
-    use std::collections::{HashMap, HashSet};
+    use std::collections::{
+        HashMap,
+        HashSet,
+    };
 
     let mut sets = HashMap::new();
     let mut bindings = HashMap::new();

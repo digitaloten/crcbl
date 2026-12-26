@@ -3,17 +3,52 @@
 use std::net::SocketAddr;
 use std::time::Duration;
 
-use crcbl_ecs::quantize::{self, Codec, Field, Fixed, SmallestThree};
+use crcbl_ecs::quantize::{
+    self,
+    Codec,
+    Field,
+    Fixed,
+    SmallestThree,
+};
 use crcbl_net::ResumeToken;
-use crcbl_net::auth::{SessionKey, open};
-use crcbl_net::reliable::{Endpoint, decode_packet};
-use crcbl_net::seal::{KeyPair, Role, agree_channel};
-use crcbl_net::udp::{Challenge, Hello, Reply, TokenKey};
+use crcbl_net::auth::{
+    SessionKey,
+    open,
+};
+use crcbl_net::reliable::{
+    Endpoint,
+    decode_packet,
+};
+use crcbl_net::seal::{
+    KeyPair,
+    Role,
+    agree_channel,
+};
+use crcbl_net::udp::{
+    Challenge,
+    Hello,
+    Reply,
+    TokenKey,
+};
 use crcbl_net::{
-    ManualClock, SceneAssembly, SceneOutcome, SceneReply, Trust, decode_ack,
-    decode_client_to_server, decode_console_reply, decode_console_set, decode_delta,
-    decode_edit_notice, decode_edit_reply, decode_edit_request, decode_handshake_result,
-    decode_hello, decode_scene_fetch, decode_scene_reply, decode_server_to_client,
+    ManualClock,
+    SceneAssembly,
+    SceneOutcome,
+    SceneReply,
+    Trust,
+    decode_ack,
+    decode_client_to_server,
+    decode_console_reply,
+    decode_console_set,
+    decode_delta,
+    decode_edit_notice,
+    decode_edit_reply,
+    decode_edit_request,
+    decode_handshake_result,
+    decode_hello,
+    decode_scene_fetch,
+    decode_scene_reply,
+    decode_server_to_client,
 };
 use libfuzzer_sys::fuzz_target;
 
@@ -148,7 +183,14 @@ fuzz_target!(|data: &[u8]| {
     // references between elements and the caps on all of them.
     let _ = crcbl_image::svg::decode(data, 16, 1, &limits);
     if let [width, height, stride, flags, pixels @ ..] = data {
-        use crcbl_image::raw::{AllZeroAlpha, Alpha, ChannelOrder, RawPixels, RowOrder, convert};
+        use crcbl_image::raw::{
+            AllZeroAlpha,
+            Alpha,
+            ChannelOrder,
+            RawPixels,
+            RowOrder,
+            convert,
+        };
         let order = [
             ChannelOrder::Rgba,
             ChannelOrder::Bgra,

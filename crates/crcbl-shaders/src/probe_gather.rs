@@ -287,7 +287,10 @@ impl PunctualProducer {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::probe::{PROJECT_L0, PROJECT_L1};
+    use crate::probe::{
+        PROJECT_L0,
+        PROJECT_L1,
+    };
 
     /// The shader source this module is the mirror of.
     const SOURCE: &str = include_str!("../shaders/probe_gather.slang");

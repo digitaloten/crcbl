@@ -1,14 +1,44 @@
 //! Surface-present readback probe: state codes, fixtures, [`Probe`] methods, and wasm exports.
 
 use crcbl_hal::{
-    BufferDesc, BufferHandle, BufferImageCopy, BufferUsage, ClearValue, ColorAttachment,
-    CommandBufferHandle, CommandEncoderDesc, CompositeAlpha, Extent3d, Format, ImageAspect,
-    ImageHandle, ImageSubresourceLayers, ImageViewHandle, LoadOp, MemoryLocation, Offset3d,
-    PresentInfo, PresentMode, QueueHandle, ReadbackDesc, ReadbackHandle, Rect2d, RenderPassDesc,
-    StoreOp, SubmitInfo, SurfaceHandle, SwapchainDesc, SwapchainHandle,
+    BufferDesc,
+    BufferHandle,
+    BufferImageCopy,
+    BufferUsage,
+    ClearValue,
+    ColorAttachment,
+    CommandBufferHandle,
+    CommandEncoderDesc,
+    CompositeAlpha,
+    Extent3d,
+    Format,
+    ImageAspect,
+    ImageHandle,
+    ImageSubresourceLayers,
+    ImageViewHandle,
+    LoadOp,
+    MemoryLocation,
+    Offset3d,
+    PresentInfo,
+    PresentMode,
+    QueueHandle,
+    ReadbackDesc,
+    ReadbackHandle,
+    Rect2d,
+    RenderPassDesc,
+    StoreOp,
+    SubmitInfo,
+    SurfaceHandle,
+    SwapchainDesc,
+    SwapchainHandle,
 };
 
-use super::{PROBE_READBACK_SIZE, Probe, ReadbackState, probe_handle};
+use super::{
+    PROBE_READBACK_SIZE,
+    Probe,
+    ReadbackState,
+    probe_handle,
+};
 
 /// Nothing has been asked, or there is no channel to ask through.
 pub const PRESENT_UNASKED: u32 = 0;

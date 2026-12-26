@@ -93,51 +93,164 @@ pub mod system;
 pub mod wind;
 pub mod world;
 
-pub use atmosphere::{Atmosphere, AtmosphericDrag};
-pub use broadphase::{Bvh, BvhHit, Ray, Segment};
+pub use atmosphere::{
+    Atmosphere,
+    AtmosphericDrag,
+};
+pub use broadphase::{
+    Bvh,
+    BvhHit,
+    Ray,
+    Segment,
+};
 pub use character::{
-    CharacterConfig, CharacterController, GroundContact, GroundProbe, LyingMoveOutcome,
-    LyingTurnOutcome, MoveOutcome, SlideContact,
+    CharacterConfig,
+    CharacterController,
+    GroundContact,
+    GroundProbe,
+    LyingMoveOutcome,
+    LyingTurnOutcome,
+    MoveOutcome,
+    SlideContact,
 };
-pub use collider::{Aabb, BoxCollider, Capsule, LyingCapsule, Sphere};
-pub use components::{ColliderComponent, RigidBody, Transform};
-pub use compound::{AabbCompound, CompoundError, CompoundHit, CompoundPoint};
-pub use compound_shape::{CompoundBody, CompoundPart, CompoundShape};
+pub use collider::{
+    Aabb,
+    BoxCollider,
+    Capsule,
+    LyingCapsule,
+    Sphere,
+};
+pub use components::{
+    ColliderComponent,
+    RigidBody,
+    Transform,
+};
+pub use compound::{
+    AabbCompound,
+    CompoundError,
+    CompoundHit,
+    CompoundPoint,
+};
+pub use compound_shape::{
+    CompoundBody,
+    CompoundPart,
+    CompoundShape,
+};
 pub use contact::{
-    ContactBody, ContactCounters, ContactReport, ContactSettings, KineticContact, KineticSource,
-    PlaneId, StageTimes,
+    ContactBody,
+    ContactCounters,
+    ContactReport,
+    ContactSettings,
+    KineticContact,
+    KineticSource,
+    PlaneId,
+    StageTimes,
 };
-pub use forces::{DampingForce, DragForce, ForceProvider, GravityForce, PointGravity, ThrustForce};
-pub use frames::{FrameId, Frames, State, sphere_of_influence};
+pub use forces::{
+    DampingForce,
+    DragForce,
+    ForceProvider,
+    GravityForce,
+    PointGravity,
+    ThrustForce,
+};
+pub use frames::{
+    FrameId,
+    Frames,
+    State,
+    sphere_of_influence,
+};
 pub use impulse::ImpulseError;
 pub use integrator::{
-    GYROSCOPIC_ITERATIONS, Integrator, MAX_ROTATION_LENGTH_ERROR, SemiImplicitEuler, SpinStep,
-    cayley_rotation, gyroscopic_step, integrate_rotation, rotation_from_scaled_axis,
+    GYROSCOPIC_ITERATIONS,
+    Integrator,
+    MAX_ROTATION_LENGTH_ERROR,
+    SemiImplicitEuler,
+    SpinStep,
+    cayley_rotation,
+    gyroscopic_step,
+    integrate_rotation,
+    rotation_from_scaled_axis,
 };
 pub use joint::{
-    DistanceJoint, Joint, JointBreak, JointDrift, JointError, JointId, JointKind, PrismaticJoint,
-    RevoluteJoint, SphericalJoint, Spring, WeldJoint,
+    DistanceJoint,
+    Joint,
+    JointBreak,
+    JointDrift,
+    JointError,
+    JointId,
+    JointKind,
+    PrismaticJoint,
+    RevoluteJoint,
+    SphericalJoint,
+    Spring,
+    WeldJoint,
 };
 pub use mass::MassProperties;
-pub use material::{CombineRule, ContactMaterial, SurfaceMaterial};
-pub use mesh::{MeshError, MeshHit, TriangleMesh};
-pub use orbit::{Orbit, propagate};
+pub use material::{
+    CombineRule,
+    ContactMaterial,
+    SurfaceMaterial,
+};
+pub use mesh::{
+    MeshError,
+    MeshHit,
+    TriangleMesh,
+};
+pub use orbit::{
+    Orbit,
+    propagate,
+};
 pub use query::{
-    ARC_MAX_ITERATIONS, ARC_TIME_TOLERANCE, AcceleratedPath, ArcHit, OverlapHit, Penetration,
-    ShapeHit, aabb_overlaps_box, capsule_penetration_vs_aabb, capsule_penetration_vs_box,
-    capsule_penetration_vs_capsule, capsule_penetration_vs_sphere, ray_vs_aabb, ray_vs_box,
-    ray_vs_capsule, ray_vs_sphere, sphere_overlap_vs_aabb, sphere_overlap_vs_box,
-    sphere_overlap_vs_capsule, sphere_overlap_vs_sphere, sphere_overlaps_aabb, sphere_overlaps_box,
-    sphere_overlaps_capsule, sphere_overlaps_sphere, swept_capsule_vs_aabb, swept_capsule_vs_box,
-    swept_capsule_vs_capsule, swept_capsule_vs_sphere, swept_sphere_vs_aabb, swept_sphere_vs_box,
-    swept_sphere_vs_capsule, swept_sphere_vs_sphere,
+    ARC_MAX_ITERATIONS,
+    ARC_TIME_TOLERANCE,
+    AcceleratedPath,
+    ArcHit,
+    OverlapHit,
+    Penetration,
+    ShapeHit,
+    aabb_overlaps_box,
+    capsule_penetration_vs_aabb,
+    capsule_penetration_vs_box,
+    capsule_penetration_vs_capsule,
+    capsule_penetration_vs_sphere,
+    ray_vs_aabb,
+    ray_vs_box,
+    ray_vs_capsule,
+    ray_vs_sphere,
+    sphere_overlap_vs_aabb,
+    sphere_overlap_vs_box,
+    sphere_overlap_vs_capsule,
+    sphere_overlap_vs_sphere,
+    sphere_overlaps_aabb,
+    sphere_overlaps_box,
+    sphere_overlaps_capsule,
+    sphere_overlaps_sphere,
+    swept_capsule_vs_aabb,
+    swept_capsule_vs_box,
+    swept_capsule_vs_capsule,
+    swept_capsule_vs_sphere,
+    swept_sphere_vs_aabb,
+    swept_sphere_vs_box,
+    swept_sphere_vs_capsule,
+    swept_sphere_vs_sphere,
 };
 pub use system::{
-    CONTACT_NORMAL_LENGTH, CollisionFilter, ContactPairError, EntityOverlapQueries,
-    PhysicsDebugLine, PhysicsSystem,
+    CONTACT_NORMAL_LENGTH,
+    CollisionFilter,
+    ContactPairError,
+    EntityOverlapQueries,
+    PhysicsDebugLine,
+    PhysicsSystem,
 };
 pub use wind::WindQuery;
 pub use world::{
-    ALL_LAYERS, BroadphaseStats, ColliderId, LayerMatch, OverlapQueries, PhysicsWorld, QueryFilter,
+    ALL_LAYERS,
+    BroadphaseStats,
+    ColliderId,
+    LayerMatch,
+    OverlapQueries,
+    PhysicsWorld,
+    QueryFilter,
     QueryScratch,
 };

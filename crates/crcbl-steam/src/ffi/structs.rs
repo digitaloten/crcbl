@@ -46,8 +46,13 @@
 //! arm on some target, that one table says so before any real struct is read.
 
 use super::{
-    HSteamUser, PublishedFileId, SteamApiCall, SteamInventoryResult, SteamItemDef,
-    SteamItemInstanceId, UgcQueryHandle,
+    HSteamUser,
+    PublishedFileId,
+    SteamApiCall,
+    SteamInventoryResult,
+    SteamItemDef,
+    SteamItemInstanceId,
+    UgcQueryHandle,
 };
 
 /// Declares a struct under Valve's callback packing: `pack(8)` on Windows,

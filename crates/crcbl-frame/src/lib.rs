@@ -87,20 +87,57 @@ pub mod timing;
 pub mod transient;
 pub mod ui_pass;
 
-pub use counters::{FrameCounters, INDIRECT, UNKNOWN};
+pub use counters::{
+    FrameCounters,
+    INDIRECT,
+    UNKNOWN,
+};
 pub use graph::{
-    Attachment, BufferId, CompiledGraph, CompiledPass, GraphBarriers, GraphBufferBarrier,
-    GraphError, GraphImageBarrier, ImageId, ImportField, ImportedBuffer, ImportedImage,
-    InitialClaim, PassBuilder, PassContext, PassKind, RenderGraph,
+    Attachment,
+    BufferId,
+    CompiledGraph,
+    CompiledPass,
+    GraphBarriers,
+    GraphBufferBarrier,
+    GraphError,
+    GraphImageBarrier,
+    ImageId,
+    ImportField,
+    ImportedBuffer,
+    ImportedImage,
+    InitialClaim,
+    PassBuilder,
+    PassContext,
+    PassKind,
+    RenderGraph,
 };
 pub use texture::{
-    ClearedTextureDesc, PendingUpload, TexturePatch, UploadBatch, UploadedTexture,
-    require_frame_queue, upload_cleared_texture, upload_texture, upload_texture_layers,
+    ClearedTextureDesc,
+    PendingUpload,
+    TexturePatch,
+    UploadBatch,
+    UploadedTexture,
+    require_frame_queue,
+    upload_cleared_texture,
+    upload_texture,
+    upload_texture_layers,
     upload_texture_mip_layers,
 };
-pub use timing::{FrameTimings, PassTimers, PassTiming};
-pub use transient::{TransientBufferDesc, TransientImageDesc, TransientPool, TransientUse};
-pub use ui_pass::{UiRenderer, UiTexture};
+pub use timing::{
+    FrameTimings,
+    PassTimers,
+    PassTiming,
+};
+pub use transient::{
+    TransientBufferDesc,
+    TransientImageDesc,
+    TransientPool,
+    TransientUse,
+};
+pub use ui_pass::{
+    UiRenderer,
+    UiTexture,
+};
 
 /// The granularity [`grown`] rounds a ring's size up to, in bytes.
 const RING_GROW_GRANULARITY_BYTES: u64 = 256;

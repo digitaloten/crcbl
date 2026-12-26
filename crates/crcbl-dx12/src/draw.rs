@@ -59,7 +59,10 @@
 //! caller's rule rather than this backend's: both fields are passed through
 //! exactly as they arrive.
 
-use crcbl_hal::{HalError, IndexFormat};
+use crcbl_hal::{
+    HalError,
+    IndexFormat,
+};
 
 /// What one structure of an `ExecuteIndirect` argument buffer is.
 ///

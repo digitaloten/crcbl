@@ -20,11 +20,20 @@
 //! Exit codes: `0` the images match, `1` they do not (or one of them is too
 //! nearly blank to be evidence of anything), `2` bad usage or unreadable input.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::process::ExitCode;
 
 use crcbl_golden::{
-    Comparison, Image, Tolerance, compare, diff_image, differing_bounds, worst_pixels,
+    Comparison,
+    Image,
+    Tolerance,
+    compare,
+    diff_image,
+    differing_bounds,
+    worst_pixels,
 };
 
 const USAGE: &str = "\

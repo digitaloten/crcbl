@@ -10,9 +10,18 @@
 use std::collections::VecDeque;
 use std::time::Duration;
 
-use super::endpoint::{MAX_RELIABLE_BYTES_IN_FLIGHT, RELIABLE_WINDOW};
-use super::fragment::{fragment_count, piece};
-use super::packet::{Fragment, MAX_RELIABLE_MESSAGE_BYTES};
+use super::endpoint::{
+    MAX_RELIABLE_BYTES_IN_FLIGHT,
+    RELIABLE_WINDOW,
+};
+use super::fragment::{
+    fragment_count,
+    piece,
+};
+use super::packet::{
+    Fragment,
+    MAX_RELIABLE_MESSAGE_BYTES,
+};
 use super::rtt::RttEstimator;
 use crate::TransportError;
 

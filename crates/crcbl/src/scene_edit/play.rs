@@ -85,12 +85,31 @@ use std::fmt;
 use std::path::Path;
 use std::time::Duration;
 
-use crate::core::{FrameClock, TickId};
-use crate::ecs::{ClientInputs, Entity, GameModule, World};
-use crate::registry::{ParamKind, PlayArg, PlayControls};
+use crate::core::{
+    FrameClock,
+    TickId,
+};
+use crate::ecs::{
+    ClientInputs,
+    Entity,
+    GameModule,
+    World,
+};
+use crate::registry::{
+    ParamKind,
+    PlayArg,
+    PlayControls,
+};
 use crate::scene::scn::SceneEntityId;
 
-use super::{Document, EditError, load, memory_source, sync_colliders, sync_scene_colliders};
+use super::{
+    Document,
+    EditError,
+    load,
+    memory_source,
+    sync_colliders,
+    sync_scene_colliders,
+};
 
 /// Where play mode stands.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -16,7 +16,10 @@
 use crate::broadphase::Ray;
 use crate::collider::Aabb;
 use crate::components::Transform;
-use crate::query::{ShapeHit, ray_vs_aabb};
+use crate::query::{
+    ShapeHit,
+    ray_vs_aabb,
+};
 use glam::DVec3;
 use std::fmt;
 

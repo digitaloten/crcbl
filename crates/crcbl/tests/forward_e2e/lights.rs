@@ -13,16 +13,38 @@
 //!   slice at once, and only pixels can see it.
 
 use crcbl::hal::{
-    Barriers, BufferDesc, BufferUsage, CommandEncoderDesc, Features, MemoryLocation, ResourceState,
+    Barriers,
+    BufferDesc,
+    BufferUsage,
+    CommandEncoderDesc,
+    Features,
+    MemoryLocation,
+    ResourceState,
     SubmitInfo,
 };
 use crcbl::math::Vec3;
-use crcbl::render::{Light, PointLight, SpotLight};
-use crcbl::shaders::light::{CLUSTER_LIGHT_CAPACITY, CLUSTER_OVERFLOW_WORD, CLUSTER_STRIDE};
+use crcbl::render::{
+    Light,
+    PointLight,
+    SpotLight,
+};
+use crcbl::shaders::light::{
+    CLUSTER_LIGHT_CAPACITY,
+    CLUSTER_OVERFLOW_WORD,
+    CLUSTER_STRIDE,
+};
 
 use crate::cull_readback::read_stats_word;
-use crate::harness::{Headless, poisoned};
-use crate::mesh_scene::{MESH_EXTENT, mesh_camera, place_cube, render_mesh};
+use crate::harness::{
+    Headless,
+    poisoned,
+};
+use crate::mesh_scene::{
+    MESH_EXTENT,
+    mesh_camera,
+    place_cube,
+    render_mesh,
+};
 
 /// Where the cube is, and where a light has to be to reach it.
 ///

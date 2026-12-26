@@ -6,7 +6,10 @@ use glam::Vec2;
 
 use super::popup::hang;
 use super::*;
-use crate::draw_list::{DrawCommand, DrawList};
+use crate::draw_list::{
+    DrawCommand,
+    DrawList,
+};
 use crate::style::Declaration;
 
 /// The viewport every page is laid out in.

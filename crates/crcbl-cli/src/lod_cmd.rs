@@ -35,12 +35,24 @@
 
 use std::fmt::Write as _;
 
-use crcbl_scene::{ClusterDag, GltfScene, LodOrigin, MeshLod, resolve_lod};
+use crcbl_scene::{
+    ClusterDag,
+    GltfScene,
+    LodOrigin,
+    MeshLod,
+    resolve_lod,
+};
 
-use crate::args::{LodAction, LodArgs};
+use crate::args::{
+    LodAction,
+    LodArgs,
+};
 use crate::gltf_open::open;
 use crate::json::Json;
-use crate::report::{Failure, Outcome};
+use crate::report::{
+    Failure,
+    Outcome,
+};
 
 /// The share of a level's triangles surviving into the level above that counts
 /// as a stall.

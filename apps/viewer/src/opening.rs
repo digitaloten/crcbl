@@ -17,7 +17,10 @@
 use crcbl::math::Vec2;
 use crcbl::ui::draw_list::DrawList;
 use crcbl::ui::text::FontAtlas;
-use crcbl::ui::{DebugStyle, NATURAL_FONT_SIZE};
+use crcbl::ui::{
+    DebugStyle,
+    NATURAL_FONT_SIZE,
+};
 
 /// Which door a document came through, which decides what landing means.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

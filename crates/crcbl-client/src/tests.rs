@@ -2,7 +2,11 @@
 
 use super::*;
 use crcbl_net::auth::AUTH_TAG;
-use crcbl_net::{Delta, InMemoryTransport, RejectReason};
+use crcbl_net::{
+    Delta,
+    InMemoryTransport,
+    RejectReason,
+};
 
 // ── Helpers ────────────────────────────────────────────────────────────
 

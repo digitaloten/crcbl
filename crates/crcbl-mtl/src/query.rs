@@ -50,7 +50,11 @@
 //! occlusion result as zero or one, so counting would be paying for precision
 //! the API discards.
 
-use crcbl_hal::{HalError, PassTimestampWrites, QueryKind};
+use crcbl_hal::{
+    HalError,
+    PassTimestampWrites,
+    QueryKind,
+};
 
 /// Counters an `MTLCounterResultStatistic` holds.
 ///

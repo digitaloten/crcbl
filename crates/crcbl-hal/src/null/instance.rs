@@ -2,7 +2,10 @@
 
 use super::*;
 
-use core::sync::atomic::{AtomicU64, Ordering};
+use core::sync::atomic::{
+    AtomicU64,
+    Ordering,
+};
 
 /// Source of owner ids for instances and devices.
 ///

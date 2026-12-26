@@ -7,11 +7,22 @@ use std::sync::Arc;
 use crcbl_core::time::TimeSource;
 use crcbl_jobs::Pool;
 
-use crate::access::{AccessError, Conflict, Declared, conflicts_between};
+use crate::access::{
+    AccessError,
+    Conflict,
+    Declared,
+    conflicts_between,
+};
 use crate::entity::Entity;
 use crate::shared::Shared;
-use crate::system::{DebugCtx, SystemTrait};
-use crate::tick_time::{TickTime, TickWindow};
+use crate::system::{
+    DebugCtx,
+    SystemTrait,
+};
+use crate::tick_time::{
+    TickTime,
+    TickWindow,
+};
 
 /// A [`Hasher`] that keeps the bytes instead of mixing them.
 ///

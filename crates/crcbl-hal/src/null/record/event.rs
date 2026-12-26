@@ -2,9 +2,17 @@
 
 #[cfg(doc)]
 use super::Recorder;
-use super::{Command, ObjectKind};
+use super::{
+    Command,
+    ObjectKind,
+};
 use crate::{
-    BufferHandle, CommandBufferHandle, QueueHandle, SemaphoreSignal, SemaphoreWait, SwapchainHandle,
+    BufferHandle,
+    CommandBufferHandle,
+    QueueHandle,
+    SemaphoreSignal,
+    SemaphoreWait,
+    SwapchainHandle,
 };
 
 /// A device-level event, interleaved with the commands in one ordered stream.

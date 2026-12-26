@@ -4,7 +4,12 @@
 use super::*;
 use std::ops::RangeInclusive;
 
-use crate::tree::{DRAG_THRESHOLD, DragNumber, Engagement, Response};
+use crate::tree::{
+    DRAG_THRESHOLD,
+    DragNumber,
+    Engagement,
+    Response,
+};
 
 /// The two sliders' and the drag-value's responses from one frame.
 struct Values {

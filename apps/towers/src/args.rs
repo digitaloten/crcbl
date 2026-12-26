@@ -31,7 +31,10 @@
 //! every sample, which is a way to hold a render path below what the device
 //! offers.
 
-use crcbl::args::{Common, Consumed};
+use crcbl::args::{
+    Common,
+    Consumed,
+};
 
 use crate::map::Map;
 

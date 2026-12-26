@@ -24,10 +24,20 @@
 //! reports the feature and the refusal would otherwise be an arm no machine
 //! executes.
 
-use crate::harness::{Headless, poisoned};
+use crate::harness::{
+    Headless,
+    poisoned,
+};
 use crcbl_hal::{
-    Barriers, BufferDesc, BufferUsage, CommandEncoderDesc, Device, Features, MemoryLocation,
-    ResourceState, SubmitInfo,
+    Barriers,
+    BufferDesc,
+    BufferUsage,
+    CommandEncoderDesc,
+    Device,
+    Features,
+    MemoryLocation,
+    ResourceState,
+    SubmitInfo,
 };
 
 /// Workgroups the probe's buffers are sized for.

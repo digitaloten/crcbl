@@ -122,9 +122,18 @@
 //! and no further; a layer that stopped checking halfway through a run would
 //! pass both.
 
-use core::ffi::{CStr, c_void};
-use core::sync::atomic::{AtomicU64, Ordering};
-use std::sync::{Arc, Mutex};
+use core::ffi::{
+    CStr,
+    c_void,
+};
+use core::sync::atomic::{
+    AtomicU64,
+    Ordering,
+};
+use std::sync::{
+    Arc,
+    Mutex,
+};
 
 use ash::vk;
 

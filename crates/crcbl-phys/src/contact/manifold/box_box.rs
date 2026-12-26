@@ -70,9 +70,18 @@
 //! the ids flicker between the two, which throws the warm start away. Half a
 //! millimetre outward keeps the corners.
 
-use glam::{DMat3, DQuat, DVec3};
+use glam::{
+    DMat3,
+    DQuat,
+    DVec3,
+};
 
-use super::{LINEAR_SLOP, MAX_POINTS, Manifold, closest_between_segments};
+use super::{
+    LINEAR_SLOP,
+    MAX_POINTS,
+    Manifold,
+    closest_between_segments,
+};
 
 /// Gregorius's absolute tolerance: half a linear slop.
 pub(super) const ABSOLUTE_TOLERANCE: f64 = 0.5 * LINEAR_SLOP;

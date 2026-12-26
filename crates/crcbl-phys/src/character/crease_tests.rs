@@ -4,9 +4,15 @@ use glam::DVec3;
 
 use crate::collider::BoxCollider;
 use crate::integrator::rotation_from_scaled_axis;
-use crate::world::{ColliderId, PhysicsWorld};
+use crate::world::{
+    ColliderId,
+    PhysicsWorld,
+};
 
-use super::{CharacterConfig, CharacterController};
+use super::{
+    CharacterConfig,
+    CharacterController,
+};
 
 /// The corner both tests fall into: an axis wall filling `x >= 5`, and a slab
 /// turned 30° whose far end meets it, so its `-X` face and the wall make a
@@ -139,7 +145,10 @@ fn no_start_falling_into_the_corner_hangs_on_the_turned_face() {
 /// either side of a crease along `z` at `x = 0`, turned by `turn`. Each face
 /// alone is steeper than the default slope limit.
 fn v_crease(world: &mut PhysicsWorld, turn: glam::DQuat) -> ColliderId {
-    use crate::{Transform, TriangleMesh};
+    use crate::{
+        Transform,
+        TriangleMesh,
+    };
 
     // tan 60°, which is √3: `sqrt` is correctly rounded, and platform
     // trigonometry is not deterministic.

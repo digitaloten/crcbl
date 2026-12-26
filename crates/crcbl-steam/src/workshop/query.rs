@@ -1,16 +1,39 @@
 //! A Workshop query: the handle Steam hands out, released once; the page it
 //! answers; and each item on the page.
 
-use std::{marker::PhantomData, sync::Arc};
+use std::{
+    marker::PhantomData,
+    sync::Arc,
+};
 
-use super::{FileType, INVALID_HANDLE, ItemId, UGC_RESULTS_PER_PAGE, Visibility};
+use super::{
+    FileType,
+    INVALID_HANDLE,
+    ItemId,
+    UGC_RESULTS_PER_PAGE,
+    Visibility,
+};
 use crate::{
-    AppId, EResult, Steam, SteamError, SteamId,
-    call::{CallRow, private::Answer},
-    callbacks::{Base, fixed_string, read},
+    AppId,
+    EResult,
+    Steam,
+    SteamError,
+    SteamId,
+    call::{
+        CallRow,
+        private::Answer,
+    },
+    callbacks::{
+        Base,
+        fixed_string,
+        read,
+    },
     client::Client,
     error::c_string,
-    ffi::{UgcQueryHandle, structs},
+    ffi::{
+        UgcQueryHandle,
+        structs,
+    },
 };
 
 /// A query Steam made (`UGCQueryHandle_t`), from

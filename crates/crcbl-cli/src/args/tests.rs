@@ -3,7 +3,10 @@ use super::*;
 use std::path::Path;
 
 use crcbl::args::MAX_TICK_HZ;
-use crcbl_sprite::{NineSlice, SampleMode};
+use crcbl_sprite::{
+    NineSlice,
+    SampleMode,
+};
 use crcbl_store::settings::SETTINGS_FILE;
 
 fn parse_args(args: &[&str]) -> Invocation {

@@ -60,9 +60,17 @@
 //! [`ClusterDag::cut_from`]: crate::cluster_dag::ClusterDag::cut_from
 //! [`ClusterDag::uniform_level_from`]: crate::cluster_dag::ClusterDag::uniform_level_from
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{
+    BTreeMap,
+    BTreeSet,
+};
 
-use crate::cluster_select::{ClusterSelect, GroupCost, LodBudgets, group_is_expanded};
+use crate::cluster_select::{
+    ClusterSelect,
+    GroupCost,
+    LodBudgets,
+    group_is_expanded,
+};
 use crate::dunes;
 use crate::level_select::LevelGroup;
 use crate::meshlet::MeshClusters;

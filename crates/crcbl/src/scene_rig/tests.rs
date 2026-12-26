@@ -3,7 +3,12 @@
 use std::path::Path;
 
 use crcbl_assets::MemorySource;
-use crcbl_scene::gltf_fixture::{BIN_CHUNK_BUFFER, glb, rigged_bin, rigged_json};
+use crcbl_scene::gltf_fixture::{
+    BIN_CHUNK_BUFFER,
+    glb,
+    rigged_bin,
+    rigged_json,
+};
 
 use super::*;
 

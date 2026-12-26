@@ -7,7 +7,13 @@
 //! and it is dense down the middle with a thin skirt. Nothing but a count
 //! against the analytic fraction tells the two apart.
 
-use crcbl_vfx::{EffectDesc, Modifiers, ParticleSystem, Shape, Spawn};
+use crcbl_vfx::{
+    EffectDesc,
+    Modifiers,
+    ParticleSystem,
+    Shape,
+    Spawn,
+};
 use glam::Vec3;
 
 /// Enough particles that a fraction is worth two decimal places.

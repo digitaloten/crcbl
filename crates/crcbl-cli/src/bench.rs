@@ -67,11 +67,20 @@
 use std::fmt::Write as _;
 use std::time::Duration;
 
-use crcbl::core::stats::{MIN_PERCENTILE_SAMPLES, percentile_of};
+use crcbl::core::stats::{
+    MIN_PERCENTILE_SAMPLES,
+    percentile_of,
+};
 
-use crate::args::{BenchArgs, BenchScenario};
+use crate::args::{
+    BenchArgs,
+    BenchScenario,
+};
 use crate::json::Json;
-use crate::report::{Failure, Outcome};
+use crate::report::{
+    Failure,
+    Outcome,
+};
 
 mod ecs;
 mod jobs;

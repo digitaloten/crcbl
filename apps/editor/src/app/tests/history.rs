@@ -13,9 +13,15 @@ use super::*;
 use std::collections::BTreeMap;
 
 use crate::document::origin_tests::tree;
-use crate::document::{HISTORY, HistoryError};
+use crate::document::{
+    HISTORY,
+    HistoryError,
+};
 
-use super::files::{chord, type_and_enter};
+use super::files::{
+    chord,
+    type_and_enter,
+};
 
 /// The frames each editor here may run.
 const FRAMES: u64 = 256;

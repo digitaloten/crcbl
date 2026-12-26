@@ -334,7 +334,10 @@ fn a_key_let_go_of_under_the_console_is_heard_to_come_up() {
 /// next pop rather than fail quietly.
 #[test]
 fn the_reserved_contexts_follow_the_console_open_and_shut() {
-    use crate::input::{text, ui};
+    use crate::input::{
+        text,
+        ui,
+    };
 
     let mut engine = hosted(None);
     // Past the fixture's own start panel, which has input of its own and
@@ -1227,7 +1230,11 @@ fn a_simulation_set_the_game_refuses_is_printed() {
 /// the order typed, and the console prints the file each landed in.
 #[test]
 fn a_typed_save_reaches_the_games_save_path_with_its_slot() {
-    use crate::save::{SaveRequest, SaveTrigger, Slot};
+    use crate::save::{
+        SaveRequest,
+        SaveTrigger,
+        Slot,
+    };
     let logs = crcbl_core::log::capture();
     let mut engine = with_console_open();
     run_line(&mut engine, "save; save slot2");

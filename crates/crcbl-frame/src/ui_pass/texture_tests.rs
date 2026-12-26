@@ -8,9 +8,20 @@
 use core::ops::Range;
 use std::cell::Cell;
 
-use crcbl_hal::null::{Command, NullInstance, Recorder};
+use crcbl_hal::null::{
+    Command,
+    NullInstance,
+    Recorder,
+};
 use crcbl_hal::{
-    CommandEncoderDesc, Device, DeviceDesc, Features, ImageUsage, Instance, QueueHandle, QueueKind,
+    CommandEncoderDesc,
+    Device,
+    DeviceDesc,
+    Features,
+    ImageUsage,
+    Instance,
+    QueueHandle,
+    QueueKind,
     ResourceState,
 };
 use crcbl_ui::TextureId;
@@ -19,8 +30,14 @@ use crcbl_ui::text::FontAtlas;
 use glam::Vec2;
 
 use super::*;
-use crate::graph::{CompiledPass, RenderGraph};
-use crate::transient::{TransientImageDesc, TransientPool};
+use crate::graph::{
+    CompiledPass,
+    RenderGraph,
+};
+use crate::transient::{
+    TransientImageDesc,
+    TransientPool,
+};
 
 const EXTENT: (u32, u32) = (64, 48);
 /// The view's own target: smaller than the frame, as a pane's would be.

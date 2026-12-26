@@ -52,14 +52,35 @@
 //! [`CompareOp::Always`]: crcbl_hal::CompareOp
 
 use crcbl_hal::{
-    BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource, ClearValue, Device, Format,
-    GraphicsPipelineHandle, HalError, ImageViewHandle, ImageViewType, LoadOp, PipelineLayoutDesc,
-    PipelineLayoutHandle, SampleType, ShaderStages, StoreOp, check_portable_storage_buffers,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    ClearValue,
+    Device,
+    Format,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageViewHandle,
+    ImageViewType,
+    LoadOp,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    SampleType,
+    ShaderStages,
+    StoreOp,
+    check_portable_storage_buffers,
 };
 use crcbl_shaders::HIZ;
 
-use crate::graph::{ImageId, RenderGraph};
+use crate::graph::{
+    ImageId,
+    RenderGraph,
+};
 use crate::partial::Partial;
 use crate::ssao::cached_group;
 

@@ -33,16 +33,31 @@
 //! supposed to be structured to avoid. Running both in one loop means a
 //! backend that blocked waiting for the peer would deadlock the test, loudly.
 
-use core::ffi::{CStr, c_char, c_int, c_void};
+use core::ffi::{
+    CStr,
+    c_char,
+    c_int,
+    c_void,
+};
 use core::ptr;
 use std::collections::HashMap;
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use crcbl_core::SurfaceTarget;
 
-use super::ffi::{self, Connection, Lib};
+use super::ffi::{
+    self,
+    Connection,
+    Lib,
+};
 use super::read_wire;
-use crate::{ShellError, WindowId};
+use crate::{
+    ShellError,
+    WindowId,
+};
 
 /// `xcb_test_fake_input`'s event types.
 mod fake {
@@ -203,7 +218,13 @@ const XFIXES_MAJOR: u32 = 2;
 /// The C prototypes [`XfixesLib`] asserts, named once for the field and the
 /// `transmute` that fills it, as [`ffi`]'s own prototypes are.
 mod xfixes {
-    use super::{Connection, CursorImageReply, XfixesQueryVersionReply, c_int, ffi};
+    use super::{
+        Connection,
+        CursorImageReply,
+        XfixesQueryVersionReply,
+        c_int,
+        ffi,
+    };
 
     /// `xcb_xfixes_query_version_cookie_t xcb_xfixes_query_version(
     /// xcb_connection_t *, uint32_t client_major_version,

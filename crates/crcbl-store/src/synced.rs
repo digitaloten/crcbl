@@ -64,10 +64,19 @@
 //! is [`SyncError::Corrupt`] — never read as empty, which would let the next
 //! save overwrite a file that may be recoverable.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
-use crate::crc32::{crc32, crc32_continue};
-use crate::{StorageError, StorageSource};
+use crate::crc32::{
+    crc32,
+    crc32_continue,
+};
+use crate::{
+    StorageError,
+    StorageSource,
+};
 
 /// The synced-file format this build writes and reads.
 pub const FORMAT: u32 = 1;

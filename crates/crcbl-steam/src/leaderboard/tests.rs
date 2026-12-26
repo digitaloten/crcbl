@@ -4,10 +4,21 @@ use core::mem::offset_of;
 
 use super::*;
 use crate::{
-    AppId, CallResult, CallState,
+    AppId,
+    CallResult,
+    CallState,
     client::init_on,
-    ffi::structs::{LeaderboardFindResult, LeaderboardScoreUploaded, LeaderboardScoresDownloaded},
-    testing::{self, completion, payload, script},
+    ffi::structs::{
+        LeaderboardFindResult,
+        LeaderboardScoreUploaded,
+        LeaderboardScoresDownloaded,
+    },
+    testing::{
+        self,
+        completion,
+        payload,
+        script,
+    },
 };
 
 /// The board every test uses.

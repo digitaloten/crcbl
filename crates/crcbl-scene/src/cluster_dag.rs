@@ -115,13 +115,30 @@
 //! onto it yet.
 
 use std::cmp::Reverse;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{
+    BTreeMap,
+    BTreeSet,
+};
 
-use glam::{DVec3, Vec3};
+use glam::{
+    DVec3,
+    Vec3,
+};
 
-use crate::meshlet::{MeshletBuild, MeshletError, build_meshlets};
-use crate::simplify::{SimplifyError, simplify_with_locked_edges, undirected};
-use crcbl_core::bounds::{max_lanes_d, min_lanes_d};
+use crate::meshlet::{
+    MeshletBuild,
+    MeshletError,
+    build_meshlets,
+};
+use crate::simplify::{
+    SimplifyError,
+    simplify_with_locked_edges,
+    undirected,
+};
+use crcbl_core::bounds::{
+    max_lanes_d,
+    min_lanes_d,
+};
 
 /// How many clusters one group aims to hold.
 ///
@@ -858,8 +875,16 @@ fn cluster_adjacency(level: &DagLevel) -> Vec<BTreeMap<usize, usize>> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::meshlet::tests::{cluster_triangles, decoded, sorted, triangles_of};
-    use crate::simplify::tests::{dunes, height_field};
+    use crate::meshlet::tests::{
+        cluster_triangles,
+        decoded,
+        sorted,
+        triangles_of,
+    };
+    use crate::simplify::tests::{
+        dunes,
+        height_field,
+    };
 
     /// How wide the dense fixture is. Big enough that level 0 clusters into
     /// tens of meshlets — a handful cannot be grouped into anything — and small

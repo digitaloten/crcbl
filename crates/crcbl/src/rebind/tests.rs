@@ -1,5 +1,8 @@
 use super::*;
-use crate::input::{ActionDecl, ActionKind};
+use crate::input::{
+    ActionDecl,
+    ActionKind,
+};
 use crate::store::record::Backing;
 
 /// Replacing on a device keeps every other device's binding where it was.

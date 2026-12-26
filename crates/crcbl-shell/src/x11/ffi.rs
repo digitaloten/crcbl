@@ -51,7 +51,13 @@
 
 pub use crcbl_x11::ffi::*;
 
-use core::ffi::{CStr, c_char, c_int, c_long, c_void};
+use core::ffi::{
+    CStr,
+    c_char,
+    c_int,
+    c_long,
+    c_void,
+};
 use std::sync::OnceLock;
 
 use crate::linux::CLOCK_MONOTONIC;
@@ -290,9 +296,20 @@ struct Timespec {
 /// is copied from the extension's `xcb/*.h` header.
 mod prototype {
     use super::{
-        Connection, Cookie, CursorContext, Dri3OpenReply, GenericError, Rectangle, Screen,
-        ShapeQueryVersionReply, XiEventMask, XiQueryVersionReply, XkbPerClientFlagsReply,
-        XkbUseExtensionReply, c_char, c_int,
+        Connection,
+        Cookie,
+        CursorContext,
+        Dri3OpenReply,
+        GenericError,
+        Rectangle,
+        Screen,
+        ShapeQueryVersionReply,
+        XiEventMask,
+        XiQueryVersionReply,
+        XkbPerClientFlagsReply,
+        XkbUseExtensionReply,
+        c_char,
+        c_int,
     };
 
     /// `xcb_xkb_use_extension_cookie_t xcb_xkb_use_extension(

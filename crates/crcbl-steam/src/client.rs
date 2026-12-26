@@ -1,12 +1,18 @@
 //! Bringing Steam up, and taking it down exactly once.
 
 use std::{
-    cell::{Cell, RefCell},
+    cell::{
+        Cell,
+        RefCell,
+    },
     collections::VecDeque,
     fmt,
     marker::PhantomData,
     rc::Weak,
-    sync::{Arc, atomic::Ordering},
+    sync::{
+        Arc,
+        atomic::Ordering,
+    },
     thread::ThreadId,
 };
 
@@ -15,10 +21,29 @@ use crate::{
     call::CallRegistry,
     error::InitError,
     ffi::{
-        HSteamPipe, ISteamApps, ISteamFriends, ISteamInput, ISteamInventory, ISteamMatchmaking,
-        ISteamNetworkingSockets, ISteamNetworkingUtils, ISteamRemotePlay, ISteamRemoteStorage,
-        ISteamScreenshots, ISteamTimeline, ISteamUgc, ISteamUser, ISteamUserStats, ISteamUtils,
-        Lib, SteamErrMsg, init_result, load, manifest, manifest::Accessor, versions,
+        HSteamPipe,
+        ISteamApps,
+        ISteamFriends,
+        ISteamInput,
+        ISteamInventory,
+        ISteamMatchmaking,
+        ISteamNetworkingSockets,
+        ISteamNetworkingUtils,
+        ISteamRemotePlay,
+        ISteamRemoteStorage,
+        ISteamScreenshots,
+        ISteamTimeline,
+        ISteamUgc,
+        ISteamUser,
+        ISteamUserStats,
+        ISteamUtils,
+        Lib,
+        SteamErrMsg,
+        init_result,
+        load,
+        manifest,
+        manifest::Accessor,
+        versions,
     },
     input::PadQueue,
     matchmaking::Tracked,
@@ -402,7 +427,10 @@ fn interface(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::testing::{self, script};
+    use crate::testing::{
+        self,
+        script,
+    };
 
     #[test]
     fn init_passes_the_bound_versions_and_resolves_every_interface() {

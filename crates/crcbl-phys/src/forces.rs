@@ -7,7 +7,10 @@
 
 use glam::DVec3;
 
-use crate::components::{RigidBody, Transform};
+use crate::components::{
+    RigidBody,
+    Transform,
+};
 
 // ---------------------------------------------------------------------------
 // ForceProvider trait
@@ -383,7 +386,10 @@ impl ForceProvider for ThrustForce {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::integrator::{Integrator as _, SemiImplicitEuler};
+    use crate::integrator::{
+        Integrator as _,
+        SemiImplicitEuler,
+    };
 
     // ── Gravity ──────────────────────────────────────────────────────────
 

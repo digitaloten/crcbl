@@ -36,7 +36,10 @@
 //! is the control, and it applies after the spatial grammar's distance rolloff
 //! rather than fighting it.
 
-use crate::{AudioSample, CHANNELS};
+use crate::{
+    AudioSample,
+    CHANNELS,
+};
 
 /// Peak amplitude of the tone generators, before any voice gain.
 ///

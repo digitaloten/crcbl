@@ -24,7 +24,10 @@
 
 use std::path::PathBuf;
 
-use crcbl::args::{Common, Consumed};
+use crcbl::args::{
+    Common,
+    Consumed,
+};
 
 /// The fixed-timestep rate this application does not have.
 ///

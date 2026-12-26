@@ -257,7 +257,10 @@ fn mixed_commands_expand_correctly() {
 
 #[test]
 fn text_with_atlas_generates_vertex_uvs() {
-    use crate::text::{FontAtlas, GLYPH_WIDTH};
+    use crate::text::{
+        FontAtlas,
+        GLYPH_WIDTH,
+    };
 
     let atlas = FontAtlas::built_in();
     let mut dl = DrawList::new();
@@ -418,7 +421,10 @@ fn space_generates_no_vertices() {
 /// in triangulation output.
 fn hash_triangles(verts: &[Vertex2d], indices: &[u32]) -> u64 {
     use std::collections::hash_map::DefaultHasher;
-    use std::hash::{Hash, Hasher};
+    use std::hash::{
+        Hash,
+        Hasher,
+    };
     let mut h = DefaultHasher::new();
     for v in verts {
         v.pos.x.to_bits().hash(&mut h);
@@ -1020,7 +1026,10 @@ fn the_old_primitives_are_solid_or_glyph_and_unclipped() {
 // Images and nine-slices
 // -----------------------------------------------------------------------
 
-use crate::image::{ImageAtlas, NineSliceImage};
+use crate::image::{
+    ImageAtlas,
+    NineSliceImage,
+};
 use crate::widget::SkinInsets;
 
 /// An atlas holding one `width` by `height` opaque image, registered after a

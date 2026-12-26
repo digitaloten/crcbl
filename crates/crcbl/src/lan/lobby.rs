@@ -30,15 +30,25 @@
 //! with the layout applied, and Backspace through
 //! [`HostedGame::key_event`](crate::engine::HostedGame::key_event).
 
-use std::net::{IpAddr, SocketAddr};
+use std::net::{
+    IpAddr,
+    SocketAddr,
+};
 
 use crate::core::input::KeyCode;
 use crate::net::ProtocolCompatibility;
-use crate::net::udp::discovery::{Browser, DEFAULT_MAX_HOSTS, HostEntry};
+use crate::net::udp::discovery::{
+    Browser,
+    DEFAULT_MAX_HOSTS,
+    HostEntry,
+};
 use crate::ui::WidgetId;
 use crate::ui::edit::LineEdit;
 
-use super::{LanError, LanGame};
+use super::{
+    LanError,
+    LanGame,
+};
 
 /// Why a host the browser heard cannot be joined.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

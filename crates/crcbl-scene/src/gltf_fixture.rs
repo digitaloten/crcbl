@@ -49,10 +49,16 @@
 use std::path::Path;
 
 #[cfg(test)]
-use crcbl_assets::{DirSource, StorageError};
+use crcbl_assets::{
+    DirSource,
+    StorageError,
+};
 
 #[cfg(test)]
-use crate::{GltfScene, import_gltf};
+use crate::{
+    GltfScene,
+    import_gltf,
+};
 
 /// The buffer clause of a `.glb`: the bytes are the container's `BIN` chunk, so
 /// the buffer has no `uri`.

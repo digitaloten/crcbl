@@ -49,13 +49,31 @@
 //! [`GeometryPath::IndirectPerBatch`](crcbl::hal::GeometryPath), so the price
 //! remains about `depthVertexMain` even on a device that supports mesh stages.
 
-use crate::area_light::{price_frame, price_run, timed};
+use crate::area_light::{
+    price_frame,
+    price_run,
+    timed,
+};
 use crate::harness::Headless;
 use crate::mesh_scene::place;
 use crate::shadow_cache::turning_sun;
-use crcbl::hal::{CommandEncoderDesc, Features, PresentInfo, ResourceState, SubmitInfo};
-use crcbl::math::{Mat4, Vec3};
-use crcbl::render::{Camera, ForwardRenderer, Projection, TransientPool};
+use crcbl::hal::{
+    CommandEncoderDesc,
+    Features,
+    PresentInfo,
+    ResourceState,
+    SubmitInfo,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
+use crcbl::render::{
+    Camera,
+    ForwardRenderer,
+    Projection,
+    TransientPool,
+};
 use crcbl::shaders::dunes::DUNES_EXTENT;
 
 /// Patches along one side of the field the price is measured over.

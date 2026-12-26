@@ -18,9 +18,22 @@
 
 use core::ptr;
 
-use crate::{LogicalRect, LogicalSize, PopupDesc, PopupInput, ShellError, WindowId};
+use crate::{
+    LogicalRect,
+    LogicalSize,
+    PopupDesc,
+    PopupInput,
+    ShellError,
+    WindowId,
+};
 
-use super::ffi::{self, Id, NSRect, NSSize, Sel};
+use super::ffi::{
+    self,
+    Id,
+    NSRect,
+    NSSize,
+    Sel,
+};
 use super::geometry;
 use super::shell::AppKitShell;
 

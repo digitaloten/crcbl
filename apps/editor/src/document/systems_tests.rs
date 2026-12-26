@@ -8,7 +8,10 @@ use crcbl::scene_mesh::MESHES;
 
 use super::IN_SCENE;
 
-use crate::scene::{BLOCKS, GREYBOX};
+use crate::scene::{
+    BLOCKS,
+    GREYBOX,
+};
 
 /// The meshes chunk's key, which [`two_systems`] does not hold until a mesh
 /// system is listed.

@@ -48,16 +48,37 @@ use std::hash::Hasher;
 use std::time::Instant;
 
 use crcbl::core::TickId;
-use crcbl::core::rand::{hash_unit, salt};
-use crcbl::ecs::{Access, DebugCtx, Entity, Shared, SystemTrait, World};
-use crcbl::jobs::{Pool, default_spawner};
+use crcbl::core::rand::{
+    hash_unit,
+    salt,
+};
+use crcbl::ecs::{
+    Access,
+    DebugCtx,
+    Entity,
+    Shared,
+    SystemTrait,
+    World,
+};
+use crcbl::jobs::{
+    Pool,
+    default_spawner,
+};
 use crcbl::server::sim_hash::hash_world;
 
 use crate::args::BenchArgs;
 use crate::json::Json;
-use crate::report::{Failure, Outcome};
+use crate::report::{
+    Failure,
+    Outcome,
+};
 
-use super::{base_environment, environment_line, nanos, timing};
+use super::{
+    base_environment,
+    environment_line,
+    nanos,
+    timing,
+};
 
 /// The seed every `ecs` run fills its rows from, before a lane's index is
 /// salted into it.
@@ -449,7 +470,10 @@ pub(super) fn report(args: &BenchArgs, run: &EcsRun) -> Outcome {
 mod tests {
     use super::*;
     use crate::args::{
-        BenchScenario, DEFAULT_BENCH_BODIES, DEFAULT_BENCH_EXTENT, DEFAULT_BENCH_TICKS,
+        BenchScenario,
+        DEFAULT_BENCH_BODIES,
+        DEFAULT_BENCH_EXTENT,
+        DEFAULT_BENCH_TICKS,
     };
     use crate::bench::profile;
     use crcbl::ecs::ConflictKind;

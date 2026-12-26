@@ -1,6 +1,9 @@
 //! `ISteamUtils`: facts about the app and the machine.
 
-use crate::{AppId, Steam};
+use crate::{
+    AppId,
+    Steam,
+};
 
 /// Which Steam hardware the game is running on
 /// (`ISteamUtils::IsRunningOnSteamHardware`, `ESteamHardwareType`).
@@ -253,7 +256,10 @@ impl Utils<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{client::init_on, testing};
+    use crate::{
+        client::init_on,
+        testing,
+    };
 
     #[test]
     fn hardware_maps_every_named_value_and_keeps_the_rest() {

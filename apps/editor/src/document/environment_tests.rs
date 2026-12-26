@@ -4,7 +4,10 @@
 use super::*;
 
 use crate::command::Gesture;
-use crate::scene::{GREYBOX, built_in_source};
+use crate::scene::{
+    GREYBOX,
+    built_in_source,
+};
 
 fn document() -> Document {
     crate::scene::built_in_document().expect("the compiled-in scene is a scene")

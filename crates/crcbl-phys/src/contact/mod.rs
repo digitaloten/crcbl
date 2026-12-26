@@ -150,13 +150,32 @@ use crcbl_core::Pool;
 use crcbl_ecs::Entity;
 use glam::DVec3;
 
-use self::broadphase::{Broadphase, PlaneBounds, ProxyId, ProxyKind};
-use self::island::{IslandId, Islands};
-use self::manifold::{MAX_POINTS, Manifold, SatCache};
+use self::broadphase::{
+    Broadphase,
+    PlaneBounds,
+    ProxyId,
+    ProxyKind,
+};
+use self::island::{
+    IslandId,
+    Islands,
+};
+use self::manifold::{
+    MAX_POINTS,
+    Manifold,
+    SatCache,
+};
 use self::shape::ContactShape;
 use crate::collider::Aabb;
 use crate::material::SurfaceMaterial;
-use crate::system::{AwakeSet, BodyId, BodyRecord, BodySet, StaticSet, canonical_bits};
+use crate::system::{
+    AwakeSet,
+    BodyId,
+    BodyRecord,
+    BodySet,
+    StaticSet,
+    canonical_bits,
+};
 
 /// Whether the collision filters of bodies `a` and `b` let them touch; a body
 /// with no record keeps the default and collides.

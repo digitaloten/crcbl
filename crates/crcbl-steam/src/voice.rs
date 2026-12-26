@@ -6,9 +6,16 @@
 //! packets travel over the game's own transport, and each receiver turns them
 //! into mono `f32` samples with [`Voice::decompress`].
 
-use std::{marker::PhantomData, rc::Rc, sync::Arc};
+use std::{
+    marker::PhantomData,
+    rc::Rc,
+    sync::Arc,
+};
 
-use crate::{Steam, client::Client};
+use crate::{
+    Steam,
+    client::Client,
+};
 
 /// The rate [`Voice::decompress`] is asked for by a game feeding
 /// `crcbl-audio`: its `INTERNAL_SAMPLE_RATE`, which the umbrella crate's

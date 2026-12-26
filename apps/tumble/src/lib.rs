@@ -54,8 +54,29 @@ pub mod wall;
 #[cfg(target_arch = "wasm32")]
 pub mod web;
 
-pub use app::{Loop, PendingLoop, Summary, Tumble, TumbleError, run, start, with_shell};
-pub use args::{Invocation, Options, USAGE, parse};
-pub use menu::{MenuKind, Menus};
+pub use app::{
+    Loop,
+    PendingLoop,
+    Summary,
+    Tumble,
+    TumbleError,
+    run,
+    start,
+    with_shell,
+};
+pub use args::{
+    Invocation,
+    Options,
+    USAGE,
+    parse,
+};
+pub use menu::{
+    MenuKind,
+    Menus,
+};
 pub use page::PageStats;
-pub use scene::{Reading, Scenes, View};
+pub use scene::{
+    Reading,
+    Scenes,
+    View,
+};

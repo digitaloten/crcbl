@@ -162,14 +162,35 @@ use std::fmt;
 use std::path::Path;
 
 use crcbl_render::scene::{
-    Capacities, Geometry, InstanceDesc, MeshDesc, PageDesc, PageKind, ProbeGrid, SceneDesc,
+    Capacities,
+    Geometry,
+    InstanceDesc,
+    MeshDesc,
+    PageDesc,
+    PageKind,
+    ProbeGrid,
+    SceneDesc,
 };
-use crcbl_shaders::mesh::{self, MeshVertex, VERTEX_STRIDE};
+use crcbl_shaders::mesh::{
+    self,
+    MeshVertex,
+    VERTEX_STRIDE,
+};
 use crcbl_shaders::skinning::SkinBinding;
-use crcbl_shaders::vertex::{TangentFrame, UvRange};
-use glam::{Mat4, Vec3};
+use crcbl_shaders::vertex::{
+    TangentFrame,
+    UvRange,
+};
+use glam::{
+    Mat4,
+    Vec3,
+};
 
-use crate::gltf_import::{GltfPrimitive, GltfScene, GltfTexture};
+use crate::gltf_import::{
+    GltfPrimitive,
+    GltfScene,
+    GltfTexture,
+};
 use crate::meshlet::build_meshlets;
 
 /// The largest square page this module will build, in texels a side.
@@ -1343,14 +1364,39 @@ fn capacities_for(
 mod tests {
     use super::*;
     use crate::gltf_fixture::{
-        BASE_COLOR, BIN_CHUNK_BUFFER, IMAGE_TEXELS, JOINTS, QUAD_INDICES, QUAD_JOINTS,
-        QUAD_POSITIONS, QUAD_WEIGHTS, WEIGHTS, glb, import_glb, import_glb_bytes,
-        import_rigged_glb, import_skinned_pair_glb, png_bytes, replacing, rigged_json,
-        skinned_pair_bin, skinned_pair_json, textured_glb, textured_parts, triangle_json,
+        BASE_COLOR,
+        BIN_CHUNK_BUFFER,
+        IMAGE_TEXELS,
+        JOINTS,
+        QUAD_INDICES,
+        QUAD_JOINTS,
+        QUAD_POSITIONS,
+        QUAD_WEIGHTS,
+        WEIGHTS,
+        glb,
+        import_glb,
+        import_glb_bytes,
+        import_rigged_glb,
+        import_skinned_pair_glb,
+        png_bytes,
+        replacing,
+        rigged_json,
+        skinned_pair_bin,
+        skinned_pair_json,
+        textured_glb,
+        textured_parts,
+        triangle_json,
     };
     use crate::gltf_import::tests::{
-        EMISSIVE_FACTOR, NORMAL_SCALE, TANGENTS, emissive_textured_glb, normal_mapped_glb,
-        packed_glb, tangent_bin, tangent_glb, tangent_json,
+        EMISSIVE_FACTOR,
+        NORMAL_SCALE,
+        TANGENTS,
+        emissive_textured_glb,
+        normal_mapped_glb,
+        packed_glb,
+        tangent_bin,
+        tangent_glb,
+        tangent_json,
     };
     use crcbl_shaders::vertex::QTangent;
 

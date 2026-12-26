@@ -67,8 +67,36 @@ pub mod scene;
 #[cfg(target_arch = "wasm32")]
 pub mod web;
 
-pub use app::{Loop, PendingLoop, Summary, Tide, TideError, run, start, with_shell};
-pub use args::{DEFAULT_TICK_HZ, Invocation, Options, USAGE, parse};
-pub use gpu::{Gpu, GpuError, Paths, WATER_PASSES, WaterCost};
+pub use app::{
+    Loop,
+    PendingLoop,
+    Summary,
+    Tide,
+    TideError,
+    run,
+    start,
+    with_shell,
+};
+pub use args::{
+    DEFAULT_TICK_HZ,
+    Invocation,
+    Options,
+    USAGE,
+    parse,
+};
+pub use gpu::{
+    Gpu,
+    GpuError,
+    Paths,
+    WATER_PASSES,
+    WaterCost,
+};
 pub use knobs::Knobs;
-pub use menu::{CameraMode, Menus, TideAction, action_for, menus, pause_menu};
+pub use menu::{
+    CameraMode,
+    Menus,
+    TideAction,
+    action_for,
+    menus,
+    pause_menu,
+};

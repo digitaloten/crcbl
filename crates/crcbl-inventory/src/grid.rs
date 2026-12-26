@@ -1,10 +1,21 @@
 //! The one container: a field of cells, what sits in it, and the moves.
 
-use serde::{Deserialize, Serialize};
+use serde::{
+    Deserialize,
+    Serialize,
+};
 
 use crate::InventoryError;
-use crate::catalog::{Catalog, ItemDef, ItemId, Tag};
-use crate::shape::{Cell, Rotation};
+use crate::catalog::{
+    Catalog,
+    ItemDef,
+    ItemId,
+    Tag,
+};
+use crate::shape::{
+    Cell,
+    Rotation,
+};
 
 /// The occupancy entry for a cell nothing sits in.
 ///
@@ -635,7 +646,10 @@ mod tests {
 
     use super::*;
     use crate::shape::Shape;
-    use crate::test_items::{id, items};
+    use crate::test_items::{
+        id,
+        items,
+    };
 
     /// `count` of `name`, with `id` as its identity.
     fn stack(catalog: &Catalog, name: &str, identity: u32, count: u16) -> Stack {

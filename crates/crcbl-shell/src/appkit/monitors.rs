@@ -53,10 +53,21 @@
 //! the five backends that can report a non-integer refresh rate**, and the
 //! millihertz unit stops being theoretical.
 
-use crate::{MonitorId, MonitorInfo};
+use crate::{
+    MonitorId,
+    MonitorInfo,
+};
 
-use super::ffi::{self, Id, NSRect, Sel};
-use super::geometry::{self, Flip};
+use super::ffi::{
+    self,
+    Id,
+    NSRect,
+    Sel,
+};
+use super::geometry::{
+    self,
+    Flip,
+};
 use super::shell::AppKitShell;
 
 /// One screen, in the space AppKit actually uses.

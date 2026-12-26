@@ -1,11 +1,24 @@
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
 use crate::{
-    AcceleratedPath, BoxCollider, Capsule, CompoundPart, CompoundShape, QueryScratch, Transform,
+    AcceleratedPath,
+    BoxCollider,
+    Capsule,
+    CompoundPart,
+    CompoundShape,
+    QueryScratch,
+    Transform,
     TriangleMesh,
 };
 
-use super::{ColliderId, PhysicsWorld, QueryFilter};
+use super::{
+    ColliderId,
+    PhysicsWorld,
+    QueryFilter,
+};
 
 const RADIUS: f64 = 0.25;
 const HALF: f64 = 0.5;

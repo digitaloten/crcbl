@@ -1,10 +1,23 @@
 //! Encoding tests for host-to-buffer uploads, copies, submits, and readbacks.
 
 use crcbl_hal::{
-    BufferImageCopy, CommandEncoderDesc, Extent3d, ImageAspect, ImageSubresourceLayers, Offset3d,
-    ReadbackDesc, SemaphoreSignal, SemaphoreWait, SubmitInfo,
+    BufferImageCopy,
+    CommandEncoderDesc,
+    Extent3d,
+    ImageAspect,
+    ImageSubresourceLayers,
+    Offset3d,
+    ReadbackDesc,
+    SemaphoreSignal,
+    SemaphoreWait,
+    SubmitInfo,
 };
-use crcbl_webgpu::{Command, StreamWriter, decode_stream, tag};
+use crcbl_webgpu::{
+    Command,
+    StreamWriter,
+    decode_stream,
+    tag,
+};
 
 use crate::corpus::handle;
 

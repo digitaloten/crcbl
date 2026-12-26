@@ -32,11 +32,19 @@
 //! than a tolerance. The floats appear once, at the edge — [`RenderState`]
 //! divides a counter by its maximum so the page has a bar fraction to draw.
 
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+};
 use std::time::Duration;
 
 use crcbl::core::rand::hash_u64;
-use crcbl::ecs::{ClientInputs, GameModule, World};
+use crcbl::ecs::{
+    ClientInputs,
+    GameModule,
+    World,
+};
 use crcbl::net::ProtocolCompatibility;
 use crcbl::session::Loopback;
 

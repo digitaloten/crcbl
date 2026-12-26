@@ -8,11 +8,25 @@ use super::*;
 use std::collections::BTreeMap;
 
 use super::files::chord;
-use crate::app::recovery::{AUTOSAVE_KEY, Autosave, OFFERED, now_millis};
-use crate::document::origin_tests::{props_in_a_game, tree};
+use crate::app::recovery::{
+    AUTOSAVE_KEY,
+    Autosave,
+    OFFERED,
+    now_millis,
+};
+use crate::document::origin_tests::{
+    props_in_a_game,
+    tree,
+};
 use crate::document::play_tests::drifting_document;
 use crate::document::{
-    EditError, IN_USE_SUFFIX, KEEP_NEWEST, MAX_AGE, SIDECAR, list_copies, remove_copy,
+    EditError,
+    IN_USE_SUFFIX,
+    KEEP_NEWEST,
+    MAX_AGE,
+    SIDECAR,
+    list_copies,
+    remove_copy,
 };
 use crate::scene::BLOCKS;
 

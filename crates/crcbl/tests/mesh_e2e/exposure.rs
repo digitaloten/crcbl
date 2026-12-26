@@ -16,20 +16,50 @@
 //! identical. A measurement the tonemap ignored would pass both halves above
 //! and change nothing on screen.
 
-use crate::harness::{Headless, poisoned};
+use crate::harness::{
+    Headless,
+    poisoned,
+};
 use crate::hdr::HdrTarget;
-use crate::mesh_scene::{MESH_EXTENT, mesh_camera, place_cube, render_mesh_lit};
+use crate::mesh_scene::{
+    MESH_EXTENT,
+    mesh_camera,
+    place_cube,
+    render_mesh_lit,
+};
 use crcbl::hal::{
-    Barriers, BufferBarrier, BufferCopy, BufferDesc, BufferUsage, CommandEncoderDesc, Features,
-    MemoryLocation, ResourceState, SubmitInfo,
+    Barriers,
+    BufferBarrier,
+    BufferCopy,
+    BufferDesc,
+    BufferUsage,
+    CommandEncoderDesc,
+    Features,
+    MemoryLocation,
+    ResourceState,
+    SubmitInfo,
 };
 use crcbl::math::Vec3;
 use crcbl::render::{
-    Antialiasing, DirectionalLight, EffectOverride, EffectRequest, ExposureAdaptation,
-    ExposureBuffers, ForwardRenderer, Projection, RenderEffects, TransientPool,
+    Antialiasing,
+    DirectionalLight,
+    EffectOverride,
+    EffectRequest,
+    ExposureAdaptation,
+    ExposureBuffers,
+    ForwardRenderer,
+    Projection,
+    RenderEffects,
+    TransientPool,
 };
 use crcbl::shaders::exposure::{
-    BIN_COUNT, BIN_STRIDE, MEASURED_BYTES, adapt, bin_of, luma, measure,
+    BIN_COUNT,
+    BIN_STRIDE,
+    MEASURED_BYTES,
+    adapt,
+    bin_of,
+    luma,
+    measure,
 };
 
 /// How many texels the cube frame covers, which is what both histograms have to

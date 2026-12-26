@@ -29,11 +29,22 @@
 //!
 //! [`PauseControl`]: super::PauseControl
 
-use super::{PointerUpdate, TouchUpdate, pause, surface_pixels};
+use super::{
+    PointerUpdate,
+    TouchUpdate,
+    pause,
+    surface_pixels,
+};
 use crcbl_ui::draw_list::DrawList;
 use crcbl_ui::text::FontAtlas;
-use crcbl_ui::touch::{CONTROL_STYLE, TouchButton};
-use crcbl_ui::{Button, ButtonState};
+use crcbl_ui::touch::{
+    CONTROL_STYLE,
+    TouchButton,
+};
+use crcbl_ui::{
+    Button,
+    ButtonState,
+};
 use glam::Vec2;
 
 /// The label, which is also what a test reads out of the frame to find it.
@@ -184,7 +195,10 @@ fn position(extent: (u32, u32)) -> Vec2 {
 mod tests {
     use super::*;
     use crate::engine::PauseControl;
-    use crcbl_core::input::{ContactId, TouchPhase};
+    use crcbl_core::input::{
+        ContactId,
+        TouchPhase,
+    };
 
     const EXTENT: (u32, u32) = (960, 720);
     const FIRST: ContactId = ContactId(1);

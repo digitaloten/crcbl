@@ -24,8 +24,16 @@
 
 use crate::harness::Headless;
 use crate::sprite::{
-    assert_background, assert_the_camera_maps_a_world_unit_to_a_pixel, close, quad_sheet,
-    register_sheet, render_sprites, report_goldens, rgb, sprite_golden, world_to_pixel,
+    assert_background,
+    assert_the_camera_maps_a_world_unit_to_a_pixel,
+    close,
+    quad_sheet,
+    register_sheet,
+    render_sprites,
+    report_goldens,
+    rgb,
+    sprite_golden,
+    world_to_pixel,
 };
 
 /// The angles the rotation frame draws, in **degrees**, in the order their

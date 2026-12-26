@@ -2,12 +2,34 @@
 
 mod common;
 
-use common::{entities, model, names, skeleton, world};
+use common::{
+    entities,
+    model,
+    names,
+    skeleton,
+    world,
+};
 use crcbl_anim::Pose;
 use crcbl_ecs::Entity;
-use crcbl_phys::{CharacterConfig, ColliderComponent, PhysicsSystem, Transform};
-use crcbl_ragdoll::{GenerateSettings, Handoff, Ragdoll, RagdollRig, RiseError, RiseQuery};
-use glam::{DVec3, Mat4, Vec3};
+use crcbl_phys::{
+    CharacterConfig,
+    ColliderComponent,
+    PhysicsSystem,
+    Transform,
+};
+use crcbl_ragdoll::{
+    GenerateSettings,
+    Handoff,
+    Ragdoll,
+    RagdollRig,
+    RiseError,
+    RiseQuery,
+};
+use glam::{
+    DVec3,
+    Mat4,
+    Vec3,
+};
 
 const DT: f64 = 1.0 / 60.0;
 

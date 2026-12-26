@@ -1,21 +1,41 @@
 use super::shim::{
-    __crcbl_web_gpu_probe_present, __crcbl_web_gpu_probe_present_bytes_len,
-    __crcbl_web_gpu_probe_present_bytes_ptr, __crcbl_web_gpu_probe_present_poll,
-    __crcbl_web_gpu_probe_present_reason_len, __crcbl_web_gpu_probe_present_reason_ptr,
+    __crcbl_web_gpu_probe_present,
+    __crcbl_web_gpu_probe_present_bytes_len,
+    __crcbl_web_gpu_probe_present_bytes_ptr,
+    __crcbl_web_gpu_probe_present_poll,
+    __crcbl_web_gpu_probe_present_reason_len,
+    __crcbl_web_gpu_probe_present_reason_ptr,
     __crcbl_web_gpu_probe_present_state,
 };
 use super::*;
-use crate::probe::shim::{__crcbl_web_gpu_probe_device, __crcbl_web_gpu_probe_device_state};
+use crate::probe::shim::{
+    __crcbl_web_gpu_probe_device,
+    __crcbl_web_gpu_probe_device_state,
+};
 use crate::probe::tests::{
-    deliver, export_reason, grant, granted, open_device, take_frame, waiting_replies,
+    deliver,
+    export_reason,
+    grant,
+    granted,
+    open_device,
+    take_frame,
+    waiting_replies,
 };
 use crate::probe::{
-    DEVICE_WAITING, PROBE, PROBE_DRAW_IMAGE, PROBE_FILL_READBACK, PROBE_READBACK_SIZE,
-    PROBE_SURFACE, ReadbackState,
+    DEVICE_WAITING,
+    PROBE,
+    PROBE_DRAW_IMAGE,
+    PROBE_FILL_READBACK,
+    PROBE_READBACK_SIZE,
+    PROBE_SURFACE,
+    ReadbackState,
 };
 use crate::reply::Reply;
 use crate::web::shim::__crcbl_web_gpu_stream_len;
-use crate::{Command, ReplyWriter};
+use crate::{
+    Command,
+    ReplyWriter,
+};
 
 /// The present probe's bytes, read the way JS reads them.
 fn present_bytes() -> Vec<u8> {

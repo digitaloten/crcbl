@@ -16,7 +16,11 @@
 //! does not: an avalanche, a flat distribution, and independence between the
 //! streams a particle draws from.
 
-use crcbl_vfx::hash::{pcg3d, range, unit};
+use crcbl_vfx::hash::{
+    pcg3d,
+    range,
+    unit,
+};
 
 /// Six inputs and what the published algorithm makes of them. Chosen for the
 /// edges: all zero (where an LCG's increment is the only thing that saves it),

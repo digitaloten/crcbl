@@ -64,7 +64,12 @@
 //! `crcbl_mtl::device` compiles the kernel, and `crcbl_mtl::command` records
 //! the dispatch and the draws.
 
-use crcbl_hal::{DrawIndirectCount, HalError, INDIRECT_OFFSET_ALIGNMENT, structure_bytes};
+use crcbl_hal::{
+    DrawIndirectCount,
+    HalError,
+    INDIRECT_OFFSET_ALIGNMENT,
+    structure_bytes,
+};
 
 /// Draws one [`draw_indirect_count`](crcbl_hal::CommandEncoder::draw_indirect_count)
 /// on this backend may issue, and therefore this backend's

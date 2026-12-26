@@ -8,10 +8,17 @@
 //! faces all turned by the body's rotation. The query world's colliders are
 //! unchanged by it.
 
-use glam::{DMat3, DQuat, DVec3};
+use glam::{
+    DMat3,
+    DQuat,
+    DVec3,
+};
 
 use crate::collider::Aabb;
-use crate::components::{ColliderComponent, Transform};
+use crate::components::{
+    ColliderComponent,
+    Transform,
+};
 use crate::compound_shape::CompoundPart;
 use crate::mesh::triangle_bounds;
 

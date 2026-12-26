@@ -10,7 +10,10 @@
 //! [`PumpDiagnostics::lossy_strings`](crate::PumpDiagnostics::lossy_strings),
 //! so a smoke test can say whether it ever happened.
 
-use core::ffi::{CStr, c_char};
+use core::ffi::{
+    CStr,
+    c_char,
+};
 
 use crate::Steam;
 
@@ -46,7 +49,11 @@ impl Steam {
 
 #[cfg(test)]
 mod tests {
-    use crate::{AppId, client::init_on, testing};
+    use crate::{
+        AppId,
+        client::init_on,
+        testing,
+    };
 
     #[test]
     fn a_returned_string_is_copied_before_steam_can_reuse_its_buffer() {

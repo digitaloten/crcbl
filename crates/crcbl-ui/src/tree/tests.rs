@@ -4,7 +4,10 @@
 use glam::Vec2;
 
 use super::*;
-use crate::draw_list::{DrawCommand, DrawList};
+use crate::draw_list::{
+    DrawCommand,
+    DrawList,
+};
 #[cfg(feature = "parsed-font")]
 use crate::style::Declaration;
 

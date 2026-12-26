@@ -35,7 +35,10 @@
 //! frame for the panel and the summary; the values live in the console's cells
 //! and in nothing else.
 
-use crcbl::console::{ConVar, Value};
+use crcbl::console::{
+    ConVar,
+    Value,
+};
 use crcbl::knob::Knob;
 use crcbl::render::DebugView;
 

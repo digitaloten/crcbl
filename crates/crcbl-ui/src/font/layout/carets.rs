@@ -5,9 +5,15 @@
 use core::ops::Range;
 
 use super::pieces;
-use crate::font::bidi::{Bidi, visual_order};
+use crate::font::bidi::{
+    Bidi,
+    visual_order,
+};
 use crate::font::shape::shape;
-use crate::font::{Font, cluster};
+use crate::font::{
+    Font,
+    cluster,
+};
 
 /// Where a caret stands in one line of text, and where each char's cluster
 /// lies, from the line's left edge: what [`caret_stops`] measures.

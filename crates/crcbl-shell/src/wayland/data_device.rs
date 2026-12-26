@@ -10,14 +10,38 @@ use std::ffi::CString;
 use std::os::fd::AsRawFd;
 
 use crate::{
-    ClipboardContent, ClipboardRequestId, MimeType, PhysicalPoint, ReceivedMime, ShellError,
-    ShellEvent, WindowId,
+    ClipboardContent,
+    ClipboardRequestId,
+    MimeType,
+    PhysicalPoint,
+    ReceivedMime,
+    ShellError,
+    ShellEvent,
+    WindowId,
 };
 
-use super::data::{self, Delivery, Resolution, Transfer};
-use super::ffi::{self, WlProxy};
-use super::protocol::wayland::{wl_data_device, wl_data_offer, wl_data_source};
-use super::{RawEvent, WaylandShell, WlWindow, fd, keymap};
+use super::data::{
+    self,
+    Delivery,
+    Resolution,
+    Transfer,
+};
+use super::ffi::{
+    self,
+    WlProxy,
+};
+use super::protocol::wayland::{
+    wl_data_device,
+    wl_data_offer,
+    wl_data_source,
+};
+use super::{
+    RawEvent,
+    WaylandShell,
+    WlWindow,
+    fd,
+    keymap,
+};
 
 impl WaylandShell {
     /// The seat whose `wl_data_device` is `proxy`.

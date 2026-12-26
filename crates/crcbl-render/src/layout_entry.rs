@@ -1,7 +1,12 @@
 //! Bind-group layout entry constructors and element strides.
 
 use crcbl_hal::{
-    BindGroupLayoutEntry, BindingFlags, BindingKind, ImageViewType, SampleType, ShaderStages,
+    BindGroupLayoutEntry,
+    BindingFlags,
+    BindingKind,
+    ImageViewType,
+    SampleType,
+    ShaderStages,
 };
 
 /// A uniform-buffer layout entry visible to `visibility`.

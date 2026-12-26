@@ -4,8 +4,15 @@
 //! This module defines the wire-level handshake types. The codec module
 //! will later use/re-export them for serialisation.
 
-use crate::types::{ProtocolCompatibility, ResumeToken, SessionId};
-use crcbl_core::{PlayerId, TickId};
+use crate::types::{
+    ProtocolCompatibility,
+    ResumeToken,
+    SessionId,
+};
+use crcbl_core::{
+    PlayerId,
+    TickId,
+};
 
 // ── Hello ─────────────────────────────────────────────────────────────────────
 

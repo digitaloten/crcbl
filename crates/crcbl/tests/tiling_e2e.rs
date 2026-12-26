@@ -25,18 +25,48 @@
 
 #![cfg(not(target_arch = "wasm32"))]
 
-use crcbl::adapter::{ADAPTER_ENV_VAR, device_type_from_name};
-use crcbl::backend::{BACKEND_ENV_VAR, GpuBackend};
-use crcbl::hal::{Features, Format};
-use crcbl::math::{Mat4, Vec3};
+use crcbl::adapter::{
+    ADAPTER_ENV_VAR,
+    device_type_from_name,
+};
+use crcbl::backend::{
+    BACKEND_ENV_VAR,
+    GpuBackend,
+};
+use crcbl::hal::{
+    Features,
+    Format,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
 use crcbl::render::scene::ProbeGrid;
 use crcbl::render::{
-    Camera, Capacities, DEFAULT_ANISOTROPY, DirectionalLight, ForwardRenderer, InstanceDesc,
-    MeshDesc, Projection, SceneDesc,
+    Camera,
+    Capacities,
+    DEFAULT_ANISOTROPY,
+    DirectionalLight,
+    ForwardRenderer,
+    InstanceDesc,
+    MeshDesc,
+    Projection,
+    SceneDesc,
 };
-use crcbl::screenshot::{ForwardScene, OffscreenSetup};
-use crcbl_golden::{ChannelOrder, Image};
-use crcbl_greybox::{GreyboxColor, greybox_color_material, greybox_page, quad};
+use crcbl::screenshot::{
+    ForwardScene,
+    OffscreenSetup,
+};
+use crcbl_golden::{
+    ChannelOrder,
+    Image,
+};
+use crcbl_greybox::{
+    GreyboxColor,
+    greybox_color_material,
+    greybox_page,
+    quad,
+};
 
 /// What this binary calls itself in the lines [`Offscreen`] prints.
 ///

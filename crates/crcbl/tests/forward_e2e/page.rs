@@ -8,14 +8,40 @@
 //! skipped the lower ones, or read a level from the wrong staging offset lands
 //! different bytes in one of them and no golden would ever have said so.
 
-use crate::harness::{Headless, poisoned};
-use crcbl::hal::{
-    Barriers, BufferDesc, BufferImageCopy, BufferUsage, CommandEncoderDesc, Extent3d, Features,
-    ImageAspect, ImageBarrier, ImageHandle, ImageSubresourceLayers, ImageSubresourceRange,
-    MemoryLocation, ResourceState, SubmitInfo,
+use crate::harness::{
+    Headless,
+    poisoned,
 };
-use crcbl::render::scene::{Geometry, MeshDesc, PageDesc, PageKind, ProbeGrid};
-use crcbl::render::{Capacities, ForwardRenderer, SceneDesc, mip};
+use crcbl::hal::{
+    Barriers,
+    BufferDesc,
+    BufferImageCopy,
+    BufferUsage,
+    CommandEncoderDesc,
+    Extent3d,
+    Features,
+    ImageAspect,
+    ImageBarrier,
+    ImageHandle,
+    ImageSubresourceLayers,
+    ImageSubresourceRange,
+    MemoryLocation,
+    ResourceState,
+    SubmitInfo,
+};
+use crcbl::render::scene::{
+    Geometry,
+    MeshDesc,
+    PageDesc,
+    PageKind,
+    ProbeGrid,
+};
+use crcbl::render::{
+    Capacities,
+    ForwardRenderer,
+    SceneDesc,
+    mip,
+};
 use crcbl::shaders::mesh::GpuMaterial;
 use std::borrow::Cow;
 

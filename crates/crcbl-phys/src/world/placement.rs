@@ -6,12 +6,25 @@
 //! snapshots through the same two, so a server's query and a client's query
 //! over the same component at the same pose meet the same shape, to the bit.
 
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
-use crate::collider::{BoxCollider, Capsule, Sphere};
-use crate::components::{ColliderComponent, Transform};
+use crate::collider::{
+    BoxCollider,
+    Capsule,
+    Sphere,
+};
+use crate::components::{
+    ColliderComponent,
+    Transform,
+};
 
-use super::{ColliderId, PhysicsWorld};
+use super::{
+    ColliderId,
+    PhysicsWorld,
+};
 
 impl PhysicsWorld {
     /// Register `component` on a body at `transform`: its offset and its

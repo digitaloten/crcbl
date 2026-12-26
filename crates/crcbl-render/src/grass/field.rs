@@ -49,8 +49,16 @@
 //! look alike, so a row's clumping survives a look switch unchanged.
 
 use crcbl_shaders::grass::{
-    BLADE_STRIDE, DEFAULT_SHELLS, GrassBlade, INSTANCE_STRIDE, LOOK_BLADES, LOOK_CARDS,
-    LOOK_SHELLS, MAX_SHELLS, NORMAL_GROUND, NORMAL_UP,
+    BLADE_STRIDE,
+    DEFAULT_SHELLS,
+    GrassBlade,
+    INSTANCE_STRIDE,
+    LOOK_BLADES,
+    LOOK_CARDS,
+    LOOK_SHELLS,
+    MAX_SHELLS,
+    NORMAL_GROUND,
+    NORMAL_UP,
 };
 
 /// Cells along one side of a tile's placement grid.

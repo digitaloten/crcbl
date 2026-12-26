@@ -25,19 +25,49 @@ use std::sync::mpsc::Sender;
 use windows::Win32::Foundation::ERROR_NOT_FOUND;
 use windows::Win32::Media::Audio::Endpoints::IAudioEndpointVolume;
 use windows::Win32::Media::Audio::{
-    DEVICE_STATE_ACTIVE, EDataFlow, IMMDevice, IMMDeviceEnumerator, ISimpleAudioVolume,
-    MMDeviceEnumerator, eCapture, eConsole, eRender,
+    DEVICE_STATE_ACTIVE,
+    EDataFlow,
+    IMMDevice,
+    IMMDeviceEnumerator,
+    ISimpleAudioVolume,
+    MMDeviceEnumerator,
+    eCapture,
+    eConsole,
+    eRender,
 };
-use windows::Win32::System::Com::{CLSCTX_ALL, CoCreateInstance};
+use windows::Win32::System::Com::{
+    CLSCTX_ALL,
+    CoCreateInstance,
+};
 use windows::core::HRESULT;
 
-use super::endpoint::{self, Endpoint};
+use super::endpoint::{
+    self,
+    Endpoint,
+};
 use super::ids::Table;
 use super::notify::DeviceWatch;
-use super::session::{self, Session};
-use super::{Message, com, policy_config};
-use crate::model::{DeviceId, Direction, MixerState, StreamId};
-use crate::{Action, MixerError, Target, level};
+use super::session::{
+    self,
+    Session,
+};
+use super::{
+    Message,
+    com,
+    policy_config,
+};
+use crate::model::{
+    DeviceId,
+    Direction,
+    MixerState,
+    StreamId,
+};
+use crate::{
+    Action,
+    MixerError,
+    Target,
+    level,
+};
 
 const DIRECTIONS: [Direction; 2] = [Direction::Output, Direction::Input];
 

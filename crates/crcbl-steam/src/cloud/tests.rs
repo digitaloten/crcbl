@@ -1,13 +1,21 @@
 //! `SteamCloudStorage` over the fake library's cloud.
 
 use crcbl_store::MemoryStorage;
-use crcbl_store::synced::{SyncOutcome, SyncedFile};
+use crcbl_store::synced::{
+    SyncOutcome,
+    SyncedFile,
+};
 
 use super::*;
 use crate::{
-    AppId, SteamEvent,
+    AppId,
+    SteamEvent,
     client::init_on,
-    testing::{self, FakeMsg, script},
+    testing::{
+        self,
+        FakeMsg,
+        script,
+    },
 };
 
 fn steam() -> Steam {

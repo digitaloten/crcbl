@@ -46,7 +46,10 @@ use std::rc::Rc;
 
 use crcbl::store::web::FetchSource;
 
-use crate::app::{Loop, PendingLoop};
+use crate::app::{
+    Loop,
+    PendingLoop,
+};
 use crate::args::Options;
 
 // `STATUS_PREPARED` is the shim's wire format and has exactly one definition;

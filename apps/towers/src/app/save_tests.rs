@@ -4,18 +4,37 @@
 //! directory.
 
 use crcbl::core::input::KeyCode;
-use crcbl::engine::{ExitReason, Flow};
+use crcbl::engine::{
+    ExitReason,
+    Flow,
+};
 use crcbl::shell::HeadlessShell;
 
 use crcbl::save::SaveTrigger;
 
 use super::tests::{
-    frames, headless, headless_with, in_a_lobby, joined, lobby_row, loopback_host, scripted, tap,
+    frames,
+    headless,
+    headless_with,
+    in_a_lobby,
+    joined,
+    lobby_row,
+    loopback_host,
+    scripted,
+    tap,
 };
-use super::{Loop, Options, resume};
+use super::{
+    Loop,
+    Options,
+    resume,
+};
 use crate::game::GameError;
 use crate::map::Map;
-use crate::save::{PLAYER_FILE, SaveError, Vault};
+use crate::save::{
+    PLAYER_FILE,
+    SaveError,
+    Vault,
+};
 
 /// A headless run, with its saves in `dir` rather than nowhere.
 fn saving_in(dir: &std::path::Path) -> Loop<HeadlessShell> {
@@ -312,7 +331,11 @@ fn a_close_in_the_lobby_saves_nothing() {
 /// the host's run, which only the host saves.
 #[test]
 fn a_joiners_close_saves_nothing() {
-    use crate::lan::tests::{FRAME, MAX_FRAMES, PAUSE};
+    use crate::lan::tests::{
+        FRAME,
+        MAX_FRAMES,
+        PAUSE,
+    };
 
     let (mut host, address) = loopback_host();
     let joiner = || {

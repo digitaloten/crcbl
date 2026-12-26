@@ -299,7 +299,10 @@ fn the_description_resolves_to_the_ids_it_was_written_in() {
 /// [`ClusterSelect`]: crcbl_shaders::cluster_select::ClusterSelect
 #[test]
 fn a_second_dag_reaches_its_own_groups_and_not_the_first_s() {
-    use crcbl_shaders::cluster_select::{CLUSTER_SELECT_STRIDE, ClusterSelect};
+    use crcbl_shaders::cluster_select::{
+        CLUSTER_SELECT_STRIDE,
+        ClusterSelect,
+    };
 
     let recorder = Recorder::new();
     let (device, queue) = open_mesh_path(&recorder, Features::TASK_SHADER);

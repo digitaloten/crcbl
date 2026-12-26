@@ -1,15 +1,41 @@
 //! Multi-pass timestamp span probe: state codes, fixtures, [`Probe`] methods, and wasm exports.
 
 use crcbl_hal::{
-    BindGroupDesc, BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingResource, BufferDesc, BufferHandle, BufferUsage,
-    CommandBufferHandle, CommandEncoderDesc, ComputePassDesc, ComputePipelineDesc,
-    ComputePipelineHandle, Features, MemoryLocation, PassTimestampWrites, PipelineLayoutDesc,
-    PipelineLayoutHandle, QueryKind, QuerySetDesc, QuerySetHandle, QueueHandle, ShaderEntry,
-    ShaderModuleDesc, ShaderModuleHandle, SubmitInfo,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingResource,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    CommandBufferHandle,
+    CommandEncoderDesc,
+    ComputePassDesc,
+    ComputePipelineDesc,
+    ComputePipelineHandle,
+    Features,
+    MemoryLocation,
+    PassTimestampWrites,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    QueryKind,
+    QuerySetDesc,
+    QuerySetHandle,
+    QueueHandle,
+    ShaderEntry,
+    ShaderModuleDesc,
+    ShaderModuleHandle,
+    SubmitInfo,
 };
 
-use super::{PROBE_DISPATCH_BIND_GROUP_LAYOUT_ENTRIES, Probe, probe_handle};
+use super::{
+    PROBE_DISPATCH_BIND_GROUP_LAYOUT_ENTRIES,
+    Probe,
+    probe_handle,
+};
 use crate::reply::Reply;
 
 /// Nothing has asked for a run of timed passes, or there is no channel to ask

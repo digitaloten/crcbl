@@ -4,11 +4,23 @@
 
 use std::collections::BTreeMap;
 
-use crcbl_client::{Client, SceneFetch, SceneFetchFailed};
+use crcbl_client::{
+    Client,
+    SceneFetch,
+    SceneFetchFailed,
+};
 use crcbl_net::rate_limit::InboundRateLimitConfig;
-use crcbl_net::{InMemoryTransport, MAX_SCENE_BYTES, MAX_SCENE_PART_BYTES};
+use crcbl_net::{
+    InMemoryTransport,
+    MAX_SCENE_BYTES,
+    MAX_SCENE_PART_BYTES,
+};
 
-use super::tests::{COMPATIBILITY, TICK, TICK_HZ};
+use super::tests::{
+    COMPATIBILITY,
+    TICK,
+    TICK_HZ,
+};
 use super::*;
 
 /// A host serving edits, or not, and clients in session with it.

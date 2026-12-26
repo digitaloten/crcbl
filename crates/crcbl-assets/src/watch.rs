@@ -45,8 +45,14 @@
 //! `wasm32` rather than present and silent: a caller that wants a watch there
 //! fails to compile, which is the loud way to say there is none.
 
-use std::path::{Path, PathBuf};
-use std::time::{Duration, SystemTime};
+use std::path::{
+    Path,
+    PathBuf,
+};
+use std::time::{
+    Duration,
+    SystemTime,
+};
 
 /// The shortest time between two looks at the watched files, on the clock
 /// [`PolledWatch::poll`] is given.

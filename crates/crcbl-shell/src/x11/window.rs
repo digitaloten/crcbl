@@ -8,8 +8,19 @@
 //! subtlest bug in the protocol; see [`X11Shell::apply_fullscreen`].
 
 use super::{
-    Conn, CursorIcon, DisplayMode, MonitorId, PhysicalSize, ShellError, SizeHints,
-    WindowConfiguration, WmStateAction, X11Shell, XWindow, ffi, keys,
+    Conn,
+    CursorIcon,
+    DisplayMode,
+    MonitorId,
+    PhysicalSize,
+    ShellError,
+    SizeHints,
+    WindowConfiguration,
+    WmStateAction,
+    X11Shell,
+    XWindow,
+    ffi,
+    keys,
 };
 use crate::PhysicalRect;
 
@@ -430,7 +441,12 @@ impl Conn {
         let Some(shape) = self.shape else {
             return;
         };
-        use ffi::value::{CLIP_UNSORTED, PIXMAP_NONE, SHAPE_INPUT, SHAPE_SET};
+        use ffi::value::{
+            CLIP_UNSORTED,
+            PIXMAP_NONE,
+            SHAPE_INPUT,
+            SHAPE_SET,
+        };
         match region {
             // SAFETY: the connection and window are live; a `None` pixmap is
             // the protocol's own "back to the default shape".

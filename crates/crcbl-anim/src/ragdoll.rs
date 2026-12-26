@@ -7,9 +7,18 @@
 
 use std::fmt;
 
-use glam::{Mat4, Vec3, Vec4};
+use glam::{
+    Mat4,
+    Vec3,
+    Vec4,
+};
 
-use crate::{Palette, Pose, Skeleton, Trs};
+use crate::{
+    Palette,
+    Pose,
+    Skeleton,
+    Trs,
+};
 
 mod motion;
 pub use motion::BodyMotion;

@@ -68,7 +68,10 @@ fn the_swapchain_wait_is_recorded_as_a_span_of_its_own() {
     in_a_traced_process(
         "present::tests::traced::the_swapchain_wait_is_recorded_as_a_span_of_its_own",
         || {
-            use crcbl_core::trace::RecordKind::{SpanBegin, SpanEnd};
+            use crcbl_core::trace::RecordKind::{
+                SpanBegin,
+                SpanEnd,
+            };
 
             let (_shell, _window, _recorder, mut gpu) =
                 null_context("present-wait span test", Pacing::Vsync);
@@ -102,7 +105,10 @@ fn command_retirement_waits_are_excluded_from_cpu_work() {
     in_a_traced_process(
         "present::tests::traced::command_retirement_waits_are_excluded_from_cpu_work",
         || {
-            use crcbl_core::trace::RecordKind::{SpanBegin, SpanEnd};
+            use crcbl_core::trace::RecordKind::{
+                SpanBegin,
+                SpanEnd,
+            };
             let (_shell, _window, _recorder, mut gpu) =
                 null_context("retirement wait spans", Pacing::Vsync);
             null_frame(&mut gpu).expect("first frame");

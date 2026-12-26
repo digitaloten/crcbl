@@ -8,7 +8,11 @@
 //! and what it is. The session avatars, the direct-input calls and the mouse
 //! cursor calls are not bound: nothing asks for them yet.
 
-use crate::{Steam, SteamError, SteamId};
+use crate::{
+    Steam,
+    SteamError,
+    SteamId,
+};
 
 /// A Remote Play session (`RemotePlaySessionID_t`); zero is none.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

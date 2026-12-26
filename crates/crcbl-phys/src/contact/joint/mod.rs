@@ -45,15 +45,45 @@ mod weld;
 use std::collections::HashMap;
 use std::hash::Hasher;
 
-use crcbl_core::{Handle, Pool};
-use glam::{DMat3, DQuat, DVec3};
+use crcbl_core::{
+    Handle,
+    Pool,
+};
+use glam::{
+    DMat3,
+    DQuat,
+    DVec3,
+};
 
-use super::solver::{NONE, Softness, SolverBody};
-use super::{Bodies, IslandEvents, Presence, transform_of};
-use crate::components::{RigidBody, Transform};
+use super::solver::{
+    NONE,
+    Softness,
+    SolverBody,
+};
+use super::{
+    Bodies,
+    IslandEvents,
+    Presence,
+    transform_of,
+};
+use crate::components::{
+    RigidBody,
+    Transform,
+};
 use crate::contact::island::IslandId;
-use crate::joint::{Joint, JointBreak, JointDrift, JointId, JointKind};
-use crate::system::{BodyId, BodyRecord, BodySet, canonical_bits};
+use crate::joint::{
+    Joint,
+    JointBreak,
+    JointDrift,
+    JointId,
+    JointKind,
+};
+use crate::system::{
+    BodyId,
+    BodyRecord,
+    BodySet,
+    canonical_bits,
+};
 
 /// A joint in the pool.
 #[derive(Clone, Copy, Debug)]
@@ -1031,7 +1061,11 @@ impl Presence {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::joint::{RevoluteJoint, SphericalJoint, Spring};
+    use crate::joint::{
+        RevoluteJoint,
+        SphericalJoint,
+        Spring,
+    };
     use crcbl_ecs::Entity;
 
     fn body(index: u64) -> BodyId {

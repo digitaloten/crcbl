@@ -804,7 +804,11 @@ impl HostedGame for FakeGame {
     }
 
     fn menus() -> crcbl_ui::menu::MenuSet<FakeMenu> {
-        use crcbl_ui::menu::{Menu, MenuItem, MenuSet};
+        use crcbl_ui::menu::{
+            Menu,
+            MenuItem,
+            MenuSet,
+        };
         MenuSet::new(
             FakeMenu::None,
             vec![

@@ -19,7 +19,12 @@
 //! [`Kind::Enum`]: crate::Kind::Enum
 //! [`Kind::List`]: crate::Kind::List
 
-use crate::{Kind, Reflect, SetError, Value};
+use crate::{
+    Kind,
+    Reflect,
+    SetError,
+    Value,
+};
 
 /// Why a path did not reach a leaf.
 #[derive(Clone, Debug, PartialEq, crcbl_error::Error)]

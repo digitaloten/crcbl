@@ -113,10 +113,21 @@ use std::collections::HashSet;
 use glam::Vec2;
 
 use super::store::NodeKey;
-use super::style::{NavTarget, Overflow};
-use super::{Response, Ui};
+use super::style::{
+    NavTarget,
+    Overflow,
+};
+use super::{
+    Response,
+    Ui,
+};
 
-pub use debug::{NAV_DEBUG_BEAM, NAV_DEBUG_CHOSEN, NAV_DEBUG_OUTSIDE, NAV_DEBUG_PATH};
+pub use debug::{
+    NAV_DEBUG_BEAM,
+    NAV_DEBUG_CHOSEN,
+    NAV_DEBUG_OUTSIDE,
+    NAV_DEBUG_PATH,
+};
 pub use spatial::Score;
 
 /// How many recently focused nodes a tree keeps, for landing focus again when

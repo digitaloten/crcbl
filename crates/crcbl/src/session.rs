@@ -34,10 +34,18 @@
 use std::time::Duration;
 
 use crcbl_core::FrameClock;
-use crcbl_ecs::{GameModule, World};
+use crcbl_ecs::{
+    GameModule,
+    World,
+};
 use crcbl_net::{
-    Clock, ConditionSimulator, InMemoryTransport, ManualClock, ProtocolCompatibility,
-    SimConditions, Transport,
+    Clock,
+    ConditionSimulator,
+    InMemoryTransport,
+    ManualClock,
+    ProtocolCompatibility,
+    SimConditions,
+    Transport,
 };
 
 /// A server and its client, wired to each other and to nothing else.

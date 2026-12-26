@@ -17,15 +17,41 @@
 //! updated the host mirror and never reached the device passes everything
 //! above them.
 
-use crate::harness::{Headless, poisoned};
+use crate::harness::{
+    Headless,
+    poisoned,
+};
 use crcbl::hal::{
-    Barriers, BufferDesc, BufferUsage, CommandEncoderDesc, Features, MemoryLocation, ResourceState,
+    Barriers,
+    BufferDesc,
+    BufferUsage,
+    CommandEncoderDesc,
+    Features,
+    MemoryLocation,
+    ResourceState,
     SubmitInfo,
 };
-use crcbl::math::{Mat4, Vec3};
-use crcbl::render::cull::{Frustum, visible_instances};
-use crcbl::render::{Camera, InstanceHandle, InstancePool, InstancePoolDesc, Projection};
-use crcbl::shaders::mesh::{GpuInstance, GpuMesh, INSTANCE_STRIDE, MESH_ENTRY_STRIDE};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
+use crcbl::render::cull::{
+    Frustum,
+    visible_instances,
+};
+use crcbl::render::{
+    Camera,
+    InstanceHandle,
+    InstancePool,
+    InstancePoolDesc,
+    Projection,
+};
+use crcbl::shaders::mesh::{
+    GpuInstance,
+    GpuMesh,
+    INSTANCE_STRIDE,
+    MESH_ENTRY_STRIDE,
+};
 
 /// The size this module's frustums are built for.
 ///

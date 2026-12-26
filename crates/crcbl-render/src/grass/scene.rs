@@ -2,17 +2,45 @@
 //! retirement list.
 
 use crcbl_hal::{
-    BufferDesc, BufferHandle, BufferUsage, Device, Format, HalError, ImageViewType, MemoryLocation,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    Device,
+    Format,
+    HalError,
+    ImageViewType,
+    MemoryLocation,
 };
-use crcbl_shaders::grass::{FIELD_BLOCK_BYTES, GenParams, SLOT_ARGS_BYTES, TILE_BYTES, Tile};
+use crcbl_shaders::grass::{
+    FIELD_BLOCK_BYTES,
+    GenParams,
+    SLOT_ARGS_BYTES,
+    TILE_BYTES,
+    Tile,
+};
 
 use crate::texture::{
-    PendingUpload, UploadBatch, UploadedTexture, upload_texture, upload_texture_mip_layers,
+    PendingUpload,
+    UploadBatch,
+    UploadedTexture,
+    upload_texture,
+    upload_texture_mip_layers,
 };
 
 use super::{
-    CALM_DIRECTION, CALM_INTENSITY, GrassBuffers, GrassField, GrassFrame, SetError, TILE_STRIDE,
-    WindLayer, WindLayerError, WindLayers, card, gen_params_of, shell,
+    CALM_DIRECTION,
+    CALM_INTENSITY,
+    GrassBuffers,
+    GrassField,
+    GrassFrame,
+    SetError,
+    TILE_STRIDE,
+    WindLayer,
+    WindLayerError,
+    WindLayers,
+    card,
+    gen_params_of,
+    shell,
 };
 
 /// The field a renderer draws, its device resources, and the ones a replaced

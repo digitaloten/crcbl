@@ -11,14 +11,34 @@
 //! Nothing here touches the committed field: every test copies it first.
 
 use std::collections::BTreeMap;
-use std::path::{Path, PathBuf};
-use std::process::{Child, Command, Output, Stdio};
-use std::sync::{PoisonError, RwLock};
+use std::path::{
+    Path,
+    PathBuf,
+};
+use std::process::{
+    Child,
+    Command,
+    Output,
+    Stdio,
+};
+use std::sync::{
+    PoisonError,
+    RwLock,
+};
 
 use crcbl::reflect::Value;
 use crcbl::scene::edit::EditCommand;
-use crcbl::scene::scn::{EntityName, SceneEntityId};
-use crcbl::scene_edit::{Document, EditError, HISTORY, SCENE_LOCK, lock_scene};
+use crcbl::scene::scn::{
+    EntityName,
+    SceneEntityId,
+};
+use crcbl::scene_edit::{
+    Document,
+    EditError,
+    HISTORY,
+    SCENE_LOCK,
+    lock_scene,
+};
 
 /// Plot 4, `entry`, in towers' field.
 const ENTRY: SceneEntityId = SceneEntityId(4);
@@ -659,12 +679,24 @@ fn the_editor_cannot_open_a_scene_another_holder_has() {
 /// 0, and the same edit then lands.
 #[test]
 fn a_served_scene_is_fetched_from_another_process_and_locked_until_quit() {
-    use std::io::{BufRead as _, BufReader, Read as _, Write as _};
+    use std::io::{
+        BufRead as _,
+        BufReader,
+        Read as _,
+        Write as _,
+    };
     use std::net::SocketAddr;
-    use std::time::{Duration, Instant};
+    use std::time::{
+        Duration,
+        Instant,
+    };
 
     use crcbl::scene_edit::SceneFollower;
-    use crcbl::scene_edit::serve::{EDIT_PROTOCOL_ID, EDIT_TICK_HZ, edit_compatibility};
+    use crcbl::scene_edit::serve::{
+        EDIT_PROTOCOL_ID,
+        EDIT_TICK_HZ,
+        edit_compatibility,
+    };
 
     /// Long past a fetch of towers' field over loopback.
     const PATIENCE: Duration = Duration::from_secs(10);

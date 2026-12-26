@@ -189,9 +189,26 @@ mod snapshot;
 mod value;
 
 pub use crcbl_reflect_derive::Reflect;
-pub use path::{PathError, get_path, set_path, set_variant_path};
-pub use snapshot::{Snapshot, restore_path, snapshot_path};
-pub use value::{Field, Kind, Range, SetError, Value, ValueKind, Variant};
+pub use path::{
+    PathError,
+    get_path,
+    set_path,
+    set_variant_path,
+};
+pub use snapshot::{
+    Snapshot,
+    restore_path,
+    snapshot_path,
+};
+pub use value::{
+    Field,
+    Kind,
+    Range,
+    SetError,
+    Value,
+    ValueKind,
+    Variant,
+};
 
 /// What an inspector needs from a value: what it is made of, and how to read and
 /// write the leaves inside it.

@@ -44,8 +44,16 @@
 
 use std::path::PathBuf;
 
-use crcbl_golden::{Image, Tolerance, compare};
-use crcbl_sample_test::{Block, SampleRun, required_backend};
+use crcbl_golden::{
+    Image,
+    Tolerance,
+    compare,
+};
+use crcbl_sample_test::{
+    Block,
+    SampleRun,
+    required_backend,
+};
 
 /// How many frames the run presents before the one that gets written.
 ///

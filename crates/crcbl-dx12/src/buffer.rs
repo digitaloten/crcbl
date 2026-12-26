@@ -46,7 +46,11 @@
 //! is a limit on a *bindable range*, not on an allocation, so it is unaffected:
 //! D3D12's own ceiling for it is already a multiple of the alignment.
 
-use crcbl_hal::{BufferUsage, HalError, MemoryLocation};
+use crcbl_hal::{
+    BufferUsage,
+    HalError,
+    MemoryLocation,
+};
 
 /// A constant buffer view's `SizeInBytes` and its start must both be multiples
 /// of this many bytes.

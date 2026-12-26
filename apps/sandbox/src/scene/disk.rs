@@ -18,15 +18,30 @@
 //! `scene.ron` or `env.ron` waits for a restart, since the sandbox reads
 //! neither past the load.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::time::Duration;
 
 use crcbl::assets::DirSource;
 use crcbl::assets::watch::PolledWatch;
 use crcbl::ecs::World;
-use crcbl::scene::scn::{self, ChunkDiff, IdMap, ScnError, SystemChunk, chunk_of};
+use crcbl::scene::scn::{
+    self,
+    ChunkDiff,
+    IdMap,
+    ScnError,
+    SystemChunk,
+    chunk_of,
+};
 
-use super::{SPIN, SUN, Spin, Sun};
+use super::{
+    SPIN,
+    SUN,
+    Spin,
+    Sun,
+};
 
 /// What became of one chunk file that changed on disk.
 #[derive(Debug)]

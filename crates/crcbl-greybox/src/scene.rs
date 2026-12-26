@@ -30,12 +30,33 @@
 
 use std::borrow::Cow;
 
-use crcbl_render::scene::{Capacities, Geometry, MeshDesc, ProbeGrid, SceneDesc};
+use crcbl_render::scene::{
+    Capacities,
+    Geometry,
+    MeshDesc,
+    ProbeGrid,
+    SceneDesc,
+};
 
-use crate::material::{greybox_material, grid_material, grid_page};
+use crate::material::{
+    greybox_material,
+    grid_material,
+    grid_page,
+};
 use crate::primitives::{
-    RAMP_ANGLES_DEG, UNIT_CUBE_M, capsule, column, cube, cylinder, doorway, platform, quad, ramp,
-    sphere, stairs, wall,
+    RAMP_ANGLES_DEG,
+    UNIT_CUBE_M,
+    capsule,
+    column,
+    cube,
+    cylinder,
+    doorway,
+    platform,
+    quad,
+    ramp,
+    sphere,
+    stairs,
+    wall,
 };
 
 /// The one-metre [`cube`] — [`SceneDesc::meshes`] slot 0.

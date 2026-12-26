@@ -57,10 +57,17 @@
 
 use std::sync::Arc;
 
-use crcbl::audio::mixer::{Mixer, SoundBank, VoiceMix};
+use crcbl::audio::mixer::{
+    Mixer,
+    SoundBank,
+    VoiceMix,
+};
 use crcbl::audio::spatial::Listener;
 use crcbl::audio::synth;
-use crcbl::audio::{AudioSample, AudioStream};
+use crcbl::audio::{
+    AudioSample,
+    AudioStream,
+};
 use crcbl::math::DVec3;
 
 /// A bolt leaving the gun.

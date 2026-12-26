@@ -13,10 +13,20 @@
 //! [`Motion`] at spawn only, [`Life`] on every step. Splitting them the other
 //! way — one call per value — would triple the update's hashing for nothing.
 
-use glam::{Quat, Vec3};
+use glam::{
+    Quat,
+    Vec3,
+};
 
-use crate::effect::{EffectDesc, Shape};
-use crate::hash::{pcg3d, range, unit};
+use crate::effect::{
+    EffectDesc,
+    Shape,
+};
+use crate::hash::{
+    pcg3d,
+    range,
+    unit,
+};
 
 /// The stream that decides where a particle goes: two words of direction and
 /// one of speed. Drawn once, at spawn.

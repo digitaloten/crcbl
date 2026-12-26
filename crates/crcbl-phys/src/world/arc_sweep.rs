@@ -14,14 +14,24 @@ use glam::DVec3;
 
 use crate::collider::Aabb;
 use crate::query::{
-    AcceleratedPath, ArcHit, arc_capsule_vs_box, arc_capsule_vs_sphere,
+    AcceleratedPath,
+    ArcHit,
+    arc_capsule_vs_box,
+    arc_capsule_vs_sphere,
     arc_capsule_vs_turned_capsule,
 };
 
 use super::entry::Primitive;
 use super::{
-    ColliderId, OverlapQueries, PhysicsWorld, QueryFilter, QueryScratch, ResolvedFilter, SweptHit,
-    keep_closest, swept_hits_core,
+    ColliderId,
+    OverlapQueries,
+    PhysicsWorld,
+    QueryFilter,
+    QueryScratch,
+    ResolvedFilter,
+    SweptHit,
+    keep_closest,
+    swept_hits_core,
 };
 
 impl PhysicsWorld {

@@ -103,7 +103,11 @@ use glam::DVec3;
 
 mod audibility;
 
-pub use audibility::{AudibilityError, AudiblePath, loudest_path};
+pub use audibility::{
+    AudibilityError,
+    AudiblePath,
+    loudest_path,
+};
 
 /// [`AcousticPathConfig::default`]'s obstacle cap.
 pub const DEFAULT_MAXIMUM_OBSTACLES: usize = 64;

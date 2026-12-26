@@ -101,28 +101,87 @@ pub mod web_gamepad;
 #[cfg(any(windows, test))]
 pub mod xinput;
 
-pub use active_pad::{ActivePad, StickUpdate};
-pub use binding_asset::{AssetRefusal, AssetWriteError, BindingAssetError};
+pub use active_pad::{
+    ActivePad,
+    StickUpdate,
+};
+pub use binding_asset::{
+    AssetRefusal,
+    AssetWriteError,
+    BindingAssetError,
+};
 pub use binding_text::BindingParseError;
-pub use context::{GAMEPLAY_CONTEXT, GLOBAL_CONTEXT};
+pub use context::{
+    GAMEPLAY_CONTEXT,
+    GLOBAL_CONTEXT,
+};
 pub use device::Device;
-pub use eight_way::{EIGHT_WAY_SECTOR, eight_way};
+pub use eight_way::{
+    EIGHT_WAY_SECTOR,
+    eight_way,
+};
 pub use emit::Pattern;
 pub use gamepad::{
-    GamepadEvent, GamepadId, GamepadSnapshot, PAD_ACTIVITY_THRESHOLD, PadAxis, PadButton,
-    PadButtons, PadKind, Stick, Trigger, radial_deadzone,
+    GamepadEvent,
+    GamepadId,
+    GamepadSnapshot,
+    PAD_ACTIVITY_THRESHOLD,
+    PadAxis,
+    PadButton,
+    PadButtons,
+    PadKind,
+    Stick,
+    Trigger,
+    radial_deadzone,
 };
-pub use hint::{DefaultLabels, Hint, HintLabels};
-pub use overrides::{ActionOverride, OverrideRefusal};
-pub use patterns::{DOUBLE_TAP_WINDOW, DoubleTap, HOLD_TIME, Hold, TAP_TIME, Tap};
-pub use repeat::{Cardinal, REPEAT_DELAY, REPEAT_INTERVAL, Repeat};
-pub use trace::{Outcome, RESOLUTION_TRACE_CAP, TraceEntry, TracedInput, TracedRead};
+pub use hint::{
+    DefaultLabels,
+    Hint,
+    HintLabels,
+};
+pub use overrides::{
+    ActionOverride,
+    OverrideRefusal,
+};
+pub use patterns::{
+    DOUBLE_TAP_WINDOW,
+    DoubleTap,
+    HOLD_TIME,
+    Hold,
+    TAP_TIME,
+    Tap,
+};
+pub use repeat::{
+    Cardinal,
+    REPEAT_DELAY,
+    REPEAT_INTERVAL,
+    Repeat,
+};
+pub use trace::{
+    Outcome,
+    RESOLUTION_TRACE_CAP,
+    TraceEntry,
+    TracedInput,
+    TracedRead,
+};
 
-use context::{Routes, Suppressed, View};
-use crcbl_core::input::{KeyCode, PointerButton};
+use context::{
+    Routes,
+    Suppressed,
+    View,
+};
+use crcbl_core::input::{
+    KeyCode,
+    PointerButton,
+};
 use patterns::PatternState;
 use repeat::RepeatState;
-use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
+use std::collections::{
+    BTreeMap,
+    HashMap,
+    HashSet,
+    VecDeque,
+};
 
 /// Every connected pad and what it last reported, ordered by id so a sum over
 /// them runs in the same order every run.

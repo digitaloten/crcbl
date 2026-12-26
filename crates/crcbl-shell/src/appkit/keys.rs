@@ -51,9 +51,16 @@
 //! [`set_text_input`](crate::Shell::set_text_input) apply them.
 
 use crcbl_core::KeyCode;
-use crcbl_core::input::{Keysym, Modifiers};
+use crcbl_core::input::{
+    Keysym,
+    Modifiers,
+};
 
-use super::ffi::{NSRange, NSUInteger, modifier};
+use super::ffi::{
+    NSRange,
+    NSUInteger,
+    modifier,
+};
 use crate::TextPurpose;
 
 /// The engine key an Apple virtual key code names, layout-independently.

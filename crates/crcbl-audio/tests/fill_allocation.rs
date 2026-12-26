@@ -12,12 +12,20 @@
 //! that finish or end their release block, and that free on the audio thread
 //! predates the budget.
 
-use std::alloc::{GlobalAlloc, Layout, System};
+use std::alloc::{
+    GlobalAlloc,
+    Layout,
+    System,
+};
 use std::cell::Cell;
 
 use crcbl_audio::AudioSource;
 use crcbl_audio::CHANNELS;
-use crcbl_audio::mixer::{Mixer, PlayOutcome, Voice};
+use crcbl_audio::mixer::{
+    Mixer,
+    PlayOutcome,
+    Voice,
+};
 
 /// Forwards to [`System`], counting the allocations made on a thread that has
 /// switched counting on.

@@ -542,9 +542,15 @@ use self::parity::ParityReport;
 use self::pass_span::PassSpanProbe;
 use self::timestamp::TimestampProbe;
 use crate::device::DeviceRequest;
-use crate::instance::{AdapterRequest, SurfaceCapsRequest};
+use crate::instance::{
+    AdapterRequest,
+    SurfaceCapsRequest,
+};
 use crate::reply::Reply;
-use crate::web::{StreamChannel, install};
+use crate::web::{
+    StreamChannel,
+    install,
+};
 
 mod adapter;
 mod bc_sample;

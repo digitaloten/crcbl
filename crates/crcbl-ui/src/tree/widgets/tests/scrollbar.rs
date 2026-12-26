@@ -2,7 +2,10 @@
 //! a drag that scrolls the container, and absent with nothing to scroll.
 
 use super::*;
-use crate::tree::{MIN_SCROLL_HANDLE, Response};
+use crate::tree::{
+    MIN_SCROLL_HANDLE,
+    Response,
+};
 
 /// A row's height, in pixels.
 const ROW: f32 = 20.0;

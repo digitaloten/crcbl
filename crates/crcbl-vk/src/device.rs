@@ -40,40 +40,91 @@
 //! their bodies are in [`crate::pipeline`]; the `Device` impl forwards to them
 //! so it stays a readable index of the seam.
 
-use core::sync::atomic::{AtomicU64, Ordering};
-use std::sync::{Arc, Mutex, MutexGuard, Once};
+use core::sync::atomic::{
+    AtomicU64,
+    Ordering,
+};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+    Once,
+};
 
-use ash::{ext, khr, vk};
+use ash::{
+    ext,
+    khr,
+    vk,
+};
 
-use crcbl_core::{Handle, Pool};
+use crcbl_core::{
+    Handle,
+    Pool,
+};
 use crcbl_hal::{
-    BackendKind, BufferHandle, DeviceCaps, Format, HalError, ImageHandle, ImageViewHandle,
-    MemoryLocation, QueryKind, QuerySetHandle, QueueHandle, SemaphoreHandle,
+    BackendKind,
+    BufferHandle,
+    DeviceCaps,
+    Format,
+    HalError,
+    ImageHandle,
+    ImageViewHandle,
+    MemoryLocation,
+    QueryKind,
+    QuerySetHandle,
+    QueueHandle,
+    SemaphoreHandle,
 };
 
 use crate::command_pools::PoolFreeList;
 #[cfg(target_os = "windows")]
 use crate::conv;
-use crate::deletion::{Pins, RetireQueue};
+use crate::deletion::{
+    Pins,
+    RetireQueue,
+};
 #[cfg(test)]
 pub(crate) use crate::handle::OWNER_TAG_COUNT;
 #[cfg(target_os = "windows")]
 pub(crate) use crate::handle::lookup_mut;
-use crate::handle::{Owned, POOL_INDEX_MASK};
-pub(crate) use crate::handle::{handle_tag, lookup, owner_tag, stamp, untag};
+use crate::handle::{
+    Owned,
+    POOL_INDEX_MASK,
+};
+pub(crate) use crate::handle::{
+    handle_tag,
+    lookup,
+    owner_tag,
+    stamp,
+    untag,
+};
 use crate::instance::InstanceInner;
 use crate::loader;
 use crate::pipeline::{
-    BindGroupEntryRecord, BindGroupLayoutEntryRecord, PipelineEntry, PipelineLayoutEntry,
-    SamplerEntry, ShaderModuleEntry,
+    BindGroupEntryRecord,
+    BindGroupLayoutEntryRecord,
+    PipelineEntry,
+    PipelineLayoutEntry,
+    SamplerEntry,
+    ShaderModuleEntry,
 };
 use crate::present_timing;
-use crate::swapchain::{FrameSync, SwapchainEntry};
+use crate::swapchain::{
+    FrameSync,
+    SwapchainEntry,
+};
 
 #[cfg(doc)]
 use crate::handle::local_handle;
 #[cfg(doc)]
-use crcbl_hal::{AcquiredFrame, CommandEncoder, Device, DisplayTiming, Features, QueueKind};
+use crcbl_hal::{
+    AcquiredFrame,
+    CommandEncoder,
+    Device,
+    DisplayTiming,
+    Features,
+    QueueKind,
+};
 
 mod open;
 mod provoke;
@@ -762,7 +813,11 @@ mod tests {
     use super::reclaim::retire_reading;
     use super::swapchains::present_wait_ns;
     use super::*;
-    use crate::handle::{OWNER_TAG_SHIFT, queue_handle, queue_index};
+    use crate::handle::{
+        OWNER_TAG_SHIFT,
+        queue_handle,
+        queue_index,
+    };
 
     /// The reading a lost device gave on the RX 7900 XTX is refused, and every
     /// reading a live one can give — up to and including the last value

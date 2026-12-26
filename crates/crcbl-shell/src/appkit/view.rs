@@ -126,7 +126,19 @@ use crcbl_core::input::ButtonState;
 
 use super::app;
 use super::events::RawEvent;
-use super::ffi::{self, Class, Id, Imp, NSPoint, NSRange, NSRect, NSUInteger, ObjcBool, Sel, YES};
+use super::ffi::{
+    self,
+    Class,
+    Id,
+    Imp,
+    NSPoint,
+    NSRange,
+    NSRect,
+    NSUInteger,
+    ObjcBool,
+    Sel,
+    YES,
+};
 use super::geometry;
 use super::keys;
 use super::pasteboard;

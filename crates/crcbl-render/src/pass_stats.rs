@@ -54,11 +54,17 @@
 
 use std::fmt::Write as _;
 
-use crcbl_core::stats::{MIN_PERCENTILE_SAMPLES, Window};
+use crcbl_core::stats::{
+    MIN_PERCENTILE_SAMPLES,
+    Window,
+};
 use crcbl_hal::PipelineStatistics;
 use crcbl_ui::DEFAULT_FRAME_WINDOW;
 
-use crate::timing::{FrameTimings, statistics_columns};
+use crate::timing::{
+    FrameTimings,
+    statistics_columns,
+};
 
 /// One pass label's rolling window.
 #[derive(Clone, Debug)]

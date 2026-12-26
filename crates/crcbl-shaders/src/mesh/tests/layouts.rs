@@ -2,7 +2,10 @@
 
 use super::super::*;
 use super::shader_float;
-use crate::probe::{PROBE_VOLUME_BYTES, ProbeVolume};
+use crate::probe::{
+    PROBE_VOLUME_BYTES,
+    ProbeVolume,
+};
 
 /// [`DECLARED_BINDINGS`] is what `mesh.slang` actually declares.
 ///

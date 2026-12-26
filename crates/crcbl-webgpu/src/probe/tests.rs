@@ -1,18 +1,37 @@
 mod drift;
 
-use crcbl_hal::{AdapterId, AdapterInfo, BackendKind, DeviceCaps, DeviceType, Features, Limits};
+use crcbl_hal::{
+    AdapterId,
+    AdapterInfo,
+    BackendKind,
+    DeviceCaps,
+    DeviceType,
+    Features,
+    Limits,
+};
 
 use super::shim::{
-    __crcbl_web_gpu_probe_adapter_state, __crcbl_web_gpu_probe_adapter_text_len,
-    __crcbl_web_gpu_probe_adapter_text_ptr, __crcbl_web_gpu_probe_adapters,
-    __crcbl_web_gpu_probe_device, __crcbl_web_gpu_probe_device_state,
+    __crcbl_web_gpu_probe_adapter_state,
+    __crcbl_web_gpu_probe_adapter_text_len,
+    __crcbl_web_gpu_probe_adapter_text_ptr,
+    __crcbl_web_gpu_probe_adapters,
+    __crcbl_web_gpu_probe_device,
+    __crcbl_web_gpu_probe_device_state,
 };
 use super::*;
 use crate::web::shim::{
-    __crcbl_web_gpu_reply_buffer, __crcbl_web_gpu_reply_commit, __crcbl_web_gpu_stream_len,
-    __crcbl_web_gpu_stream_ptr, __crcbl_web_gpu_stream_release,
+    __crcbl_web_gpu_reply_buffer,
+    __crcbl_web_gpu_reply_commit,
+    __crcbl_web_gpu_stream_len,
+    __crcbl_web_gpu_stream_ptr,
+    __crcbl_web_gpu_stream_release,
 };
-use crate::{Command, ReplyWriter, decode_stream, tag};
+use crate::{
+    Command,
+    ReplyWriter,
+    decode_stream,
+    tag,
+};
 
 /// The text the last `state` call left, read the way JS reads it.
 pub(in crate::probe) fn text() -> String {

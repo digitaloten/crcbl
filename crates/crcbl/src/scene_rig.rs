@@ -18,10 +18,22 @@
 //! maps to a palette index. A skin already listed parents first renumbers to
 //! itself.
 
-use crate::anim::{Joint, Skeleton, SkeletonError, Trs};
+use crate::anim::{
+    Joint,
+    Skeleton,
+    SkeletonError,
+    Trs,
+};
 use crate::math::Mat4;
-use crate::scene::gltf_render::{RenderScene, Skip};
-use crate::scene::{GltfNode, GltfScene, GltfSkin};
+use crate::scene::gltf_render::{
+    RenderScene,
+    Skip,
+};
+use crate::scene::{
+    GltfNode,
+    GltfScene,
+    GltfSkin,
+};
 use crate::shaders::skinning::SkinBinding;
 
 /// A skin's joints in palette order: the skin's `joints` array with every

@@ -54,12 +54,32 @@
 use std::collections::HashSet;
 use std::panic::Location;
 
-use super::list::{row_inline, row_span};
+use super::list::{
+    row_inline,
+    row_span,
+};
 use super::text_input::DOUBLE_CLICK_TIME;
-use super::{Ui, WidgetKind, WidgetState, typed};
-use crate::style::{Declaration, PseudoClasses, Sides};
+use super::{
+    Ui,
+    WidgetKind,
+    WidgetState,
+    typed,
+};
+use crate::style::{
+    Declaration,
+    PseudoClasses,
+    Sides,
+};
 use crate::tree::{
-    Behavior, DRAG_THRESHOLD, KeySource, Length, LengthAuto, NodeKey, Overflow, Response, Role,
+    Behavior,
+    DRAG_THRESHOLD,
+    KeySource,
+    Length,
+    LengthAuto,
+    NodeKey,
+    Overflow,
+    Response,
+    Role,
     hash_of,
 };
 

@@ -32,8 +32,19 @@
 //! the camera keys either, which have no pad binding to keep beside a new key.
 
 use crcbl::core::input::KeyCode;
-use crcbl::input::{ActionDecl, ActionKind, ActionMap, Binding, PadButton, Stick};
-use crcbl::rebind::{RebindIds, RebindRow, Rebinder};
+use crcbl::input::{
+    ActionDecl,
+    ActionKind,
+    ActionMap,
+    Binding,
+    PadButton,
+    Stick,
+};
+use crcbl::rebind::{
+    RebindIds,
+    RebindRow,
+    Rebinder,
+};
 use crcbl::store::profile::ProfileStore;
 use crcbl::ui::WidgetId;
 

@@ -39,7 +39,10 @@
 //! [`__crcbl_bracket_error_ptr`], [`__crcbl_bracket_error_len`],
 //! [`__crcbl_bracket_log_take`], [`__crcbl_bracket_log_ptr`].
 
-use crate::app::{Loop, PendingLoop};
+use crate::app::{
+    Loop,
+    PendingLoop,
+};
 use crate::args::Options;
 
 // ---------------------------------------------------------------------------

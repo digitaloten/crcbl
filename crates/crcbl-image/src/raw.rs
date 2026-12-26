@@ -16,7 +16,11 @@
 //! premultiplied, which way its rows run and whether its alpha is all zero
 //! depend on where it came from, and the caller knows that.
 
-use crate::{ImageError, Limits, Rgba8Image};
+use crate::{
+    ImageError,
+    Limits,
+    Rgba8Image,
+};
 
 /// The order a pixel's channels arrive in, by byte.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

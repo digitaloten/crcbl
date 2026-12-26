@@ -73,12 +73,30 @@
 
 #![cfg(feature = "render-e2e")]
 
-use crcbl::adapter::{ADAPTER_ENV_VAR, device_type_from_name};
-use crcbl::backend::{BACKEND_ENV_VAR, GpuBackend};
-use crcbl::hal::{Features, Format, GeometryPath};
-use crcbl::screenshot::{ForwardScene, OffscreenSetup, Scene};
+use crcbl::adapter::{
+    ADAPTER_ENV_VAR,
+    device_type_from_name,
+};
+use crcbl::backend::{
+    BACKEND_ENV_VAR,
+    GpuBackend,
+};
+use crcbl::hal::{
+    Features,
+    Format,
+    GeometryPath,
+};
+use crcbl::screenshot::{
+    ForwardScene,
+    OffscreenSetup,
+    Scene,
+};
 use crcbl::shaders::tonemap::TonemapCurve;
-use crcbl_golden::{ChannelOrder, Golden, Image};
+use crcbl_golden::{
+    ChannelOrder,
+    Golden,
+    Image,
+};
 
 /// What this binary calls itself in the lines [`Offscreen`] prints.
 ///

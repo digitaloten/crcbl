@@ -20,10 +20,20 @@
 //! created on this connection.
 
 use core::ffi::CStr;
-use core::ptr::{self, NonNull};
+use core::ptr::{
+    self,
+    NonNull,
+};
 use std::collections::HashMap;
 
-use super::ffi::{self, Connection, CursorContext, CursorLib, Lib, Screen};
+use super::ffi::{
+    self,
+    Connection,
+    CursorContext,
+    CursorLib,
+    Lib,
+    Screen,
+};
 use crate::CursorIcon;
 
 /// The X cursor names to try for `icon`, in order.

@@ -38,12 +38,18 @@
 
 use std::fmt::Write as _;
 
-use crcbl_scene::{GltfMesh, GltfScene};
+use crcbl_scene::{
+    GltfMesh,
+    GltfScene,
+};
 
 use crate::args::ImportArgs;
 use crate::gltf_open::open;
 use crate::json::Json;
-use crate::report::{Failure, Outcome};
+use crate::report::{
+    Failure,
+    Outcome,
+};
 
 /// Runs `crcbl import`.
 ///
@@ -122,7 +128,10 @@ impl Counts {
 
 #[cfg(test)]
 mod tests {
-    use std::path::{Path, PathBuf};
+    use std::path::{
+        Path,
+        PathBuf,
+    };
 
     use super::*;
 

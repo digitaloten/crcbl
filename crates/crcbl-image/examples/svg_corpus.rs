@@ -40,12 +40,27 @@
 //! misplaced gradient, each of which moves far more pixels than that.
 
 use std::collections::BTreeMap;
-use std::path::{Path, PathBuf};
-use std::process::{Command, ExitCode};
+use std::path::{
+    Path,
+    PathBuf,
+};
+use std::process::{
+    Command,
+    ExitCode,
+};
 use std::sync::Mutex;
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{
+    AtomicUsize,
+    Ordering,
+};
 
-use crcbl_image::{ImageError, Limits, Rgba8Image, png, svg};
+use crcbl_image::{
+    ImageError,
+    Limits,
+    Rgba8Image,
+    png,
+    svg,
+};
 
 /// How far apart, out of 255, two premultiplied channels may be before
 /// their pixel counts as differing.

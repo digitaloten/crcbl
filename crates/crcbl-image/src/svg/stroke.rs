@@ -25,8 +25,14 @@
 //! non-uniform scale or a skew comes out with the shape that transform gives
 //! it rather than a constant width on screen.
 
-use super::path::{Polyline, Vec2};
-use super::style::{LineCap, LineJoin};
+use super::path::{
+    Polyline,
+    Vec2,
+};
+use super::style::{
+    LineCap,
+    LineJoin,
+};
 use crate::ImageError;
 
 /// The most dashes one stroke is cut into: past it, a dash pattern far
@@ -394,8 +400,15 @@ fn dash(polylines: &[Polyline], pattern: &[f64], offset: f64) -> Result<Vec<Poly
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::raster::{FillRule, Point, Rasterizer};
-    use crate::svg::path::{self, flatten};
+    use crate::raster::{
+        FillRule,
+        Point,
+        Rasterizer,
+    };
+    use crate::svg::path::{
+        self,
+        flatten,
+    };
 
     fn stroke(width: f64, cap: LineCap, join: LineJoin) -> Stroke {
         Stroke {

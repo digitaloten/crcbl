@@ -4,9 +4,18 @@
 
 use super::*;
 
-use crcbl::scene_mesh::{MESHES, MIN_HALF_EXTENT, PLACEHOLDER_HALF_EXTENT};
+use crcbl::scene_mesh::{
+    MESHES,
+    MIN_HALF_EXTENT,
+    PLACEHOLDER_HALF_EXTENT,
+};
 use crcbl::scene_physics::BODIES;
-use crcbl_scene::gltf_fixture::{BIN_CHUNK_BUFFER, glb, triangle_bin, triangle_json};
+use crcbl_scene::gltf_fixture::{
+    BIN_CHUNK_BUFFER,
+    glb,
+    triangle_bin,
+    triangle_json,
+};
 
 use crate::command::SystemRow;
 

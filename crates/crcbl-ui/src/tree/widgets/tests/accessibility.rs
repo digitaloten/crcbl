@@ -1,12 +1,24 @@
 //! The tree as a screen reader reads it, and the actions a reader asks for.
 
 use accesskit::{
-    Action, ActionRequest, Node, NodeId, Rect, Role, TextPosition, TextSelection, Toggled, TreeId,
+    Action,
+    ActionRequest,
+    Node,
+    NodeId,
+    Rect,
+    Role,
+    TextPosition,
+    TextSelection,
+    Toggled,
+    TreeId,
     TreeUpdate,
 };
 
 use super::*;
-use crate::tree::{Response, TextInputOptions};
+use crate::tree::{
+    Response,
+    TextInputOptions,
+};
 
 /// The keys of [`form`]'s widgets.
 #[derive(Clone, Copy)]

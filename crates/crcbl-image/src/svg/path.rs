@@ -7,7 +7,10 @@
 //! last command that parsed, and every renderer does that; it is the file's
 //! defined meaning, not a feature left out, so it is not refused here.
 
-use crate::raster::{FLATTEN_TOLERANCE, wang_segments};
+use crate::raster::{
+    FLATTEN_TOLERANCE,
+    wang_segments,
+};
 
 /// A point in user space.
 pub(super) type Vec2 = (f64, f64);

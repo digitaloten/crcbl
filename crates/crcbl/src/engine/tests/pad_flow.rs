@@ -8,7 +8,13 @@ use super::*;
 #[test]
 fn a_pad_button_held_when_focus_is_lost_is_released() {
     use crate::input::{
-        ActionDecl, ActionKind, Binding, GamepadEvent, GamepadId, GamepadSnapshot, PadButton,
+        ActionDecl,
+        ActionKind,
+        Binding,
+        GamepadEvent,
+        GamepadId,
+        GamepadSnapshot,
+        PadButton,
         PadKind,
     };
     let mut engine = hosted(None);
@@ -49,7 +55,11 @@ fn a_pad_button_held_when_focus_is_lost_is_released() {
 /// the game's map resolves a pad binding from it.**
 #[test]
 fn a_scripted_pad_press_reaches_the_game_and_its_map() {
-    use crate::input::{GamepadEvent, PadButton, PadKind};
+    use crate::input::{
+        GamepadEvent,
+        PadButton,
+        PadKind,
+    };
     let mut engine = hosted(None);
     declare_pad_jump(&mut engine);
     let pads = scripted_pads(&mut engine);
@@ -166,7 +176,10 @@ fn east_backs_out_of_the_pause_panel_and_nothing_else() {
 /// snapshots after the press closed it, until they are let go.
 #[test]
 fn a_button_the_pause_panel_takes_never_reaches_the_game() {
-    use crate::input::{GamepadEvent, PadButton};
+    use crate::input::{
+        GamepadEvent,
+        PadButton,
+    };
     let seen = |engine: &Hosted, button: PadButton| {
         engine.game().pads.iter().any(|event| {
             matches!(event, GamepadEvent::State { snapshot, .. } if snapshot.buttons.contains(button))

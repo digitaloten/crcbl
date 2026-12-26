@@ -1,8 +1,17 @@
 use core::ops::Range;
 
 use super::*;
-use crcbl_hal::null::{Command, Event, NullInstance, Recorder};
-use crcbl_hal::{DeviceDesc, Instance, QueueKind};
+use crcbl_hal::null::{
+    Command,
+    Event,
+    NullInstance,
+    Recorder,
+};
+use crcbl_hal::{
+    DeviceDesc,
+    Instance,
+    QueueKind,
+};
 use crcbl_shaders::mesh;
 
 fn open() -> (Recorder, Box<dyn Device>, QueueHandle) {

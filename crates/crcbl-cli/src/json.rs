@@ -12,7 +12,12 @@
 //! *read* JSON, and that is the moment to reconsider. Writing does not justify
 //! it; reading might.
 
-use std::fmt::{self, Display, Formatter, Write as _};
+use std::fmt::{
+    self,
+    Display,
+    Formatter,
+    Write as _,
+};
 
 /// A JSON value, built by hand at the call site.
 ///

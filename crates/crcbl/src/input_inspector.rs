@@ -17,12 +17,24 @@
 //! [`HostedGame::debug_sections`]: crate::engine::HostedGame::debug_sections
 //! [`HostedGame::actions`]: crate::engine::HostedGame::actions
 
-use core::fmt::{self, Write as _};
+use core::fmt::{
+    self,
+    Write as _,
+};
 
 use crate::input::{
-    ActionMap, ActionValue, Binding, ButtonState, GLOBAL_CONTEXT, PadAxis, PadButton,
+    ActionMap,
+    ActionValue,
+    Binding,
+    ButtonState,
+    GLOBAL_CONTEXT,
+    PadAxis,
+    PadButton,
 };
-use crcbl_ui::{DebugModule, DebugSection};
+use crcbl_ui::{
+    DebugModule,
+    DebugSection,
+};
 
 /// The section's title.
 pub const INPUT_SECTION: &str = "input";

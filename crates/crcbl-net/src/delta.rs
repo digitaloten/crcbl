@@ -17,16 +17,34 @@
 //! [`encode_entity_entry`] writes it and `read_entity_entry` reads it; no
 //! other code in the workspace should open-code the offsets.
 
-use std::collections::{HashMap, HashSet, VecDeque, hash_map::DefaultHasher};
-use std::hash::{Hash, Hasher};
+use std::collections::{
+    HashMap,
+    HashSet,
+    VecDeque,
+    hash_map::DefaultHasher,
+};
+use std::hash::{
+    Hash,
+    Hasher,
+};
 
 use crcbl_core::TickId;
 
 use crate::auth::AUTH_OVERHEAD;
-use crate::codec::{ByteReader, DecodeError};
-use crate::messages::{InputTiming, SystemSnapshot};
+use crate::codec::{
+    ByteReader,
+    DecodeError,
+};
+use crate::messages::{
+    InputTiming,
+    SystemSnapshot,
+};
 use crate::transport::MAX_IN_MEMORY_MESSAGE_BYTES;
-use crate::types::{EntityBits, EntityData, SectorId};
+use crate::types::{
+    EntityBits,
+    EntityData,
+    SectorId,
+};
 
 /// The largest encoded delta whose *sealed* form fits the transport: sealing
 /// adds [`crate::auth::AUTH_OVERHEAD`] bytes, and `send_unreliable` rejects

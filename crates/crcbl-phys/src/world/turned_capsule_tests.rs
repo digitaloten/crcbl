@@ -9,14 +9,30 @@
 
 use core::f64::consts::FRAC_PI_2;
 
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
-use crate::broadphase::{Ray, Segment};
-use crate::collider::{Capsule, LyingCapsule};
-use crate::components::{ColliderComponent, RigidBody, Transform};
+use crate::broadphase::{
+    Ray,
+    Segment,
+};
+use crate::collider::{
+    Capsule,
+    LyingCapsule,
+};
+use crate::components::{
+    ColliderComponent,
+    RigidBody,
+    Transform,
+};
 use crate::system::PhysicsSystem;
 
-use super::{PhysicsWorld, QueryFilter};
+use super::{
+    PhysicsWorld,
+    QueryFilter,
+};
 
 /// How closely a hit has to match the closed form: the quarter turn's sine
 /// and cosine are within rounding of 1 and 0.

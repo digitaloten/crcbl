@@ -34,16 +34,46 @@
 
 use std::borrow::Cow;
 
-use crcbl::greybox::{GREYBOX_TILE_M, column, cube, grid_material, grid_page, platform, sphere};
-use crcbl::math::{Mat4, Quat, Vec3};
-use crcbl::render::scene::{Capacities, Geometry, InstanceDesc, MeshDesc, ProbeGrid, SceneDesc};
+use crcbl::greybox::{
+    GREYBOX_TILE_M,
+    column,
+    cube,
+    grid_material,
+    grid_page,
+    platform,
+    sphere,
+};
+use crcbl::math::{
+    Mat4,
+    Quat,
+    Vec3,
+};
+use crcbl::render::scene::{
+    Capacities,
+    Geometry,
+    InstanceDesc,
+    MeshDesc,
+    ProbeGrid,
+    SceneDesc,
+};
 use crcbl::render::{
-    Camera, DirectionalLight, ForwardRenderer, InstanceHandle, InstancePoolError, Projection,
+    Camera,
+    DirectionalLight,
+    ForwardRenderer,
+    InstanceHandle,
+    InstancePoolError,
+    Projection,
 };
 use crcbl::shaders::mesh::GpuMaterial;
 use crcbl::vfx::Live;
 
-use crate::effects::{self, PALETTE_STEPS, PUFF_SHARE, SPAM_SHARE, SPARK_SHARE};
+use crate::effects::{
+    self,
+    PALETTE_STEPS,
+    PUFF_SHARE,
+    SPAM_SHARE,
+    SPARK_SHARE,
+};
 
 // ---- the world ---------------------------------------------------------------
 

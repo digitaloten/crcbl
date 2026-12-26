@@ -60,9 +60,15 @@
 //! [`set_exposure_adaptation`]: crate::ForwardRenderer::set_exposure_adaptation
 //! [`set_tonemap_curve`]: crate::ForwardRenderer::set_tonemap_curve
 
-use serde::{Deserialize, Serialize};
+use serde::{
+    Deserialize,
+    Serialize,
+};
 
-use crate::effects::{Antialiasing, RenderEffects};
+use crate::effects::{
+    Antialiasing,
+    RenderEffects,
+};
 
 /// The shadow atlas — [`RenderEffects::SHADOWS`].
 ///
@@ -605,9 +611,18 @@ mod tests {
     #[test]
     fn setting_a_camera_stack_leaves_the_other_three_layers_alone() {
         use crcbl_hal::null::NullInstance;
-        use crcbl_hal::{AdapterId, DeviceDesc, Format, Instance, QueueKind};
+        use crcbl_hal::{
+            AdapterId,
+            DeviceDesc,
+            Format,
+            Instance,
+            QueueKind,
+        };
 
-        use crate::effects::{EffectOverride, EffectRequest};
+        use crate::effects::{
+            EffectOverride,
+            EffectRequest,
+        };
 
         let instance = NullInstance::gpu_driven();
         let device = instance

@@ -29,9 +29,17 @@
 //! set — which is what makes every method on the set a no-op while the
 //! sandbox is running.
 
-use crcbl::ui::menu::{Menu, MenuItem, MenuSet};
+use crcbl::ui::menu::{
+    Menu,
+    MenuItem,
+    MenuSet,
+};
 
-use crcbl::engine::{FIRST_GAME_ID, FrameLimit, Pacing};
+use crcbl::engine::{
+    FIRST_GAME_ID,
+    FrameLimit,
+    Pacing,
+};
 #[cfg(not(target_arch = "wasm32"))]
 use crcbl::lan::lobby::LobbyPick;
 
@@ -104,7 +112,11 @@ pub fn action_for(id: crcbl::ui::WidgetId) -> Option<SandboxAction> {
 /// with no rebuild.
 #[must_use]
 pub fn pause_menu(pacing: Pacing, limit: FrameLimit) -> Menu {
-    use crcbl::engine::{DEBUG_OVERLAY_ID, FULLSCREEN_ID, RESUME_ID};
+    use crcbl::engine::{
+        DEBUG_OVERLAY_ID,
+        FULLSCREEN_ID,
+        RESUME_ID,
+    };
     Menu::new(
         "PAUSED",
         vec![
@@ -180,7 +192,10 @@ mod tests {
 
     use crcbl::math::Vec2;
     use crcbl::ui::text::FontAtlas;
-    use crcbl::ui::{ButtonState, PointerInput};
+    use crcbl::ui::{
+        ButtonState,
+        PointerInput,
+    };
 
     /// The action the highlighted button carries, which is what the loop reads.
     ///

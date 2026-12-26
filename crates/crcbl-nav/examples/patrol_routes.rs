@@ -20,8 +20,16 @@
 
 use std::hint::black_box;
 
-use crcbl_nav::spans::{NavAgent, ProbedFloor, SpanGrid, SpanGridConfig};
-use glam::{DVec2, DVec3};
+use crcbl_nav::spans::{
+    NavAgent,
+    ProbedFloor,
+    SpanGrid,
+    SpanGridConfig,
+};
+use glam::{
+    DVec2,
+    DVec3,
+};
 
 /// The side of one cell, in metres: EW's.
 const CELL_M: f64 = 0.25;

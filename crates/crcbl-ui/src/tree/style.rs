@@ -22,15 +22,33 @@ use core::hash::Hasher;
 use crcbl_core::input::CursorIcon;
 
 use taffy::{
-    AlignContent, AlignItems, BoxGenerationMode, CoreStyle, Dimension, FlexboxContainerStyle,
-    FlexboxItemStyle, LengthPercentage, LengthPercentageAuto, OofItemStyle, Point, Rect, Size,
+    AlignContent,
+    AlignItems,
+    BoxGenerationMode,
+    CoreStyle,
+    Dimension,
+    FlexboxContainerStyle,
+    FlexboxItemStyle,
+    LengthPercentage,
+    LengthPercentageAuto,
+    OofItemStyle,
+    Point,
+    Rect,
+    Size,
 };
 
 use super::focus::Direction;
 use crate::draw_list::CornerRadii;
-use crate::font::face::{FontStyle, FontWeight};
+use crate::font::face::{
+    FontStyle,
+    FontWeight,
+};
 use crate::font::layout::TextAlign;
-use crate::font::{FamilyName, Font, FontFamily};
+use crate::font::{
+    FamilyName,
+    Font,
+    FontFamily,
+};
 use crate::widget::NATURAL_FONT_SIZE;
 
 /// A length that cannot be `auto`: padding and gaps.

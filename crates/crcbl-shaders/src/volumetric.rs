@@ -51,7 +51,10 @@
 //! `pow(d, 1.5)`, because IEEE-754 requires a correctly rounded `sqrt` and
 //! specifies nothing at all about `pow`.
 
-use crate::fog::{exp_neg, one_minus_exp_over};
+use crate::fog::{
+    exp_neg,
+    one_minus_exp_over,
+};
 
 /// `1 / (4 pi)`, the phase function of a medium that scatters every direction
 /// alike — and the factor every other phase function is a redistribution of.

@@ -1,13 +1,27 @@
 //! Irradiance probe grid, leak prevention, bounce, clipmap fade, and
 //! scroll scenes.
 
-use crcbl::screenshot::{OffscreenSetup, Scene};
-use crcbl_golden::{Image, srgb_decode, srgb_encode};
+use crcbl::screenshot::{
+    OffscreenSetup,
+    Scene,
+};
+use crcbl_golden::{
+    Image,
+    srgb_decode,
+    srgb_encode,
+};
 use crcbl_render::RenderEffects;
 
 use super::{
-    ClaimFrame, EXTENT, Offscreen, SUITE, block_channel, block_pixels, channel_order,
-    draw_scene_and_match_its_golden_measuring, draw_scene_on_every_geometry_path_measuring,
+    ClaimFrame,
+    EXTENT,
+    Offscreen,
+    SUITE,
+    block_channel,
+    block_pixels,
+    channel_order,
+    draw_scene_and_match_its_golden_measuring,
+    draw_scene_on_every_geometry_path_measuring,
     scene_referred,
 };
 

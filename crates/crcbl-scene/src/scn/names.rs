@@ -33,9 +33,16 @@
 use std::collections::BTreeMap;
 use std::fmt;
 
-use serde::{Deserialize, Serialize};
+use serde::{
+    Deserialize,
+    Serialize,
+};
 
-use super::{IdMap, SceneEntityId, ScnError};
+use super::{
+    IdMap,
+    SceneEntityId,
+    ScnError,
+};
 
 /// The longest name an entity may have, in characters.
 ///

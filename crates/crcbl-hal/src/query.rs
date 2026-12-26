@@ -160,7 +160,10 @@ pub struct QuerySetDesc<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{BackendKind, HalError};
+    use crate::{
+        BackendKind,
+        HalError,
+    };
 
     /// **The one kind the seam refuses, and the two it does not.**
     ///

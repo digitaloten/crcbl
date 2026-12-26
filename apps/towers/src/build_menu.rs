@@ -68,22 +68,51 @@
 //! `opening_and_closing_the_build_menu_leaves_the_stage_hash_alone` holds that.
 
 use crcbl::engine::PointerUpdate;
-use crcbl::math::{DVec3, Vec2, Vec3};
+use crcbl::math::{
+    DVec3,
+    Vec2,
+    Vec3,
+};
 use crcbl::phys::query::ray_vs_aabb;
-use crcbl::phys::{Aabb, Ray};
+use crcbl::phys::{
+    Aabb,
+    Ray,
+};
 use crcbl::render::Camera;
 use crcbl::ui::draw_list::DrawList;
-use crcbl::ui::image::{AtlasError, AtlasImage, ImageAtlas};
+use crcbl::ui::image::{
+    AtlasError,
+    AtlasImage,
+    ImageAtlas,
+};
 use crcbl::ui::style::Declaration;
 use crcbl::ui::text::FontAtlas;
-use crcbl::ui::tree::{AvailableSpace, Behavior, LengthAuto, NodeKey, Placement, Ui};
+use crcbl::ui::tree::{
+    AvailableSpace,
+    Behavior,
+    LengthAuto,
+    NodeKey,
+    Placement,
+    Ui,
+};
 use crcbl::ui::widget::PointerInput;
 
-use crate::art::{ICON_PX, Icons};
+use crate::art::{
+    ICON_PX,
+    Icons,
+};
 use crate::game::RenderState;
-use crate::map::{PAD_EDGE, PAD_HEIGHT, TOWER_HEIGHT, UPGRADED_SCALE};
+use crate::map::{
+    PAD_EDGE,
+    PAD_HEIGHT,
+    TOWER_HEIGHT,
+    UPGRADED_SCALE,
+};
 use crate::scene::Plot;
-use crate::tower::{self, Tier};
+use crate::tower::{
+    self,
+    Tier,
+};
 
 /// What a plot under the pointer is outlined in: the page's picked green.
 pub const HOVER: [f32; 4] = [0.55, 0.92, 0.62, 1.0];

@@ -10,10 +10,17 @@
 //! still a ring a press can take: the drag measures the angle swept about the
 //! centre on screen, which an edge-on ring has as well as a face-on one.
 
-use crcbl::math::{DQuat, Vec2, Vec3};
+use crcbl::math::{
+    DQuat,
+    Vec2,
+    Vec3,
+};
 use crcbl::render::Camera;
 
-use super::{Axis, narrow};
+use super::{
+    Axis,
+    narrow,
+};
 
 /// How many points a ring is sampled at: enough that a polyline of this many
 /// sides reads as a circle at [`RING_PX`].

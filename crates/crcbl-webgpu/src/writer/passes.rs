@@ -3,9 +3,20 @@
 use core::ops::Range;
 
 use crcbl_hal::{
-    BindGroupHandle, BufferHandle, CommandBufferHandle, CommandEncoderDesc, ComputePassDesc,
-    ComputePipelineHandle, GraphicsPipelineHandle, IndexFormat, PipelineLayoutHandle,
-    QuerySetHandle, Rect2d, RenderPassDesc, ShaderStages, Viewport,
+    BindGroupHandle,
+    BufferHandle,
+    CommandBufferHandle,
+    CommandEncoderDesc,
+    ComputePassDesc,
+    ComputePipelineHandle,
+    GraphicsPipelineHandle,
+    IndexFormat,
+    PipelineLayoutHandle,
+    QuerySetHandle,
+    Rect2d,
+    RenderPassDesc,
+    ShaderStages,
+    Viewport,
 };
 
 use super::StreamWriter;

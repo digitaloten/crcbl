@@ -1,11 +1,21 @@
 use super::shim::{
-    __crcbl_web_gpu_probe_adapter_features_hi, __crcbl_web_gpu_probe_adapter_features_lo,
-    __crcbl_web_gpu_probe_adapter_max_image_2d, __crcbl_web_gpu_probe_adapter_state,
+    __crcbl_web_gpu_probe_adapter_features_hi,
+    __crcbl_web_gpu_probe_adapter_features_lo,
+    __crcbl_web_gpu_probe_adapter_max_image_2d,
+    __crcbl_web_gpu_probe_adapter_state,
     __crcbl_web_gpu_probe_adapters,
 };
 use super::*;
-use crate::probe::tests::{deliver, granted, take_frame, text};
-use crate::{Command, ReplyWriter};
+use crate::probe::tests::{
+    deliver,
+    granted,
+    take_frame,
+    text,
+};
+use crate::{
+    Command,
+    ReplyWriter,
+};
 
 /// The whole exchange through the exports alone, which is what the browser
 /// gate does — with the replayer replaced by a `ReplyWriter`, because a

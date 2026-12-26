@@ -195,7 +195,12 @@
 use std::cell::RefCell;
 use std::fmt;
 
-use crate::{AudioSample, AudioSource, CHANNELS, INTERNAL_SAMPLE_RATE};
+use crate::{
+    AudioSample,
+    AudioSource,
+    CHANNELS,
+    INTERNAL_SAMPLE_RATE,
+};
 
 // ---------------------------------------------------------------------------
 // Limits
@@ -672,7 +677,12 @@ fn with_output<R>(absent: R, f: impl FnOnce(&mut WebAudioOutput) -> R) -> R {
 /// supplied. [`shim::__crcbl_web_audio_channel`] *returns* an address, and
 /// reading it is JS's obligation under the module docs' memory-ownership rules.
 pub mod shim {
-    use super::{CHANNELS, INTERNAL_SAMPLE_RATE, uninstall, with_output};
+    use super::{
+        CHANNELS,
+        INTERNAL_SAMPLE_RATE,
+        uninstall,
+        with_output,
+    };
 
     /// Adopt `sample_rate` (`AudioContext.sampleRate`) and a block capacity of
     /// `max_frames`. Returns `1` on success, `0` if there is no output or the
@@ -773,7 +783,10 @@ pub mod shim {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::mixer::{Mixer, SoundBank};
+    use crate::mixer::{
+        Mixer,
+        SoundBank,
+    };
 
     /// A source that writes a per-frame ramp, so a resampler that skips,
     /// repeats or reorders frames is visible in the output.

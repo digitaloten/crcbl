@@ -16,16 +16,47 @@
 use std::borrow::Cow;
 use std::collections::HashMap;
 
-use crcbl::greybox::{GREYBOX_TILE_M, cube, cylinder, grid_material, grid_page, platform, sphere};
-use crcbl::math::{DQuat, DVec3, Mat4, Quat, Vec3};
+use crcbl::greybox::{
+    GREYBOX_TILE_M,
+    cube,
+    cylinder,
+    grid_material,
+    grid_page,
+    platform,
+    sphere,
+};
+use crcbl::math::{
+    DQuat,
+    DVec3,
+    Mat4,
+    Quat,
+    Vec3,
+};
 use crcbl::phys::PhysicsDebugLine;
-use crcbl::render::scene::{Capacities, Geometry, InstanceDesc, MeshDesc, ProbeGrid, SceneDesc};
+use crcbl::render::scene::{
+    Capacities,
+    Geometry,
+    InstanceDesc,
+    MeshDesc,
+    ProbeGrid,
+    SceneDesc,
+};
 use crcbl::render::{
-    Camera, DirectionalLight, ForwardRenderer, InstanceHandle, InstancePoolError, Projection,
+    Camera,
+    DirectionalLight,
+    ForwardRenderer,
+    InstanceHandle,
+    InstancePoolError,
+    Projection,
 };
 use crcbl::shaders::mesh::GpuMaterial;
 
-use crate::scene::{Scenes, Shape, Tint, View};
+use crate::scene::{
+    Scenes,
+    Shape,
+    Tint,
+    View,
+};
 
 /// How thick the floors are.
 const FLOOR_THICKNESS_M: f32 = 0.3;

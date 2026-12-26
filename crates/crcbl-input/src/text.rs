@@ -25,7 +25,13 @@
 //! also typed into it by this context, and a W held since before the field
 //! engaged goes up for the game and stays silent here.
 
-use super::{ActionDecl, ActionKind, ActionMap, ActionMapError, Binding};
+use super::{
+    ActionDecl,
+    ActionKind,
+    ActionMap,
+    ActionMapError,
+    Binding,
+};
 use crcbl_core::input::KeyCode;
 
 /// The reserved context's name.

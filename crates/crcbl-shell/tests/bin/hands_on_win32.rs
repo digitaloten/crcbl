@@ -44,11 +44,24 @@ fn main() -> ExitCode {
 #[cfg(target_os = "windows")]
 mod windows {
     use std::process::ExitCode;
-    use std::time::{Duration, Instant};
+    use std::time::{
+        Duration,
+        Instant,
+    };
 
     use crcbl_shell::{
-        ButtonState, DeviceId, KeyCode, Keysym, LogicalSize, PointerButton, ScrollDelta, Shell,
-        ShellBackend, ShellEvent, WindowDesc, WindowId,
+        ButtonState,
+        DeviceId,
+        KeyCode,
+        Keysym,
+        LogicalSize,
+        PointerButton,
+        ScrollDelta,
+        Shell,
+        ShellBackend,
+        ShellEvent,
+        WindowDesc,
+        WindowId,
     };
 
     /// How long a step waits for the person before it is reported as timed out.

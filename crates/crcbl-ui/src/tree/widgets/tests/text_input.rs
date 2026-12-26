@@ -6,15 +6,25 @@ use std::time::Duration;
 
 use super::*;
 use crate::console::CARET_BLINK;
-use crate::edit::{ClipboardOp, Edit, Motion};
+use crate::edit::{
+    ClipboardOp,
+    Edit,
+    Motion,
+};
 #[cfg(feature = "parsed-font")]
 use crate::font::Font;
 #[cfg(feature = "parsed-font")]
 use crate::font::layout::TextLayout;
 use crate::style::PseudoClasses;
 use crate::tree::{
-    ClipboardAnswer, ClipboardReply, ClipboardRequest, Content, DOUBLE_CLICK_TIME, Engagement,
-    Response, TextInputOptions,
+    ClipboardAnswer,
+    ClipboardReply,
+    ClipboardRequest,
+    Content,
+    DOUBLE_CLICK_TIME,
+    Engagement,
+    Response,
+    TextInputOptions,
 };
 use crate::widget::NATURAL_FONT_SIZE;
 
@@ -822,7 +832,10 @@ fn the_caret_stops_on_a_registered_fonts_advances() {
 #[cfg(feature = "parsed-font")]
 #[test]
 fn a_selection_across_a_direction_change_is_one_block_a_side() {
-    use crate::font::layout::{Carets, caret_stops};
+    use crate::font::layout::{
+        Carets,
+        caret_stops,
+    };
     let mut ui = Ui::new();
     ui.add_stylesheet(
         "sans.css",

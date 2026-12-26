@@ -83,10 +83,20 @@
 //! of its input's mantissa before anything else happens, and the 3×3 solve then
 //! runs on that; the input and the output stay `f32`.
 
-use std::cmp::{Ordering, Reverse};
-use std::collections::{BTreeMap, BTreeSet, BinaryHeap};
+use std::cmp::{
+    Ordering,
+    Reverse,
+};
+use std::collections::{
+    BTreeMap,
+    BTreeSet,
+    BinaryHeap,
+};
 
-use glam::{DMat3, DVec3};
+use glam::{
+    DMat3,
+    DVec3,
+};
 
 /// How far from singular the quadric's 3×3 block must be before its inverse is
 /// trusted to place the merged vertex.

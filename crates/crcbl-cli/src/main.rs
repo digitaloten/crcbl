@@ -52,7 +52,10 @@ mod sim_cmd;
 
 use std::process::ExitCode;
 
-use crate::args::{Command, Invocation};
+use crate::args::{
+    Command,
+    Invocation,
+};
 use crate::report::EXIT_USAGE;
 
 fn main() -> ExitCode {

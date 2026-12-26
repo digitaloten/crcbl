@@ -21,7 +21,12 @@
 use std::borrow::Cow;
 
 use super::{
-    FIXED_HEADER_SIZE, FormatError, NO_ENGINE_VERSION, NO_SCENE, SAVE_FORMAT_VERSION, VERSION_AT,
+    FIXED_HEADER_SIZE,
+    FormatError,
+    NO_ENGINE_VERSION,
+    NO_SCENE,
+    SAVE_FORMAT_VERSION,
+    VERSION_AT,
     version_of,
 };
 

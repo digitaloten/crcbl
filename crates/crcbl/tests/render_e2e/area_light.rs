@@ -5,7 +5,10 @@ use crcbl::screenshot::Scene;
 use crcbl_golden::Image;
 
 use super::{
-    EXTENT, block_brightness, draw_scene_and_match_its_golden, draw_scene_on_every_geometry_path,
+    EXTENT,
+    block_brightness,
+    draw_scene_and_match_its_golden,
+    draw_scene_on_every_geometry_path,
 };
 
 /// The anti-vacuity floor for [`Scene::AreaLight`].

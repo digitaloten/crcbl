@@ -23,7 +23,12 @@
 
 use core::fmt;
 
-use crate::{ActionMap, ActionMapError, Binding, BindingParseError};
+use crate::{
+    ActionMap,
+    ActionMapError,
+    Binding,
+    BindingParseError,
+};
 
 /// One action whose bindings differ from its declaration.
 #[derive(Debug, Clone, PartialEq)]
@@ -230,7 +235,14 @@ mod tests {
     use crcbl_core::input::KeyCode;
 
     use super::*;
-    use crate::{ActionDecl, ActionKind, ActionValue, ButtonAction, ButtonState, Trigger};
+    use crate::{
+        ActionDecl,
+        ActionKind,
+        ActionValue,
+        ButtonAction,
+        ButtonState,
+        Trigger,
+    };
 
     fn map() -> ActionMap {
         let mut map = ActionMap::new();

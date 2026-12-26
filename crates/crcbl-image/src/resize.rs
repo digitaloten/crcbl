@@ -44,7 +44,11 @@
 //! nothing. llama.cpp never sees alpha, since its loader drops it, so only an
 //! opaque image comes out as llama.cpp's RGB would.
 
-use crate::{ImageError, Limits, Rgba8Image};
+use crate::{
+    ImageError,
+    Limits,
+    Rgba8Image,
+};
 
 /// The filter's half-width in source pixels at a scale of one.
 const LANCZOS_LOBES: f32 = 3.0;

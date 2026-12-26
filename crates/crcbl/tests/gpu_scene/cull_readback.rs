@@ -13,9 +13,17 @@
 //! binary, which is the same seam that put the fixture in `harness.rs` and the
 //! scene beside it.
 
-use crate::harness::{Headless, POISON};
+use crate::harness::{
+    Headless,
+    POISON,
+};
 use crcbl::hal::{
-    Barriers, BufferDesc, BufferUsage, CommandEncoderDesc, MemoryLocation, ResourceState,
+    Barriers,
+    BufferDesc,
+    BufferUsage,
+    CommandEncoderDesc,
+    MemoryLocation,
+    ResourceState,
     SubmitInfo,
 };
 use crcbl::render::ForwardRenderer;

@@ -42,7 +42,10 @@
 //! one backend is [`Ignored::OtherBackend`] when another is opened.
 
 use std::fmt;
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::str::FromStr;
 
 use crcbl_hal::AdapterInfo;
@@ -284,7 +287,11 @@ pub(crate) fn overridden(pin: bool, pick: bool, backend: GpuBackend) -> Option<&
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl_hal::{AdapterId, BackendKind, DeviceType};
+    use crcbl_hal::{
+        AdapterId,
+        BackendKind,
+        DeviceType,
+    };
 
     fn intel() -> AdapterInfo {
         AdapterInfo {

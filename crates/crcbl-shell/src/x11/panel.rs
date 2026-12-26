@@ -38,15 +38,31 @@
 //! (another panel came or went), which the root's `PropertyChange` brings once
 //! a panel exists. A panel whose monitor was unplugged is asked to close.
 
-use crate::role::{Insets, KeptPanel};
+use crate::role::{
+    Insets,
+    KeptPanel,
+};
 use crate::{
-    LogicalSize, MonitorId, MonitorInfo, PanelAnchor, PanelDesc, PanelKeyboard, PanelLayer,
-    PhysicalRect, PhysicalSize, Reserve, ShellError, WindowId,
+    LogicalSize,
+    MonitorId,
+    MonitorInfo,
+    PanelAnchor,
+    PanelDesc,
+    PanelKeyboard,
+    PanelLayer,
+    PhysicalRect,
+    PhysicalSize,
+    Reserve,
+    ShellError,
+    WindowId,
 };
 
 use super::keys::WmStateAction;
 use super::window::words_to_bytes;
-use super::{X11Shell, ffi};
+use super::{
+    X11Shell,
+    ffi,
+};
 
 /// `logical` at `scale`, in whole pixels, never negative.
 #[expect(

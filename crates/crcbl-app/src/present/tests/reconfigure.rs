@@ -21,7 +21,10 @@ use super::*;
 /// compositor's own choice look like a change and reconfigure for nothing.
 #[test]
 fn a_compositors_own_extent_is_adopted_and_then_agreed_with() {
-    use crcbl_hal::null::{NullInstance, Recorder};
+    use crcbl_hal::null::{
+        NullInstance,
+        Recorder,
+    };
 
     let clamped = (256, 200);
     let recorder = Recorder::new();
@@ -86,7 +89,10 @@ fn a_compositors_own_extent_is_adopted_and_then_agreed_with() {
 /// back buffer, which is what a bar resized in place after it had drawn hit.
 #[test]
 fn a_resize_after_presenting_reconfigures_with_nothing_in_flight() {
-    use crcbl_hal::null::{Event, ObjectKind};
+    use crcbl_hal::null::{
+        Event,
+        ObjectKind,
+    };
 
     let (mut shell, window, recorder, mut gpu) = null_context("resize drain test", Pacing::Vsync);
     for _ in 0..FRAMES_IN_FLIGHT + 1 {

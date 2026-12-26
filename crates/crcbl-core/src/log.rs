@@ -90,24 +90,54 @@ mod panic_hook;
 use std::cell::RefCell;
 use std::env;
 use std::fmt;
-use std::io::{self, Write as _};
+use std::io::{
+    self,
+    Write as _,
+};
 use std::marker::PhantomData;
-use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Mutex, OnceLock, PoisonError, RwLock, RwLockReadGuard};
-use std::time::{Duration, Instant};
+use std::path::{
+    Path,
+    PathBuf,
+};
+use std::sync::atomic::{
+    AtomicBool,
+    Ordering,
+};
+use std::sync::{
+    Mutex,
+    OnceLock,
+    PoisonError,
+    RwLock,
+    RwLockReadGuard,
+};
+use std::time::{
+    Duration,
+    Instant,
+};
 
-use ::log::{Log, Metadata, Record, SetLoggerError};
+use ::log::{
+    Log,
+    Metadata,
+    Record,
+    SetLoggerError,
+};
 use crcbl_console::Fault;
 
 /// The ring's two constants, up a level: they carry `CONSOLE_` in their names
 /// already, so `log::CONSOLE_TARGET` reads as well as `log::console::` does.
 /// The functions do not — `console::push` and `console::snapshot` say which
 /// log they mean and `push` alone would not — so they stay in [`console`].
-pub use console::{CONSOLE_RING_LINES, CONSOLE_TARGET};
+pub use console::{
+    CONSOLE_RING_LINES,
+    CONSOLE_TARGET,
+};
 
 use file::FileSink;
-pub use file::{FILE_ENV_VAR, LOG_FILE_MAX_BYTES, LOG_FILES_KEPT};
+pub use file::{
+    FILE_ENV_VAR,
+    LOG_FILE_MAX_BYTES,
+    LOG_FILES_KEPT,
+};
 
 /// The five levels, and the filter form of them.
 ///
@@ -117,7 +147,10 @@ pub use file::{FILE_ENV_VAR, LOG_FILE_MAX_BYTES, LOG_FILES_KEPT};
 /// **are** `log`'s types rather than copies: the sink bridges third-party
 /// records from `wgpu`, `naga` and `gpu-allocator` into the same path, so a
 /// parallel enum would only be something to convert through.
-pub use ::log::{Level, LevelFilter};
+pub use ::log::{
+    Level,
+    LevelFilter,
+};
 
 /// The level macros, reachable as `crcbl_core::log::info!` as well as at the
 /// crate root.
@@ -127,7 +160,14 @@ pub use ::log::{Level, LevelFilter};
 /// Re-exporting them here means `log` is one module whichever half a caller
 /// wants — and it is the path the engine already used, so the crates calling
 /// `crcbl::log::info!` did not have to be rewritten to reach ours.
-pub use crate::{debug, error, info, log_at, trace, warn};
+pub use crate::{
+    debug,
+    error,
+    info,
+    log_at,
+    trace,
+    warn,
+};
 
 /// Environment variable holding the filter directives.
 pub const ENV_VAR: &str = "CRCBL_LOG";

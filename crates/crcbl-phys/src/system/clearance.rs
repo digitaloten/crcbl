@@ -4,7 +4,10 @@
 use glam::DVec3;
 
 use super::PhysicsSystem;
-use crate::{QueryFilter, Segment};
+use crate::{
+    QueryFilter,
+    Segment,
+};
 
 impl PhysicsSystem {
     /// The farthest point from `from` towards `to` a sphere of `radius` can

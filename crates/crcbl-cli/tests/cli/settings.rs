@@ -15,7 +15,10 @@ use super::*;
 // the third.
 
 use crcbl_store::NativeStorage;
-use crcbl_store::settings::{SETTINGS_FILE, SettingsStack};
+use crcbl_store::settings::{
+    SETTINGS_FILE,
+    SettingsStack,
+};
 
 /// Runs `crcbl settings` with its config root inside `home`.
 ///
@@ -456,7 +459,10 @@ fn a_set_under_a_scalar_ancestor_fails_rather_than_discarding_it() {
 /// reading the file back agrees the values are that column's.
 #[test]
 fn a_preset_writes_the_tier_the_engine_then_reads_back() {
-    use crcbl::settings::presets::{self, QualityPreset};
+    use crcbl::settings::presets::{
+        self,
+        QualityPreset,
+    };
 
     for tier in QualityPreset::ALL {
         let temporary = TempDir::new("settings-preset");

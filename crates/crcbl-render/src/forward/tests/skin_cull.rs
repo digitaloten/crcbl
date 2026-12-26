@@ -6,7 +6,11 @@
 //! counted is the dispatches the skinning pass really recorded, and what is
 //! read of a record is the bytes the frame's instance ring holds.
 
-use super::shadow_reach::{SPOT, skinned_box, skinned_scene};
+use super::shadow_reach::{
+    SPOT,
+    skinned_box,
+    skinned_scene,
+};
 use super::*;
 use crcbl_hal::null::Command;
 

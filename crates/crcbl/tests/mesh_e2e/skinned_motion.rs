@@ -41,24 +41,63 @@
 //! — every band and every population floor in this file is that file's, because
 //! the frame being asserted about is that file's frame drawn a different way.
 
-use crate::harness::{Headless, poisoned};
+use crate::harness::{
+    Headless,
+    poisoned,
+};
 use crate::hdr::HdrTarget;
 use crate::mesh_scene::MESH_EXTENT;
 use crate::motion::{
-    CAMERA_MOTION_FLOOR, COVERED_FLOOR, MOTION_BAND, MOVE_BY, MOVING_AT, arm_motion_view, at_rest,
-    covered, decode, motion_camera, project, texel_at,
+    CAMERA_MOTION_FLOOR,
+    COVERED_FLOOR,
+    MOTION_BAND,
+    MOVE_BY,
+    MOVING_AT,
+    arm_motion_view,
+    at_rest,
+    covered,
+    decode,
+    motion_camera,
+    project,
+    texel_at,
 };
 use crcbl::hal::{
-    BufferDesc, BufferImageCopy, BufferUsage, CommandEncoderDesc, Extent3d, ImageAspect,
-    ImageSubresourceLayers, MemoryLocation, PresentInfo, ResourceState, SubmitInfo,
+    BufferDesc,
+    BufferImageCopy,
+    BufferUsage,
+    CommandEncoderDesc,
+    Extent3d,
+    ImageAspect,
+    ImageSubresourceLayers,
+    MemoryLocation,
+    PresentInfo,
+    ResourceState,
+    SubmitInfo,
 };
-use crcbl::math::{Mat4, Vec3};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
 use crcbl::render::{
-    Aabb, Camera, DirectionalLight, ForwardRenderer, ImportedImage, InitialClaim, InstanceHandle,
-    RenderGraph, SkinnedInstanceDesc, SkinnedMesh, Skinning, SkinningDesc, TransientPool,
+    Aabb,
+    Camera,
+    DirectionalLight,
+    ForwardRenderer,
+    ImportedImage,
+    InitialClaim,
+    InstanceHandle,
+    RenderGraph,
+    SkinnedInstanceDesc,
+    SkinnedMesh,
+    Skinning,
+    SkinningDesc,
+    TransientPool,
     forward::FRAMES_IN_FLIGHT,
 };
-use crcbl_shaders::skinning::{JOINTS_PER_VERTEX, SkinBinding};
+use crcbl_shaders::skinning::{
+    JOINTS_PER_VERTEX,
+    SkinBinding,
+};
 
 /// The one skinned cube and the fixture it is drawn on, so a test can render
 /// several frames through **one** renderer and one ping-pong.

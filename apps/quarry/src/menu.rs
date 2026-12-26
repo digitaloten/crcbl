@@ -22,7 +22,11 @@
 
 use crcbl::engine::FIRST_GAME_ID;
 use crcbl::render::DebugView;
-use crcbl::ui::menu::{Menu, MenuItem, MenuSet};
+use crcbl::ui::menu::{
+    Menu,
+    MenuItem,
+    MenuSet,
+};
 
 /// Which camera the frame is drawn from.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -173,7 +177,11 @@ pub const fn action_for(id: crcbl::ui::WidgetId) -> Option<QuarryAction> {
 /// for three coordinates is a label nothing else on the panel can line up with.
 #[must_use]
 pub fn pause_menu(camera: CameraMode, view: DebugView, frozen: bool) -> Menu {
-    use crcbl::engine::{DEBUG_OVERLAY_ID, FULLSCREEN_ID, RESUME_ID};
+    use crcbl::engine::{
+        DEBUG_OVERLAY_ID,
+        FULLSCREEN_ID,
+        RESUME_ID,
+    };
     let state = |row: DebugView| if view == row { "ON" } else { "OFF" };
     Menu::new(
         "PAUSED",

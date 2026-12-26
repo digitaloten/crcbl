@@ -12,7 +12,11 @@
 
 use core::fmt;
 
-use crate::xml::{Node, Reader, XmlError};
+use crate::xml::{
+    Node,
+    Reader,
+    XmlError,
+};
 
 /// One wire argument type.
 ///

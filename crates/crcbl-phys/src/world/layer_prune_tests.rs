@@ -10,15 +10,35 @@
 
 use glam::DVec3;
 
-use crate::broadphase::{Bvh, Ray, Segment};
-use crate::collider::{Aabb, BoxCollider, Capsule, LyingCapsule, Sphere};
+use crate::broadphase::{
+    Bvh,
+    Ray,
+    Segment,
+};
+use crate::collider::{
+    Aabb,
+    BoxCollider,
+    Capsule,
+    LyingCapsule,
+    Sphere,
+};
 use crate::components::Transform;
 use crate::integrator::rotation_from_scaled_axis;
 use crate::query::AcceleratedPath;
 
-use super::query_digest_tests::{draw, point, ramp};
+use super::query_digest_tests::{
+    draw,
+    point,
+    ramp,
+};
 use super::{
-    ALL_LAYERS, ColliderId, LayerMatch, OverlapQueries, PhysicsWorld, QueryFilter, QueryScratch,
+    ALL_LAYERS,
+    ColliderId,
+    LayerMatch,
+    OverlapQueries,
+    PhysicsWorld,
+    QueryFilter,
+    QueryScratch,
 };
 
 /// The layers the scenes deal from: four bits, so a random mask misses whole

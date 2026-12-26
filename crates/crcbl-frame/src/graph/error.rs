@@ -2,9 +2,15 @@
 
 use core::fmt;
 
-use crcbl_hal::{HalError, ResourceState};
+use crcbl_hal::{
+    HalError,
+    ResourceState,
+};
 
-use super::{ImportedBuffer, ImportedImage};
+use super::{
+    ImportedBuffer,
+    ImportedImage,
+};
 
 /// Why a graph could not be compiled.
 #[derive(Debug, crcbl_error::Error)]

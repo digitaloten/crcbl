@@ -1,5 +1,9 @@
 use super::*;
-use crcbl_shaders::skinning::{JOINT_STRIDE, PARAMS_BYTES, Params};
+use crcbl_shaders::skinning::{
+    JOINT_STRIDE,
+    PARAMS_BYTES,
+    Params,
+};
 
 #[test]
 fn skinned_instance_refusal_preserves_prior_skinning_and_retries_pending_uploads() {

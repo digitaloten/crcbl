@@ -1,12 +1,18 @@
 use super::*;
 
-use crcbl::engine::{ExitReason, Flow};
+use crcbl::engine::{
+    ExitReason,
+    Flow,
+};
 use crcbl::math::Quat;
 use crcbl::reflect::Value;
 use crcbl::render::shadow::Cadence;
 use crcbl::shell::HeadlessShell;
 
-use crate::app::{Editor, tests::headless};
+use crate::app::{
+    Editor,
+    tests::headless,
+};
 use crate::command::EditCommand;
 use crate::keys::Action;
 
@@ -246,7 +252,12 @@ fn step_any(editor: &mut Editor<HeadlessShell>) {
 /// the instances' ordinary publish, with nothing physics-specific drawing it.
 #[test]
 fn a_falling_body_moves_its_drawn_instance() {
-    use crate::document::physics_tests::{FALLING, falling, play_ticks, ticks_in};
+    use crate::document::physics_tests::{
+        FALLING,
+        falling,
+        play_ticks,
+        ticks_in,
+    };
 
     let mut editor = headless(16);
     step_any(&mut editor);
@@ -310,7 +321,10 @@ fn missing_bounds_leave_the_published_instance_unchanged() {
 fn filtered_editor_images_match_eager_writes_through_history() {
     use crcbl::args::Invocation;
     use crcbl::engine::ScreenshotRequest;
-    use crcbl::sprite::load::{Rgba8, decode_png};
+    use crcbl::sprite::load::{
+        Rgba8,
+        decode_png,
+    };
 
     let _ = crcbl::core::log::init_logging();
 
@@ -411,9 +425,22 @@ fn filtered_editor_images_match_eager_writes_through_history() {
 
 #[test]
 fn filtered_instances_drain_uploads_and_settle_each_ring_slot() {
-    use crcbl::hal::null::{Event, NullInstance, ObjectKind, Recorder};
-    use crcbl::hal::{DeviceDesc, Format, Instance, QueueKind};
-    use crcbl::render::{Camera, DirectionalLight};
+    use crcbl::hal::null::{
+        Event,
+        NullInstance,
+        ObjectKind,
+        Recorder,
+    };
+    use crcbl::hal::{
+        DeviceDesc,
+        Format,
+        Instance,
+        QueueKind,
+    };
+    use crcbl::render::{
+        Camera,
+        DirectionalLight,
+    };
     use crcbl::shaders::mesh::INSTANCE_STRIDE;
     use std::collections::HashSet;
     use std::path::Path;
@@ -560,7 +587,12 @@ fn records_hold(editor: &Editor<HeadlessShell>, handle: InstanceHandle, transfor
 /// material; the missing asset is the greybox cube of the placeholder.
 #[test]
 fn a_mesh_is_drawn_as_its_asset_and_a_missing_one_as_its_box() {
-    use crate::document::mesh_tests::{MISSING_MESH, TRIANGLE, TRIANGLE_MESH, props};
+    use crate::document::mesh_tests::{
+        MISSING_MESH,
+        TRIANGLE,
+        TRIANGLE_MESH,
+        props,
+    };
 
     let mut editor = headless(16);
     step_any(&mut editor);
@@ -621,7 +653,12 @@ fn a_mesh_is_drawn_as_its_asset_and_a_missing_one_as_its_box() {
 /// the cube it was drawn as gone from the renderer's live records.
 #[test]
 fn a_newly_measured_asset_rebuilds_the_renderer_and_is_drawn() {
-    use crate::document::mesh_tests::{TRIANGLE, TRIANGLE_MESH, assets, props};
+    use crate::document::mesh_tests::{
+        TRIANGLE,
+        TRIANGLE_MESH,
+        assets,
+        props,
+    };
 
     let mut editor = headless(16);
     let mut document = props();

@@ -43,11 +43,27 @@
 //! at a glance. It is the same reason `shell::Wake` is a named value rather
 //! than a duration.
 
-use core::ffi::{CStr, c_char};
+use core::ffi::{
+    CStr,
+    c_char,
+};
 
-use crate::{CursorIcon, MimeType};
+use crate::{
+    CursorIcon,
+    MimeType,
+};
 
-use super::ffi::{self, Id, NSRange, NSRect, NSSize, NSUInteger, Pool, Sel, style};
+use super::ffi::{
+    self,
+    Id,
+    NSRange,
+    NSRect,
+    NSSize,
+    NSUInteger,
+    Pool,
+    Sel,
+    style,
+};
 use super::pasteboard;
 use super::pointer;
 use super::view;

@@ -22,16 +22,36 @@
 //! is the *shape* of its highlight, and a scene with a second object in it would
 //! put that shape behind something.
 
-use crcbl::hal::{CommandEncoderDesc, Features, PresentInfo, ResourceState, SubmitInfo};
-use crcbl::math::{Mat4, Vec3};
+use crcbl::hal::{
+    CommandEncoderDesc,
+    Features,
+    PresentInfo,
+    ResourceState,
+    SubmitInfo,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
 use crcbl::render::{
-    DirectionalLight, ForwardRenderer, Light, PointLight, Projection, RectLight, TransientPool,
+    DirectionalLight,
+    ForwardRenderer,
+    Light,
+    PointLight,
+    Projection,
+    RectLight,
+    TransientPool,
 };
 
 use crate::goldens::mesh_golden;
 use crate::harness::Headless;
 use crate::hdr::HdrTarget;
-use crate::mesh_scene::{MESH_EXTENT, mesh_camera, place, render_mesh_lit};
+use crate::mesh_scene::{
+    MESH_EXTENT,
+    mesh_camera,
+    place,
+    render_mesh_lit,
+};
 
 /// The demo scene's tinted row, whose roughness is a quarter where the neutral
 /// row's is a half.

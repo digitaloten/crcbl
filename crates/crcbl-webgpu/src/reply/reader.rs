@@ -1,10 +1,20 @@
 //! Decoder for the reply stream: [`ByteReader`] field readers,
 //! [`ReplyReader`], and [`decode_replies`].
 
-use crcbl_hal::{AdapterId, AdapterInfo, BackendKind, DeviceCaps, Limits, SurfaceCaps};
+use crcbl_hal::{
+    AdapterId,
+    AdapterInfo,
+    BackendKind,
+    DeviceCaps,
+    Limits,
+    SurfaceCaps,
+};
 
 use super::Reply;
-use crate::bytes::{ByteReader, DecodeError};
+use crate::bytes::{
+    ByteReader,
+    DecodeError,
+};
 use crate::tag;
 
 impl ByteReader<'_> {

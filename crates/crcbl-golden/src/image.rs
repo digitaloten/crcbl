@@ -375,7 +375,10 @@ impl Image {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl_store::crc32::{crc32, crc32_continue};
+    use crcbl_store::crc32::{
+        crc32,
+        crc32_continue,
+    };
 
     /// The anti-vacuity measurement, on the three cases that matter: a cleared
     /// frame, a frame with something in it, and the early exit.

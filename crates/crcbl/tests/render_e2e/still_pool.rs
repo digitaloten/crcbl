@@ -5,10 +5,19 @@
 //! A file of its own rather than more of `render_e2e.rs`, which is the largest
 //! test in the crate; every helper it reads is that file's.
 
-use crcbl::screenshot::{OffscreenSetup, Scene};
+use crcbl::screenshot::{
+    OffscreenSetup,
+    Scene,
+};
 use crcbl_golden::Image;
 
-use super::{EXTENT, Offscreen, SUITE, block_channel, channel_order};
+use super::{
+    EXTENT,
+    Offscreen,
+    SUITE,
+    block_channel,
+    channel_order,
+};
 
 /// The anti-vacuity colour count for [`Scene::StillPool`]: two basins, two
 /// tones of floor, a post and its shadow, so a frame of one flat colour is far
@@ -105,7 +114,10 @@ const ABOVE_POST_RED_UNDER_GREEN: f32 = 40.0;
 /// The four edits and what each moved are on the four constants above.
 fn the_pool_s_bands_relate_the_way_water_does(image: &Image) {
     use crcbl::screenshot::{
-        STILL_POOL_FAR_EDGE, STILL_POOL_NEAR_EDGE, STILL_POOL_POST, STILL_POOL_SHORE_START,
+        STILL_POOL_FAR_EDGE,
+        STILL_POOL_NEAR_EDGE,
+        STILL_POOL_POST,
+        STILL_POOL_SHORE_START,
     };
     let [red, green] = [0, 1];
 

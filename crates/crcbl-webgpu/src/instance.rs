@@ -122,9 +122,16 @@
 //! # Ok::<(), crcbl_webgpu::DecodeError>(())
 //! ```
 
-use crcbl_hal::{AdapterInfo, DeviceCaps, SurfaceCaps};
+use crcbl_hal::{
+    AdapterInfo,
+    DeviceCaps,
+    SurfaceCaps,
+};
 
-use crate::reply::{Reply, SurfaceCapsFailure};
+use crate::reply::{
+    Reply,
+    SurfaceCapsFailure,
+};
 use crate::web::StreamChannel;
 use crate::writer::StreamWriter;
 
@@ -419,10 +426,20 @@ impl SurfaceCapsRequest {
 mod tests {
     use std::rc::Rc;
 
-    use crcbl_hal::{AdapterId, BackendKind, DeviceCaps, DeviceType, Features, Limits};
+    use crcbl_hal::{
+        AdapterId,
+        BackendKind,
+        DeviceCaps,
+        DeviceType,
+        Features,
+        Limits,
+    };
 
     use super::*;
-    use crate::{Command, decode_stream};
+    use crate::{
+        Command,
+        decode_stream,
+    };
 
     fn channel() -> Rc<StreamChannel> {
         Rc::new(StreamChannel::new())

@@ -44,7 +44,12 @@ mod lossless;
 mod vp8;
 mod yuv;
 
-use crate::{ImageError, Limits, Orientation, Rgba8Image};
+use crate::{
+    ImageError,
+    Limits,
+    Orientation,
+    Rgba8Image,
+};
 
 /// The `VP8X` flag saying the file has an `EXIF` chunk.
 const EXIF_FLAG: u8 = 0x08;

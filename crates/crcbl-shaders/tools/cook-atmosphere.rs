@@ -31,7 +31,11 @@
 use std::process::ExitCode;
 
 use crcbl_shaders::atmosphere::{
-    self, GROUND_RADIUS_KM, MULTISCATTER_SIZE, TABLE_BYTES, TRANSMITTANCE_HEIGHT,
+    self,
+    GROUND_RADIUS_KM,
+    MULTISCATTER_SIZE,
+    TABLE_BYTES,
+    TRANSMITTANCE_HEIGHT,
     TRANSMITTANCE_WIDTH,
 };
 

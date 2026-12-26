@@ -40,17 +40,40 @@
 //! layers are [`Parallax::WORLD`]. A band that scrolled would be a band moving
 //! for a reason the player cannot see.
 
-use crcbl::hal::{Device, HalError};
+use crcbl::hal::{
+    Device,
+    HalError,
+};
 use crcbl::math::DVec3;
 use crcbl::render::{
-    Layer, LayerStack, NineSliceSource, Parallax, SheetId, Sprite, SpriteRenderer,
+    Layer,
+    LayerStack,
+    NineSliceSource,
+    Parallax,
+    SheetId,
+    Sprite,
+    SpriteRenderer,
 };
 use crcbl::sprite::Sheet;
-use crcbl::sprite::load::{Loaded, load_baked};
+use crcbl::sprite::load::{
+    Loaded,
+    load_baked,
+};
 
 use crate::game::{
-    BALL_RADIUS, BRICK_GAP, BRICK_HEIGHT, BRICK_ROWS, BRICK_TOP, BRICK_WIDTH, PADDLE_HALF_HEIGHT,
-    PADDLE_HALF_WIDTH, PADDLE_Y, WALL_THICKNESS, WORLD_LEFT, WORLD_RIGHT, WORLD_TOP,
+    BALL_RADIUS,
+    BRICK_GAP,
+    BRICK_HEIGHT,
+    BRICK_ROWS,
+    BRICK_TOP,
+    BRICK_WIDTH,
+    PADDLE_HALF_HEIGHT,
+    PADDLE_HALF_WIDTH,
+    PADDLE_Y,
+    WALL_THICKNESS,
+    WORLD_LEFT,
+    WORLD_RIGHT,
+    WORLD_TOP,
 };
 
 // `build.rs` writes this: one `*_PNG` and one `*_JSON` per `assets/*.crpix`,
@@ -353,10 +376,19 @@ fn still(sheet: SheetId, description: &Sheet) -> StillArt {
 mod tests {
     use super::*;
     use crcbl::hal::null::NullInstance;
-    use crcbl::hal::{DeviceDesc, Format, Instance, QueueKind};
+    use crcbl::hal::{
+        DeviceDesc,
+        Format,
+        Instance,
+        QueueKind,
+    };
     use crcbl::sprite::NineSlice;
 
-    use crate::game::{BRICK_COLS, BRICK_COUNT, brick_position};
+    use crate::game::{
+        BRICK_COLS,
+        BRICK_COUNT,
+        brick_position,
+    };
 
     /// Runs `body` against a scene built on the null backend.
     ///

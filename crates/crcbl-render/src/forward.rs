@@ -139,38 +139,130 @@
 //! rotates them.
 
 use crcbl_hal::{
-    BindGroupDesc, BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource, BufferDesc, BufferHandle,
-    BufferUsage, ColorTargetState, CompareOp, CullMode, DepthBias, DepthStencilState, Device,
-    DeviceCaps, Features, FilterMode, Format, GeometryPath, GraphicsPipelineDesc,
-    GraphicsPipelineHandle, HalError, ImageDesc, ImageHandle, ImageSubresourceRange, ImageType,
-    ImageUsage, ImageViewDesc, ImageViewHandle, ImageViewType, LoadOp, MemoryLocation,
-    MeshPipelineDesc, MultisampleState, PipelineLayoutDesc, PipelineLayoutHandle, PolygonMode,
-    PrimitiveState, QueueHandle, Rect2d, ResourceState, SampleType, SamplerAddressMode,
-    SamplerDesc, SamplerHandle, ShaderEntry, ShaderModuleDesc, ShaderModuleHandle, ShaderStages,
-    StoreOp, Viewport, check_portable_storage_buffers,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    ColorTargetState,
+    CompareOp,
+    CullMode,
+    DepthBias,
+    DepthStencilState,
+    Device,
+    DeviceCaps,
+    Features,
+    FilterMode,
+    Format,
+    GeometryPath,
+    GraphicsPipelineDesc,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageDesc,
+    ImageHandle,
+    ImageSubresourceRange,
+    ImageType,
+    ImageUsage,
+    ImageViewDesc,
+    ImageViewHandle,
+    ImageViewType,
+    LoadOp,
+    MemoryLocation,
+    MeshPipelineDesc,
+    MultisampleState,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    PolygonMode,
+    PrimitiveState,
+    QueueHandle,
+    Rect2d,
+    ResourceState,
+    SampleType,
+    SamplerAddressMode,
+    SamplerDesc,
+    SamplerHandle,
+    ShaderEntry,
+    ShaderModuleDesc,
+    ShaderModuleHandle,
+    ShaderStages,
+    StoreOp,
+    Viewport,
+    check_portable_storage_buffers,
 };
 use crcbl_shaders::meshlet::MeshClusters;
 use crcbl_shaders::probe_gather::PunctualProducer;
 use crcbl_shaders::{
-    MESH, MESH_CLUSTER, Stage, TONEMAP, contact_shadows, dfg, level_select, ltc, mesh,
-    sky_prefilter, ssao, ssr, tonemap,
+    MESH,
+    MESH_CLUSTER,
+    Stage,
+    TONEMAP,
+    contact_shadows,
+    dfg,
+    level_select,
+    ltc,
+    mesh,
+    sky_prefilter,
+    ssao,
+    ssr,
+    tonemap,
 };
-use glam::{Mat4, Quat, Vec3};
+use glam::{
+    Mat4,
+    Quat,
+    Vec3,
+};
 use std::sync::Arc;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{
+    AtomicU64,
+    Ordering,
+};
 
-use crate::camera::{Atmosphere, Camera, DirectionalLight, Fog, Sky};
-use crate::cluster_pool::{ClusterPool, ClusterRange, PooledMesh};
+use crate::camera::{
+    Atmosphere,
+    Camera,
+    DirectionalLight,
+    Fog,
+    Sky,
+};
+use crate::cluster_pool::{
+    ClusterPool,
+    ClusterRange,
+    PooledMesh,
+};
 use crate::contact_shadows::ContactShadows;
 use crate::counters::FrameCounters;
-use crate::cull::{Aabb, Frustum};
+use crate::cull::{
+    Aabb,
+    Frustum,
+};
 use crate::cull_stats::CullStatsRing;
 use crate::debug_draw::DebugDraw;
-use crate::draw_gen::{DrawGen, DrawGenDesc, DrawGenPipelines, FrameCull, GeneratedDraws};
-use crate::effects::{EffectRequest, RenderEffects};
+use crate::draw_gen::{
+    DrawGen,
+    DrawGenDesc,
+    DrawGenPipelines,
+    FrameCull,
+    GeneratedDraws,
+};
+use crate::effects::{
+    EffectRequest,
+    RenderEffects,
+};
 use crate::graph::{
-    BufferId, ImageId, ImportedBuffer, ImportedImage, InitialClaim, PassBuilder, RenderGraph,
+    BufferId,
+    ImageId,
+    ImportedBuffer,
+    ImportedImage,
+    InitialClaim,
+    PassBuilder,
+    RenderGraph,
 };
 // Renamed on the way in, because [`crate::light_grid::Grid`] already holds the
 // bare name here and means the froxel grid — the collision [`crate::grid`]'s
@@ -178,40 +270,134 @@ use crate::graph::{
 use crate::atlas_view::AtlasView;
 use crate::bloom::Bloom;
 use crate::cmaa2::Cmaa2;
-use crate::exposure::{Exposure, ExposureAdaptation, ExposureBuffers};
+use crate::exposure::{
+    Exposure,
+    ExposureAdaptation,
+    ExposureBuffers,
+};
 use crate::fxaa::Fxaa;
-use crate::grass::{Grass, GrassFrame, GrassLayouts, GrassPipelines, GrassScene};
-use crate::grid::{Grid as GroundGrid, GridStyle};
+use crate::grass::{
+    Grass,
+    GrassFrame,
+    GrassLayouts,
+    GrassPipelines,
+    GrassScene,
+};
+use crate::grid::{
+    Grid as GroundGrid,
+    GridStyle,
+};
 use crate::hiz::Hiz;
-use crate::instance_pool::{InstanceHandle, InstancePool, InstancePoolDesc, InstancePoolError};
-use crate::light::{Light, sun_row};
-use crate::light_grid::{FROXEL_CAPACITY, FrameView, Grid, LightGrid, LightGridDesc};
-use crate::material_table::{MaterialTable, MaterialTableDesc};
-use crate::mesh_pool::{MeshHandle, MeshPool, MeshPoolDesc, MeshPoolError, MeshUpload};
-use crate::occlusion_cull::{OcclusionCulling, OcclusionPyramid};
+use crate::instance_pool::{
+    InstanceHandle,
+    InstancePool,
+    InstancePoolDesc,
+    InstancePoolError,
+};
+use crate::light::{
+    Light,
+    sun_row,
+};
+use crate::light_grid::{
+    FROXEL_CAPACITY,
+    FrameView,
+    Grid,
+    LightGrid,
+    LightGridDesc,
+};
+use crate::material_table::{
+    MaterialTable,
+    MaterialTableDesc,
+};
+use crate::mesh_pool::{
+    MeshHandle,
+    MeshPool,
+    MeshPoolDesc,
+    MeshPoolError,
+    MeshUpload,
+};
+use crate::occlusion_cull::{
+    OcclusionCulling,
+    OcclusionPyramid,
+};
 use crate::partial::Partial;
-use crate::pipeline_batch::{self, Pipeline};
-use crate::probe::{ProbeTable, ProbeTableDesc};
-use crate::probe_gather::{ProbeGather, ProbeGatherDesc, RsmImages, RsmTargets};
+use crate::pipeline_batch::{
+    self,
+    Pipeline,
+};
+use crate::probe::{
+    ProbeTable,
+    ProbeTableDesc,
+};
+use crate::probe_gather::{
+    ProbeGather,
+    ProbeGatherDesc,
+    RsmImages,
+    RsmTargets,
+};
 use crate::rsm;
-use crate::scene::{self, Geometry, InstanceDesc, PageKind, ProbeUpdate, SceneDesc};
-use crate::shadow::{self, Cascades};
-use crate::skinning::{SkinRange, SkinnedMesh, Skinning, SkinningError};
+use crate::scene::{
+    self,
+    Geometry,
+    InstanceDesc,
+    PageKind,
+    ProbeUpdate,
+    SceneDesc,
+};
+use crate::shadow::{
+    self,
+    Cascades,
+};
+use crate::skinning::{
+    SkinRange,
+    SkinnedMesh,
+    Skinning,
+    SkinningError,
+};
 use crate::sky_pass::SkyPass;
-use crate::ssao::{Ssao, cached_group};
-use crate::ssr::{Ssr, SsrEnvironment, SsrImages, SsrLayouts, SsrPipelines};
+use crate::ssao::{
+    Ssao,
+    cached_group,
+};
+use crate::ssr::{
+    Ssr,
+    SsrEnvironment,
+    SsrImages,
+    SsrLayouts,
+    SsrPipelines,
+};
 use crate::stack::CameraStack;
-use crate::texture::{PendingUpload, UploadBatch, UploadedTexture, upload_texture_mip_layers};
+use crate::texture::{
+    PendingUpload,
+    UploadBatch,
+    UploadedTexture,
+    upload_texture_mip_layers,
+};
 use crate::transient::TransientPool;
 use crate::upscale::Upscale;
 use crate::volumetric::{
-    FroxelBuffers, Medium, Volumetric, VolumetricImages, VolumetricLayouts, VolumetricPipelines,
+    FroxelBuffers,
+    Medium,
+    Volumetric,
+    VolumetricImages,
+    VolumetricLayouts,
+    VolumetricPipelines,
     VolumetricReads,
 };
 use crate::water::{
-    Water, WaterBodies, WaterFrame, WaterImages, WaterInputs, WaterLayouts, WaterPipelines,
+    Water,
+    WaterBodies,
+    WaterFrame,
+    WaterImages,
+    WaterInputs,
+    WaterLayouts,
+    WaterPipelines,
 };
-use crcbl_shaders::atmosphere::{SKY_VIEW_BUILD_ROWS, SkyView, SkyViewBuild};
+use crcbl_shaders::atmosphere::{
+    SKY_VIEW_BUILD_ROWS,
+    SkyView,
+    SkyViewBuild,
+};
 
 mod bindings;
 mod bucket_draws;
@@ -235,41 +421,99 @@ mod skin_cull;
 mod view;
 
 use bindings::{
-    AMBIENT_OCCLUSION_BINDING, BASE_COLOR_PAGE_BINDING, CONTACT_SHADOW_BINDING,
-    EMISSIVE_PAGE_BINDING, MRO_PAGE_BINDING, MeshGroup, NORMAL_PAGE_BINDING, PAGE_SAMPLER_BINDING,
-    PROBE_VISIBILITY_BINDING, SharedBindings,
+    AMBIENT_OCCLUSION_BINDING,
+    BASE_COLOR_PAGE_BINDING,
+    CONTACT_SHADOW_BINDING,
+    EMISSIVE_PAGE_BINDING,
+    MRO_PAGE_BINDING,
+    MeshGroup,
+    NORMAL_PAGE_BINDING,
+    PAGE_SAMPLER_BINDING,
+    PROBE_VISIBILITY_BINDING,
+    SharedBindings,
 };
 #[cfg(all(test, not(target_arch = "wasm32")))]
 use bindings::{
-    CLUSTER_CULL_BINDING, CLUSTER_CULL_STATS_BINDING, CLUSTER_GROUP_STATE_BINDING,
-    CLUSTER_SELECT_BINDING, CLUSTER_SELECTION_BINDING,
+    CLUSTER_CULL_BINDING,
+    CLUSTER_CULL_STATS_BINDING,
+    CLUSTER_GROUP_STATE_BINDING,
+    CLUSTER_SELECT_BINDING,
+    CLUSTER_SELECTION_BINDING,
 };
-use build::{BucketTables, BuildEnv, BuiltScene};
-use load::{ScenePages, SceneTables};
-use pipelines::{MeshModules, MeshPipelines, SidedPipelines, Tonemap};
+use build::{
+    BucketTables,
+    BuildEnv,
+    BuiltScene,
+};
+use load::{
+    ScenePages,
+    SceneTables,
+};
+use pipelines::{
+    MeshModules,
+    MeshPipelines,
+    SidedPipelines,
+    Tonemap,
+};
 
-use pages::{PageBindings, RetiredPage, upload_page};
+use pages::{
+    PageBindings,
+    RetiredPage,
+    upload_page,
+};
 
 pub use debug_view::DebugView;
 pub(crate) use pipelines::named_entry;
-pub use shadow_inputs::{FRAME_UNIFORMS_READERS, UniformsField, UniformsReader};
+pub use shadow_inputs::{
+    FRAME_UNIFORMS_READERS,
+    UniformsField,
+    UniformsReader,
+};
 
-use bucket_draws::{BucketDraws, EmitTail, RegionStep};
+use bucket_draws::{
+    BucketDraws,
+    EmitTail,
+    RegionStep,
+};
 use instances::SkinnedInstance;
 use release::Rollback;
 
-use record::{MaterialPages, import_read_write, read_draw_sources};
+use record::{
+    MaterialPages,
+    import_read_write,
+    read_draw_sources,
+};
 use shadow_pass::{
-    CASCADE_ZERO_VIEW, SHADOW_CULLS, SHADOW_VIEWS, ShadowCommit, ShadowReads, ShadowState,
-    ShadowViews, shadow_cull, shadow_view,
+    CASCADE_ZERO_VIEW,
+    SHADOW_CULLS,
+    SHADOW_VIEWS,
+    ShadowCommit,
+    ShadowReads,
+    ShadowState,
+    ShadowViews,
+    shadow_cull,
+    shadow_view,
 };
 
 use view::{
-    FramePasses, Overlays, TonemapPipeline, View, ViewInputs, ViewOutput, ViewPipelineLayouts,
+    FramePasses,
+    Overlays,
+    TonemapPipeline,
+    View,
+    ViewInputs,
+    ViewOutput,
+    ViewPipelineLayouts,
     ViewPipelines,
 };
 pub use view::{
-    FrameTargets, MAX_VIEWS, ViewBackground, ViewDesc, ViewId, ViewLighting, ViewMask, ViewTarget,
+    FrameTargets,
+    MAX_VIEWS,
+    ViewBackground,
+    ViewDesc,
+    ViewId,
+    ViewLighting,
+    ViewMask,
+    ViewTarget,
 };
 
 /// The clear behind the mesh, in **linear** light.

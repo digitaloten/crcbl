@@ -76,7 +76,11 @@
 //! the expansion state that stage reads is written. A top level of zero puts the
 //! minimum out of reach without taking the groups away.
 
-use crate::cluster_select::{GroupCost, LodBudgets, group_is_expanded};
+use crate::cluster_select::{
+    GroupCost,
+    LodBudgets,
+    group_is_expanded,
+};
 
 /// Bytes per [`LevelGroup`], and the stride of the group region of
 /// [`crate::draw_gen::Tables`].
@@ -349,7 +353,10 @@ pub fn mesh_levels_bytes(meshes: &[MeshLevels]) -> Vec<u8> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::cluster_dag::{GroupBounds, dunes_dag};
+    use crate::cluster_dag::{
+        GroupBounds,
+        dunes_dag,
+    };
 
     /// The byte each field of a group record lands on. Six scalars in a row
     /// permute silently — a radius read as an error selects a level rather than

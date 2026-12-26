@@ -49,7 +49,11 @@
 //! only be a second set of rules. Play mode is still refused here, as it is
 //! by an editing document: a copy that plays is no copy of the server's.
 
-use crate::scene::edit::{EditCommand, EditOp, Gesture};
+use crate::scene::edit::{
+    EditCommand,
+    EditOp,
+    Gesture,
+};
 
 use super::Document;
 
@@ -141,7 +145,10 @@ mod tests {
     use crate::scene::scn::SceneEntityId;
 
     use super::super::EditError;
-    use super::super::tests::{BLOCKS, one_block};
+    use super::super::tests::{
+        BLOCKS,
+        one_block,
+    };
 
     /// Block 0 moved along x to `x`.
     fn shift(x: f64) -> EditCommand {

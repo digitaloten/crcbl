@@ -15,7 +15,11 @@
 //! order apart, and the module keeps nothing of its own that the hash cannot
 //! see. Only the count reaches a client — `System<T>` replicates no rows.
 
-use crcbl::ecs::{Entity, System, World};
+use crcbl::ecs::{
+    Entity,
+    System,
+    World,
+};
 use crcbl::server::PeerInputs;
 
 /// The replicated system holding one entity per admitted peer.

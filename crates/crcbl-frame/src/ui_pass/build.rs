@@ -2,20 +2,59 @@
 //! layouts, pipelines, per-frame buffers and rollback on partial failure.
 
 use crcbl_hal::{
-    BindGroupDesc, BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource, BlendState, BufferDesc,
-    BufferHandle, BufferUsage, ColorTargetState, ColorWrites, Device, FilterMode, Format,
-    GraphicsPipelineDesc, GraphicsPipelineHandle, HalError, ImageViewType, MemoryLocation,
-    PipelineLayoutDesc, PipelineLayoutHandle, PrimitiveState, QueueHandle, SampleType,
-    SamplerAddressMode, SamplerDesc, SamplerHandle, ShaderEntry, ShaderModuleDesc, ShaderStages,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    BlendState,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    ColorTargetState,
+    ColorWrites,
+    Device,
+    FilterMode,
+    Format,
+    GraphicsPipelineDesc,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageViewType,
+    MemoryLocation,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    PrimitiveState,
+    QueueHandle,
+    SampleType,
+    SamplerAddressMode,
+    SamplerDesc,
+    SamplerHandle,
+    ShaderEntry,
+    ShaderModuleDesc,
+    ShaderStages,
     check_portable_storage_buffers,
 };
 
-use crcbl_shaders::{Stage, UI};
+use crcbl_shaders::{
+    Stage,
+    UI,
+};
 use crcbl_ui::draw_list::Vertex2d;
-use crcbl_ui::font::atlas::{GLYPH_MAX_PAGES, GLYPH_PAGE_SIZE, GLYPH_RASTER_BUDGET, GlyphAtlas};
+use crcbl_ui::font::atlas::{
+    GLYPH_MAX_PAGES,
+    GLYPH_PAGE_SIZE,
+    GLYPH_RASTER_BUDGET,
+    GlyphAtlas,
+};
 use crcbl_ui::font::color::ColorGlyphCache;
-use crcbl_ui::image::{ImageAtlas, PAGE_SIZE};
+use crcbl_ui::image::{
+    ImageAtlas,
+    PAGE_SIZE,
+};
 use crcbl_ui::text::FontAtlas;
 
 use std::sync::Arc;
@@ -23,15 +62,27 @@ use std::sync::atomic::AtomicBool;
 
 use crate::shader_entry;
 use crate::texture::{
-    ClearedTextureDesc, PendingUpload, TexturePatch, UploadBatch, UploadedTexture,
+    ClearedTextureDesc,
+    PendingUpload,
+    TexturePatch,
+    UploadBatch,
+    UploadedTexture,
 };
 
 use super::opacity::LAYER_FORMAT;
 use super::textures::TextureGroups;
 use super::{
-    CONSTANTS_BINDING, CONSTANTS_UNIFORM_BYTES, FRAMES_IN_FLIGHT, FrameTextures,
-    GLYPH_PAGES_BINDING, IMAGE_ATLAS_BINDING, IMAGE_FORMAT, IMAGE_SAMPLER_BINDING,
-    INITIAL_RING_BYTES, UiRenderer, frame_entries,
+    CONSTANTS_BINDING,
+    CONSTANTS_UNIFORM_BYTES,
+    FRAMES_IN_FLIGHT,
+    FrameTextures,
+    GLYPH_PAGES_BINDING,
+    IMAGE_ATLAS_BINDING,
+    IMAGE_FORMAT,
+    IMAGE_SAMPLER_BINDING,
+    INITIAL_RING_BYTES,
+    UiRenderer,
+    frame_entries,
 };
 
 impl UiRenderer {

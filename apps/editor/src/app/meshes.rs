@@ -35,17 +35,41 @@
 //! renderer that can take pages after it is built
 //! (`docs/backlog/editor-asset-browser-gaps.md`).
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{
+    BTreeMap,
+    BTreeSet,
+};
 use std::path::Path;
 
-use crcbl::anim::{Palette, Pose, Skeleton};
+use crcbl::anim::{
+    Palette,
+    Pose,
+    Skeleton,
+};
 use crcbl::assets::AssetSource;
 use crcbl::greybox::scene3d;
-use crcbl::math::{Mat4, Vec3};
-use crcbl::ragdoll::{BodyShape, GenerateSettings, RagdollDesc, RagdollRig};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
+use crcbl::ragdoll::{
+    BodyShape,
+    GenerateSettings,
+    RagdollDesc,
+    RagdollRig,
+};
 use crcbl::render::scene::SceneDesc;
-use crcbl::scene::{GltfScene, build_render_scene, import_gltf};
-use crcbl::scene_rig::{Skinned, reserve_for_skinning, skeleton_of, skinned_of};
+use crcbl::scene::{
+    GltfScene,
+    build_render_scene,
+    import_gltf,
+};
+use crcbl::scene_rig::{
+    Skinned,
+    reserve_for_skinning,
+    skeleton_of,
+    skinned_of,
+};
 use crcbl::shaders::mesh::GpuMaterial;
 
 /// What an asset's authored ragdoll rig is filed under, after the asset's own

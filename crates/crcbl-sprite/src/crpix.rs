@@ -76,7 +76,15 @@
 //! short renders as a sheared sprite, and a sheared sprite is blamed on the
 //! renderer for an afternoon before anybody counts the characters.
 
-use crate::{Clip, Direction, Frame, NineSlice, Rect, SampleMode, Sheet};
+use crate::{
+    Clip,
+    Direction,
+    Frame,
+    NineSlice,
+    Rect,
+    SampleMode,
+    Sheet,
+};
 use core::fmt;
 
 /// One frame's pixels, before they are laid into a sheet image.

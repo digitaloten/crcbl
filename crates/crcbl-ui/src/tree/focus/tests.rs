@@ -7,10 +7,20 @@ use glam::Vec2;
 
 use super::super::tests::idle;
 use super::*;
-use crate::draw_list::{DrawCommand, DrawList};
+use crate::draw_list::{
+    DrawCommand,
+    DrawList,
+};
 use crate::style::Declaration;
 use crate::text::FontAtlas;
-use crate::tree::{AvailableSpace, FlexDirection, Length, LengthAuto, NodeStyle, Position};
+use crate::tree::{
+    AvailableSpace,
+    FlexDirection,
+    Length,
+    LengthAuto,
+    NodeStyle,
+    Position,
+};
 use crate::widget::PointerInput;
 
 /// A node of a fixture page: its selector, where it is on screen as

@@ -8,10 +8,20 @@
 //! tests take [`ORDER`] before touching the filter, because they would
 //! otherwise be reading each other's.
 
-use std::sync::{Mutex, MutexGuard, PoisonError};
+use std::sync::{
+    Mutex,
+    MutexGuard,
+    PoisonError,
+};
 
-use crcbl_console::{Context, Registry};
-use crcbl_core::log::{Filter, console};
+use crcbl_console::{
+    Context,
+    Registry,
+};
+use crcbl_core::log::{
+    Filter,
+    console,
+};
 
 /// Serialises the tests that write the process filter.
 ///

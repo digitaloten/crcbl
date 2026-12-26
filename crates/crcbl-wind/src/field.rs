@@ -14,9 +14,16 @@
 
 use crcbl_phys::WindQuery;
 use crcbl_shaders::wind::WindParams;
-use glam::{DVec2, DVec3};
+use glam::{
+    DVec2,
+    DVec3,
+};
 
-use crate::layers::{DirectionLayer, IntensityLayer, fract};
+use crate::layers::{
+    DirectionLayer,
+    IntensityLayer,
+    fract,
+};
 use crate::scroll::ScrollOffset;
 use crate::weather::Weather;
 

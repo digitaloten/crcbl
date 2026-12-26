@@ -8,7 +8,13 @@
 
 use std::ffi::c_int;
 
-use super::{Argb, BASE_DPI, Conn, DEFAULT_SCALE, ffi};
+use super::{
+    Argb,
+    BASE_DPI,
+    Conn,
+    DEFAULT_SCALE,
+    ffi,
+};
 
 /// Whether `visual` is a 32-bit true-colour visual with an alpha channel: the
 /// bits its colour masks leave over.
@@ -247,7 +253,10 @@ impl Conn {
     /// a Wayland compositor's dmabuf main device. `None` without libxcb-dri3,
     /// on a server with no DRI3 (Xvfb), or when the open is refused.
     pub(super) fn dri3_device(&self) -> Option<u64> {
-        use std::os::fd::{FromRawFd, OwnedFd};
+        use std::os::fd::{
+            FromRawFd,
+            OwnedFd,
+        };
         use std::os::unix::fs::MetadataExt;
 
         let dri3 = self.ext.dri3?;

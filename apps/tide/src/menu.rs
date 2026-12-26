@@ -10,7 +10,11 @@
 //! paused.
 
 use crcbl::engine::FIRST_GAME_ID;
-use crcbl::ui::menu::{Menu, MenuItem, MenuSet};
+use crcbl::ui::menu::{
+    Menu,
+    MenuItem,
+    MenuSet,
+};
 
 use crate::knobs::Knobs;
 
@@ -114,7 +118,11 @@ pub fn action_for(id: crcbl::ui::WidgetId) -> Option<TideAction> {
 /// The pause panel: the camera, the scene, the medium and a reset.
 #[must_use]
 pub fn pause_menu(knobs: Knobs) -> Menu {
-    use crcbl::engine::{DEBUG_OVERLAY_ID, FULLSCREEN_ID, RESUME_ID};
+    use crcbl::engine::{
+        DEBUG_OVERLAY_ID,
+        FULLSCREEN_ID,
+        RESUME_ID,
+    };
     let items = vec![
         MenuItem::new(RESUME_ID, "RESUME", "ESC"),
         MenuItem::new(FULLSCREEN_ID, "FULLSCREEN", "F11"),

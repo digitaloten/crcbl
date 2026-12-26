@@ -6,17 +6,30 @@
 //! thread, and a store that has not been allowed answers
 //! [`NotificationError::Undecided`] instead.
 
-use std::time::{Duration, SystemTime};
+use std::time::{
+    Duration,
+    SystemTime,
+};
 
 use windows::Foundation::DateTime;
 use windows::UI::Notifications::Management::{
-    UserNotificationListener, UserNotificationListenerAccessStatus,
+    UserNotificationListener,
+    UserNotificationListenerAccessStatus,
 };
-use windows::UI::Notifications::{NotificationKinds, UserNotification};
+use windows::UI::Notifications::{
+    NotificationKinds,
+    UserNotification,
+};
 
 use crate::{
-    Listing, Notification, NotificationCaps, NotificationError, NotificationId, NotifyingApp,
-    read_each, title_and_body,
+    Listing,
+    Notification,
+    NotificationCaps,
+    NotificationError,
+    NotificationId,
+    NotifyingApp,
+    read_each,
+    title_and_body,
 };
 
 /// The listener, which WinRT makes agile: usable from any thread.

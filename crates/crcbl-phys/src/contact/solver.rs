@@ -78,19 +78,49 @@
 use core::f64::consts::TAU;
 
 use crcbl_core::Pool;
-use glam::{DMat3, DQuat, DVec3};
+use glam::{
+    DMat3,
+    DQuat,
+    DVec3,
+};
 
-use super::group::{Pass, Plan};
+use super::group::{
+    Pass,
+    Plan,
+};
 use super::island::Islands;
-use super::joint::{self, Prepared};
-use super::manifold::{LINEAR_SLOP, MAX_POINTS, orthonormal_basis};
+use super::joint::{
+    self,
+    Prepared,
+};
+use super::manifold::{
+    LINEAR_SLOP,
+    MAX_POINTS,
+    orthonormal_basis,
+};
 use super::shape::ContactShape;
 use super::{
-    Bodies, ContactPipeline, ContactSettings, KineticContact, KineticSource, WarmImpulses,
+    Bodies,
+    ContactPipeline,
+    ContactSettings,
+    KineticContact,
+    KineticSource,
+    WarmImpulses,
 };
-use crate::components::{RigidBody, Transform};
-use crate::integrator::{SemiImplicitEuler, SpinStep, rotation_from_scaled_axis};
-use crate::system::{AwakeSet, BodyRecord, StaticSet};
+use crate::components::{
+    RigidBody,
+    Transform,
+};
+use crate::integrator::{
+    SemiImplicitEuler,
+    SpinStep,
+    rotation_from_scaled_axis,
+};
+use crate::system::{
+    AwakeSet,
+    BodyRecord,
+    StaticSet,
+};
 
 /// The index a constraint uses for a side that does not step.
 pub(super) const NONE: usize = usize::MAX;

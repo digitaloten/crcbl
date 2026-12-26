@@ -4,11 +4,21 @@
 use std::hash::Hasher;
 
 use crcbl_assets::MemorySource;
-use crcbl_ecs::{ComponentHash, Entity, System};
-use serde::{Deserialize, Serialize};
+use crcbl_ecs::{
+    ComponentHash,
+    Entity,
+    System,
+};
+use serde::{
+    Deserialize,
+    Serialize,
+};
 
 use super::*;
-use crate::scn::{EntityName, chunk_of};
+use crate::scn::{
+    EntityName,
+    chunk_of,
+};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 struct Mark {

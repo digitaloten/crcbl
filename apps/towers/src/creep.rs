@@ -62,7 +62,12 @@
 //! and `crate::game`'s own slow tests are it end to end.
 
 use crcbl::math::DVec3;
-use crcbl::phys::{ColliderId, OverlapHit, PhysicsWorld, Sphere};
+use crcbl::phys::{
+    ColliderId,
+    OverlapHit,
+    PhysicsWorld,
+    Sphere,
+};
 
 use crate::map::CREEP_RADIUS;
 use crate::path::Path;
@@ -468,7 +473,10 @@ pub fn has_reached_the_exit(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::map::{self, Map};
+    use crate::map::{
+        self,
+        Map,
+    };
 
     /// One tick at sixty a second.
     const DT: f64 = 1.0 / 60.0;

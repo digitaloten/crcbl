@@ -23,10 +23,16 @@
 
 use core::time::Duration;
 
-use crcbl_core::input::{ContactId, TouchPhase};
+use crcbl_core::input::{
+    ContactId,
+    TouchPhase,
+};
 use glam::Vec2;
 
-use super::{GridDrag, Hand};
+use super::{
+    GridDrag,
+    Hand,
+};
 
 /// How long a finger has to stay put before it lifts what is under it.
 ///

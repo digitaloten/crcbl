@@ -106,12 +106,26 @@
 //! The pointer's position is a place and is never withheld, and its motion and
 //! wheel are deltas that nothing holds.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{
+    HashMap,
+    HashSet,
+};
 
-use crcbl_core::input::{KeyCode, PointerButton};
+use crcbl_core::input::{
+    KeyCode,
+    PointerButton,
+};
 
 use super::{
-    ActionMap, ActionMapError, Binding, HeldKeys, Modifier, PadButton, PadButtons, Stick, Trigger,
+    ActionMap,
+    ActionMapError,
+    Binding,
+    HeldKeys,
+    Modifier,
+    PadButton,
+    PadButtons,
+    Stick,
+    Trigger,
 };
 use crate::trace::TracedInput;
 
@@ -969,7 +983,13 @@ mod outrank_tests;
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{ActionDecl, ActionKind, ActionValue, InputTickState, Repeat};
+    use crate::{
+        ActionDecl,
+        ActionKind,
+        ActionValue,
+        InputTickState,
+        Repeat,
+    };
 
     const TICK: f32 = 1.0 / 60.0;
 

@@ -39,7 +39,11 @@
 //! reason the shading rule is not in the way: the coefficients reach the GPU as
 //! uploaded numbers, identical on every backend because one CPU computed them.
 
-use crate::probe::{GpuProbe, TRANSFER_L0, TRANSFER_L1};
+use crate::probe::{
+    GpuProbe,
+    TRANSFER_L0,
+    TRANSFER_L1,
+};
 
 /// The mean of the smoothstep blend over the half-range it is used on —
 /// `∫₀¹ u²(3 − 2u) du`.

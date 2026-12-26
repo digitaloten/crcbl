@@ -3,10 +3,19 @@
 
 use std::fmt;
 
-use glam::{DQuat, DVec4};
-use serde::{Deserialize, Serialize};
+use glam::{
+    DQuat,
+    DVec4,
+};
+use serde::{
+    Deserialize,
+    Serialize,
+};
 
-use crcbl_reflect::{Kind, Reflect};
+use crcbl_reflect::{
+    Kind,
+    Reflect,
+};
 
 use super::FieldError;
 

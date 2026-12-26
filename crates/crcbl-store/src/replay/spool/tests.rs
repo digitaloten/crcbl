@@ -1,14 +1,24 @@
 //! A spool read back: whole, cut short at every place a killed process can
 //! cut it, damaged a bit at a time, and written by hand to break each rule.
 
-use std::io::{self, Cursor, Read, Seek, SeekFrom};
+use std::io::{
+    self,
+    Cursor,
+    Read,
+    Seek,
+    SeekFrom,
+};
 
 use crcbl_core::PlayerId;
 use crcbl_net::ConsoleSet;
 
 use super::*;
 use crate::replay::{
-    FileTransport, RecordedPeerFrames, RecordedRosterChange, ReplayStream, ReplayWriter,
+    FileTransport,
+    RecordedPeerFrames,
+    RecordedRosterChange,
+    ReplayStream,
+    ReplayWriter,
     RosterChangeKind,
 };
 

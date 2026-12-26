@@ -2,15 +2,31 @@
 //! and the save on close: each test keeps its saves in a scratch directory of
 //! its own, never a real data directory.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 use crcbl::core::input::KeyCode;
-use crcbl::engine::{ExitReason, Flow};
+use crcbl::engine::{
+    ExitReason,
+    Flow,
+};
 use crcbl::shell::HeadlessShell;
 
-use super::tests::{frames, headless, scripted};
-use super::{Loop, Summary};
-use crate::save::{SAVE_FILE, Vault};
+use super::tests::{
+    frames,
+    headless,
+    scripted,
+};
+use super::{
+    Loop,
+    Summary,
+};
+use crate::save::{
+    SAVE_FILE,
+    Vault,
+};
 
 /// A fresh, empty scratch directory for `test`, named for the process as well,
 /// so two checkouts running this suite at once never share one.

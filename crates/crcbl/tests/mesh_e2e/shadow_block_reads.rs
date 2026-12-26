@@ -33,17 +33,51 @@
 //! drawn.
 
 use crate::harness::Headless;
-use crate::mesh_scene::{place, render_mesh_lit};
-use crate::occlusion_cull::{OPTIONAL, ReadBack, Readable, paths, read_back};
-use crcbl::hal::{Capability, GeometryPath};
-use crcbl::math::{Mat4, Vec3};
-use crcbl::render::forward::{FRAME_UNIFORMS_READERS, UniformsField, UniformsReader};
-use crcbl::render::scene::{DEMO_CUBE, DEMO_PYRAMID, DEMO_UNTINTED, PageKind, SceneDesc};
+use crate::mesh_scene::{
+    place,
+    render_mesh_lit,
+};
+use crate::occlusion_cull::{
+    OPTIONAL,
+    ReadBack,
+    Readable,
+    paths,
+    read_back,
+};
+use crcbl::hal::{
+    Capability,
+    GeometryPath,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
+use crcbl::render::forward::{
+    FRAME_UNIFORMS_READERS,
+    UniformsField,
+    UniformsReader,
+};
+use crcbl::render::scene::{
+    DEMO_CUBE,
+    DEMO_PYRAMID,
+    DEMO_UNTINTED,
+    PageKind,
+    SceneDesc,
+};
 use crcbl::render::{
-    Camera, DirectionalLight, ForwardRenderer, Light, PointLight, Projection, SpotLight,
+    Camera,
+    DirectionalLight,
+    ForwardRenderer,
+    Light,
+    PointLight,
+    Projection,
+    SpotLight,
     TransientPool,
 };
-use crcbl::shaders::mesh::{FrameUniforms, GpuMaterial};
+use crcbl::shaders::mesh::{
+    FrameUniforms,
+    GpuMaterial,
+};
 
 /// The frame this file renders at: the suite's own. The atlas is what is
 /// compared, and its size is its own.

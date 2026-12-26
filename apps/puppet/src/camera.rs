@@ -57,10 +57,20 @@
 //! with it.
 
 use crcbl::client::ClientQueryWorld;
-use crcbl::math::{DVec3, Vec3};
-use crcbl::phys::{QueryFilter, Segment};
+use crcbl::math::{
+    DVec3,
+    Vec3,
+};
+use crcbl::phys::{
+    QueryFilter,
+    Segment,
+};
 use crcbl::render::orbit::PITCH_MAX_RADIANS;
-use crcbl::render::{Camera, OrbitCamera, Projection};
+use crcbl::render::{
+    Camera,
+    OrbitCamera,
+    Projection,
+};
 
 /// How far behind the character the eye sits, in metres.
 ///
@@ -195,7 +205,13 @@ mod tests {
 
     use crcbl::phys::PhysicsWorld;
 
-    use crate::map::{LOW_STEP_FAR_Z, LOW_STEP_TOP, Map, SPAWN, STEEP_MOUND};
+    use crate::map::{
+        LOW_STEP_FAR_Z,
+        LOW_STEP_TOP,
+        Map,
+        SPAWN,
+        STEEP_MOUND,
+    };
 
     /// A query world with nothing in it, so the boom never pulls in.
     fn open_air() -> ClientQueryWorld {

@@ -24,13 +24,24 @@
 
 use std::collections::BTreeMap;
 
-use crcbl::anim::{Palette, Pose};
+use crcbl::anim::{
+    Palette,
+    Pose,
+};
 use crcbl::engine::GpuError;
-use crcbl::hal::{Device, HalError};
+use crcbl::hal::{
+    Device,
+    HalError,
+};
 use crcbl::math::Mat4;
 use crcbl::render::forward::FRAMES_IN_FLIGHT;
 use crcbl::render::{
-    ForwardRenderer, SkinRange, SkinnedMesh, Skinning, SkinningDesc, SkinningError,
+    ForwardRenderer,
+    SkinRange,
+    SkinnedMesh,
+    Skinning,
+    SkinningDesc,
+    SkinningError,
 };
 use crcbl::scene::scn::SceneEntityId;
 use crcbl::shaders::skinning::SkinBinding;

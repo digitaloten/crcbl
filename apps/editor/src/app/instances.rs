@@ -17,12 +17,22 @@
 use std::collections::HashSet;
 
 use crcbl::ecs::Entity;
-use crcbl::greybox::{GREYBOX_CUBE, GREYBOX_GREY};
-use crcbl::math::{Mat4, Vec3};
+use crcbl::greybox::{
+    GREYBOX_CUBE,
+    GREYBOX_GREY,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
 use crcbl::registry::OrientedBox;
 use crcbl::render::instance_pool::InstancePoolError;
 use crcbl::render::scene::InstanceDesc;
-use crcbl::render::{ForwardRenderer, InstanceHandle, SkinnedInstanceDesc};
+use crcbl::render::{
+    ForwardRenderer,
+    InstanceHandle,
+    SkinnedInstanceDesc,
+};
 use crcbl::scene::scn::SceneEntityId;
 
 use super::meshes::Shelf;

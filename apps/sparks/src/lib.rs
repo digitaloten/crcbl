@@ -86,8 +86,28 @@ pub mod stage;
 #[cfg(target_arch = "wasm32")]
 pub mod web;
 
-pub use app::{Loop, PendingLoop, Sparks, SparksError, Summary, run, start, with_shell};
-pub use args::{Invocation, Options, USAGE, parse};
-pub use menu::{MenuKind, Menus};
+pub use app::{
+    Loop,
+    PendingLoop,
+    Sparks,
+    SparksError,
+    Summary,
+    run,
+    start,
+    with_shell,
+};
+pub use args::{
+    Invocation,
+    Options,
+    USAGE,
+    parse,
+};
+pub use menu::{
+    MenuKind,
+    Menus,
+};
 pub use page::PageStats;
-pub use show::{Reading, Show};
+pub use show::{
+    Reading,
+    Show,
+};

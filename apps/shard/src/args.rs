@@ -23,7 +23,10 @@
 //! `apps/quarry`'s `Forced` has and this sample does not — which is where it
 //! will go.
 
-use crcbl::args::{Common, Consumed};
+use crcbl::args::{
+    Common,
+    Consumed,
+};
 
 /// The `--help` text.
 ///

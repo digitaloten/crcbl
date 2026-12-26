@@ -4,17 +4,61 @@
 //! [`ForwardRenderer::with_scene`] would accept.
 
 use crcbl_greybox::{
-    GREYBOX_ALBEDO, GREYBOX_CAPSULE, GREYBOX_COLUMN, GREYBOX_CUBE, GREYBOX_CYLINDER,
-    GREYBOX_DOORWAY, GREYBOX_GREY, GREYBOX_GRID, GREYBOX_MESH_COUNT, GREYBOX_PLATFORM,
-    GREYBOX_QUAD, GREYBOX_RAMP, GREYBOX_SPHERE, GREYBOX_STAIRS, GREYBOX_TILE_EXTENT,
-    GREYBOX_TILE_M, GREYBOX_WALL, GRID_EXTENT, GRID_LAYER, GreyboxColor, HeightfieldTile, capsule,
-    column, cube, cylinder, doorway, greybox_color_material, greybox_color_texels,
-    greybox_material, greybox_page, grid_material, heightfield_tiles, platform, quad, ramp,
-    scene3d, sphere, stairs, unit_cube, wall,
+    GREYBOX_ALBEDO,
+    GREYBOX_CAPSULE,
+    GREYBOX_COLUMN,
+    GREYBOX_CUBE,
+    GREYBOX_CYLINDER,
+    GREYBOX_DOORWAY,
+    GREYBOX_GREY,
+    GREYBOX_GRID,
+    GREYBOX_MESH_COUNT,
+    GREYBOX_PLATFORM,
+    GREYBOX_QUAD,
+    GREYBOX_RAMP,
+    GREYBOX_SPHERE,
+    GREYBOX_STAIRS,
+    GREYBOX_TILE_EXTENT,
+    GREYBOX_TILE_M,
+    GREYBOX_WALL,
+    GRID_EXTENT,
+    GRID_LAYER,
+    GreyboxColor,
+    HeightfieldTile,
+    capsule,
+    column,
+    cube,
+    cylinder,
+    doorway,
+    greybox_color_material,
+    greybox_color_texels,
+    greybox_material,
+    greybox_page,
+    grid_material,
+    heightfield_tiles,
+    platform,
+    quad,
+    ramp,
+    scene3d,
+    sphere,
+    stairs,
+    unit_cube,
+    wall,
 };
-use crcbl_render::scene::{Geometry, PageDesc, PageKind};
-use crcbl_shaders::mesh::{GpuMaterial, MeshVertex, VERTEX_STRIDE};
-use crcbl_shaders::meshlet::{MAX_CLUSTER_TRIANGLES, MAX_CLUSTER_VERTICES};
+use crcbl_render::scene::{
+    Geometry,
+    PageDesc,
+    PageKind,
+};
+use crcbl_shaders::mesh::{
+    GpuMaterial,
+    MeshVertex,
+    VERTEX_STRIDE,
+};
+use crcbl_shaders::meshlet::{
+    MAX_CLUSTER_TRIANGLES,
+    MAX_CLUSTER_VERTICES,
+};
 use crcbl_shaders::vertex::UvRange;
 use glam::Vec3;
 

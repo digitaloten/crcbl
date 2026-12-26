@@ -19,12 +19,28 @@
 
 use std::collections::BTreeSet;
 
-use proc_macro2::{Delimiter, Group, Ident, Literal, Punct, Spacing, Span, TokenStream, TokenTree};
+use proc_macro2::{
+    Delimiter,
+    Group,
+    Ident,
+    Literal,
+    Punct,
+    Spacing,
+    Span,
+    TokenStream,
+    TokenTree,
+};
 use quote::quote;
 use syn::ext::IdentExt;
-use syn::{LitStr, Member};
+use syn::{
+    LitStr,
+    Member,
+};
 
-use crate::attrs::{Field, is_named};
+use crate::attrs::{
+    Field,
+    is_named,
+};
 
 /// The tokens inside `format_args!(…)`: the rewritten string, the rewritten
 /// arguments, and a named argument per `Path` field the string displays.

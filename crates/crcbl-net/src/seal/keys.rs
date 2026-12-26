@@ -22,13 +22,26 @@
 
 use std::fmt;
 
-use chacha20poly1305::{KeyInit, XChaCha20Poly1305};
+use chacha20poly1305::{
+    KeyInit,
+    XChaCha20Poly1305,
+};
 use hmac::digest::zeroize::Zeroizing;
-use sha2::{Digest, Sha256};
+use sha2::{
+    Digest,
+    Sha256,
+};
 
-use super::kdf::{HASH_BYTES, hkdf_expand, hkdf_extract};
+use super::kdf::{
+    HASH_BYTES,
+    hkdf_expand,
+    hkdf_extract,
+};
 use super::nonce::Direction;
-use super::{Opener, Sealer};
+use super::{
+    Opener,
+    Sealer,
+};
 
 /// The cipher suite by name, the first thing the transcript hashes, in the
 /// spirit of a Noise protocol name (§8): a peer running another construction

@@ -16,7 +16,10 @@
 use std::ffi::OsString;
 use std::path::PathBuf;
 
-use crate::args::{Command, Invocation};
+use crate::args::{
+    Command,
+    Invocation,
+};
 
 /// `crcbl scene --help`.
 pub const SCENE_USAGE: &str = "\

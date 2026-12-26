@@ -32,8 +32,16 @@
 //! same readings for a run nobody has paused.
 
 use crcbl::engine::FIRST_GAME_ID;
-use crcbl::render::{DebugView, EffectRequest, RenderEffects};
-use crcbl::ui::menu::{Menu, MenuItem, MenuSet};
+use crcbl::render::{
+    DebugView,
+    EffectRequest,
+    RenderEffects,
+};
+use crcbl::ui::menu::{
+    Menu,
+    MenuItem,
+    MenuSet,
+};
 
 use crate::occlusion::Knobs;
 
@@ -260,7 +268,11 @@ pub fn pause_menu(
     device: RenderEffects,
     knobs: Knobs,
 ) -> Menu {
-    use crcbl::engine::{DEBUG_OVERLAY_ID, FULLSCREEN_ID, RESUME_ID};
+    use crcbl::engine::{
+        DEBUG_OVERLAY_ID,
+        FULLSCREEN_ID,
+        RESUME_ID,
+    };
     let resolved = request.resolve(device);
     let on_off = |on: bool| if on { "ON" } else { "OFF" };
     let items = vec![

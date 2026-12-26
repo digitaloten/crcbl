@@ -1,9 +1,24 @@
 //! Decoder rejection tests for malformed, truncated, or out-of-range streams.
 
-use crcbl_hal::{BufferDesc, BufferUsage, MemoryLocation, ShaderStages};
-use crcbl_webgpu::{DecodeError, StreamReader, StreamWriter, decode_stream, tag};
+use crcbl_hal::{
+    BufferDesc,
+    BufferUsage,
+    MemoryLocation,
+    ShaderStages,
+};
+use crcbl_webgpu::{
+    DecodeError,
+    StreamReader,
+    StreamWriter,
+    decode_stream,
+    tag,
+};
 
-use crate::corpus::{encode_all, every_command, handle};
+use crate::corpus::{
+    encode_all,
+    every_command,
+    handle,
+};
 
 // ── Malformed streams ─────────────────────────────────────────────────────────
 

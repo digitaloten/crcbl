@@ -66,7 +66,10 @@
 
 use crcbl_core::Handle;
 
-use crate::{BufferHandle, SemaphoreWait};
+use crate::{
+    BufferHandle,
+    SemaphoreWait,
+};
 
 /// Marker type for readback handles. Uninhabited.
 #[derive(Debug)]
@@ -144,8 +147,15 @@ mod tests {
     fn a_readback_wait_is_optional_and_resolved_when_it_is_given() {
         use crate::null::NullInstance;
         use crate::{
-            AdapterId, BufferDesc, BufferUsage, DeviceDesc, HalError, Instance, MemoryLocation,
-            SemaphoreDesc, SemaphoreKind,
+            AdapterId,
+            BufferDesc,
+            BufferUsage,
+            DeviceDesc,
+            HalError,
+            Instance,
+            MemoryLocation,
+            SemaphoreDesc,
+            SemaphoreKind,
         };
 
         let instance = NullInstance::gpu_driven();

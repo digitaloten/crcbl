@@ -17,9 +17,19 @@
 
 use crcbl_ecs::Entity;
 use crcbl_phys::{
-    DistanceJoint, Joint, JointError, JointId, JointKind, PhysicsSystem, Spring, Transform,
+    DistanceJoint,
+    Joint,
+    JointError,
+    JointId,
+    JointKind,
+    PhysicsSystem,
+    Spring,
+    Transform,
 };
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
 use crate::instance::Ragdoll;
 

@@ -17,9 +17,24 @@
 
 use std::panic::Location;
 
-use super::{Ui, WidgetKind, WidgetState, typed};
-use crate::style::{Declaration, PseudoClasses};
-use crate::tree::{Behavior, FlexDirection, KeySource, NodeKey, Response, hash_of};
+use super::{
+    Ui,
+    WidgetKind,
+    WidgetState,
+    typed,
+};
+use crate::style::{
+    Declaration,
+    PseudoClasses,
+};
+use crate::tree::{
+    Behavior,
+    FlexDirection,
+    KeySource,
+    NodeKey,
+    Response,
+    hash_of,
+};
 
 impl Ui {
     /// A tab strip and its pane: a `tabs` block holding a `.tab-strip` block of

@@ -87,7 +87,11 @@ mod xml;
 #[cfg(test)]
 mod tests;
 
-use crate::{ImageError, Limits, Rgba8Image};
+use crate::{
+    ImageError,
+    Limits,
+    Rgba8Image,
+};
 
 fn unsupported(what: impl core::fmt::Display) -> ImageError {
     ImageError::Unsupported(format!("SVG {what}"))

@@ -49,15 +49,38 @@
 //! unkeyed client drops what it is asked to send, so without it the first tap
 //! the player made would be one the simulation never heard about.
 
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+};
 use std::time::Duration;
 
-use crcbl::core::input::{KeyCode, PointerButton};
-use crcbl::ecs::{ClientInputs, Entity, GameModule, World};
-use crcbl::input::{ActionDecl, ActionKind, ActionMap, Binding};
+use crcbl::core::input::{
+    KeyCode,
+    PointerButton,
+};
+use crcbl::ecs::{
+    ClientInputs,
+    Entity,
+    GameModule,
+    World,
+};
+use crcbl::input::{
+    ActionDecl,
+    ActionKind,
+    ActionMap,
+    Binding,
+};
 use crcbl::math::DVec3;
 use crcbl::net::ProtocolCompatibility;
-use crcbl::phys::{ColliderComponent, GravityForce, PhysicsSystem, RigidBody, Transform};
+use crcbl::phys::{
+    ColliderComponent,
+    GravityForce,
+    PhysicsSystem,
+    RigidBody,
+    Transform,
+};
 use crcbl::session::Loopback;
 
 /// Distinct from breakout's, because they are distinct protocols: a client
@@ -1310,7 +1333,10 @@ mod tests {
 
     use super::*;
     use crcbl::core::TickId;
-    use crcbl::core::time::{ManualTime, TimeSource as _};
+    use crcbl::core::time::{
+        ManualTime,
+        TimeSource as _,
+    };
 
     /// **The beat `web/tools/browser-e2e.mjs` divides by is this sample's
     /// heartbeat**: [`HEARTBEAT_TICKS`] at [`DEFAULT_TICK_HZ`], in milliseconds.
@@ -2072,7 +2098,10 @@ mod tests {
     /// load: that is the flake this test used to be.
     #[test]
     fn a_flap_and_a_death_reach_the_audio() {
-        use crate::audio::{SOUND_DEATH, SOUND_FLAP};
+        use crate::audio::{
+            SOUND_DEATH,
+            SOUND_FLAP,
+        };
 
         let mut harness = Harness::new(60, 60);
         assert_eq!(harness.game.audio.plays(SOUND_FLAP), 0, "silence before");

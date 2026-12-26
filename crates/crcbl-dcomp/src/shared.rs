@@ -35,31 +35,81 @@
 
 use std::sync::Arc;
 
-use crcbl_hal::{CompositeAlpha, Format, HalError};
-use windows::Win32::Foundation::{CloseHandle, GENERIC_ALL, HANDLE, HMODULE, HWND, LUID, RECT};
-use windows::Win32::Graphics::Direct3D::{D3D_DRIVER_TYPE_UNKNOWN, D3D_FEATURE_LEVEL_11_1};
+use crcbl_hal::{
+    CompositeAlpha,
+    Format,
+    HalError,
+};
+use windows::Win32::Foundation::{
+    CloseHandle,
+    GENERIC_ALL,
+    HANDLE,
+    HMODULE,
+    HWND,
+    LUID,
+    RECT,
+};
+use windows::Win32::Graphics::Direct3D::{
+    D3D_DRIVER_TYPE_UNKNOWN,
+    D3D_FEATURE_LEVEL_11_1,
+};
 use windows::Win32::Graphics::Direct3D11::{
-    D3D11_BIND_RENDER_TARGET, D3D11_BIND_SHADER_RESOURCE, D3D11_CPU_ACCESS_READ,
-    D3D11_CREATE_DEVICE_BGRA_SUPPORT, D3D11_FENCE_FLAG_SHARED, D3D11_MAP_READ,
-    D3D11_MAPPED_SUBRESOURCE, D3D11_RESOURCE_MISC_SHARED, D3D11_RESOURCE_MISC_SHARED_NTHANDLE,
-    D3D11_SDK_VERSION, D3D11_TEXTURE2D_DESC, D3D11_USAGE_DEFAULT, D3D11_USAGE_STAGING,
-    D3D11CreateDevice, ID3D11Device, ID3D11Device5, ID3D11DeviceContext, ID3D11DeviceContext4,
-    ID3D11Fence, ID3D11Texture2D,
+    D3D11_BIND_RENDER_TARGET,
+    D3D11_BIND_SHADER_RESOURCE,
+    D3D11_CPU_ACCESS_READ,
+    D3D11_CREATE_DEVICE_BGRA_SUPPORT,
+    D3D11_FENCE_FLAG_SHARED,
+    D3D11_MAP_READ,
+    D3D11_MAPPED_SUBRESOURCE,
+    D3D11_RESOURCE_MISC_SHARED,
+    D3D11_RESOURCE_MISC_SHARED_NTHANDLE,
+    D3D11_SDK_VERSION,
+    D3D11_TEXTURE2D_DESC,
+    D3D11_USAGE_DEFAULT,
+    D3D11_USAGE_STAGING,
+    D3D11CreateDevice,
+    ID3D11Device,
+    ID3D11Device5,
+    ID3D11DeviceContext,
+    ID3D11DeviceContext4,
+    ID3D11Fence,
+    ID3D11Texture2D,
 };
 use windows::Win32::Graphics::Dxgi::Common::{
-    DXGI_ALPHA_MODE_IGNORE, DXGI_ALPHA_MODE_PREMULTIPLIED, DXGI_FORMAT, DXGI_FORMAT_B8G8R8A8_UNORM,
-    DXGI_FORMAT_B8G8R8A8_UNORM_SRGB, DXGI_FORMAT_R8G8B8A8_UNORM, DXGI_FORMAT_R8G8B8A8_UNORM_SRGB,
-    DXGI_FORMAT_R10G10B10A2_UNORM, DXGI_FORMAT_R16G16B16A16_FLOAT, DXGI_SAMPLE_DESC,
+    DXGI_ALPHA_MODE_IGNORE,
+    DXGI_ALPHA_MODE_PREMULTIPLIED,
+    DXGI_FORMAT,
+    DXGI_FORMAT_B8G8R8A8_UNORM,
+    DXGI_FORMAT_B8G8R8A8_UNORM_SRGB,
+    DXGI_FORMAT_R8G8B8A8_UNORM,
+    DXGI_FORMAT_R8G8B8A8_UNORM_SRGB,
+    DXGI_FORMAT_R10G10B10A2_UNORM,
+    DXGI_FORMAT_R16G16B16A16_FLOAT,
+    DXGI_SAMPLE_DESC,
 };
 use windows::Win32::Graphics::Dxgi::{
-    CreateDXGIFactory2, DXGI_CREATE_FACTORY_FLAGS, DXGI_PRESENT, DXGI_SHARED_RESOURCE_READ,
-    DXGI_SHARED_RESOURCE_WRITE, DXGI_SWAP_CHAIN_FLAG, IDXGIAdapter1, IDXGIFactory4, IDXGIResource1,
+    CreateDXGIFactory2,
+    DXGI_CREATE_FACTORY_FLAGS,
+    DXGI_PRESENT,
+    DXGI_SHARED_RESOURCE_READ,
+    DXGI_SHARED_RESOURCE_WRITE,
+    DXGI_SWAP_CHAIN_FLAG,
+    IDXGIAdapter1,
+    IDXGIFactory4,
+    IDXGIResource1,
     IDXGISwapChain1,
 };
 use windows::Win32::UI::WindowsAndMessaging::GetClientRect;
-use windows::core::{Interface, PCWSTR};
+use windows::core::{
+    Interface,
+    PCWSTR,
+};
 
-use crate::composition::{Binding, Composition, failed};
+use crate::composition::{
+    Binding,
+    Composition,
+    failed,
+};
 use crate::desc::swap_chain_desc;
 
 #[cfg(test)]

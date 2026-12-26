@@ -34,11 +34,18 @@
 //! from the reflected shape would be a second serializer that could disagree
 //! with the first. Each axis copies and pastes on its own.
 
-use crate::reflect::{Kind, Reflect, Value};
+use crate::reflect::{
+    Kind,
+    Reflect,
+    Value,
+};
 use crate::ron;
 use crate::scene::scn::SceneEntityId;
 
-use super::{Document, EditError};
+use super::{
+    Document,
+    EditError,
+};
 use crate::scene::edit::EditCommand;
 
 impl Document {

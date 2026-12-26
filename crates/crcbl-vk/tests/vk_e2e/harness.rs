@@ -26,15 +26,33 @@
 //! printed one. Rewording it turns a green suite into a failed harness run.
 
 use core::ops::Deref;
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use crcbl_core::SurfaceTarget;
 use crcbl_hal::{
-    CompositeAlpha, Device, DeviceDesc, Features, Format, HalError, Instance, PresentMode,
-    ReadbackDesc, ReadbackHandle, ReadbackState, SemaphoreDesc, SemaphoreKind, SemaphoreWait,
+    CompositeAlpha,
+    Device,
+    DeviceDesc,
+    Features,
+    Format,
+    HalError,
+    Instance,
+    PresentMode,
+    ReadbackDesc,
+    ReadbackHandle,
+    ReadbackState,
+    SemaphoreDesc,
+    SemaphoreKind,
+    SemaphoreWait,
     SwapchainDesc,
 };
-use crcbl_vk::{OpenError, VkInstance};
+use crcbl_vk::{
+    OpenError,
+    VkInstance,
+};
 
 /// The size every offscreen test renders at. Small enough that lavapipe is
 /// fast, large enough that a row-pitch mistake shows up.

@@ -82,16 +82,38 @@
 //! replace them are owed.
 
 use crcbl::inventory::{
-    Applied, Cell, ContainerId, Grid, InventoryError, Placement, Refusal, SlotId,
+    Applied,
+    Cell,
+    ContainerId,
+    Grid,
+    InventoryError,
+    Placement,
+    Refusal,
+    SlotId,
 };
-use crcbl::math::{UVec2, Vec2};
+use crcbl::math::{
+    UVec2,
+    Vec2,
+};
 use crcbl::ui::draw_list::DrawList;
 use crcbl::ui::grid_drag::{
-    CellGrid, DragInput, DropFeedback, Ghost, GridDrag, GridResponse, Grip, QuickAction,
+    CellGrid,
+    DragInput,
+    DropFeedback,
+    Ghost,
+    GridDrag,
+    GridResponse,
+    Grip,
+    QuickAction,
 };
 use crcbl::ui::text::FontAtlas;
 use crcbl::ui::tree::Direction;
-use crcbl::ui::widget::{ButtonState, NATURAL_FONT_SIZE, UiState, WidgetId};
+use crcbl::ui::widget::{
+    ButtonState,
+    NATURAL_FONT_SIZE,
+    UiState,
+    WidgetId,
+};
 
 use crate::loadout;
 

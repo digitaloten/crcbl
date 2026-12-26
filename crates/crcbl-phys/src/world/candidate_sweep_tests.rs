@@ -4,14 +4,26 @@ use crcbl_core::rand::hash_unit;
 use glam::DVec3;
 
 use crate::broadphase::Segment;
-use crate::collider::{BoxCollider, Capsule, Sphere};
+use crate::collider::{
+    BoxCollider,
+    Capsule,
+    Sphere,
+};
 use crate::components::Transform;
-use crate::compound_shape::{CompoundPart, CompoundShape};
+use crate::compound_shape::{
+    CompoundPart,
+    CompoundShape,
+};
 use crate::integrator::rotation_from_scaled_axis;
 use crate::mesh::TriangleMesh;
 use crate::query::ShapeHit;
 
-use super::{ColliderId, PhysicsWorld, QueryFilter, QueryScratch};
+use super::{
+    ColliderId,
+    PhysicsWorld,
+    QueryFilter,
+    QueryScratch,
+};
 
 /// How closely a fraction worked out by hand has to agree with a closed-form
 /// sweep's: only rounding separates them.

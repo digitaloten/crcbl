@@ -40,11 +40,18 @@
 
 use crcbl::math::Vec2;
 use crcbl::ui::draw_list::DrawList;
-use crcbl::ui::readout::{ReadoutPanel, ReadoutRow};
+use crcbl::ui::readout::{
+    ReadoutPanel,
+    ReadoutRow,
+};
 use crcbl::ui::text::FontAtlas;
 
 use crate::bots::HEALTH_MAX;
-use crate::game::{RenderState, Scene, accuracy};
+use crate::game::{
+    RenderState,
+    Scene,
+    accuracy,
+};
 use crate::map::LANE_LIST;
 
 const PANEL_BG: [f32; 4] = [0.06, 0.07, 0.11, 0.80];

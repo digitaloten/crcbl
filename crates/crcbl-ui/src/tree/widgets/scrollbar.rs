@@ -19,9 +19,24 @@ use std::panic::Location;
 
 use glam::Vec2;
 
-use super::{Ui, WidgetKind, WidgetState, typed};
-use crate::style::{Declaration, PseudoClasses, Sides};
-use crate::tree::{Behavior, LengthAuto, NodeKey, Position, Response};
+use super::{
+    Ui,
+    WidgetKind,
+    WidgetState,
+    typed,
+};
+use crate::style::{
+    Declaration,
+    PseudoClasses,
+    Sides,
+};
+use crate::tree::{
+    Behavior,
+    LengthAuto,
+    NodeKey,
+    Position,
+    Response,
+};
 
 /// The shortest a handle is drawn, in pixels, so that a long list's handle is
 /// still something to take hold of.

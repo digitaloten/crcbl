@@ -38,9 +38,17 @@
 //! `wasm32` the three flags are not parsed at all and [`Lan`] is inert, as
 //! `crate::steam`'s link is without its feature.
 
-pub use imp::{Lan, SimRoute};
+pub use imp::{
+    Lan,
+    SimRoute,
+};
 #[cfg(not(target_arch = "wasm32"))]
-pub use imp::{LanError, LanMode, SANDBOX, Standing};
+pub use imp::{
+    LanError,
+    LanMode,
+    SANDBOX,
+    Standing,
+};
 
 #[cfg(not(target_arch = "wasm32"))]
 mod imp {
@@ -48,15 +56,36 @@ mod imp {
     use std::path::Path;
     use std::time::Duration;
 
-    use crcbl::console::{Fault, SimSet};
+    use crcbl::console::{
+        Fault,
+        SimSet,
+    };
     use crcbl::ecs::World;
-    use crcbl::lan::{LanBind, LanGame};
-    pub use crcbl::lan::{LanClient, LanError, LanMode};
+    use crcbl::lan::{
+        LanBind,
+        LanGame,
+    };
+    pub use crcbl::lan::{
+        LanClient,
+        LanError,
+        LanMode,
+    };
     #[cfg(test)]
     use crcbl::net::udp::discovery::Announcement;
-    use crcbl::net::{ConsoleSet, PlayerId, ProtocolCompatibility};
-    use crcbl::server::{HostModule, PeerInputs};
-    use crcbl::ui::{DebugModule, DebugPanel, DebugSection};
+    use crcbl::net::{
+        ConsoleSet,
+        PlayerId,
+        ProtocolCompatibility,
+    };
+    use crcbl::server::{
+        HostModule,
+        PeerInputs,
+    };
+    use crcbl::ui::{
+        DebugModule,
+        DebugPanel,
+        DebugSection,
+    };
 
     /// The endpoint protocol id the sandbox's links speak — `SBOX`. A
     /// listener or browser on another answers nothing and lists nothing.
@@ -431,7 +460,10 @@ mod imp {
 
     use crcbl::ui::DebugPanel;
 
-    use crcbl::console::{Fault, SimSet};
+    use crcbl::console::{
+        Fault,
+        SimSet,
+    };
 
     /// No networking in a web build.
     #[derive(Debug)]

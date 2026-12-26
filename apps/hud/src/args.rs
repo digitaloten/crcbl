@@ -13,10 +13,19 @@
 //! and the default seed that goes with it, and `--styles`, the directory the
 //! stylesheet is read and re-read from.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
-use crcbl::args::{Common, Consumed};
-use crcbl::assets::{AssetSource, DirSource};
+use crcbl::args::{
+    Common,
+    Consumed,
+};
+use crcbl::assets::{
+    AssetSource,
+    DirSource,
+};
 
 /// The `--help` text.
 ///

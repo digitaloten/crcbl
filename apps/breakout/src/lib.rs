@@ -44,8 +44,19 @@ mod scene;
 #[cfg(target_arch = "wasm32")]
 pub mod web;
 
-pub use app::{BreakoutError, Loop, PendingLoop, Summary, run};
-pub use args::{Invocation, Options, USAGE, parse};
+pub use app::{
+    BreakoutError,
+    Loop,
+    PendingLoop,
+    Summary,
+    run,
+};
+pub use args::{
+    Invocation,
+    Options,
+    USAGE,
+    parse,
+};
 // `Options::board`'s type and the component its chunk file is rows of. Public
 // because `Options` is: a field nobody outside this crate can name is one they
 // cannot construct an `Options` around.
@@ -54,4 +65,10 @@ pub use args::{Invocation, Options, USAGE, parse};
 // reader: a tool opens this game's committed board through the engine's
 // component registry, and `.scn/` is the engine's format rather than this
 // game's. See `scene::built_in_source` and `scene::register_components`.
-pub use scene::{BOARD, Board, Brick, built_in_source, register_components};
+pub use scene::{
+    BOARD,
+    Board,
+    Brick,
+    built_in_source,
+    register_components,
+};

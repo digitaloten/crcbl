@@ -1,6 +1,17 @@
-use super::{ITD_RAMP_FRAMES, ITD_SWEEP_LIMIT};
-use crate::mixer::{Mixer, Voice, VoiceMix};
-use crate::{AudioSource, CHANNELS, INTERNAL_SAMPLE_RATE};
+use super::{
+    ITD_RAMP_FRAMES,
+    ITD_SWEEP_LIMIT,
+};
+use crate::mixer::{
+    Mixer,
+    Voice,
+    VoiceMix,
+};
+use crate::{
+    AudioSource,
+    CHANNELS,
+    INTERNAL_SAMPLE_RATE,
+};
 
 /// The block every test renders in, and the boundary a re-aim lands on.
 pub(crate) const BLOCK: usize = 256;

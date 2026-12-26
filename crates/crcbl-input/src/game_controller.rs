@@ -104,9 +104,19 @@ mod ffi;
 #[cfg(target_os = "macos")]
 mod macos;
 
-pub use crate::float_axis::{stick_axis, trigger_axis};
+pub use crate::float_axis::{
+    stick_axis,
+    trigger_axis,
+};
 use crate::product_name::kind_of_name;
-use crate::{GamepadEvent, GamepadId, GamepadSnapshot, PadAxis, PadButton, PadKind};
+use crate::{
+    GamepadEvent,
+    GamepadId,
+    GamepadSnapshot,
+    PadAxis,
+    PadButton,
+    PadKind,
+};
 use core::ffi::CStr;
 #[cfg(target_os = "macos")]
 pub use macos::GameController;
@@ -300,7 +310,13 @@ impl Poller {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{ActionDecl, ActionKind, ActionMap, Binding, PadButtons};
+    use crate::{
+        ActionDecl,
+        ActionKind,
+        ActionMap,
+        Binding,
+        PadButtons,
+    };
 
     /// The [`BUTTONS`] row reached by `path`.
     fn button_row(path: &[&CStr]) -> usize {

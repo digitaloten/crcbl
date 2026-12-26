@@ -5,9 +5,18 @@
 use crcbl_ecs::Entity;
 use glam::DVec3;
 
-use super::{BodyId, PhysicsSystem};
+use super::{
+    BodyId,
+    PhysicsSystem,
+};
 use crate::contact::joint;
-use crate::joint::{Joint, JointBreak, JointDrift, JointError, JointId};
+use crate::joint::{
+    Joint,
+    JointBreak,
+    JointDrift,
+    JointError,
+    JointId,
+};
 
 impl PhysicsSystem {
     /// Adds `joint` and wakes both its bodies — decision 4's "a new joint"

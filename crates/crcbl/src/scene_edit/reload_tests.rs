@@ -2,7 +2,11 @@
 //! and what it leaves, and the rule against unsaved edits —
 //! `scene_edit::reload`'s module docs hold the decisions.
 
-use super::tests::{BLOCKS, Block, vocabulary};
+use super::tests::{
+    BLOCKS,
+    Block,
+    vocabulary,
+};
 use super::*;
 use crate::scene::scn::RowChange;
 

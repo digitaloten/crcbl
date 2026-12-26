@@ -44,18 +44,48 @@ mod sheet;
 mod value;
 mod var;
 
-use std::path::{Path, PathBuf};
-use std::sync::{Arc, OnceLock};
-use std::time::{Duration, SystemTime};
+use std::path::{
+    Path,
+    PathBuf,
+};
+use std::sync::{
+    Arc,
+    OnceLock,
+};
+use std::time::{
+    Duration,
+    SystemTime,
+};
 
 #[cfg(test)]
 pub(crate) use cascade::CACHE_CAPACITY;
-pub(crate) use cascade::{Candidates, InheritedId, Origin, Resolver, RuleIndex};
+pub(crate) use cascade::{
+    Candidates,
+    InheritedId,
+    Origin,
+    Resolver,
+    RuleIndex,
+};
 pub use property::from_srgb8;
-pub(crate) use selector::{Element, NodeSelector};
-pub use selector::{PseudoClasses, Selector, Specificity};
-pub use sheet::{Diagnostic, Severity, Stylesheet};
-pub use value::{Corners, Declaration, Sides};
+pub(crate) use selector::{
+    Element,
+    NodeSelector,
+};
+pub use selector::{
+    PseudoClasses,
+    Selector,
+    Specificity,
+};
+pub use sheet::{
+    Diagnostic,
+    Severity,
+    Stylesheet,
+};
+pub use value::{
+    Corners,
+    Declaration,
+    Sides,
+};
 
 /// The engine's own stylesheet: the look of the tree's widgets, below every
 /// sheet an app adds.

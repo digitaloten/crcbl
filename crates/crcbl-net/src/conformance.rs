@@ -32,7 +32,12 @@
 //! crates that implement a transport; `crcbl-net`'s own tests run it against
 //! [`InMemoryTransport`](crate::InMemoryTransport).
 
-use crate::{Message, MessageKind, Transport, TransportError};
+use crate::{
+    Message,
+    MessageKind,
+    Transport,
+    TransportError,
+};
 
 /// How a transport under test is paired up and driven.
 pub trait Link {
@@ -319,7 +324,10 @@ pub fn reliable_messages_sent_before_a_drop_arrive_first<L: Link>(link: &mut L) 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{InMemoryTransport, transport::MAX_IN_MEMORY_MESSAGE_BYTES};
+    use crate::{
+        InMemoryTransport,
+        transport::MAX_IN_MEMORY_MESSAGE_BYTES,
+    };
 
     /// `InMemoryTransport` delivers on send, so settling is nothing.
     struct InMemory;

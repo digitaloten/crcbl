@@ -25,7 +25,16 @@
 
 use std::process::ExitCode;
 
-use crcbl_quarry::{Invocation, USAGE, cull_row, dag, face, parse, run, scene};
+use crcbl_quarry::{
+    Invocation,
+    USAGE,
+    cull_row,
+    dag,
+    face,
+    parse,
+    run,
+    scene,
+};
 
 /// Quads per side of the **reported** face.
 ///

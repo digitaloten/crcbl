@@ -48,7 +48,10 @@ mod box_box;
 mod gap;
 mod triangle;
 
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
 pub use self::box_box::SatCache;
 pub(crate) use self::gap::gap;
@@ -161,7 +164,13 @@ pub fn collide_cached(
     cache: &mut SatCache,
 ) -> Manifold {
     debug_assert!(a.rank() <= b.rank(), "shape A ranks above shape B");
-    use ContactShape::{Box, Capsule, Plane, Sphere, Triangle};
+    use ContactShape::{
+        Box,
+        Capsule,
+        Plane,
+        Sphere,
+        Triangle,
+    };
     match (*a, *b) {
         (
             Sphere {

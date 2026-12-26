@@ -4,7 +4,12 @@
 //! a layout nested four levels deep.
 
 use super::*;
-use crate::tree::{DockLayout, DockSide, Response, SplitAxis};
+use crate::tree::{
+    DockLayout,
+    DockSide,
+    Response,
+    SplitAxis,
+};
 
 /// How wide the dock is, in pixels.
 const WIDTH: f32 = 240.0;

@@ -26,9 +26,21 @@
 
 use core::ffi::CStr;
 
-use ash::{ext, khr, vk};
+use ash::{
+    ext,
+    khr,
+    vk,
+};
 
-use crcbl_hal::{AdapterId, AdapterInfo, BackendKind, DeviceCaps, DeviceType, Features, Limits};
+use crcbl_hal::{
+    AdapterId,
+    AdapterInfo,
+    BackendKind,
+    DeviceCaps,
+    DeviceType,
+    Features,
+    Limits,
+};
 
 use crate::loader;
 use crate::present_timing;
@@ -1164,7 +1176,11 @@ mod tests {
         assert_eq!(common_sample_count(&limits), 1);
     }
 
-    use crcbl_hal::{BindingModel, GeometryPath, LightingPath};
+    use crcbl_hal::{
+        BindingModel,
+        GeometryPath,
+        LightingPath,
+    };
 
     /// One `VkExtensionProperties` naming `name`, for the probes that decide
     /// which optional extensions a device has.

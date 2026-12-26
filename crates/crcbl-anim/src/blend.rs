@@ -43,7 +43,12 @@
 
 use std::fmt;
 
-use crate::{Clip, Pose, Skeleton, Trs};
+use crate::{
+    Clip,
+    Pose,
+    Skeleton,
+    Trs,
+};
 
 /// Blends one joint's transform toward another.
 ///
@@ -400,9 +405,28 @@ pub(crate) fn sample_at_phase(clip: &Clip, phase: f32, skeleton: &Skeleton, pose
 
 #[cfg(test)]
 mod tests {
-    use super::{Blend, BlendSpace1d, BlendSpaceError, blend_into, blend_trs};
-    use crate::{Channel, Clip, Interpolation, Joint, Pose, Skeleton, Track, Trs};
-    use glam::{Mat4, Quat, Vec3};
+    use super::{
+        Blend,
+        BlendSpace1d,
+        BlendSpaceError,
+        blend_into,
+        blend_trs,
+    };
+    use crate::{
+        Channel,
+        Clip,
+        Interpolation,
+        Joint,
+        Pose,
+        Skeleton,
+        Track,
+        Trs,
+    };
+    use glam::{
+        Mat4,
+        Quat,
+        Vec3,
+    };
 
     /// The angle used wherever a test needs a rotation whose shorter arc and
     /// longer arc are told apart by more than float noise.

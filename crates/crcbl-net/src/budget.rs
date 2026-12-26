@@ -102,18 +102,33 @@
 //! what a client was sent.
 
 use std::cmp::Reverse;
-use std::collections::{HashMap, HashSet};
+use std::collections::{
+    HashMap,
+    HashSet,
+};
 use std::num::NonZeroU32;
 
 use crcbl_core::TickId;
 
 use crate::auth::AUTH_OVERHEAD;
 use crate::delta::{
-    Baseline, BaselineDecodeError, DELTA_HEADER_BYTES, Delta, DeltaCodec,
-    ENTITY_ENTRY_HEADER_BYTES, MAX_DELTA_BYTES, REMOVED_ENTRY_BYTES, SYSTEM_HEADER_BYTES,
-    SystemDelta, Trust, encoded_delta_len,
+    Baseline,
+    BaselineDecodeError,
+    DELTA_HEADER_BYTES,
+    Delta,
+    DeltaCodec,
+    ENTITY_ENTRY_HEADER_BYTES,
+    MAX_DELTA_BYTES,
+    REMOVED_ENTRY_BYTES,
+    SYSTEM_HEADER_BYTES,
+    SystemDelta,
+    Trust,
+    encoded_delta_len,
 };
-use crate::types::{EntityBits, EntityData};
+use crate::types::{
+    EntityBits,
+    EntityData,
+};
 
 /// The relevance of an update nothing has said more about: the unit every
 /// tick of staleness adds.

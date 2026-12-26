@@ -61,14 +61,27 @@
 //! and what `web/tools/browser-e2e.mjs` reads to tell a running demo from a
 //! stalled one before it presses anything itself.
 
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+};
 use std::time::Duration;
 
 use crcbl::anim::MachineState;
-use crcbl::ecs::{ClientInputs, GameModule, World};
+use crcbl::ecs::{
+    ClientInputs,
+    GameModule,
+    World,
+};
 use crcbl::math::DVec3;
 use crcbl::net::ProtocolCompatibility;
-use crcbl::phys::{CharacterConfig, CharacterController, MoveOutcome, PhysicsWorld};
+use crcbl::phys::{
+    CharacterConfig,
+    CharacterController,
+    MoveOutcome,
+    PhysicsWorld,
+};
 use crcbl::render::OrbitCamera;
 use crcbl::session::Loopback;
 
@@ -1408,7 +1421,11 @@ mod tests {
     /// field-by-field hash — and the hash moves while the character does.
     #[test]
     fn the_animation_state_is_the_same_on_two_identical_runs() {
-        use std::hash::{DefaultHasher, Hash, Hasher};
+        use std::hash::{
+            DefaultHasher,
+            Hash,
+            Hasher,
+        };
 
         let script = |stage: &mut Stage| {
             let mut hashes = Vec::new();

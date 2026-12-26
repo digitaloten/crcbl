@@ -140,23 +140,57 @@
 //! when [`Document::membership`] moves, which is an entity entering or leaving,
 //! and the flatten runs only when the widget says its model is stale.
 
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{
+    BTreeMap,
+    HashSet,
+};
 
 use crcbl::math::Vec2;
 use crcbl::registry::PlayControls;
 use crcbl::scene::scn::SceneEntityId;
 use crcbl::ui::style::Declaration;
 use crcbl::ui::tree::{
-    AvailableSpace, ClipboardRequest, ContextItem, DockLayout, Engagement, FieldEdit, LengthAuto,
-    NavInput, NodeKey, OUTLINER_ROW_HEIGHT, OutlinerId, OutlinerOptions, OutlinerState, Overrides,
-    SelectMode, TextInput, TextInputOptions, Ui, VariantEdit,
+    AvailableSpace,
+    ClipboardRequest,
+    ContextItem,
+    DockLayout,
+    Engagement,
+    FieldEdit,
+    LengthAuto,
+    NavInput,
+    NodeKey,
+    OUTLINER_ROW_HEIGHT,
+    OutlinerId,
+    OutlinerOptions,
+    OutlinerState,
+    Overrides,
+    SelectMode,
+    TextInput,
+    TextInputOptions,
+    Ui,
+    VariantEdit,
 };
-use crcbl::ui::{DrawList, FontAtlas, PointerInput, TextureId};
+use crcbl::ui::{
+    DrawList,
+    FontAtlas,
+    PointerInput,
+    TextureId,
+};
 
 use crate::command::Gesture;
-use crate::document::{Document, EditError, PlayState};
-use crate::keys::{Action, Unsaved};
-use crate::layout::{self, PANE_MIN};
+use crate::document::{
+    Document,
+    EditError,
+    PlayState,
+};
+use crate::keys::{
+    Action,
+    Unsaved,
+};
+use crate::layout::{
+    self,
+    PANE_MIN,
+};
 
 mod assets;
 mod inspector;
@@ -2128,7 +2162,10 @@ mod tests {
     use crcbl::assets::MemorySource;
     use crcbl::math::DVec3;
     use crcbl::phys::Ray;
-    use crcbl::ui::tree::{INSPECTOR_STEP, NodeKey};
+    use crcbl::ui::tree::{
+        INSPECTOR_STEP,
+        NodeKey,
+    };
 
     use crate::layout::default_layout;
 

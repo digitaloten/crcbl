@@ -30,8 +30,15 @@
 use std::path::Path;
 use std::time::Duration;
 
-use crcbl::assets::{AssetSource, MemorySource, StorageError};
-use crcbl::ui::style::{STYLESHEET_POLL_INTERVAL, SheetId};
+use crcbl::assets::{
+    AssetSource,
+    MemorySource,
+    StorageError,
+};
+use crcbl::ui::style::{
+    STYLESHEET_POLL_INTERVAL,
+    SheetId,
+};
 use crcbl::ui::tree::Ui;
 
 /// The sheet's key in every source, and its name in a diagnostic.

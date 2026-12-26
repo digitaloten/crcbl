@@ -1,9 +1,15 @@
 use glam::DVec3;
 
-use crate::collider::{BoxCollider, Capsule};
+use crate::collider::{
+    BoxCollider,
+    Capsule,
+};
 use crate::world::PhysicsWorld;
 
-use super::{CharacterConfig, CharacterController};
+use super::{
+    CharacterConfig,
+    CharacterController,
+};
 
 /// How far ahead, in `-z`, the other character stands.
 const OTHER_AT: f64 = -4.0;

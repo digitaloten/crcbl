@@ -4,12 +4,26 @@
 //! The stage's half — that a resumed stage is the same run, tick for tick —
 //! is `crate::game::checkpoint`'s tests, which can reach the stage.
 
-use crcbl::store::save::{SAVE_FORMAT_VERSION, SaveData};
+use crcbl::store::save::{
+    SAVE_FORMAT_VERSION,
+    SaveData,
+};
 
-use super::payload::{PAYLOAD_VERSION, TOWER_BYTES};
+use super::payload::{
+    PAYLOAD_VERSION,
+    TOWER_BYTES,
+};
 use super::*;
-use crate::tower::Kind::{Bolt, Slow, Splash};
-use crate::wave::{self, STARTING_LIVES, WAVES};
+use crate::tower::Kind::{
+    Bolt,
+    Slow,
+    Splash,
+};
+use crate::wave::{
+    self,
+    STARTING_LIVES,
+    WAVES,
+};
 
 /// A run resting after its second wave, with every value one a run between
 /// waves can hold and the counters adding up: ten creeps released, six

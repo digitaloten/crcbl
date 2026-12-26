@@ -1,15 +1,30 @@
 use super::shim::{
-    __crcbl_web_gpu_probe_copy_chain, __crcbl_web_gpu_probe_copy_chain_bytes_len,
-    __crcbl_web_gpu_probe_copy_chain_bytes_ptr, __crcbl_web_gpu_probe_copy_chain_poll,
-    __crcbl_web_gpu_probe_copy_chain_reason_len, __crcbl_web_gpu_probe_copy_chain_reason_ptr,
+    __crcbl_web_gpu_probe_copy_chain,
+    __crcbl_web_gpu_probe_copy_chain_bytes_len,
+    __crcbl_web_gpu_probe_copy_chain_bytes_ptr,
+    __crcbl_web_gpu_probe_copy_chain_poll,
+    __crcbl_web_gpu_probe_copy_chain_reason_len,
+    __crcbl_web_gpu_probe_copy_chain_reason_ptr,
     __crcbl_web_gpu_probe_copy_chain_state,
 };
 use super::*;
-use crate::probe::tests::{deliver, export_reason, open_device, take_frame};
-use crate::probe::{PROBE, PROBE_DISPATCH_STORAGE_BUFFER, ReadbackState};
+use crate::probe::tests::{
+    deliver,
+    export_reason,
+    open_device,
+    take_frame,
+};
+use crate::probe::{
+    PROBE,
+    PROBE_DISPATCH_STORAGE_BUFFER,
+    ReadbackState,
+};
 use crate::reply::Reply;
 use crate::web::shim::__crcbl_web_gpu_stream_len;
-use crate::{Command, ReplyWriter};
+use crate::{
+    Command,
+    ReplyWriter,
+};
 
 /// The copy-chain probe's bytes, read the way JS reads them.
 fn copychain_bytes() -> Vec<u8> {

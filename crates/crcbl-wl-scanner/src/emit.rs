@@ -39,7 +39,13 @@
 
 use core::fmt::Write as _;
 
-use crate::model::{Arg, ArgType, Interface, Message, Protocol};
+use crate::model::{
+    Arg,
+    ArgType,
+    Interface,
+    Message,
+    Protocol,
+};
 
 /// How to generate: where the runtime facade lives.
 #[derive(Clone, Debug)]

@@ -27,15 +27,48 @@
 //! build has. The two-submission instance of the same bug needs a layer that
 //! sees across submissions, which CI no longer runs.
 
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
-use crate::harness::{CLEAR, EXTENT, Headless};
+use crate::harness::{
+    CLEAR,
+    EXTENT,
+    Headless,
+};
 use crcbl_hal::{
-    Barriers, BufferDesc, BufferImageCopy, BufferUsage, ClearValue, ColorAttachment,
-    CommandEncoderDesc, CompositeAlpha, Extent3d, HalError, ImageAspect, ImageSubresourceLayers,
-    ImageSubresourceRange, ImageViewDesc, ImageViewType, Instance as _, LoadOp, MemoryLocation,
-    PresentInfo, PresentMode, Rect2d, RenderPassDesc, ResourceState, SemaphoreDesc, SemaphoreKind,
-    SemaphoreSignal, SemaphoreWait, StoreOp, SubmitInfo, SurfaceError, SwapchainDesc,
+    Barriers,
+    BufferDesc,
+    BufferImageCopy,
+    BufferUsage,
+    ClearValue,
+    ColorAttachment,
+    CommandEncoderDesc,
+    CompositeAlpha,
+    Extent3d,
+    HalError,
+    ImageAspect,
+    ImageSubresourceLayers,
+    ImageSubresourceRange,
+    ImageViewDesc,
+    ImageViewType,
+    Instance as _,
+    LoadOp,
+    MemoryLocation,
+    PresentInfo,
+    PresentMode,
+    Rect2d,
+    RenderPassDesc,
+    ResourceState,
+    SemaphoreDesc,
+    SemaphoreKind,
+    SemaphoreSignal,
+    SemaphoreWait,
+    StoreOp,
+    SubmitInfo,
+    SurfaceError,
+    SwapchainDesc,
 };
 
 /// Coming back round the offscreen ring is ordered against the frame that had

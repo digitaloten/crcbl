@@ -32,16 +32,29 @@
 
 use std::collections::HashMap;
 
-use super::{DESCRIPTIVE, Renderer, check_attributes, has_effects};
+use super::{
+    DESCRIPTIVE,
+    Renderer,
+    check_attributes,
+    has_effects,
+};
 use crate::ImageError;
 use crate::svg::canvas::Canvas;
 use crate::svg::path::Rect;
 #[cfg(feature = "svg-text")]
 use crate::svg::style::TextStyle;
-use crate::svg::style::{Style, length};
+use crate::svg::style::{
+    Style,
+    length,
+};
 #[cfg(feature = "svg-text")]
 use crate::svg::text::shape;
-use crate::svg::text::{self, Axis, Character, Position};
+use crate::svg::text::{
+    self,
+    Axis,
+    Character,
+    Position,
+};
 use crate::svg::transform::Transform;
 use crate::svg::unsupported;
 use crate::svg::xml::Namespace;

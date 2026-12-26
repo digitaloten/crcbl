@@ -51,13 +51,32 @@
 //! so a switch is a picture that changes and a frame that still draws; and no
 //! water at all, so a stub draws no water pass and prices none.
 
-use crcbl::hal::{Device, Format, GeometryPath, HalError, QueueHandle};
+use crcbl::hal::{
+    Device,
+    Format,
+    GeometryPath,
+    HalError,
+    QueueHandle,
+};
 use crcbl::math::Vec3;
 use crcbl::render::{
-    Camera, Capacities, DirectionalLight, ForwardRenderer, InstanceDesc, InstanceHandle, MeshDesc,
-    PageDesc, Projection, SceneDesc, Sky, WaterBody,
+    Camera,
+    Capacities,
+    DirectionalLight,
+    ForwardRenderer,
+    InstanceDesc,
+    InstanceHandle,
+    MeshDesc,
+    PageDesc,
+    Projection,
+    SceneDesc,
+    Sky,
+    WaterBody,
 };
-use crcbl::scene::{Facing, QuadMesh};
+use crcbl::scene::{
+    Facing,
+    QuadMesh,
+};
 use crcbl::shaders::mesh::GpuMaterial;
 
 use crate::medium::Preset;
@@ -759,8 +778,17 @@ mod tests {
     /// frame is ever drawn.
     #[test]
     fn start_up_builds_the_water_passes_before_the_first_frame() {
-        use crcbl::hal::null::{Event, NullInstance, ObjectKind, Recorder};
-        use crcbl::hal::{DeviceDesc, Instance, QueueKind};
+        use crcbl::hal::null::{
+            Event,
+            NullInstance,
+            ObjectKind,
+            Recorder,
+        };
+        use crcbl::hal::{
+            DeviceDesc,
+            Instance,
+            QueueKind,
+        };
 
         /// Every pipeline the water passes create: the copy and the surface.
         const WATER: [&str; 2] = ["water copy", "water"];

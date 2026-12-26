@@ -58,7 +58,15 @@ use std::time::Duration;
 use super::popup::CLOSED_LAYER;
 use super::store::NodeKey;
 use super::widgets::WidgetKind;
-use super::{Behavior, InputMode, KeySource, NavInput, ROOT_KEY, Response, Ui};
+use super::{
+    Behavior,
+    InputMode,
+    KeySource,
+    NavInput,
+    ROOT_KEY,
+    Response,
+    Ui,
+};
 use crate::widget::PointerInput;
 
 /// How long a subject is held before its tooltip shows: the default of

@@ -1,6 +1,9 @@
 use super::*;
 use crate::font::shape::shape;
-use crate::font::{SANS_TTF, fixtures};
+use crate::font::{
+    SANS_TTF,
+    fixtures,
+};
 
 const SIZE: f32 = 16.0;
 const LINE: f32 = 20.0;

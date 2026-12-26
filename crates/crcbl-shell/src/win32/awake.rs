@@ -22,9 +22,15 @@
 //! to stop, costs nothing. A refusal (`SetThreadExecutionState` answering zero)
 //! is an error: the window's request is not recorded, and the caller hears.
 
-use crate::{ShellError, WindowId};
+use crate::{
+    ShellError,
+    WindowId,
+};
 
-use super::ffi::{self, value};
+use super::ffi::{
+    self,
+    value,
+};
 
 /// What the thread holds while any window asks.
 const HOLD: u32 = value::ES_CONTINUOUS | value::ES_DISPLAY_REQUIRED | value::ES_SYSTEM_REQUIRED;

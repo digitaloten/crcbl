@@ -16,14 +16,22 @@ use std::path::Path;
 
 use crcbl_assets::MemorySource;
 use crcbl_sprite::load::decode_png;
-use crcbl_wind::{load_direction_layer, load_intensity_layer};
+use crcbl_wind::{
+    load_direction_layer,
+    load_intensity_layer,
+};
 
 #[path = "../tools/authored.rs"]
 mod authored;
 
 use authored::{
-    DIRECTION_METRES_PER_TEXEL, DIRECTION_TEXELS, INTENSITY_METRES_PER_TEXEL, INTENSITY_TEXELS,
-    SHELTER_CENTRE, direction_texels, intensity_texels,
+    DIRECTION_METRES_PER_TEXEL,
+    DIRECTION_TEXELS,
+    INTENSITY_METRES_PER_TEXEL,
+    INTENSITY_TEXELS,
+    SHELTER_CENTRE,
+    direction_texels,
+    intensity_texels,
 };
 
 /// The committed direction layer's bytes.

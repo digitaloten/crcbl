@@ -1,5 +1,9 @@
 use super::*;
-use crate::map::{HALF_DEPTH, HALF_WIDTH, MUZZLE_Y};
+use crate::map::{
+    HALF_DEPTH,
+    HALF_WIDTH,
+    MUZZLE_Y,
+};
 use crate::tower::TOWERS;
 use crate::wave::GAP_S;
 
@@ -284,7 +288,11 @@ fn every_hit_moves_a_creeps_health_on_the_wire() {
 /// draws from is exercised by every solo run, and it is the stage.
 #[test]
 fn solos_client_reconstructs_the_stage_every_tick() {
-    use crate::game::{Controls, DEFAULT_TICK_HZ, Game};
+    use crate::game::{
+        Controls,
+        DEFAULT_TICK_HZ,
+        Game,
+    };
 
     let mut game = Game::new(DEFAULT_TICK_HZ, &crate::map::Map::built_in()).expect("solo");
     let plots = game.map().plots().len();

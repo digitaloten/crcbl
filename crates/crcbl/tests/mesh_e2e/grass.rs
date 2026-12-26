@@ -15,7 +15,11 @@
 //! would say nothing about which half a denser field makes more expensive.
 
 use crate::harness::Headless;
-use crcbl::render::{PassStats, PassTimers, TransientPool};
+use crcbl::render::{
+    PassStats,
+    PassTimers,
+    TransientPool,
+};
 
 /// The passes the price is read off. The forward pass is beside the grass's so
 /// the figures have something in the same frame on the same device to be read
@@ -44,7 +48,13 @@ fn grass_prices(
     frames: usize,
     fields: Vec<Option<crcbl::render::grass::GrassField>>,
 ) -> Option<Vec<Priced>> {
-    use crcbl::hal::{CommandEncoderDesc, Features, PresentInfo, ResourceState, SubmitInfo};
+    use crcbl::hal::{
+        CommandEncoderDesc,
+        Features,
+        PresentInfo,
+        ResourceState,
+        SubmitInfo,
+    };
 
     let headless = Headless::open_at(
         extent,

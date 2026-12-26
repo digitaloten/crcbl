@@ -7,7 +7,10 @@
 //! The luma workspace has four columns more on the right for the pixels
 //! above and to the right of the rightmost subblocks.
 
-use super::{BMode, Mode};
+use super::{
+    BMode,
+    Mode,
+};
 
 /// The values the RFC assumes above the frame's top row and left of its left
 /// column, RFC 6386 section 12.

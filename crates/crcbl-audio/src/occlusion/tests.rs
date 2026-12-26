@@ -1,6 +1,13 @@
 use super::*;
-use crate::mixer::{Mixer, Voice, VoiceMix};
-use crate::{AudioSource, INTERNAL_SAMPLE_RATE};
+use crate::mixer::{
+    Mixer,
+    Voice,
+    VoiceMix,
+};
+use crate::{
+    AudioSource,
+    INTERNAL_SAMPLE_RATE,
+};
 
 /// How far the analytic response at the cutoff may sit from `1/√2`: the
 /// coefficient is rounded to `f32` once, which moves the response by parts in

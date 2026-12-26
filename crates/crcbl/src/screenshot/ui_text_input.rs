@@ -40,9 +40,18 @@ use glam::Vec2;
 use crate::ui::draw_list::DrawList;
 use crate::ui::edit::Edit;
 use crate::ui::style::Declaration;
-use crate::ui::text::{FontAtlas, GLYPH_ADVANCE};
+use crate::ui::text::{
+    FontAtlas,
+    GLYPH_ADVANCE,
+};
 use crate::ui::tree::{
-    AvailableSpace, LengthAuto, NavInput, NodeKey, TextInput, TextInputOptions, Ui,
+    AvailableSpace,
+    LengthAuto,
+    NavInput,
+    NodeKey,
+    TextInput,
+    TextInputOptions,
+    Ui,
 };
 use crate::ui::widget::PointerInput;
 

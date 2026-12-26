@@ -19,7 +19,10 @@
 
 use glam::Vec3;
 
-use crate::ramp::{Curve, Gradient};
+use crate::ramp::{
+    Curve,
+    Gradient,
+};
 
 /// Where a particle starts and which way it leaves.
 ///

@@ -2,13 +2,28 @@
 
 use ash::vk;
 use crcbl_hal::{
-    BackendKind, Features, HalError, SemaphoreDesc, SemaphoreHandle, SemaphoreKind, SemaphoreWait,
+    BackendKind,
+    Features,
+    HalError,
+    SemaphoreDesc,
+    SemaphoreHandle,
+    SemaphoreKind,
+    SemaphoreWait,
 };
 
 use crate::conv;
-use crate::handle::{local_handle, lookup, take_owned};
+use crate::handle::{
+    local_handle,
+    lookup,
+    take_owned,
+};
 
-use super::{SemaphoreEntry, Trash, VkDevice, not_yet};
+use super::{
+    SemaphoreEntry,
+    Trash,
+    VkDevice,
+    not_yet,
+};
 
 impl VkDevice {
     pub(super) fn create_semaphore_impl(

@@ -71,8 +71,16 @@
 
 use std::collections::HashSet;
 
-use crcbl_core::rand::{hash_u64 as mix, salt};
-use crcbl_ecs::{Entity, System, SystemTrait, World};
+use crcbl_core::rand::{
+    hash_u64 as mix,
+    salt,
+};
+use crcbl_ecs::{
+    Entity,
+    System,
+    SystemTrait,
+    World,
+};
 
 // ---------------------------------------------------------------------------
 // The soak's shape

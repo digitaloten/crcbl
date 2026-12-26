@@ -22,10 +22,25 @@
 
 use core::ffi::c_int;
 use core::fmt;
-use core::ptr::{self, NonNull};
-use std::os::fd::{AsFd, AsRawFd, BorrowedFd, IntoRawFd as _, OwnedFd, RawFd};
+use core::ptr::{
+    self,
+    NonNull,
+};
+use std::os::fd::{
+    AsFd,
+    AsRawFd,
+    BorrowedFd,
+    IntoRawFd as _,
+    OwnedFd,
+    RawFd,
+};
 
-use crate::ffi::{self, Lib, WlDisplay, WlProxy};
+use crate::ffi::{
+    self,
+    Lib,
+    WlDisplay,
+    WlProxy,
+};
 
 /// Why [`Display::connect`] could not open a connection.
 #[derive(Clone, Debug, PartialEq, Eq)]

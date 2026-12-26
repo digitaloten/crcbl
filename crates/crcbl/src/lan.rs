@@ -75,24 +75,64 @@
 
 use std::io;
 use std::iter::Peekable;
-use std::net::{Ipv4Addr, SocketAddr, SocketAddrV4};
+use std::net::{
+    Ipv4Addr,
+    SocketAddr,
+    SocketAddrV4,
+};
 use std::num::NonZeroU16;
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::time::Duration;
 
 use crate::args::Consumed;
-use crate::client::{Client, Ended};
+use crate::client::{
+    Client,
+    Ended,
+};
 use crate::ecs::World;
 use crate::net::reliable::MAX_UNRELIABLE_PAYLOAD;
-use crate::net::udp::discovery::{Announcement, Announcer, Browser, DISCOVERY_PORT};
-use crate::net::udp::{ConnectError, UdpListener, UdpTransport};
-use crate::net::{PlayerId, ProtocolCompatibility, SessionEndReason};
-use crate::replay_record::{RecordError, RecordSummary, Recorder};
-use crate::server::{Host, HostConfig, PeerEvent, PeerId};
-use crate::ui::{DebugModule, DebugSection};
+use crate::net::udp::discovery::{
+    Announcement,
+    Announcer,
+    Browser,
+    DISCOVERY_PORT,
+};
+use crate::net::udp::{
+    ConnectError,
+    UdpListener,
+    UdpTransport,
+};
+use crate::net::{
+    PlayerId,
+    ProtocolCompatibility,
+    SessionEndReason,
+};
+use crate::replay_record::{
+    RecordError,
+    RecordSummary,
+    Recorder,
+};
+use crate::server::{
+    Host,
+    HostConfig,
+    PeerEvent,
+    PeerId,
+};
+use crate::ui::{
+    DebugModule,
+    DebugSection,
+};
 
 use self::lobby::Unjoinable;
-use self::netgraph::{InputCounts, LinkReading, Netgraph, Role};
+use self::netgraph::{
+    InputCounts,
+    LinkReading,
+    Netgraph,
+    Role,
+};
 
 /// The least time between two logged snapshot refusals, or two withheld
 /// updates: one a second says the world is too big without a line every

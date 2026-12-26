@@ -117,17 +117,42 @@ use std::time::Duration;
 
 use crate::ecs::World;
 use crate::net::{
-    EditGesture, EditNotice, EditOutcome, EditRefusal, EditReply, MAX_EDIT_MESSAGE_BYTES,
-    ProtocolCompatibility, SessionState, encode_scene_files,
+    EditGesture,
+    EditNotice,
+    EditOutcome,
+    EditRefusal,
+    EditReply,
+    MAX_EDIT_MESSAGE_BYTES,
+    ProtocolCompatibility,
+    SessionState,
+    encode_scene_files,
 };
 use crate::reflect::PathError;
 use crate::registry::Registry;
-use crate::scene::edit::{EditCommand, EditOp, Gesture, OpDecodeError, decode_op, encode_op};
+use crate::scene::edit::{
+    EditCommand,
+    EditOp,
+    Gesture,
+    OpDecodeError,
+    decode_op,
+    encode_op,
+};
 use crate::scene::scn::ScnError;
-use crate::server::{EventNotSent, Host, HostConfig, PeerId};
+use crate::server::{
+    EventNotSent,
+    Host,
+    HostConfig,
+    PeerId,
+};
 use crate::shaders::sha256::sha256;
 
-use crate::scene_edit::{Document, EditError, OverEdits, PlayState, Reloaded};
+use crate::scene_edit::{
+    Document,
+    EditError,
+    OverEdits,
+    PlayState,
+    Reloaded,
+};
 
 /// The endpoint protocol id an edit server's links speak: it spells `CRED`.
 /// A listener or a client of another — a game's — answers nothing.
@@ -569,7 +594,10 @@ mod tests {
     /// give another.
     #[test]
     fn the_handshake_identifies_the_vocabulary() {
-        use super::super::tests::{BLOCKS, vocabulary};
+        use super::super::tests::{
+            BLOCKS,
+            vocabulary,
+        };
         use crate::scene_physics::Body;
 
         let same = edit_compatibility(&vocabulary());

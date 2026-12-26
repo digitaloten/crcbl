@@ -21,10 +21,20 @@
 
 use crate::geom::LogicalRect;
 use crate::monitor::MonitorId;
-use crate::window::{WindowDesc, WindowId};
+use crate::window::{
+    WindowDesc,
+    WindowId,
+};
 #[cfg(any(target_os = "windows", desktop_unix, test))]
-use crate::{PhysicalRect, PhysicalSize};
-use crate::{ShellBackend, ShellCaps, ShellError};
+use crate::{
+    PhysicalRect,
+    PhysicalSize,
+};
+use crate::{
+    ShellBackend,
+    ShellCaps,
+    ShellError,
+};
 
 /// What kind of window to create — see the [module docs](self).
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -580,12 +590,28 @@ fn place_on_axis(
 #[cfg(test)]
 mod tests {
     use super::{
-        PanelAnchor, PanelDesc, PopupDesc, PopupInput, PopupPlacement, Reserve, WindowRole,
+        PanelAnchor,
+        PanelDesc,
+        PopupDesc,
+        PopupInput,
+        PopupPlacement,
+        Reserve,
+        WindowRole,
     };
     use crate::{
-        HeadlessShell, LogicalRect, MonitorId, Shell, ShellCaps, ShellError, ShellEvent, WindowDesc,
+        HeadlessShell,
+        LogicalRect,
+        MonitorId,
+        Shell,
+        ShellCaps,
+        ShellError,
+        ShellEvent,
+        WindowDesc,
     };
-    use crate::{PhysicalRect, PhysicalSize};
+    use crate::{
+        PhysicalRect,
+        PhysicalSize,
+    };
 
     #[test]
     fn a_popup_opens_on_its_side_and_flips_or_slides_to_stay_on_screen() {
@@ -672,7 +698,13 @@ mod tests {
     #[test]
     fn only_a_fresh_escape_press_on_a_grabbing_popup_dismisses_it() {
         use crcbl_core::KeyCode;
-        use crcbl_core::input::{ButtonState, DeviceId, Keysym, Modifiers, Scancode};
+        use crcbl_core::input::{
+            ButtonState,
+            DeviceId,
+            Keysym,
+            Modifiers,
+            Scancode,
+        };
 
         let window = crate::WindowId::from_bits(1 << 32).expect("a valid handle");
         let key = |key_code, keysym, state, repeat| ShellEvent::Key {

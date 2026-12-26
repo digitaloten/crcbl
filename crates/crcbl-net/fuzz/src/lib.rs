@@ -11,7 +11,11 @@
 use std::path::Path;
 
 use crcbl_store::save::SaveReader;
-use crcbl_store::{MemoryStorage, StorageError, StorageSource};
+use crcbl_store::{
+    MemoryStorage,
+    StorageError,
+    StorageSource,
+};
 
 /// Where [`open_save`] puts the bytes. Any name does; a [`MemoryStorage`]
 /// reads nothing else.

@@ -1,9 +1,16 @@
 use glam::DVec3;
 
 use crate::broadphase::Ray;
-use crate::collider::{BoxCollider, Capsule, Sphere};
+use crate::collider::{
+    BoxCollider,
+    Capsule,
+    Sphere,
+};
 
-use super::{PhysicsWorld, QueryScratch};
+use super::{
+    PhysicsWorld,
+    QueryScratch,
+};
 
 fn ray() -> Ray {
     Ray::new(DVec3::ZERO, DVec3::X)

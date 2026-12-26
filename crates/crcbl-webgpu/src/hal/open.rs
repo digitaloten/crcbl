@@ -24,13 +24,23 @@
 
 use core::future::Future;
 use core::pin::Pin;
-use core::task::{Context, Poll};
+use core::task::{
+    Context,
+    Poll,
+};
 
 use crcbl_hal::HalError;
 
-use crate::instance::{AdapterRequest, SurfaceCapsRequest};
+use crate::instance::{
+    AdapterRequest,
+    SurfaceCapsRequest,
+};
 
-use super::channel::{HandlePool, SharedChannel, refused_replies};
+use super::channel::{
+    HandlePool,
+    SharedChannel,
+    refused_replies,
+};
 use super::instance::WebGpuInstance;
 
 /// The instance-open future.

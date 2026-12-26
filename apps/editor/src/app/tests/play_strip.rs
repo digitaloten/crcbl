@@ -5,15 +5,42 @@
 
 use super::*;
 
-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+use std::sync::atomic::{
+    AtomicBool,
+    AtomicUsize,
+    Ordering,
+};
 
-use crcbl::ecs::{ClientInputs, Entity, GameModule, World};
-use crcbl::registry::{ParamKind, PlayAction, PlayArg, PlayControls, Registry};
+use crcbl::ecs::{
+    ClientInputs,
+    Entity,
+    GameModule,
+    World,
+};
+use crcbl::registry::{
+    ParamKind,
+    PlayAction,
+    PlayArg,
+    PlayControls,
+    Registry,
+};
 use crcbl_towers::game::Refusal;
-use crcbl_towers::tower::{ALL, Kind};
-use crcbl_towers::{Tier, WAVES};
+use crcbl_towers::tower::{
+    ALL,
+    Kind,
+};
+use crcbl_towers::{
+    Tier,
+    WAVES,
+};
 
-use super::play::{play_button, readout, select_first_plot, tower_cost, towers_editor};
+use super::play::{
+    play_button,
+    readout,
+    select_first_plot,
+    tower_cost,
+    towers_editor,
+};
 
 /// The window pixel the middle of a spawned entity's box is drawn at.
 fn spawned_pixel(editor: &mut Editor<HeadlessShell>, entity: Entity) -> PhysicalPoint {

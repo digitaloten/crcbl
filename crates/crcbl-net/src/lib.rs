@@ -54,47 +54,147 @@ pub mod types;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod udp;
 
-pub use auth::{AuthError, ReplayWindow, SessionCrypto, SessionKey};
+pub use auth::{
+    AuthError,
+    ReplayWindow,
+    SessionCrypto,
+    SessionKey,
+};
 pub use budget::{
-    BudgetTooSmall, DEFAULT_RELEVANCE, Fitted, OversizedUpdate, PriorityAccumulator,
+    BudgetTooSmall,
+    DEFAULT_RELEVANCE,
+    Fitted,
+    OversizedUpdate,
+    PriorityAccumulator,
     snapshot_budget,
 };
 pub use codec::{
-    Ack, DecodeError, decode_ack, decode_client_to_server, decode_handshake_result, decode_hello,
-    decode_server_to_client, decode_session_ended, encode_ack, encode_client_to_server,
-    encode_handshake_result, encode_hello, encode_server_to_client, encode_session_ended,
+    Ack,
+    DecodeError,
+    decode_ack,
+    decode_client_to_server,
+    decode_handshake_result,
+    decode_hello,
+    decode_server_to_client,
+    decode_session_ended,
+    encode_ack,
+    encode_client_to_server,
+    encode_handshake_result,
+    encode_hello,
+    encode_server_to_client,
+    encode_session_ended,
 };
 pub use command::{
-    ConsoleOutcome, ConsoleReply, ConsoleSet, ConsoleTextTooLong, decode_console_reply,
-    decode_console_set, encode_console_reply, encode_console_set,
+    ConsoleOutcome,
+    ConsoleReply,
+    ConsoleSet,
+    ConsoleTextTooLong,
+    decode_console_reply,
+    decode_console_set,
+    encode_console_reply,
+    encode_console_set,
 };
-pub use condition::{Clock, ConditionSimulator, ManualClock, SimConditions, SystemClock};
+pub use condition::{
+    Clock,
+    ConditionSimulator,
+    ManualClock,
+    SimConditions,
+    SystemClock,
+};
 pub use delta::{
-    Baseline, BaselineDecodeError, BaselineStore, Delta, DeltaCodec, DeltaDecodeError,
-    MAX_AUTHENTICATED_SYSTEMS, MAX_BASELINE_ENCODED_BYTES, MAX_BASELINE_ENTITIES,
-    MAX_BASELINE_SYSTEMS, SystemDelta, Trust, decode_delta, encode_delta, encode_entity_entry,
+    Baseline,
+    BaselineDecodeError,
+    BaselineStore,
+    Delta,
+    DeltaCodec,
+    DeltaDecodeError,
+    MAX_AUTHENTICATED_SYSTEMS,
+    MAX_BASELINE_ENCODED_BYTES,
+    MAX_BASELINE_ENTITIES,
+    MAX_BASELINE_SYSTEMS,
+    SystemDelta,
+    Trust,
+    decode_delta,
+    encode_delta,
+    encode_entity_entry,
     hash_encoded,
 };
 pub use edit::{
-    EditGesture, EditNotice, EditOutcome, EditRefusal, EditReply, EditRequest, EditTooLong,
-    FetchedScene, MAX_EDIT_MESSAGE_BYTES, MAX_EDIT_OP_BYTES, MAX_SCENE_BYTES, MAX_SCENE_PART_BYTES,
-    SceneAssembly, SceneAssemblyError, SceneOutcome, ScenePart, SceneReply, SceneTooLarge,
-    decode_edit_notice, decode_edit_reply, decode_edit_request, decode_scene_fetch,
-    decode_scene_reply, encode_edit_notice, encode_edit_reply, encode_edit_request,
-    encode_scene_fetch, encode_scene_files, encode_scene_reply, scene_part,
+    EditGesture,
+    EditNotice,
+    EditOutcome,
+    EditRefusal,
+    EditReply,
+    EditRequest,
+    EditTooLong,
+    FetchedScene,
+    MAX_EDIT_MESSAGE_BYTES,
+    MAX_EDIT_OP_BYTES,
+    MAX_SCENE_BYTES,
+    MAX_SCENE_PART_BYTES,
+    SceneAssembly,
+    SceneAssemblyError,
+    SceneOutcome,
+    ScenePart,
+    SceneReply,
+    SceneTooLarge,
+    decode_edit_notice,
+    decode_edit_reply,
+    decode_edit_request,
+    decode_scene_fetch,
+    decode_scene_reply,
+    encode_edit_notice,
+    encode_edit_reply,
+    encode_edit_request,
+    encode_scene_fetch,
+    encode_scene_files,
+    encode_scene_reply,
+    scene_part,
 };
-pub use handshake::{HandshakeGate, HandshakeResult, Hello, RejectReason};
+pub use handshake::{
+    HandshakeGate,
+    HandshakeResult,
+    Hello,
+    RejectReason,
+};
 pub use messages::{
-    ClientToServer, InputTiming, MAX_CLIENT_INPUTS_PER_TICK, MAX_INPUT_LEAD, ServerToClient,
-    SessionEndReason, SnapshotReader, SnapshotWriter, SystemSnapshot, replicated_system_id,
+    ClientToServer,
+    InputTiming,
+    MAX_CLIENT_INPUTS_PER_TICK,
+    MAX_INPUT_LEAD,
+    ServerToClient,
+    SessionEndReason,
+    SnapshotReader,
+    SnapshotWriter,
+    SystemSnapshot,
+    replicated_system_id,
 };
-pub use rate_limit::{InboundRateLimitConfig, InboundRateLimiter};
-pub use session::{SessionConfig, SessionManager, SessionState};
+pub use rate_limit::{
+    InboundRateLimitConfig,
+    InboundRateLimiter,
+};
+pub use session::{
+    SessionConfig,
+    SessionManager,
+    SessionState,
+};
 pub use transport::{
-    IN_MEMORY_CHANNEL_CAPACITY, InMemoryTransport, MAX_IN_MEMORY_MESSAGE_BYTES, Message,
-    MessageKind, Transport, TransportError,
+    IN_MEMORY_CHANNEL_CAPACITY,
+    InMemoryTransport,
+    MAX_IN_MEMORY_MESSAGE_BYTES,
+    Message,
+    MessageKind,
+    Transport,
+    TransportError,
 };
-pub use types::{EntityBits, EntityData, ProtocolCompatibility, ResumeToken, SectorId, SessionId};
+pub use types::{
+    EntityBits,
+    EntityData,
+    ProtocolCompatibility,
+    ResumeToken,
+    SectorId,
+    SessionId,
+};
 // The identity a hello carries lives in `crcbl-core`, where the stores and
 // the ECS can name it without the network; re-exported beside the hello.
 pub use crcbl_core::PlayerId;

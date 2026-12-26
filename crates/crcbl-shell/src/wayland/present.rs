@@ -39,17 +39,32 @@
 //!
 //! [`Shell::present_hook`]: crate::Shell::present_hook
 
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
-use std::thread::{self, ThreadId};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+    PoisonError,
+};
+use std::thread::{
+    self,
+    ThreadId,
+};
 
 use crate::PhysicalSize;
 use crate::present_hook::PresentSignal;
 
 use super::ffi::WlProxy;
 use super::layer;
-use super::owed::{Batch, Now, Owed};
+use super::owed::{
+    Batch,
+    Now,
+    Owed,
+};
 use super::protocol::layer_shell::zwlr_layer_surface_v1;
-use super::protocol::wayland::{wl_region, wl_surface};
+use super::protocol::wayland::{
+    wl_region,
+    wl_surface,
+};
 use super::protocol::xdg_shell::xdg_surface;
 use super::set_viewport;
 
@@ -367,10 +382,20 @@ mod tests {
     use core::ptr;
     use std::sync::Arc;
 
-    use super::{Proxies, WlHook, WlPresent};
+    use super::{
+        Proxies,
+        WlHook,
+        WlPresent,
+    };
     use crate::present_hook::PresentSignal;
-    use crate::wayland::owed::{Geometry, WindowFacts};
-    use crate::{LogicalSize, PhysicalSize};
+    use crate::wayland::owed::{
+        Geometry,
+        WindowFacts,
+    };
+    use crate::{
+        LogicalSize,
+        PhysicalSize,
+    };
 
     const SHOWN: PhysicalSize = PhysicalSize::new(400, 300);
     const NEW: PhysicalSize = PhysicalSize::new(400, 120);

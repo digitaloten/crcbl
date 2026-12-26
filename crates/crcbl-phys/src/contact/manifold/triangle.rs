@@ -43,16 +43,44 @@
 //! active-edge fix is named against the face, since the face is what it
 //! behaves as.
 
-use glam::{DMat3, DQuat, DVec3};
+use glam::{
+    DMat3,
+    DQuat,
+    DVec3,
+};
 
 use super::box_box::{
-    ABSOLUTE_TOLERANCE, CLIP_TOLERANCE, Candidate, EDGE_RELATIVE_TOLERANCE,
-    FACE_RELATIVE_TOLERANCE, MAX_CLIPPED, corner_code, edge_code, edge_index, face_code,
-    face_index, others, pack, reduce, reference_corner_code, sign_of_bit,
+    ABSOLUTE_TOLERANCE,
+    CLIP_TOLERANCE,
+    Candidate,
+    EDGE_RELATIVE_TOLERANCE,
+    FACE_RELATIVE_TOLERANCE,
+    MAX_CLIPPED,
+    corner_code,
+    edge_code,
+    edge_index,
+    face_code,
+    face_index,
+    others,
+    pack,
+    reduce,
+    reference_corner_code,
+    sign_of_bit,
 };
-use super::{Manifold, PARALLEL_SINE, closest_between_segments, closest_on_segment};
+use super::{
+    Manifold,
+    PARALLEL_SINE,
+    closest_between_segments,
+    closest_on_segment,
+};
 use crate::mesh::geometry::{
-    Cuboid, Feature, SatAxis, Separation, box_triangle_axes, box_triangle_gap, closest_on_triangle,
+    Cuboid,
+    Feature,
+    SatAxis,
+    Separation,
+    box_triangle_axes,
+    box_triangle_gap,
+    closest_on_triangle,
     segment_triangle,
 };
 

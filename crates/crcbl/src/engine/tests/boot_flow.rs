@@ -262,7 +262,10 @@ fn the_join_runs_end_to_end_on_the_null_backend() {
     // other tests in this binary assert on.
     let _process_video = crate::settings::process_video_test_guard();
     use crcbl_hal::CommandEncoderDesc;
-    use crcbl_shell::{HeadlessShell, WindowDesc};
+    use crcbl_shell::{
+        HeadlessShell,
+        WindowDesc,
+    };
 
     let mut shell = HeadlessShell::new();
     let window = shell

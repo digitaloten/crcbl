@@ -4,10 +4,18 @@
 
 use super::*;
 
-use crcbl_scene::gltf_fixture::{BIN_CHUNK_BUFFER, glb, triangle_bin, triangle_json};
+use crcbl_scene::gltf_fixture::{
+    BIN_CHUNK_BUFFER,
+    glb,
+    triangle_bin,
+    triangle_json,
+};
 
 use super::mesh_tests::TRIANGLE;
-use super::systems_tests::{SUN, two_systems};
+use super::systems_tests::{
+    SUN,
+    two_systems,
+};
 
 /// The sun chunk's key in [`two_systems`].
 const SUN_CHUNK: &str = "sys/sun.ron";

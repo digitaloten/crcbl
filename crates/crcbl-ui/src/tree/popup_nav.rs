@@ -49,7 +49,10 @@ use glam::Vec2;
 
 use super::popup::OpenPopup;
 use super::store::NodeKey;
-use super::{Jump, Ui};
+use super::{
+    Jump,
+    Ui,
+};
 use crate::edit::Edit;
 
 /// How long a list waits after a typed character before the next one starts

@@ -16,13 +16,32 @@
 //! is up it takes the keyboard, the pointer and the pads' menu navigation: a
 //! player answering it must not also be pressing the panel underneath.
 
-use crcbl_shell::{DisplayMode, Shell, WindowId};
+use crcbl_shell::{
+    DisplayMode,
+    Shell,
+    WindowId,
+};
 use crcbl_ui::WidgetId;
-use crcbl_ui::menu::{Caption, Menu, MenuItem, MenuSet};
+use crcbl_ui::menu::{
+    Caption,
+    Menu,
+    MenuItem,
+    MenuSet,
+};
 
-use super::{GameGpu, HostedGame, Loop, ModeRequest, Pacing};
+use super::{
+    GameGpu,
+    HostedGame,
+    Loop,
+    ModeRequest,
+    Pacing,
+};
 use crate::settings::confirm::PendingChange;
-use crate::settings::{Landed, Stage, Unsupported};
+use crate::settings::{
+    Landed,
+    Stage,
+    Unsupported,
+};
 
 /// The id of the prompt's button that keeps the change.
 ///
@@ -313,8 +332,14 @@ mod tests {
     use crcbl_console::Value;
     use crcbl_ui::menu::CaptionTone;
 
-    use crate::settings::confirm::{Change, change};
-    use crate::settings::{DISPLAY_MODE_KEY, VIDEO_NAMESPACE};
+    use crate::settings::confirm::{
+        Change,
+        change,
+    };
+    use crate::settings::{
+        DISPLAY_MODE_KEY,
+        VIDEO_NAMESPACE,
+    };
 
     /// A held display change, from a stage that took it.
     fn held_borderless() -> PendingChange {

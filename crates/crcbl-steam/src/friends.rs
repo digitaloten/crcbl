@@ -5,8 +5,13 @@
 //! dialogs; setting rich presence and sending invites is `crate::presence`.
 
 use crate::{
-    LobbyId, Steam, SteamId,
-    error::{SteamError, c_string},
+    LobbyId,
+    Steam,
+    SteamId,
+    error::{
+        SteamError,
+        c_string,
+    },
 };
 
 /// Which of the users Steam knows about to list (`EFriendFlags`); combine
@@ -411,7 +416,11 @@ impl<'a> Friends<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{AppId, client::init_on, testing};
+    use crate::{
+        AppId,
+        client::init_on,
+        testing,
+    };
 
     #[test]
     fn the_list_walks_every_index_with_the_flags_it_was_counted_with() {

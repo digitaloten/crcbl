@@ -1,13 +1,25 @@
 //! Writing a buffer from the host, and reading one back.
 
 use crcbl_hal::{
-    BackendKind, BufferHandle, HalError, MemoryLocation, ReadbackDesc, ReadbackHandle,
+    BackendKind,
+    BufferHandle,
+    HalError,
+    MemoryLocation,
+    ReadbackDesc,
+    ReadbackHandle,
     ReadbackState,
 };
 use windows::Win32::Graphics::Direct3D12::D3D12_RANGE;
 
-use super::{Dx12Device, ReadbackEntry, ReadbackWait};
-use crate::{debug, handle};
+use super::{
+    Dx12Device,
+    ReadbackEntry,
+    ReadbackWait,
+};
+use crate::{
+    debug,
+    handle,
+};
 
 impl Dx12Device {
     pub(super) fn write_buffer_impl(

@@ -4,9 +4,17 @@
 
 use std::time::Duration;
 
-use crate::assets::watch::{POLL_INTERVAL, SETTLE};
+use crate::assets::watch::{
+    POLL_INTERVAL,
+    SETTLE,
+};
 
-use super::reload_tests::{BLOCKS_RON, PADS, opened, write_blocks};
+use super::reload_tests::{
+    BLOCKS_RON,
+    PADS,
+    opened,
+    write_blocks,
+};
 use super::tests::BLOCKS;
 use super::*;
 

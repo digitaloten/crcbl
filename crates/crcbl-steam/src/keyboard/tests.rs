@@ -4,7 +4,11 @@ use super::*;
 use crate::{
     AppId,
     client::init_on,
-    testing::{self, FakeKeyboard, FakeMsg},
+    testing::{
+        self,
+        FakeKeyboard,
+        FakeMsg,
+    },
 };
 
 fn steam() -> Steam {

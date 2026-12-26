@@ -12,15 +12,39 @@
 //! [`Proxy`], a plain socket the test drives by hand.
 
 use std::io;
-use std::net::{SocketAddr, UdpSocket};
+use std::net::{
+    SocketAddr,
+    UdpSocket,
+};
 use std::thread;
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use super::*;
-use crate::conformance::{self, Link};
-use crate::reliable::{MAX_RELIABLE_MESSAGE_BYTES, MAX_UNRELIABLE_PAYLOAD, PEER_TIMEOUT};
-use crate::seal::{KeyPair, SEALED_TAG};
-use crate::{Clock, ManualClock, Message, MessageKind, SystemClock, Transport, TransportError};
+use crate::conformance::{
+    self,
+    Link,
+};
+use crate::reliable::{
+    MAX_RELIABLE_MESSAGE_BYTES,
+    MAX_UNRELIABLE_PAYLOAD,
+    PEER_TIMEOUT,
+};
+use crate::seal::{
+    KeyPair,
+    SEALED_TAG,
+};
+use crate::{
+    Clock,
+    ManualClock,
+    Message,
+    MessageKind,
+    SystemClock,
+    Transport,
+    TransportError,
+};
 
 mod tokens;
 
@@ -475,7 +499,10 @@ fn every_run_of_32(datagrams: &[&[u8]]) -> Vec<[u8; 32]> {
 #[test]
 fn an_observer_of_the_whole_handshake_cannot_open_the_session() {
     use crate::seal::keys::SessionKeys;
-    use crate::seal::{Role, agree_channel};
+    use crate::seal::{
+        Role,
+        agree_channel,
+    };
 
     let clock = ManualClock::new();
     let mut listener = listener(ListenerConfig::new(PROTOCOL), clock.clone());

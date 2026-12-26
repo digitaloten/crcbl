@@ -4,9 +4,20 @@
 //! Pure, and compiled into every target's tests: nothing here touches a
 //! browser. The table itself is in the parent module's docs.
 
-pub use crate::float_axis::{stick_axis, trigger_axis};
-use crate::{GamepadSnapshot, PadAxis, PadButton, PadKind};
-use crate::{product_name, usb};
+pub use crate::float_axis::{
+    stick_axis,
+    trigger_axis,
+};
+use crate::{
+    GamepadSnapshot,
+    PadAxis,
+    PadButton,
+    PadKind,
+};
+use crate::{
+    product_name,
+    usb,
+};
 
 /// How many buttons the standard mapping names: `buttons[0]` to `buttons[16]`.
 pub const STANDARD_BUTTONS: usize = 17;

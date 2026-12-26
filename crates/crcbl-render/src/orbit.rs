@@ -53,9 +53,15 @@
 
 use core::f32::consts::FRAC_PI_2;
 
-use glam::{DVec3, Vec3};
+use glam::{
+    DVec3,
+    Vec3,
+};
 
-use crate::camera::{Camera, Projection};
+use crate::camera::{
+    Camera,
+    Projection,
+};
 use crate::cull::Aabb;
 
 /// How far the eye may rise or fall from the pivot's horizontal plane, in

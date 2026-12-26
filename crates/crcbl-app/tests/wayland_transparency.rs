@@ -41,18 +41,43 @@
 
 #![cfg(target_os = "linux")]
 
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use crcbl_app::backend::GpuBackend;
-use crcbl_app::present::{Presenter, PresenterDesc};
+use crcbl_app::present::{
+    Presenter,
+    PresenterDesc,
+};
 use crcbl_app::window::wait_for_configure;
 use crcbl_hal::{
-    Barriers, ClearValue, ColorAttachment, CommandEncoderDesc, CompositeAlpha, ImageBarrier,
-    ImageSubresourceRange, LoadOp, Rect2d, RenderPassDesc, ResourceState, StoreOp,
+    Barriers,
+    ClearValue,
+    ColorAttachment,
+    CommandEncoderDesc,
+    CompositeAlpha,
+    ImageBarrier,
+    ImageSubresourceRange,
+    LoadOp,
+    Rect2d,
+    RenderPassDesc,
+    ResourceState,
+    StoreOp,
 };
 use crcbl_shell::{
-    LogicalSize, PanelAnchor, PanelDesc, PanelLayer, Shell, ShellBackend, ShellCaps, ShellEvent,
-    WindowDesc, WindowId, WindowRole,
+    LogicalSize,
+    PanelAnchor,
+    PanelDesc,
+    PanelLayer,
+    Shell,
+    ShellBackend,
+    ShellCaps,
+    ShellEvent,
+    WindowDesc,
+    WindowId,
+    WindowRole,
 };
 
 /// The app id the e2e sway config floats, so the window sits at the centre.

@@ -41,19 +41,50 @@
 //! is what holds this one to the module.
 
 use crcbl_hal::{
-    BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource, BufferDesc, BufferHandle,
-    BufferUsage, ComputePipelineHandle, Device, HalError, ImageViewHandle, ImageViewType,
-    MemoryLocation, PipelineLayoutDesc, PipelineLayoutHandle, ResourceState, SampleType,
-    ShaderStages, check_portable_storage_buffers,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    ComputePipelineHandle,
+    Device,
+    HalError,
+    ImageViewHandle,
+    ImageViewType,
+    MemoryLocation,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    ResourceState,
+    SampleType,
+    ShaderStages,
+    check_portable_storage_buffers,
 };
 use crcbl_shaders::probe::ProbeVolume;
 use crcbl_shaders::probe_gather::{
-    GATHER_PARAMS_BYTES, GATHER_WORKGROUP_SIZE, GatherParams, PRODUCER_STRIDE, PunctualProducer,
+    GATHER_PARAMS_BYTES,
+    GATHER_WORKGROUP_SIZE,
+    GatherParams,
+    PRODUCER_STRIDE,
+    PunctualProducer,
 };
 
-use crate::draw_gen::{bound, compute_pipeline, storage, uniform};
-use crate::graph::{BufferId, ImageId, RenderGraph};
+use crate::draw_gen::{
+    bound,
+    compute_pipeline,
+    storage,
+    uniform,
+};
+use crate::graph::{
+    BufferId,
+    ImageId,
+    RenderGraph,
+};
 use crate::partial::Partial;
 use crate::ssao::cached_group;
 
@@ -524,8 +555,15 @@ fn position_table(volume: &ProbeVolume) -> Vec<u8> {
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod tests {
     use super::*;
-    use crcbl_hal::null::{NullInstance, Recorder};
-    use crcbl_hal::{DeviceDesc, Instance, QueueKind};
+    use crcbl_hal::null::{
+        NullInstance,
+        Recorder,
+    };
+    use crcbl_hal::{
+        DeviceDesc,
+        Instance,
+        QueueKind,
+    };
 
     /// A volume with an unequal count on every axis and two levels, so a table
     /// walked in the wrong order is a different set of numbers rather than the

@@ -46,8 +46,16 @@ use std::time::Duration;
 use crcbl::shell::Shell;
 
 use super::unsaved::Guarded;
-use super::{Drag, Editor};
-use crate::document::{Document, EditError, OverEdits, PlayState};
+use super::{
+    Drag,
+    Editor,
+};
+use crate::document::{
+    Document,
+    EditError,
+    OverEdits,
+    PlayState,
+};
 use crate::panel::Tone;
 
 #[cfg(not(target_arch = "wasm32"))]

@@ -20,10 +20,30 @@ mod swapchain;
 use super::*;
 
 use crate::{
-    BindGroupLayoutEntry, BindingKind, BindingModel, BufferUsage, ClearValue, ColorAttachment,
-    ColorTargetState, DepthStencilState, Extent3d, GeometryPath, ImageAspect,
-    ImageSubresourceRange, ImageViewType, LightingPath, LoadOp, MultisampleState, PrimitiveState,
-    PushConstantRange, ResourceState, SampleType, SemaphoreSignal, ShaderEntry, StoreOp, depth,
+    BindGroupLayoutEntry,
+    BindingKind,
+    BindingModel,
+    BufferUsage,
+    ClearValue,
+    ColorAttachment,
+    ColorTargetState,
+    DepthStencilState,
+    Extent3d,
+    GeometryPath,
+    ImageAspect,
+    ImageSubresourceRange,
+    ImageViewType,
+    LightingPath,
+    LoadOp,
+    MultisampleState,
+    PrimitiveState,
+    PushConstantRange,
+    ResourceState,
+    SampleType,
+    SemaphoreSignal,
+    ShaderEntry,
+    StoreOp,
+    depth,
 };
 
 /// The SPIR-V magic number, so test modules look like modules.

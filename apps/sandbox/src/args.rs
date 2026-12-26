@@ -6,11 +6,20 @@
 
 #[cfg(not(target_arch = "wasm32"))]
 use crcbl::args::Consumed;
-use crcbl::args::{MAX_TICK_HZ, size};
+use crcbl::args::{
+    MAX_TICK_HZ,
+    size,
+};
 use crcbl::backend::GpuBackend;
-use crcbl::engine::{FrameLimit, Pacing};
+use crcbl::engine::{
+    FrameLimit,
+    Pacing,
+};
 
-use crate::app::{CameraMode, Options};
+use crate::app::{
+    CameraMode,
+    Options,
+};
 use crate::stress::Stress;
 
 /// `--help` text, and the definition of the flag set.

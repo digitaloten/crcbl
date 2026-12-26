@@ -23,14 +23,20 @@
 use std::{
     collections::HashMap,
     marker::PhantomData,
-    rc::{Rc, Weak},
+    rc::{
+        Rc,
+        Weak,
+    },
 };
 
 use crate::{
     Steam,
     callbacks::Base,
     client::Client,
-    ffi::{HSteamPipe, SteamApiCall},
+    ffi::{
+        HSteamPipe,
+        SteamApiCall,
+    },
 };
 
 /// The largest answer fetched for a completion nobody registered. No call
@@ -87,7 +93,10 @@ pub(crate) const CALL_ROWS: &[CallRow] = &[
 /// set of answers is this crate's and a game cannot declare one of its own.
 pub(crate) mod private {
     use super::CallRow;
-    use crate::{Steam, client::Client};
+    use crate::{
+        Steam,
+        client::Client,
+    };
 
     /// What makes a type an answer.
     pub trait Answer: Sized {
@@ -373,9 +382,18 @@ impl Steam {
 mod tests {
     use super::*;
     use crate::{
-        AppId, LobbyCreated, LobbyId, LobbyKind, SteamError,
+        AppId,
+        LobbyCreated,
+        LobbyId,
+        LobbyKind,
+        SteamError,
         client::init_on,
-        testing::{self, completion, lobby_created, script},
+        testing::{
+            self,
+            completion,
+            lobby_created,
+            script,
+        },
     };
 
     /// `LobbyCreated_t`'s id and this OS's size.

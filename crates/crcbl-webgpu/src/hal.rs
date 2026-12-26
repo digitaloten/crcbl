@@ -46,7 +46,10 @@ mod tracking;
 #[cfg(test)]
 mod tests;
 
-pub use channel::{HandlePool, SharedChannel};
+pub use channel::{
+    HandlePool,
+    SharedChannel,
+};
 pub use device::WebGpuDevice;
 pub use encoder::WebGpuCommandEncoder;
 pub use instance::WebGpuInstance;

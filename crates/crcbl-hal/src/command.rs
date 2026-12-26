@@ -47,9 +47,23 @@ use core::ops::Range;
 use crcbl_core::Handle;
 
 use crate::{
-    BindGroupHandle, BufferHandle, ComputePipelineHandle, Extent3d, GraphicsPipelineHandle,
-    HalError, ImageHandle, ImageSubresourceLayers, ImageSubresourceRange, ImageViewHandle,
-    IndexFormat, Offset3d, PipelineLayoutHandle, QuerySetHandle, Rect2d, ShaderStages, Viewport,
+    BindGroupHandle,
+    BufferHandle,
+    ComputePipelineHandle,
+    Extent3d,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageHandle,
+    ImageSubresourceLayers,
+    ImageSubresourceRange,
+    ImageViewHandle,
+    IndexFormat,
+    Offset3d,
+    PipelineLayoutHandle,
+    QuerySetHandle,
+    Rect2d,
+    ShaderStages,
+    Viewport,
     device::QueueHandle,
 };
 

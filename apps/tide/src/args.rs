@@ -11,10 +11,18 @@
 //! [`crate::knobs`]' cell, and after that a key, a pause row and a page export
 //! are all editing the same value.
 
-use crcbl::args::{Common, Consumed, binding_from_name, geometry_from_name};
+use crcbl::args::{
+    Common,
+    Consumed,
+    binding_from_name,
+    geometry_from_name,
+};
 use crcbl::engine::ForcedPaths;
 
-use crate::knobs::{self, Knobs};
+use crate::knobs::{
+    self,
+    Knobs,
+};
 use crate::medium::Preset;
 use crate::menu::CameraMode;
 use crate::scene::Scene;
@@ -211,7 +219,10 @@ pub fn parse(args: impl Iterator<Item = String>) -> Invocation {
 
 #[cfg(test)]
 mod tests {
-    use crcbl::hal::{BindingModel, GeometryPath};
+    use crcbl::hal::{
+        BindingModel,
+        GeometryPath,
+    };
 
     use super::*;
 

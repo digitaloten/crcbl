@@ -35,11 +35,27 @@
 
 use crate::harness::Headless;
 use crate::hdr::HdrTarget;
-use crate::mesh_scene::{MESH_EXTENT, mesh_camera, place, render_mesh};
-use crcbl::math::{Mat4, Vec3};
+use crate::mesh_scene::{
+    MESH_EXTENT,
+    mesh_camera,
+    place,
+    render_mesh,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
 use crcbl::render::{
-    Camera, EffectOverride, EffectRequest, ForwardRenderer, InstanceDesc, InstanceHandle,
-    Projection, RenderEffects, SCENE_CLEAR, TransientPool,
+    Camera,
+    EffectOverride,
+    EffectRequest,
+    ForwardRenderer,
+    InstanceDesc,
+    InstanceHandle,
+    Projection,
+    RenderEffects,
+    SCENE_CLEAR,
+    TransientPool,
 };
 use crcbl_shaders::mesh::MOTION_VIEW_SCALE;
 

@@ -7,7 +7,11 @@ use crcbl_store::StorageError;
 use crcbl_store::settings::SettingsStack;
 
 #[cfg(doc)]
-use super::{set_render_scale, set_video, video_effects};
+use super::{
+    set_render_scale,
+    set_video,
+    video_effects,
+};
 
 /// The `[engine.audio]` section, as a dotted key prefix.
 pub const AUDIO_NAMESPACE: &str = "engine.audio";
@@ -82,7 +86,10 @@ pub fn set_audio_gain(stack: &mut SettingsStack, bus: Bus, gain: f32) -> Result<
 mod tests {
     use super::*;
 
-    use crate::settings::tests::{round_trip, stack_from};
+    use crate::settings::tests::{
+        round_trip,
+        stack_from,
+    };
 
     /// **A gain reaches its own bus and no other**, under
     /// [`Bus::settings_key`]'s spelling on both sides.

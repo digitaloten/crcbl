@@ -28,8 +28,19 @@
 //! one-bit AND mask after its pixels that says which show when the pixels
 //! carry no alpha. The `ico` module reads that form through this one.
 
-use crate::raw::{AllZeroAlpha, Alpha, ChannelOrder, RawPixels, RowOrder, convert};
-use crate::{ImageError, Limits, Rgba8Image};
+use crate::raw::{
+    AllZeroAlpha,
+    Alpha,
+    ChannelOrder,
+    RawPixels,
+    RowOrder,
+    convert,
+};
+use crate::{
+    ImageError,
+    Limits,
+    Rgba8Image,
+};
 
 /// The size of `BITMAPFILEHEADER`, before the DIB header.
 const FILE_HEADER: usize = 14;

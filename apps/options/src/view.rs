@@ -15,7 +15,10 @@
 //! lines, so that is a string a frame can afford.
 
 use crcbl::store::settings::SettingsStack;
-use crcbl::ui::{DebugModule, DebugSection};
+use crcbl::ui::{
+    DebugModule,
+    DebugSection,
+};
 
 /// What the panel's heading says.
 pub const TITLE: &str = "settings file";

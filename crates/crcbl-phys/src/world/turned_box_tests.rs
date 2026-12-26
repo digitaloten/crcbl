@@ -10,12 +10,27 @@ use core::f64::consts::FRAC_PI_4;
 
 use glam::DVec3;
 
-use crate::broadphase::{Ray, Segment};
-use crate::collider::{Aabb, BoxCollider, Capsule, LyingCapsule};
-use crate::components::{ColliderComponent, RigidBody, Transform};
+use crate::broadphase::{
+    Ray,
+    Segment,
+};
+use crate::collider::{
+    Aabb,
+    BoxCollider,
+    Capsule,
+    LyingCapsule,
+};
+use crate::components::{
+    ColliderComponent,
+    RigidBody,
+    Transform,
+};
 use crate::system::PhysicsSystem;
 
-use super::{PhysicsWorld, QueryFilter};
+use super::{
+    PhysicsWorld,
+    QueryFilter,
+};
 
 /// A quarter of a half turn about `+Y`.
 fn eighth_turn() -> glam::DQuat {

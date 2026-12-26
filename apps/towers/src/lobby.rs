@@ -79,19 +79,45 @@ use std::net::SocketAddr;
 use std::time::Duration;
 
 use crcbl::core::input::KeyCode;
-use crcbl::lan::lobby::{self, LobbyChoice, LobbyNotice, LobbyPick, PickRefused};
-use crcbl::lan::{LanBind, LanClient, LanGame};
+use crcbl::lan::lobby::{
+    self,
+    LobbyChoice,
+    LobbyNotice,
+    LobbyPick,
+    PickRefused,
+};
+use crcbl::lan::{
+    LanBind,
+    LanClient,
+    LanGame,
+};
 use crcbl::net::PlayerId;
 use crcbl::net::udp::discovery::Browser;
-use crcbl::ui::menu::{Caption, Menu, MenuItem};
+use crcbl::ui::menu::{
+    Caption,
+    Menu,
+    MenuItem,
+};
 
 pub use crcbl::lan::lobby::Unjoinable;
 
 use crate::game::Game;
-use crate::lan::{JOIN_TIMEOUT, Joining};
+use crate::lan::{
+    JOIN_TIMEOUT,
+    Joining,
+};
 use crate::map::Map;
-use crate::menu::{CONNECT_ID, CONTINUE_ID, FIRST_LISTED_ID, HOST_ID, SOLO_ID};
-use crate::save::{Checkpoint, SaveError};
+use crate::menu::{
+    CONNECT_ID,
+    CONTINUE_ID,
+    FIRST_LISTED_ID,
+    HOST_ID,
+    SOLO_ID,
+};
+use crate::save::{
+    Checkpoint,
+    SaveError,
+};
 use crate::wave::WAVES;
 
 /// The lobby's heading.

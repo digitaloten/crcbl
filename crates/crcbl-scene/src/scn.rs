@@ -102,22 +102,47 @@
 //!   (`docs/tooling.md`).
 
 use std::any::type_name;
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{
+    BTreeMap,
+    BTreeSet,
+    HashMap,
+};
 use std::fmt;
 use std::marker::PhantomData;
 use std::path::Path;
 
 use serde::de::DeserializeOwned;
-use serde::{Deserialize, Deserializer, Serialize};
+use serde::{
+    Deserialize,
+    Deserializer,
+    Serialize,
+};
 
-use crcbl_assets::{AssetSource, StorageError};
-use crcbl_ecs::{ComponentHash, Entity, System, World};
+use crcbl_assets::{
+    AssetSource,
+    StorageError,
+};
+use crcbl_ecs::{
+    ComponentHash,
+    Entity,
+    System,
+    World,
+};
 
 pub mod names;
 pub mod reload;
 
-pub use names::{EntityName, MAX_NAME_CHARS, NameError};
-pub use reload::{ChunkDiff, RowChange, chunk_text, diff_chunk};
+pub use names::{
+    EntityName,
+    MAX_NAME_CHARS,
+    NameError,
+};
+pub use reload::{
+    ChunkDiff,
+    RowChange,
+    chunk_text,
+    diff_chunk,
+};
 
 // ---------------------------------------------------------------------------
 // Ids

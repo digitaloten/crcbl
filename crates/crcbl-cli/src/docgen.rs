@@ -7,21 +7,53 @@
 //! nothing else. Its texts come out of the `--help` ones, and the tests at the
 //! end hold its commands and options to the parser's.
 
-use std::io::{self, Write};
+use std::io::{
+    self,
+    Write,
+};
 use std::process::ExitCode;
 
-use clap::builder::{EnumValueParser, PossibleValue};
-use clap::{Arg, ArgAction, ArgGroup, Command};
-use clap_complete::{Generator as _, Shell};
+use clap::builder::{
+    EnumValueParser,
+    PossibleValue,
+};
+use clap::{
+    Arg,
+    ArgAction,
+    ArgGroup,
+    Command,
+};
+use clap_complete::{
+    Generator as _,
+    Shell,
+};
 
 use crate::args::{
-    BENCH_USAGE, BUILD_USAGE, CRPIX_USAGE, Docs, IMPORT_USAGE, LOD_USAGE, NEW_USAGE, PROFILE_USAGE,
-    REPLAY_USAGE, RUN_USAGE, SCENARIO_FLAGS, SCENARIOS, SCENES, SCREENSHOT_USAGE, SETTINGS_USAGE,
-    SIM_USAGE, USAGE, scene_name,
+    BENCH_USAGE,
+    BUILD_USAGE,
+    CRPIX_USAGE,
+    Docs,
+    IMPORT_USAGE,
+    LOD_USAGE,
+    NEW_USAGE,
+    PROFILE_USAGE,
+    REPLAY_USAGE,
+    RUN_USAGE,
+    SCENARIO_FLAGS,
+    SCENARIOS,
+    SCENES,
+    SCREENSHOT_USAGE,
+    SETTINGS_USAGE,
+    SIM_USAGE,
+    USAGE,
+    scene_name,
 };
 use crate::report::EXIT_FAILED;
 use crate::save_args::SAVE_USAGE;
-use crate::scene_args::{EDIT_USAGE, SCENE_USAGE};
+use crate::scene_args::{
+    EDIT_USAGE,
+    SCENE_USAGE,
+};
 
 /// Prints or writes what a documentation flag asks for.
 pub fn run(docs: &Docs) -> ExitCode {
@@ -491,7 +523,10 @@ mod tests {
     use clap::ValueEnum as _;
 
     use super::*;
-    use crate::args::{Invocation, parse};
+    use crate::args::{
+        Invocation,
+        parse,
+    };
 
     fn built() -> Command {
         let mut command = command();

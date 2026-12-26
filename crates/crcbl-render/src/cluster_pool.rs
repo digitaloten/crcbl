@@ -30,9 +30,22 @@
 //! [`MeshPool`](crate::mesh_pool::MeshPool): the geometry pools are every
 //! device's, and these are one path's.
 
-use crcbl_hal::{BufferDesc, BufferHandle, BufferUsage, Device, HalError, MemoryLocation};
-use crcbl_shaders::cluster_select::{self, ClusterSelect};
-use crcbl_shaders::meshlet::{self, MeshClusters};
+use crcbl_hal::{
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    Device,
+    HalError,
+    MemoryLocation,
+};
+use crcbl_shaders::cluster_select::{
+    self,
+    ClusterSelect,
+};
+use crcbl_shaders::meshlet::{
+    self,
+    MeshClusters,
+};
 
 /// Where one mesh's clusters live in [`ClusterPool::clusters`].
 ///
@@ -292,8 +305,15 @@ impl ClusterPool {
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod tests {
     use super::*;
-    use crcbl_hal::null::{NullInstance, Recorder};
-    use crcbl_hal::{DeviceDesc, Instance, QueueKind};
+    use crcbl_hal::null::{
+        NullInstance,
+        Recorder,
+    };
+    use crcbl_hal::{
+        DeviceDesc,
+        Instance,
+        QueueKind,
+    };
 
     fn open() -> (Recorder, Box<dyn Device>) {
         let recorder = Recorder::new();

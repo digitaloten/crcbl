@@ -33,9 +33,16 @@
 //! [`crate::tree::focus`] for when `:focus`, `:engaged` and `:disabled` are
 //! set, and [`crate::tree::widgets`] for `:checked` and `:open`.
 
-use core::ops::{BitAnd, BitOr};
+use core::ops::{
+    BitAnd,
+    BitOr,
+};
 
-use cssparser::{ParseError, Parser, Token};
+use cssparser::{
+    ParseError,
+    Parser,
+    Token,
+};
 
 /// A set of pseudo-classes, as bits: a node's state, or what a selector
 /// tests.

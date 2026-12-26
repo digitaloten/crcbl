@@ -69,11 +69,17 @@ use core::fmt;
 use std::collections::HashMap;
 use std::path::Path;
 
-use crcbl_core::{Handle, Pool};
+use crcbl_core::{
+    Handle,
+    Pool,
+};
 use crcbl_store::StorageError;
 use crcbl_store::web::canonical_key;
 
-use crate::{AssetId, AssetSource};
+use crate::{
+    AssetId,
+    AssetSource,
+};
 
 /// A reference to an entry in an [`AssetRegistry`].
 ///

@@ -1,6 +1,10 @@
 //! Tab completion over the gathered table.
 
-use crate::registry::{Entry, Registry, cmp_names};
+use crate::registry::{
+    Entry,
+    Registry,
+    cmp_names,
+};
 use crate::value::Kind;
 
 /// What `Tab` fills in, and what it could have filled in.

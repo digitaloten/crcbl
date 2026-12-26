@@ -4,20 +4,38 @@
 use std::path::Path;
 use std::sync::mpsc::Sender;
 
-use windows::Win32::Foundation::{CloseHandle, HANDLE, S_OK};
+use windows::Win32::Foundation::{
+    CloseHandle,
+    HANDLE,
+    S_OK,
+};
 use windows::Win32::Media::Audio::{
-    IAudioSessionControl, IAudioSessionControl2, ISimpleAudioVolume,
+    IAudioSessionControl,
+    IAudioSessionControl2,
+    ISimpleAudioVolume,
 };
 use windows::Win32::System::Threading::{
-    OpenProcess, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION, QueryFullProcessImageNameW,
+    OpenProcess,
+    PROCESS_NAME_WIN32,
+    PROCESS_QUERY_LIMITED_INFORMATION,
+    QueryFullProcessImageNameW,
 };
-use windows::core::{Interface as _, PWSTR, Result};
+use windows::core::{
+    Interface as _,
+    PWSTR,
+    Result,
+};
 
 use super::Message;
 use super::com;
 use super::notify::EventsWatch;
 use crate::level;
-use crate::model::{DeviceId, Direction, Stream, StreamId};
+use crate::model::{
+    DeviceId,
+    Direction,
+    Stream,
+    StreamId,
+};
 
 /// The name [`application`] gives Windows' own sounds' session.
 const SYSTEM_SOUNDS: &str = "System sounds";

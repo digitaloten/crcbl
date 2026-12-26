@@ -115,20 +115,66 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use crcbl_hal::{
-    AcquiredFrame, CommandBufferHandle, CompositeAlpha, DeviceDesc, DisplayTiming, Features,
-    Format, HalError, PresentInfo, PresentMode, QueueHandle, QueueKind, SemaphoreDesc,
-    SemaphoreHandle, SemaphoreKind, SemaphoreSignal, SemaphoreWait, SubmitInfo, SurfaceError,
-    SurfaceHandle, SwapchainDesc, SwapchainHandle,
+    AcquiredFrame,
+    CommandBufferHandle,
+    CompositeAlpha,
+    DeviceDesc,
+    DisplayTiming,
+    Features,
+    Format,
+    HalError,
+    PresentInfo,
+    PresentMode,
+    QueueHandle,
+    QueueKind,
+    SemaphoreDesc,
+    SemaphoreHandle,
+    SemaphoreKind,
+    SemaphoreSignal,
+    SemaphoreWait,
+    SubmitInfo,
+    SurfaceError,
+    SurfaceHandle,
+    SwapchainDesc,
+    SwapchainHandle,
 };
-use crcbl_hal::{Device, Instance};
-use crcbl_shell::{PhysicalSize, PresentHook, Shell, ShellError, ShellEvent, WindowId};
+use crcbl_hal::{
+    Device,
+    Instance,
+};
+use crcbl_shell::{
+    PhysicalSize,
+    PresentHook,
+    Shell,
+    ShellError,
+    ShellEvent,
+    WindowId,
+};
 
-use crate::adapter::{ADAPTER_ENV_VAR, AdapterPick, Choice, PinMiss, PowerPreference};
-use crate::backend::{GpuBackend, PendingInstance};
-use crate::gpu_choice::{ChoiceOutcome, GpuChoice, Ignored};
+use crate::adapter::{
+    ADAPTER_ENV_VAR,
+    AdapterPick,
+    Choice,
+    PinMiss,
+    PowerPreference,
+};
+use crate::backend::{
+    GpuBackend,
+    PendingInstance,
+};
+use crate::gpu_choice::{
+    ChoiceOutcome,
+    GpuChoice,
+    Ignored,
+};
 #[cfg(not(target_arch = "wasm32"))]
 use crate::readback::{
-    ReadbackError, ReadbackLayout, Rgba8Frame, record_image_readback, to_rgba8, wait_for_readback,
+    ReadbackError,
+    ReadbackLayout,
+    Rgba8Frame,
+    record_image_readback,
+    to_rgba8,
+    wait_for_readback,
 };
 
 use adapter_walk::StartRefusal;

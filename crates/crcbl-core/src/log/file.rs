@@ -31,9 +31,19 @@
 //! milliseconds per line to guard against the machine losing power, which is not
 //! what takes a game down.
 
-use std::fs::{self, File};
-use std::io::{self, Write as _};
-use std::path::{Component, Path, PathBuf};
+use std::fs::{
+    self,
+    File,
+};
+use std::io::{
+    self,
+    Write as _,
+};
+use std::path::{
+    Component,
+    Path,
+    PathBuf,
+};
 
 /// How many earlier runs' logs survive a start-up rotation, beside the current
 /// run's.

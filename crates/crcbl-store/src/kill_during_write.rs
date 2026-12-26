@@ -24,18 +24,43 @@
 use std::env;
 use std::ffi::OsStr;
 use std::fs;
-use std::io::{self, BufRead as _, BufReader, Read as _, Write as _};
-use std::path::{Path, PathBuf};
-use std::process::{Child, ExitStatus, Stdio};
+use std::io::{
+    self,
+    BufRead as _,
+    BufReader,
+    Read as _,
+    Write as _,
+};
+use std::path::{
+    Path,
+    PathBuf,
+};
+use std::process::{
+    Child,
+    ExitStatus,
+    Stdio,
+};
 use std::sync::mpsc;
 use std::thread;
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use crcbl_core::TickId;
 use crcbl_net::types::SectorId;
 
-use crate::save::{SaveHeader, SaveReader, SaveWriter, SectorSave};
-use crate::{MemoryStorage, NativeStorage, StorageSource};
+use crate::save::{
+    SaveHeader,
+    SaveReader,
+    SaveWriter,
+    SectorSave,
+};
+use crate::{
+    MemoryStorage,
+    NativeStorage,
+    StorageSource,
+};
 
 /// Set on a child to the [`KillPoint::name`] it stops at.
 const KILL_AT: &str = "CRCBL_STORE_KILL_AT";

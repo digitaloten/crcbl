@@ -1,7 +1,11 @@
 //! Voice over the fake microphone and decoder.
 
 use super::*;
-use crate::{AppId, client::init_on, testing};
+use crate::{
+    AppId,
+    client::init_on,
+    testing,
+};
 
 fn steam() -> Steam {
     init_on(testing::fake_lib(), AppId(480)).unwrap()

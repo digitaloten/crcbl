@@ -21,9 +21,20 @@ use std::path::Path;
 
 use crcbl::assets::AssetSource;
 use crcbl::reflect::Value;
-use crcbl::registry::{OrientedBox, Placement, Registry};
-use crcbl::scene::scn::{SceneEntityId, ScnError};
-use crcbl_editor::{Document, EditCommand, EditError};
+use crcbl::registry::{
+    OrientedBox,
+    Placement,
+    Registry,
+};
+use crcbl::scene::scn::{
+    SceneEntityId,
+    ScnError,
+};
+use crcbl_editor::{
+    Document,
+    EditCommand,
+    EditError,
+};
 
 /// `apps/breakout`'s vocabulary, registered by the game itself.
 fn breakout_registry() -> Registry {

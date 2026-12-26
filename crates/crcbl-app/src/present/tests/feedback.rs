@@ -27,7 +27,10 @@ const NO_FEEDBACK_LINE: &str = "hal: no present feedback";
 #[test]
 fn a_device_that_can_observe_presents_says_so() {
     use crcbl_hal::null::NullInstance;
-    use crcbl_hal::{DeviceCaps, Limits};
+    use crcbl_hal::{
+        DeviceCaps,
+        Limits,
+    };
 
     let logs = crcbl_core::log::capture();
     let (_shell, mut gpu) = open_null_context(

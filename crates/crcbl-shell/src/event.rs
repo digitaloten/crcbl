@@ -61,13 +61,26 @@ use std::path::PathBuf;
 
 use crcbl_core::EventTime;
 use crcbl_core::input::{
-    ButtonState, ContactId, DeviceId, Keysym, Modifiers, PointerButton, Scancode, ScrollDelta,
+    ButtonState,
+    ContactId,
+    DeviceId,
+    Keysym,
+    Modifiers,
+    PointerButton,
+    Scancode,
+    ScrollDelta,
     TouchPhase,
 };
 
 use crate::{
-    ClipboardContent, ClipboardRequestId, KeyCode, MonitorId, PhysicalPoint, PhysicalSize,
-    ReceivedMime, WindowId,
+    ClipboardContent,
+    ClipboardRequestId,
+    KeyCode,
+    MonitorId,
+    PhysicalPoint,
+    PhysicalSize,
+    ReceivedMime,
+    WindowId,
 };
 
 /// Something the window system reported.

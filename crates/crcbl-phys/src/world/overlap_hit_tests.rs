@@ -7,17 +7,36 @@
 use core::f64::consts::FRAC_PI_2;
 
 use crcbl_core::rand::hash_unit;
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
-use crate::collider::{BoxCollider, Capsule, Sphere};
+use crate::collider::{
+    BoxCollider,
+    Capsule,
+    Sphere,
+};
 use crate::components::Transform;
-use crate::compound_shape::{CompoundPart, CompoundShape};
+use crate::compound_shape::{
+    CompoundPart,
+    CompoundShape,
+};
 use crate::integrator::rotation_from_scaled_axis;
 use crate::mesh::TriangleMesh;
-use crate::query::{self, OverlapHit, TurnedCapsule};
+use crate::query::{
+    self,
+    OverlapHit,
+    TurnedCapsule,
+};
 
 use super::tests::ids_of;
-use super::{ColliderId, PhysicsWorld, QueryFilter, QueryScratch};
+use super::{
+    ColliderId,
+    PhysicsWorld,
+    QueryFilter,
+    QueryScratch,
+};
 
 /// How closely a measured answer has to agree with one worked out by hand.
 const EXACT: f64 = 1e-12;

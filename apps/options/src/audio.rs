@@ -44,7 +44,11 @@
 use std::sync::Arc;
 
 use crcbl::audio::AudioStream;
-use crcbl::audio::mixer::{Bus, Mixer, SoundBank};
+use crcbl::audio::mixer::{
+    Bus,
+    Mixer,
+    SoundBank,
+};
 use crcbl::audio::synth;
 use crcbl::ui::menu::Slider;
 

@@ -7,14 +7,22 @@
 //! check; `docs/backlog/phys-contact-solver-leftovers.md`
 //! records the missing hull collider.
 
-use core::f64::consts::{FRAC_PI_2, FRAC_PI_4, SQRT_2};
+use core::f64::consts::{
+    FRAC_PI_2,
+    FRAC_PI_4,
+    SQRT_2,
+};
 
 use glam::DVec3;
 
 use super::*;
 use crate::collider::BoxCollider;
 use crate::integrator::rotation_from_scaled_axis;
-use crate::query::{TurnedCapsule, sphere_overlap_vs_box, sphere_overlap_vs_turned_capsule};
+use crate::query::{
+    TurnedCapsule,
+    sphere_overlap_vs_box,
+    sphere_overlap_vs_turned_capsule,
+};
 
 /// How closely a measured answer has to agree with one worked out by hand.
 /// The inputs are chosen so every answer is a few roundings from exact.

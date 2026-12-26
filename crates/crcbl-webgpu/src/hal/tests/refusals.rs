@@ -1,7 +1,12 @@
 //! Unsupported capability, unwired op, and timeline semaphore refusal tests.
 
 use crcbl_core::Handle;
-use crcbl_hal::{CommandEncoderDesc, Device, HalError, QueueKind};
+use crcbl_hal::{
+    CommandEncoderDesc,
+    Device,
+    HalError,
+    QueueKind,
+};
 
 use super::*;
 
@@ -85,7 +90,14 @@ fn needed_but_unwired_device_methods_refuse_loudly() {
 /// value.
 #[test]
 fn a_capability_declared_unsupported_is_refused_by_its_own_call() {
-    use crcbl_hal::{Capability, QueryKind, QuerySetDesc, SemaphoreDesc, SemaphoreKind, Support};
+    use crcbl_hal::{
+        Capability,
+        QueryKind,
+        QuerySetDesc,
+        SemaphoreDesc,
+        SemaphoreKind,
+        Support,
+    };
 
     let (_channel, device) = device_on_fresh_channel();
 
@@ -196,7 +208,11 @@ fn a_capability_declared_unsupported_is_refused_by_its_own_call() {
 /// `PolygonModeLine`.
 #[test]
 fn an_encoder_verb_declared_unsupported_is_refused_at_finish() {
-    use crcbl_hal::{Capability, DrawIndirectCount, Support};
+    use crcbl_hal::{
+        Capability,
+        DrawIndirectCount,
+        Support,
+    };
 
     let (_channel, device) = device_on_fresh_channel();
     let queue = device
@@ -279,7 +295,13 @@ fn an_encoder_verb_declared_unsupported_is_refused_at_finish() {
 /// behaviour is what this whole enum exists to stop.
 #[test]
 fn the_timeline_semaphore_calls_refuse_instead_of_succeeding_at_nothing() {
-    use crcbl_hal::{Capability, SemaphoreDesc, SemaphoreKind, SemaphoreWait, Support};
+    use crcbl_hal::{
+        Capability,
+        SemaphoreDesc,
+        SemaphoreKind,
+        SemaphoreWait,
+        Support,
+    };
 
     let (_channel, device) = device_on_fresh_channel();
 

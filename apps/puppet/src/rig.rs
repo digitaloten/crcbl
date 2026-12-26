@@ -74,9 +74,21 @@
 
 use std::borrow::Cow;
 
-use crcbl::anim::{Channel, Clip, Interpolation, Joint, Skeleton, Track, Trs};
+use crcbl::anim::{
+    Channel,
+    Clip,
+    Interpolation,
+    Joint,
+    Skeleton,
+    Track,
+    Trs,
+};
 use crcbl::greybox::platform;
-use crcbl::math::{Mat4, Quat, Vec3};
+use crcbl::math::{
+    Mat4,
+    Quat,
+    Vec3,
+};
 use crcbl::render::scene::Geometry;
 use crcbl::shaders::mesh::VERTEX_STRIDE;
 use crcbl::shaders::skinning::SkinBinding;
@@ -659,10 +671,27 @@ fn stride(gait: &Gait) -> Clip {
 #[cfg(test)]
 mod tests {
     use super::{
-        HEIGHT, JOINTS, JUMP_TUCK_S, PARTS, REACH, ROOT, RUN_CYCLE_S, WALK_CYCLE_S, clip, idle,
-        jump, parts, positions, run, skeleton, walk,
+        HEIGHT,
+        JOINTS,
+        JUMP_TUCK_S,
+        PARTS,
+        REACH,
+        ROOT,
+        RUN_CYCLE_S,
+        WALK_CYCLE_S,
+        clip,
+        idle,
+        jump,
+        parts,
+        positions,
+        run,
+        skeleton,
+        walk,
     };
-    use crcbl::anim::{Palette, Pose};
+    use crcbl::anim::{
+        Palette,
+        Pose,
+    };
     use crcbl::math::Vec3;
 
     #[test]

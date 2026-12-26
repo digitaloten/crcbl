@@ -11,9 +11,18 @@
 //! that touches a position.
 
 use core::fmt;
-use core::ops::{Add, AddAssign, Sub, SubAssign};
+use core::ops::{
+    Add,
+    AddAssign,
+    Sub,
+    SubAssign,
+};
 
-use glam::{DVec3, I64Vec3, Vec3};
+use glam::{
+    DVec3,
+    I64Vec3,
+    Vec3,
+};
 
 /// Base-2 logarithm of [`SECTOR_SIZE`].
 ///

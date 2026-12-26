@@ -25,17 +25,42 @@
 //! dismiss on it, because there the click moves the keyboard.
 
 use crate::{
-    LogicalRect, LogicalSize, PointerMode, PopupDesc, PopupInput, PopupPlacement, ShellBackend,
-    ShellError, WindowConfiguration, WindowDesc, WindowId,
+    LogicalRect,
+    LogicalSize,
+    PointerMode,
+    PopupDesc,
+    PopupInput,
+    PopupPlacement,
+    ShellBackend,
+    ShellError,
+    WindowConfiguration,
+    WindowDesc,
+    WindowId,
 };
 use core::ptr;
 
 use super::ffi::WlProxy;
 use super::present::WlPresent;
 use super::protocol::layer_shell::zwlr_layer_surface_v1;
-use super::protocol::wayland::{wl_compositor, wl_region, wl_surface};
-use super::protocol::xdg_shell::{xdg_popup, xdg_positioner, xdg_surface, xdg_wm_base};
-use super::{ObjectKind, PendingConfigure, WaylandShell, WlWindow, optional, round_logical};
+use super::protocol::wayland::{
+    wl_compositor,
+    wl_region,
+    wl_surface,
+};
+use super::protocol::xdg_shell::{
+    xdg_popup,
+    xdg_positioner,
+    xdg_surface,
+    xdg_wm_base,
+};
+use super::{
+    ObjectKind,
+    PendingConfigure,
+    WaylandShell,
+    WlWindow,
+    optional,
+    round_logical,
+};
 
 /// The positioner's anchor edge, gravity and constraint adjustments for a
 /// placement.
@@ -47,7 +72,11 @@ use super::{ObjectKind, PendingConfigure, WaylandShell, WlWindow, optional, roun
 /// on, so a menu at the screen's edge stays whole; resizing it is left out,
 /// because the program drew it for the size it asked.
 const fn positioner_of(placement: PopupPlacement) -> (u32, u32, u32) {
-    use xdg_positioner::{anchor, constraint_adjustment as adjust, gravity};
+    use xdg_positioner::{
+        anchor,
+        constraint_adjustment as adjust,
+        gravity,
+    };
     match placement {
         PopupPlacement::Below => (
             anchor::BOTTOM_LEFT,
@@ -350,7 +379,10 @@ impl WaylandShell {
 
 #[cfg(test)]
 mod tests {
-    use super::{extent, positioner_of};
+    use super::{
+        extent,
+        positioner_of,
+    };
     use crate::PopupPlacement;
 
     #[test]

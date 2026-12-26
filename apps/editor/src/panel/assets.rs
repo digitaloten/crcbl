@@ -34,7 +34,13 @@ use std::path::Path;
 use crcbl::assets::AssetSource;
 use crcbl::math::Vec2;
 use crcbl::scene_mesh::is_mesh_asset;
-use crcbl::ui::tree::{NodeKey, OutlinerId, OutlinerOptions, OutlinerState, Ui};
+use crcbl::ui::tree::{
+    NodeKey,
+    OutlinerId,
+    OutlinerOptions,
+    OutlinerState,
+    Ui,
+};
 
 /// How many folders down the walk goes from the source's root.
 pub const MAX_DEPTH: usize = 8;

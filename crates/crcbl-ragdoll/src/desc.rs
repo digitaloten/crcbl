@@ -54,16 +54,42 @@
 
 use std::collections::HashMap;
 
-use crcbl_anim::{Pose, Skeleton};
+use crcbl_anim::{
+    Pose,
+    Skeleton,
+};
 use crcbl_phys::Transform;
-use glam::{DVec3, Mat4};
-use serde::{Deserialize, Serialize};
+use glam::{
+    DVec3,
+    Mat4,
+};
+use serde::{
+    Deserialize,
+    Serialize,
+};
 
-use crate::frames::{body_worlds, overlapping_pairs, rigid_frames};
-use crate::limits::{SoftRange, SoftSwing, SwingTwist};
+use crate::frames::{
+    body_worlds,
+    overlapping_pairs,
+    rigid_frames,
+};
+use crate::limits::{
+    SoftRange,
+    SoftSwing,
+    SwingTwist,
+};
 use crate::rig::{
-    BodyShape, RagdollRig, RigBody, RigError, RigJoint, RigJointKind, compose, has_default_roll,
-    inverse, joint_rotation, rotation_onto,
+    BodyShape,
+    RagdollRig,
+    RigBody,
+    RigError,
+    RigJoint,
+    RigJointKind,
+    compose,
+    has_default_roll,
+    inverse,
+    joint_rotation,
+    rotation_onto,
 };
 
 /// A body's shape in the file.
@@ -248,7 +274,12 @@ impl TryFrom<JointKindFile> for JointKindDesc {
 /// `Some(...)` — and left out for `None`, which `skip_serializing_if` and
 /// `default` on the field see to.
 mod bare {
-    use serde::{Deserialize, Deserializer, Serialize, Serializer};
+    use serde::{
+        Deserialize,
+        Deserializer,
+        Serialize,
+        Serializer,
+    };
 
     pub(super) fn serialize<S: Serializer, T: Serialize>(
         value: &Option<T>,

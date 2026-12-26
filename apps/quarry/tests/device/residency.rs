@@ -1,7 +1,13 @@
 //! Residency, the frame, and the cut — milestone 1 and the first half of 2.
 
 use crate::harness::{
-    COARSE_BUDGET, DEFAULT_BUDGET, DOMINATED, Levels, MIXING_BUDGET, Quarry, draw_and_measure,
+    COARSE_BUDGET,
+    DEFAULT_BUDGET,
+    DOMINATED,
+    Levels,
+    MIXING_BUDGET,
+    Quarry,
+    draw_and_measure,
 };
 
 /// **The quarry face is a scene a `ForwardRenderer` accepts.**

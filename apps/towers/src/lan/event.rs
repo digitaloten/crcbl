@@ -25,7 +25,10 @@
 //! a host of a newer build may tell it things it cannot act on.
 
 use crate::game::Refusal;
-use crate::map::{Map, MapWireError};
+use crate::map::{
+    Map,
+    MapWireError,
+};
 
 /// The envelope's layout, which every event starts with.
 pub const VERSION: u8 = 1;

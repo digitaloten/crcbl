@@ -56,14 +56,31 @@
 //!
 //! [`HostedGame::captures_input`]: crate::engine::HostedGame::captures_input
 
-use crate::core::input::{KeyCode, PointerButton};
+use crate::core::input::{
+    KeyCode,
+    PointerButton,
+};
 use crate::input::{
-    ActionMap, Binding, DefaultLabels, GamepadEvent, GamepadId, HintLabels, PadButton, PadButtons,
+    ActionMap,
+    Binding,
+    DefaultLabels,
+    GamepadEvent,
+    GamepadId,
+    HintLabels,
+    PadButton,
+    PadButtons,
     PadKind,
 };
-use crate::store::profile::{Profile, ProfileStore};
+use crate::store::profile::{
+    Profile,
+    ProfileStore,
+};
 use crcbl_ui::WidgetId;
-use crcbl_ui::menu::{Caption, Menu, MenuItem};
+use crcbl_ui::menu::{
+    Caption,
+    Menu,
+    MenuItem,
+};
 
 /// One action a page offers: its name in the map and in the profile, and the
 /// label its row wears.

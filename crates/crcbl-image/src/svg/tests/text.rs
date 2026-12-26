@@ -5,16 +5,40 @@
 
 use std::path::PathBuf;
 
-use crcbl_font::{FontMatch, FontQuery, FontStyle};
-use skrifa::instance::{LocationRef, Size};
-use skrifa::metrics::{GlyphMetrics, Metrics};
-use skrifa::outline::{DrawSettings, OutlinePen};
-use skrifa::{FontRef, GlyphId, MetadataProvider};
+use crcbl_font::{
+    FontMatch,
+    FontQuery,
+    FontStyle,
+};
+use skrifa::instance::{
+    LocationRef,
+    Size,
+};
+use skrifa::metrics::{
+    GlyphMetrics,
+    Metrics,
+};
+use skrifa::outline::{
+    DrawSettings,
+    OutlinePen,
+};
+use skrifa::{
+    FontRef,
+    GlyphId,
+    MetadataProvider,
+};
 
 use super::*;
 use crate::svg::render::text::MAX_CHARACTERS;
-use crate::svg::text::faces::{FontSource, MAX_FACES, MAX_LOOKUPS};
-use crate::svg::{render, xml};
+use crate::svg::text::faces::{
+    FontSource,
+    MAX_FACES,
+    MAX_LOOKUPS,
+};
+use crate::svg::{
+    render,
+    xml,
+};
 
 const ATKINSON_PATH: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),

@@ -2,10 +2,19 @@ use std::collections::BTreeMap;
 use std::time::Duration;
 
 use crcbl_net::auth::SessionCrypto;
-use crcbl_net::{InMemoryTransport, MAX_SCENE_PART_BYTES, MessageKind, ScenePart};
+use crcbl_net::{
+    InMemoryTransport,
+    MAX_SCENE_PART_BYTES,
+    MessageKind,
+    ScenePart,
+};
 
 use super::*;
-use crate::tests::{TICK, client, connect};
+use crate::tests::{
+    TICK,
+    client,
+    connect,
+};
 
 fn files(len: usize) -> BTreeMap<String, String> {
     BTreeMap::from([

@@ -27,19 +27,43 @@
 //! words. The UI loads the target rather than clearing it, so it has to be
 //! declared after the frame it composites over.
 
-use crcbl::engine::{FrameOutcome, GpuContext, GpuContextDesc, GpuError, GpuOptions};
-use crcbl::hal::{CommandEncoderDesc, HalError};
-use crcbl::math::{DVec3, Mat4};
+use crcbl::engine::{
+    FrameOutcome,
+    GpuContext,
+    GpuContextDesc,
+    GpuError,
+    GpuOptions,
+};
+use crcbl::hal::{
+    CommandEncoderDesc,
+    HalError,
+};
+use crcbl::math::{
+    DVec3,
+    Mat4,
+};
 use crcbl::render::{
-    Camera, DirectionalLight, ForwardRenderer, MAX_TIMED_PASSES, PassTimers, RenderGraph, Skinning,
-    SkinningDesc, SkinningError, TransientPool, UiRenderer,
+    Camera,
+    DirectionalLight,
+    ForwardRenderer,
+    MAX_TIMED_PASSES,
+    PassTimers,
+    RenderGraph,
+    Skinning,
+    SkinningDesc,
+    SkinningError,
+    TransientPool,
+    UiRenderer,
 };
 use crcbl::shell::WindowId;
 use crcbl::ui::draw_list::DrawList;
 use crcbl::ui::menu::MenuSkin;
 use crcbl::ui::text::FontAtlas;
 
-use crate::map::{self, Map};
+use crate::map::{
+    self,
+    Map,
+};
 
 const FRAMES_IN_FLIGHT: usize = crcbl::engine::FRAMES_IN_FLIGHT;
 

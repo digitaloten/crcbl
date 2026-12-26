@@ -32,12 +32,20 @@
 //! [module docs]: crcbl_scene::gltf_fixture
 
 use std::fs;
-use std::io::{ErrorKind, Write};
+use std::io::{
+    ErrorKind,
+    Write,
+};
 use std::path::Path;
 use std::process::ExitCode;
 
 use crcbl_assets::DirSource;
-use crcbl_scene::gltf_fixture::{BIN_CHUNK_BUFFER, glb, triangle_bin, triangle_json};
+use crcbl_scene::gltf_fixture::{
+    BIN_CHUNK_BUFFER,
+    glb,
+    triangle_bin,
+    triangle_json,
+};
 use crcbl_scene::gltf_import::import_gltf;
 
 const USAGE: &str = "\

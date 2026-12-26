@@ -21,9 +21,25 @@ use std::panic::Location;
 
 use self::sealed::Sealed;
 use super::number_entry::NumberEntry;
-use super::{Ui, WidgetKind, WidgetState, clamp_to, typed};
-use crate::style::{Declaration, PseudoClasses};
-use crate::tree::{Behavior, Direction, Engagement, LengthAuto, NavStep, Response};
+use super::{
+    Ui,
+    WidgetKind,
+    WidgetState,
+    clamp_to,
+    typed,
+};
+use crate::style::{
+    Declaration,
+    PseudoClasses,
+};
+use crate::tree::{
+    Behavior,
+    Direction,
+    Engagement,
+    LengthAuto,
+    NavStep,
+    Response,
+};
 
 /// The most decimals a drag-value shows.
 const MAX_DECIMALS: usize = 6;

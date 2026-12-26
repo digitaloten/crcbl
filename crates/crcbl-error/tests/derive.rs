@@ -7,7 +7,10 @@
 //! `thiserror` did would change a real crate's message.
 
 use std::error::Error as _;
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 use crcbl_error::Error;
 

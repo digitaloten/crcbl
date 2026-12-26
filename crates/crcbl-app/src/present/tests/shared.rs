@@ -5,7 +5,12 @@
 use super::*;
 
 use crcbl_hal::CommandEncoderDesc;
-use crcbl_hal::null::{Event, NullInstance, ObjectKind, Recorder};
+use crcbl_hal::null::{
+    Event,
+    NullInstance,
+    ObjectKind,
+    Recorder,
+};
 
 /// A headless shell with `windows` windows, and a presenter on the first over
 /// a null device that records into `recorder`.

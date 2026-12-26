@@ -75,13 +75,19 @@ use glam::Vec2;
 
 use super::bidi::Bidi;
 use super::shape::ShapedGlyph;
-use super::{Font, GlyphId};
+use super::{
+    Font,
+    GlyphId,
+};
 
 mod carets;
 mod fill;
 
 use carets::line_stops;
-pub(crate) use carets::{Carets, caret_stops};
+pub(crate) use carets::{
+    Carets,
+    caret_stops,
+};
 
 /// How close below a whole pixel a width may be and still count as that pixel.
 ///

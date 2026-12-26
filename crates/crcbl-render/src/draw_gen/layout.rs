@@ -2,11 +2,20 @@
 
 use std::sync::atomic::Ordering;
 
-use crcbl_hal::{BindGroupLayoutHandle, BufferHandle};
-use crcbl_shaders::draw_gen::{self, DrawMode};
+use crcbl_hal::{
+    BindGroupLayoutHandle,
+    BufferHandle,
+};
+use crcbl_shaders::draw_gen::{
+    self,
+    DrawMode,
+};
 
 use super::pipelines::OcclusionPipelines;
-use super::{DrawGen, SMALL_FEATURE_ONLY};
+use super::{
+    DrawGen,
+    SMALL_FEATURE_ONLY,
+};
 
 impl DrawGen {
     /// Buckets in the table, which is how many indirect calls a caller records.

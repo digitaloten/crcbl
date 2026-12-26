@@ -30,17 +30,40 @@
 //! rather than on the parent's whole resolved style is what lets a parent's
 //! `:hover` background change without re-resolving its children.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{
+    BTreeMap,
+    HashMap,
+};
 use std::sync::Arc;
 
 use crcbl_core::input::CursorIcon;
 
-use super::selector::{Bucket, Element, PseudoClasses, Selector};
-use super::sheet::{Decl, Stylesheet, WideKeyword};
-use super::var::{CustomProperties, resolve_custom, substitute};
+use super::selector::{
+    Bucket,
+    Element,
+    PseudoClasses,
+    Selector,
+};
+use super::sheet::{
+    Decl,
+    Stylesheet,
+    WideKeyword,
+};
+use super::var::{
+    CustomProperties,
+    resolve_custom,
+    substitute,
+};
 use crate::tree::{
-    FamilyName, FontFamily, FontStyle, FontWeight, LineHeight, NodeStyle, TextAlign,
-    TextDecoration, WhiteSpace,
+    FamilyName,
+    FontFamily,
+    FontStyle,
+    FontWeight,
+    LineHeight,
+    NodeStyle,
+    TextAlign,
+    TextDecoration,
+    WhiteSpace,
 };
 
 /// Where a sheet's rules sit in the cascade.

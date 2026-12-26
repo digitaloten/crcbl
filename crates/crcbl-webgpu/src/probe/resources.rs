@@ -2,15 +2,43 @@
 //! bind group): fixtures, [`Probe`] methods, and wasm exports.
 
 use crcbl_hal::{
-    BindGroupDesc, BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource, BufferDesc, BufferHandle,
-    BufferUsage, CompareOp, Extent3d, FilterMode, Format, ImageDesc, ImageHandle,
-    ImageSubresourceRange, ImageType, ImageUsage, ImageViewDesc, ImageViewHandle, ImageViewType,
-    MemoryLocation, SampleType, SamplerAddressMode, SamplerDesc, SamplerHandle, ShaderStages,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    CompareOp,
+    Extent3d,
+    FilterMode,
+    Format,
+    ImageDesc,
+    ImageHandle,
+    ImageSubresourceRange,
+    ImageType,
+    ImageUsage,
+    ImageViewDesc,
+    ImageViewHandle,
+    ImageViewType,
+    MemoryLocation,
+    SampleType,
+    SamplerAddressMode,
+    SamplerDesc,
+    SamplerHandle,
+    ShaderStages,
     SurfaceHandle,
 };
 
-use super::{Probe, probe_handle};
+use super::{
+    Probe,
+    probe_handle,
+};
 
 /// The surface [`shim::__crcbl_web_gpu_probe_surface`] creates, every time.
 ///

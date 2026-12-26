@@ -113,11 +113,25 @@
 
 use glam::DVec3;
 
-use crate::broadphase::{Ray, Segment};
-use crate::collider::{Capsule, LyingCapsule};
-use crate::query::{Penetration, ShapeHit};
+use crate::broadphase::{
+    Ray,
+    Segment,
+};
+use crate::collider::{
+    Capsule,
+    LyingCapsule,
+};
+use crate::query::{
+    Penetration,
+    ShapeHit,
+};
 use crate::world::{
-    ALL_LAYERS, ColliderId, OverlapQueries, PhysicsWorld, QueryFilter, QueryScratch,
+    ALL_LAYERS,
+    ColliderId,
+    OverlapQueries,
+    PhysicsWorld,
+    QueryFilter,
+    QueryScratch,
 };
 
 mod lying;
@@ -125,7 +139,10 @@ mod preview;
 mod skin;
 mod slide_contact;
 
-pub use lying::{LyingMoveOutcome, LyingTurnOutcome};
+pub use lying::{
+    LyingMoveOutcome,
+    LyingTurnOutcome,
+};
 pub use preview::UprightPreview;
 pub use slide_contact::SlideContact;
 
@@ -1378,7 +1395,10 @@ fn clip_to_planes(motion: DVec3, planes: &[DVec3], current: DVec3) -> DVec3 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::collider::{BoxCollider, Sphere};
+    use crate::collider::{
+        BoxCollider,
+        Sphere,
+    };
 
     /// A ramp big enough that its curvature does not move the slope under the
     /// character: over the tenth of a metre these tests walk, the contact angle

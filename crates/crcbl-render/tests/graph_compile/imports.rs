@@ -1,8 +1,20 @@
 //! Import tracking, deduplication, conflicts and cross-frame ledgers.
 
-use super::{Harness, scene_color};
-use crcbl_hal::{Format, ResourceState};
-use crcbl_render::graph::{GraphError, ImportField, ImportedBuffer, ImportedImage, InitialClaim};
+use super::{
+    Harness,
+    scene_color,
+};
+use crcbl_hal::{
+    Format,
+    ResourceState,
+};
+use crcbl_render::graph::{
+    GraphError,
+    ImportField,
+    ImportedBuffer,
+    ImportedImage,
+    InitialClaim,
+};
 use crcbl_render::transient::TransientPool;
 
 /// **A tracked import that contradicts the last frame is refused at compile

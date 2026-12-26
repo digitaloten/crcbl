@@ -34,17 +34,41 @@
 
 use crcbl::core::input::KeyCode;
 use crcbl::engine::{
-    Booted, Clock, FrameInfo, HostedGame, PointerUpdate, RunSummary, open_window,
+    Booted,
+    Clock,
+    FrameInfo,
+    HostedGame,
+    PointerUpdate,
+    RunSummary,
+    open_window,
     wait_for_configure,
 };
 use crcbl::prelude::*;
-use crcbl::render::{DebugView, EffectRequest, Flyer, RenderEffects};
-use crcbl::shell::{PointerMode, WindowDesc, WindowId};
+use crcbl::render::{
+    DebugView,
+    EffectRequest,
+    Flyer,
+    RenderEffects,
+};
+use crcbl::shell::{
+    PointerMode,
+    WindowDesc,
+    WindowId,
+};
 use crcbl::ui::draw_list::DrawList;
 
 use crate::args::Options;
-use crate::gpu::{Gpu, Paths, Unbuilt};
-use crate::menu::{self, CameraMode, LanternAction, Menus};
+use crate::gpu::{
+    Gpu,
+    Paths,
+    Unbuilt,
+};
+use crate::menu::{
+    self,
+    CameraMode,
+    LanternAction,
+    Menus,
+};
 use crate::room;
 
 /// How often [`Lantern::log_heartbeat`] logs, in ticks.
@@ -577,7 +601,13 @@ crcbl::impl_pending_loop!(
 
 #[cfg(test)]
 mod tests {
-    use crcbl::engine::{ExitReason, Flow, MENU_ACTIVATE_KEY, MENU_DOWN_KEY, PAUSE_KEY};
+    use crcbl::engine::{
+        ExitReason,
+        Flow,
+        MENU_ACTIVATE_KEY,
+        MENU_DOWN_KEY,
+        PAUSE_KEY,
+    };
     use crcbl::shell::HeadlessShell;
 
     use super::*;

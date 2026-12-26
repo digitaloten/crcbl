@@ -3,14 +3,36 @@
 
 use core::ops::Range;
 
-use super::opacity::{Draw, Pass, Source, Target, plan};
+use super::opacity::{
+    Draw,
+    Pass,
+    Source,
+    Target,
+    plan,
+};
 use super::*;
-use crcbl_hal::null::{Command, Event, NullInstance, Recorder};
+use crcbl_hal::null::{
+    Command,
+    Event,
+    NullInstance,
+    Recorder,
+};
 use crcbl_hal::{
-    CommandEncoderDesc, Device, DeviceDesc, Features, ImageUsage, Instance, LoadOp, QueueHandle,
+    CommandEncoderDesc,
+    Device,
+    DeviceDesc,
+    Features,
+    ImageUsage,
+    Instance,
+    LoadOp,
+    QueueHandle,
     QueueKind,
 };
-use crcbl_ui::draw_list::{ClipRect, DrawList, Vertex2d};
+use crcbl_ui::draw_list::{
+    ClipRect,
+    DrawList,
+    Vertex2d,
+};
 use crcbl_ui::image::TextureId;
 use crcbl_ui::text::FontAtlas;
 
@@ -228,8 +250,14 @@ fn square(list: &mut DrawList, x: f32) {
 /// quad where its indices point** — and gives everything back.
 #[test]
 fn a_group_frame_draws_into_a_cleared_layer_and_blends_it_back() {
-    use crate::graph::{CompiledPass, RenderGraph};
-    use crate::transient::{TransientImageDesc, TransientPool};
+    use crate::graph::{
+        CompiledPass,
+        RenderGraph,
+    };
+    use crate::transient::{
+        TransientImageDesc,
+        TransientPool,
+    };
 
     let (recorder, device, queue) = open_recorded();
     let before = recorder.total_live_objects();
@@ -337,8 +365,14 @@ fn a_group_frame_draws_into_a_cleared_layer_and_blends_it_back() {
 /// `ui-composite` pass an ungrouped list draws.
 #[test]
 fn a_group_at_zero_or_one_adds_no_pass() {
-    use crate::graph::{CompiledPass, RenderGraph};
-    use crate::transient::{TransientImageDesc, TransientPool};
+    use crate::graph::{
+        CompiledPass,
+        RenderGraph,
+    };
+    use crate::transient::{
+        TransientImageDesc,
+        TransientPool,
+    };
 
     let (_recorder, device, queue) = open_recorded();
     let mut pool = TransientPool::new();
@@ -371,7 +405,10 @@ fn a_group_at_zero_or_one_adds_no_pass() {
 #[test]
 fn sibling_layers_alias_and_nested_ones_do_not() {
     use crate::graph::RenderGraph;
-    use crate::transient::{TransientImageDesc, TransientPool};
+    use crate::transient::{
+        TransientImageDesc,
+        TransientPool,
+    };
 
     let (_recorder, device, queue) = open_recorded();
     let pool = TransientPool::new();

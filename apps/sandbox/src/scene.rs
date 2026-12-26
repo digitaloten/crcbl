@@ -66,15 +66,36 @@ use std::path::Path;
 #[cfg(not(target_arch = "wasm32"))]
 use std::time::Duration;
 
-use crcbl::console::{SimSet, SimVars};
+use crcbl::console::{
+    SimSet,
+    SimVars,
+};
 use crcbl::core::TickId;
 use crcbl::core::input::KeyCode;
-use crcbl::ecs::{ComponentHash, Entity, Inspector, ScheduleClock, System, World};
-use crcbl::net::{ConsoleOutcome, ConsoleReply};
+use crcbl::ecs::{
+    ComponentHash,
+    Entity,
+    Inspector,
+    ScheduleClock,
+    System,
+    World,
+};
+use crcbl::net::{
+    ConsoleOutcome,
+    ConsoleReply,
+};
 use crcbl::reflect::Reflect;
 use crcbl::render::DirectionalLight;
-use crcbl::serde::{Deserialize, Serialize};
-use crcbl::ui::{DebugModule, DebugPanel, DebugSection, ReflectedSection};
+use crcbl::serde::{
+    Deserialize,
+    Serialize,
+};
+use crcbl::ui::{
+    DebugModule,
+    DebugPanel,
+    DebugSection,
+    ReflectedSection,
+};
 
 use crate::spin::sv_spin_rate;
 

@@ -21,10 +21,24 @@
 
 use std::panic::Location;
 
-use super::{Ui, WidgetKind, typed};
-use crate::style::{Declaration, PseudoClasses};
+use super::{
+    Ui,
+    WidgetKind,
+    typed,
+};
+use crate::style::{
+    Declaration,
+    PseudoClasses,
+};
 use crate::tree::popup_nav::ListItem;
-use crate::tree::{Behavior, KeySource, LengthAuto, NodeKey, Response, hash_of};
+use crate::tree::{
+    Behavior,
+    KeySource,
+    LengthAuto,
+    NodeKey,
+    Response,
+    hash_of,
+};
 
 /// What a drop-down's `.select-caret` shows: a letter rather than an arrow,
 /// because the built-in bitmap font covers printable ASCII and nothing else.

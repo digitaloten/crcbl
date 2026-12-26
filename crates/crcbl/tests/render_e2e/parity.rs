@@ -1,19 +1,35 @@
 //! Cross-geometry-path parity, device feature requests, device probe,
 //! range-vs-bucket draw parity, and GPU culling counters.
 
-use crcbl::hal::{Features, GeometryPath};
-use crcbl::screenshot::{DeviceProbe, OffscreenSetup, Scene};
+use crcbl::hal::{
+    Features,
+    GeometryPath,
+};
+use crcbl::screenshot::{
+    DeviceProbe,
+    OffscreenSetup,
+    Scene,
+};
 use crcbl_golden::Image;
 
 use super::frames::{
-    MIN_COLORS_CUBE, MIN_COLORS_DUNES, MIN_COLORS_SPRITE, MIN_COLORS_UI,
+    MIN_COLORS_CUBE,
+    MIN_COLORS_DUNES,
+    MIN_COLORS_SPRITE,
+    MIN_COLORS_UI,
     every_sprite_slot_is_painted_and_the_gaps_are_not,
     the_cube_scene_drew_its_geometry_and_every_material_column,
     the_dunes_patch_fills_the_lower_frame_and_leaves_the_sky_alone,
     the_ui_panel_is_painted_and_the_bar_blends_over_two_backgrounds,
 };
 use super::{
-    ClaimFrame, EXTENT, Offscreen, SUITE, channel_order, channels_differing, compare_scene_frames,
+    ClaimFrame,
+    EXTENT,
+    Offscreen,
+    SUITE,
+    channel_order,
+    channels_differing,
+    compare_scene_frames,
     draw_scene_on_every_geometry_path,
 };
 

@@ -27,7 +27,10 @@ use std::sync::Mutex;
 use crcbl_core::TickId;
 
 use crate::replay::ReplayWriter;
-use crate::{StorageError, StorageSource};
+use crate::{
+    StorageError,
+    StorageSource,
+};
 
 /// One recorded tick entry in the ring.
 #[derive(Clone, Debug)]

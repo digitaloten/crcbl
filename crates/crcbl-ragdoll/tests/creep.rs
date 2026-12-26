@@ -4,11 +4,29 @@
 
 mod common;
 
-use common::{entities, state_hash, world};
-use crcbl_anim::{Joint, Pose, Skeleton, Trs};
+use common::{
+    entities,
+    state_hash,
+    world,
+};
+use crcbl_anim::{
+    Joint,
+    Pose,
+    Skeleton,
+    Trs,
+};
 use crcbl_phys::PhysicsSystem;
-use crcbl_ragdoll::{GenerateSettings, Handoff, Ragdoll, RagdollRig};
-use glam::{DVec3, Mat4, Vec3};
+use crcbl_ragdoll::{
+    GenerateSettings,
+    Handoff,
+    Ragdoll,
+    RagdollRig,
+};
+use glam::{
+    DVec3,
+    Mat4,
+    Vec3,
+};
 
 const DT: f64 = 1.0 / 60.0;
 

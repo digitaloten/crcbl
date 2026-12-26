@@ -70,11 +70,27 @@ mod nonce;
 pub(crate) mod tests;
 
 use chacha20poly1305::aead::array::typenum::Unsigned;
-use chacha20poly1305::{AeadCore, XChaCha20Poly1305};
+use chacha20poly1305::{
+    AeadCore,
+    XChaCha20Poly1305,
+};
 
-pub use agreement::{KeyAgreementError, KeyPair, agree_channel};
-pub use channel::{OpenError, Opener, SealError, Sealer};
-pub use keys::{PROTOCOL_NAME, Role, X25519_BYTES};
+pub use agreement::{
+    KeyAgreementError,
+    KeyPair,
+    agree_channel,
+};
+pub use channel::{
+    OpenError,
+    Opener,
+    SealError,
+    Sealer,
+};
+pub use keys::{
+    PROTOCOL_NAME,
+    Role,
+    X25519_BYTES,
+};
 
 /// First byte of a sealed datagram. Distinct from every message tag and from
 /// [`crate::auth::AUTH_TAG`], so one socket can carry the plaintext hello and

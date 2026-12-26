@@ -62,16 +62,38 @@
 //! that tick, because unlike breakout's this game's field moves on every tick
 //! there is one.
 
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+};
 use std::time::Duration;
 
 use crcbl::core::input::KeyCode;
-use crcbl::ecs::{ClientInputs, Entity, GameModule, World};
-use crcbl::input::{ActionDecl, ActionKind, ActionMap, Binding};
-use crcbl::math::{DQuat, DVec3};
+use crcbl::ecs::{
+    ClientInputs,
+    Entity,
+    GameModule,
+    World,
+};
+use crcbl::input::{
+    ActionDecl,
+    ActionKind,
+    ActionMap,
+    Binding,
+};
+use crcbl::math::{
+    DQuat,
+    DVec3,
+};
 use crcbl::net::ProtocolCompatibility;
 use crcbl::phys::{
-    ColliderComponent, DampingForce, PhysicsSystem, RigidBody, ThrustForce, Transform,
+    ColliderComponent,
+    DampingForce,
+    PhysicsSystem,
+    RigidBody,
+    ThrustForce,
+    Transform,
 };
 use crcbl::session::Loopback;
 
@@ -2417,7 +2439,10 @@ mod tests {
 
     use super::*;
     use crcbl::core::TickId;
-    use crcbl::core::time::{ManualTime, TimeSource as _};
+    use crcbl::core::time::{
+        ManualTime,
+        TimeSource as _,
+    };
 
     /// **The beat `web/tools/browser-e2e.mjs` divides by is this sample's
     /// heartbeat**: [`HEARTBEAT_TICKS`] at [`DEFAULT_TICK_HZ`], in milliseconds.
@@ -4238,7 +4263,11 @@ mod tests {
     /// up somewhere.
     #[test]
     fn a_shot_and_a_shatter_reach_the_audio_as_themselves() {
-        use crate::audio::{SOUND_EXPLOSION, SOUND_SHOT, SOUND_THRUST};
+        use crate::audio::{
+            SOUND_EXPLOSION,
+            SOUND_SHOT,
+            SOUND_THRUST,
+        };
 
         let mut harness = one_rock_in_the_sights(60, 60, RockSize::Small, 6.0);
         harness.run_ticks(1, &[]);
@@ -4387,7 +4416,10 @@ mod tests {
     /// covers the other half: that the grammar does something with it.
     #[test]
     fn a_cue_carries_the_position_of_the_thing_that_raised_it() {
-        use crate::audio::{SOUND_EXPLOSION, SOUND_SHOT};
+        use crate::audio::{
+            SOUND_EXPLOSION,
+            SOUND_SHOT,
+        };
 
         // A corner of the field, as far from the listener at the origin as this
         // game gets — so "it is where the ship is" and "it is not at (0, 0)" are
@@ -4854,7 +4886,10 @@ mod tests {
     /// makes the midpoint above exact rather than nearly right.
     #[test]
     fn wrapping_lands_in_the_half_open_interval() {
-        use std::f64::consts::{PI, TAU};
+        use std::f64::consts::{
+            PI,
+            TAU,
+        };
         for angle in [0.0, 0.3, PI, -PI, TAU, TAU + 0.3, -0.3, -TAU - 0.3, 17.0] {
             let wrapped = wrap_to_pi(angle);
             assert!(

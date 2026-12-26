@@ -15,7 +15,12 @@
 //! pixels come from is the game's; `write` takes packed 8-bit RGB, which is
 //! what Steam takes.
 
-use crate::{Steam, SteamError, SteamId, error::c_string};
+use crate::{
+    Steam,
+    SteamError,
+    SteamId,
+    error::c_string,
+};
 
 /// A screenshot in the library, good for this game process (`ScreenshotHandle`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

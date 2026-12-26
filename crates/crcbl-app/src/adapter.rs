@@ -88,7 +88,11 @@
 //! `run-dx12-e2e.sh` and `run-render-e2e.sh` — and their vocabularies differ
 //! (`warp` against a device class) precisely so neither reads as the other.
 
-use crcbl_hal::{AdapterId, AdapterInfo, DeviceType};
+use crcbl_hal::{
+    AdapterId,
+    AdapterInfo,
+    DeviceType,
+};
 
 /// The environment variable that says which enumerated adapter to open a device
 /// on.
@@ -423,7 +427,10 @@ fn listing(adapters: &[AdapterInfo]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl_hal::{AdapterId, BackendKind};
+    use crcbl_hal::{
+        AdapterId,
+        BackendKind,
+    };
 
     /// One enumerated adapter, with only the two fields [`select`] reads
     /// varying: its position and its class.
@@ -619,7 +626,10 @@ mod tests {
 
     // ---- choosing when nothing is pinned -----------------------------------
 
-    use PowerPreference::{HighPerformance, LowPower};
+    use PowerPreference::{
+        HighPerformance,
+        LowPower,
+    };
 
     /// The ids `choose` would try, in order, with no pin and no pick.
     fn ranked(

@@ -13,14 +13,40 @@
 
 use std::os::fd::AsRawFd;
 use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::mpsc::{self, RecvTimeoutError};
-use std::time::{Duration, Instant};
+use std::sync::atomic::{
+    AtomicBool,
+    Ordering,
+};
+use std::sync::mpsc::{
+    self,
+    RecvTimeoutError,
+};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use crcbl_x11::{
-    Connection, Crtc, CrtcConfig, CrtcInfo, Error, Event, ModeInfo, NotifyMask, Output,
-    OutputConnection, PropertyMode, PropertyState, PropertyValue, RandrErrorKind, RandrVersion,
-    Rotation, ScreenResources, SetConfigStatus, Transform, mode_flag,
+    Connection,
+    Crtc,
+    CrtcConfig,
+    CrtcInfo,
+    Error,
+    Event,
+    ModeInfo,
+    NotifyMask,
+    Output,
+    OutputConnection,
+    PropertyMode,
+    PropertyState,
+    PropertyValue,
+    RandrErrorKind,
+    RandrVersion,
+    Rotation,
+    ScreenResources,
+    SetConfigStatus,
+    Transform,
+    mode_flag,
 };
 
 /// `XCB_ATOM_INTEGER`.

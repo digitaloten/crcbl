@@ -87,12 +87,25 @@
 use core::fmt::Write as _;
 
 use crcbl_hal::{
-    CommandEncoder, Device, Features, PassStatisticsWrites, PassTimestampWrites,
-    PipelineStatistics, QueryKind, QuerySetDesc, QuerySetHandle,
+    CommandEncoder,
+    Device,
+    Features,
+    PassStatisticsWrites,
+    PassTimestampWrites,
+    PipelineStatistics,
+    QueryKind,
+    QuerySetDesc,
+    QuerySetHandle,
 };
-use crcbl_ui::debug::{DebugModule, DebugSection};
+use crcbl_ui::debug::{
+    DebugModule,
+    DebugSection,
+};
 
-use crate::graph::{CompiledPass, PassKind};
+use crate::graph::{
+    CompiledPass,
+    PassKind,
+};
 
 /// What one pass cost on the GPU.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -773,8 +786,14 @@ mod tests {
     /// reaches the draw list, not just the section.
     #[test]
     fn the_debug_section_carries_the_passes_the_renderer_reported() {
-        use crcbl_ui::debug::{DebugOverlay, DebugRow};
-        use crcbl_ui::draw_list::{DrawCommand, DrawList};
+        use crcbl_ui::debug::{
+            DebugOverlay,
+            DebugRow,
+        };
+        use crcbl_ui::draw_list::{
+            DrawCommand,
+            DrawList,
+        };
         use crcbl_ui::text::FontAtlas;
         use glam::Vec2;
 
@@ -862,7 +881,10 @@ mod tests {
     #[test]
     fn a_device_without_timestamps_gets_no_timers_and_no_error() {
         use crcbl_hal::null::NullInstance;
-        use crcbl_hal::{DeviceDesc, Instance};
+        use crcbl_hal::{
+            DeviceDesc,
+            Instance,
+        };
 
         let instance = NullInstance::portable();
         let adapter = instance.adapters().remove(0);

@@ -2,8 +2,21 @@
 //! sentinel disable switch and bent-free filter equivalence.
 
 use super::harness::{
-    Chain, EXTENT, FOV_Y, Knobs, MESSAGE_SAMPLES, NEAR, PLATE_COLUMNS, PLATE_LIFT, TEXEL_BYTES,
-    UNOCCLUDED, WALL_Z, depth_image, depth_of, lifted_depth, run_passes,
+    Chain,
+    EXTENT,
+    FOV_Y,
+    Knobs,
+    MESSAGE_SAMPLES,
+    NEAR,
+    PLATE_COLUMNS,
+    PLATE_LIFT,
+    TEXEL_BYTES,
+    UNOCCLUDED,
+    WALL_Z,
+    depth_image,
+    depth_of,
+    lifted_depth,
+    run_passes,
 };
 use crate::harness::Headless;
 use crcbl::hal::Features;

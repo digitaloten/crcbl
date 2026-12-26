@@ -1,7 +1,12 @@
 //! Query set creation, recording, resolve, and readback tests.
 
 use crcbl_core::Handle;
-use crcbl_hal::{CommandEncoderDesc, Device, HalError, QueueKind};
+use crcbl_hal::{
+    CommandEncoderDesc,
+    Device,
+    HalError,
+    QueueKind,
+};
 
 use crate::decode_stream;
 
@@ -26,7 +31,12 @@ use super::*;
 /// kind is refused on both, because `GPUQueryType` has no such member.
 #[test]
 fn a_timestamp_set_follows_the_feature_the_device_opened_with() {
-    use crcbl_hal::{Capability, QueryKind, QuerySetDesc, Support};
+    use crcbl_hal::{
+        Capability,
+        QueryKind,
+        QuerySetDesc,
+        Support,
+    };
 
     for features in [
         Features::COMPUTE | Features::TIMESTAMP_QUERY,
@@ -121,7 +131,11 @@ fn a_timestamp_set_follows_the_feature_the_device_opened_with() {
 /// described a test two hundred lines away.)
 #[test]
 fn the_query_spine_reaches_the_stream() {
-    use crcbl_hal::{BufferHandle, QueryKind, QuerySetDesc};
+    use crcbl_hal::{
+        BufferHandle,
+        QueryKind,
+        QuerySetDesc,
+    };
 
     let (channel, device) = timestamp_device_on_fresh_channel();
     let queue = device
@@ -198,7 +212,10 @@ fn the_query_spine_reaches_the_stream() {
 /// for.
 #[test]
 fn a_read_past_the_end_of_a_query_set_is_refused_without_asking_the_browser() {
-    use crcbl_hal::{QueryKind, QuerySetDesc};
+    use crcbl_hal::{
+        QueryKind,
+        QuerySetDesc,
+    };
 
     let (channel, device) = timestamp_device_on_fresh_channel();
     let set = device
@@ -249,7 +266,10 @@ fn a_read_past_the_end_of_a_query_set_is_refused_without_asking_the_browser() {
 /// absorbed), or `out` coming back holding anything but what the reply carried.
 #[test]
 fn an_answered_query_read_hands_back_the_browsers_own_values() {
-    use crcbl_hal::{QueryKind, QuerySetDesc};
+    use crcbl_hal::{
+        QueryKind,
+        QuerySetDesc,
+    };
 
     let (channel, device) = timestamp_device_on_fresh_channel();
     let set = device

@@ -1,5 +1,11 @@
 use super::*;
-use crcbl::input::{GamepadEvent, GamepadId, GamepadSnapshot, PadAxis, PadKind};
+use crcbl::input::{
+    GamepadEvent,
+    GamepadId,
+    GamepadSnapshot,
+    PadAxis,
+    PadKind,
+};
 
 /// The keyboard prompt, as a run opens on.
 const KEYBOARD_PROMPT: &str =

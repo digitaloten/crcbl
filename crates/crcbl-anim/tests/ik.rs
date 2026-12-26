@@ -2,10 +2,23 @@
 //! own palette rather than a hand copy of the hierarchy.
 
 use crcbl_anim::{
-    IkError, IkInput, Joint, Palette, Pose, Skeleton, Trs, rotate_joint, rotate_joints,
+    IkError,
+    IkInput,
+    Joint,
+    Palette,
+    Pose,
+    Skeleton,
+    Trs,
+    rotate_joint,
+    rotate_joints,
     solve_two_bone,
 };
-use glam::{Mat3, Mat4, Quat, Vec3};
+use glam::{
+    Mat3,
+    Mat4,
+    Quat,
+    Vec3,
+};
 use std::f32::consts::FRAC_PI_2;
 
 /// Model-space positions are tens of units across, so a few ulps of `f32`

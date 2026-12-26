@@ -3,18 +3,51 @@
 use core::fmt;
 
 use crcbl_hal::{
-    Barriers, BufferBarrier, BufferHandle, ColorAttachment, CommandEncoder, ComputePassDesc,
-    DepthStencilAttachment, Device, ImageBarrier, ImageHandle, ImageSubresourceRange,
-    ImageViewHandle, LoadOp, QueueHandle, QueueTransfer, Rect2d, RenderPassDesc, ResourceState,
-    StoreOp, Viewport,
+    Barriers,
+    BufferBarrier,
+    BufferHandle,
+    ColorAttachment,
+    CommandEncoder,
+    ComputePassDesc,
+    DepthStencilAttachment,
+    Device,
+    ImageBarrier,
+    ImageHandle,
+    ImageSubresourceRange,
+    ImageViewHandle,
+    LoadOp,
+    QueueHandle,
+    QueueTransfer,
+    Rect2d,
+    RenderPassDesc,
+    ResourceState,
+    StoreOp,
+    Viewport,
 };
 
 use crate::timing::PassTimers;
-use crate::transient::{TransientBufferDesc, TransientImageDesc, TransientPool, TransientUse};
+use crate::transient::{
+    TransientBufferDesc,
+    TransientImageDesc,
+    TransientPool,
+    TransientUse,
+};
 
 use super::{
-    Attachment, BufferAccess, BufferId, BufferNode, BufferSource, GraphBarriers, GraphError,
-    ImageAccess, ImageId, ImageNode, ImageSource, PassBody, PassKind, Slot,
+    Attachment,
+    BufferAccess,
+    BufferId,
+    BufferNode,
+    BufferSource,
+    GraphBarriers,
+    GraphError,
+    ImageAccess,
+    ImageId,
+    ImageNode,
+    ImageSource,
+    PassBody,
+    PassKind,
+    Slot,
 };
 
 /// One pass, after compilation.

@@ -30,8 +30,14 @@
 //! rise.
 
 use crcbl_phys::{
-    CharacterConfig, CharacterController, ColliderId, PhysicsSystem, QueryFilter, QueryScratch,
-    Ray, rotation_from_scaled_axis,
+    CharacterConfig,
+    CharacterController,
+    ColliderId,
+    PhysicsSystem,
+    QueryFilter,
+    QueryScratch,
+    Ray,
+    rotation_from_scaled_axis,
 };
 use glam::DVec3;
 

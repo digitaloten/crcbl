@@ -3,14 +3,29 @@
 //! with two clients over UDP loopback showing a row per peer and a link per
 //! client with the figures their links report.
 
-use std::net::{Ipv4Addr, SocketAddr};
+use std::net::{
+    Ipv4Addr,
+    SocketAddr,
+};
 use std::thread;
 
 use super::*;
-use crate::ecs::{GameModule, World};
-use crate::lan::{LanBind, LanClient, LanGame, LanHost};
+use crate::ecs::{
+    GameModule,
+    World,
+};
+use crate::lan::{
+    LanBind,
+    LanClient,
+    LanGame,
+    LanHost,
+};
 use crate::net::reliable::WindowCounts;
-use crate::net::{ProtocolCompatibility, SimConditions, Transport};
+use crate::net::{
+    ProtocolCompatibility,
+    SimConditions,
+    Transport,
+};
 use crate::session::Loopback;
 use crate::ui::DebugRow;
 

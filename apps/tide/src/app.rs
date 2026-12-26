@@ -26,21 +26,46 @@
 
 use crcbl::core::input::KeyCode;
 use crcbl::engine::{
-    Booted, Clock as ClockSource, FrameInfo, HostedGame, PointerUpdate, RunSummary, open_window,
+    Booted,
+    Clock as ClockSource,
+    FrameInfo,
+    HostedGame,
+    PointerUpdate,
+    RunSummary,
+    open_window,
     wait_for_configure,
 };
 use crcbl::math::Vec2;
 use crcbl::prelude::*;
 use crcbl::render::Flyer;
-use crcbl::shell::{PointerMode, WindowDesc, WindowId};
+use crcbl::shell::{
+    PointerMode,
+    WindowDesc,
+    WindowId,
+};
 use crcbl::ui::draw_list::DrawList;
 
 use crate::args::Options;
-use crate::gpu::{Gpu, Paths, WaterCost};
-use crate::knobs::{self, Knobs};
+use crate::gpu::{
+    Gpu,
+    Paths,
+    WaterCost,
+};
+use crate::knobs::{
+    self,
+    Knobs,
+};
 use crate::medium::Preset;
-use crate::menu::{self, CameraMode, Menus, TideAction};
-use crate::scene::{self, Scene};
+use crate::menu::{
+    self,
+    CameraMode,
+    Menus,
+    TideAction,
+};
+use crate::scene::{
+    self,
+    Scene,
+};
 
 /// How often [`Tide::log_heartbeat`] logs, in ticks — a second of simulated
 /// time at [`crate::DEFAULT_TICK_HZ`], every other sample's spacing.

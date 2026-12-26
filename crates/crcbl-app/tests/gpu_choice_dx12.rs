@@ -11,14 +11,30 @@
 
 #![cfg(target_os = "windows")]
 
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use crcbl_app::adapter::PowerPreference;
 use crcbl_app::backend::GpuBackend;
-use crcbl_app::gpu_choice::{ChoiceOutcome, GpuChoice, Ignored};
-use crcbl_app::present::{FrameOutcome, Presenter, PresenterDesc};
+use crcbl_app::gpu_choice::{
+    ChoiceOutcome,
+    GpuChoice,
+    Ignored,
+};
+use crcbl_app::present::{
+    FrameOutcome,
+    Presenter,
+    PresenterDesc,
+};
 use crcbl_dx12::Dx12Instance;
-use crcbl_hal::{AdapterInfo, CommandEncoderDesc, DeviceType, Instance as _};
+use crcbl_hal::{
+    AdapterInfo,
+    CommandEncoderDesc,
+    DeviceType,
+    Instance as _,
+};
 
 const EXTENT: (u32, u32) = (64, 64);
 

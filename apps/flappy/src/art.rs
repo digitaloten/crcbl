@@ -34,15 +34,36 @@
 //! [`crcbl::render::Camera::eye`], [`LayerStack::resolve`] and the tiling
 //! arithmetic below, and nothing here reads [`crate::gpu::camera_x`] itself.
 
-use crcbl::hal::{Device, HalError};
+use crcbl::hal::{
+    Device,
+    HalError,
+};
 use crcbl::math::DVec3;
 use crcbl::render::{
-    Layer, LayerStack, NineSliceSource, Parallax, SheetId, Sprite, SpriteRenderer,
+    Layer,
+    LayerStack,
+    NineSliceSource,
+    Parallax,
+    SheetId,
+    Sprite,
+    SpriteRenderer,
 };
-use crcbl::sprite::load::{Loaded, load_baked};
-use crcbl::sprite::{Playback, Sheet};
+use crcbl::sprite::load::{
+    Loaded,
+    load_baked,
+};
+use crcbl::sprite::{
+    Playback,
+    Sheet,
+};
 
-use crate::game::{GAP_HALF_HEIGHT, PIPE_HALF_WIDTH, PipeView, WORLD_CEILING, WORLD_FLOOR};
+use crate::game::{
+    GAP_HALF_HEIGHT,
+    PIPE_HALF_WIDTH,
+    PipeView,
+    WORLD_CEILING,
+    WORLD_FLOOR,
+};
 
 // `build.rs` writes this: one `*_PNG` and one `*_JSON` per `assets/*.crpix`,
 // with the sidecar `None` for art that needs no metadata.
@@ -450,10 +471,22 @@ fn parallax(factor: f32) -> Parallax {
 mod tests {
     use super::*;
     use crcbl::hal::null::NullInstance;
-    use crcbl::hal::{DeviceDesc, Format, Instance, QueueKind};
-    use crcbl::sprite::{Direction, NineSlice};
+    use crcbl::hal::{
+        DeviceDesc,
+        Format,
+        Instance,
+        QueueKind,
+    };
+    use crcbl::sprite::{
+        Direction,
+        NineSlice,
+    };
 
-    use crate::game::{BIRD_RADIUS, GAP_CENTRE_RANGE, gap_centre};
+    use crate::game::{
+        BIRD_RADIUS,
+        GAP_CENTRE_RANGE,
+        gap_centre,
+    };
 
     /// Runs `body` against a scene built on the null backend.
     ///

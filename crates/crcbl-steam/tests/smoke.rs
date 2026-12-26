@@ -20,7 +20,10 @@
     any(target_os = "linux", target_os = "windows", target_os = "macos")
 ))]
 
-use crcbl_steam::{AppId, Steam};
+use crcbl_steam::{
+    AppId,
+    Steam,
+};
 
 #[test]
 #[ignore = "needs a running Steam client, the redistributable and steam_appid.txt"]

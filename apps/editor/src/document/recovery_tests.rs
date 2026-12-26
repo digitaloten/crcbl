@@ -2,7 +2,10 @@
 
 use super::*;
 
-use crate::document::origin_tests::{props_in_a_game, tree};
+use crate::document::origin_tests::{
+    props_in_a_game,
+    tree,
+};
 use crate::scene::BLOCKS;
 use crcbl::scene::scn::SceneEntityId;
 

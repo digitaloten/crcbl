@@ -1,7 +1,10 @@
 //! The frame uniform block `mesh.slang` reads: its layout, shadow-atlas
 //! constants and the view constants that ride in it.
 
-use crate::probe::{PROBE_VOLUME_BYTES, ProbeVolume};
+use crate::probe::{
+    PROBE_VOLUME_BYTES,
+    ProbeVolume,
+};
 
 /// How many cascades the sun's shadow map is split into.
 ///

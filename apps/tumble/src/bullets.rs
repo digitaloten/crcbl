@@ -35,14 +35,30 @@
 use std::collections::VecDeque;
 
 use crcbl::core::trig;
-use crcbl::ecs::{Entity, SystemTrait as _};
+use crcbl::ecs::{
+    Entity,
+    SystemTrait as _,
+};
 use crcbl::math::DVec3;
 use crcbl::phys::{
-    ColliderComponent, ContactSettings, GravityForce, MassProperties, PhysicsDebugLine,
-    PhysicsSystem, RigidBody, SurfaceMaterial, Transform,
+    ColliderComponent,
+    ContactSettings,
+    GravityForce,
+    MassProperties,
+    PhysicsDebugLine,
+    PhysicsSystem,
+    RigidBody,
+    SurfaceMaterial,
+    Transform,
 };
 
-use crate::scene::{Room, Shape, Tally, Tint, entity};
+use crate::scene::{
+    Room,
+    Shape,
+    Tally,
+    Tint,
+    entity,
+};
 
 /// Where the room stands: the middle of its floor.
 pub const BULLETS_AT: DVec3 = DVec3::new(66.0, 0.0, 0.0);

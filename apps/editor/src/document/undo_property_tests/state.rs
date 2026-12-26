@@ -1,7 +1,10 @@
 //! What the undo property test compares: a document's logical content, keyed
 //! by the ids that survive an undo.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{
+    BTreeMap,
+    BTreeSet,
+};
 
 use crcbl::ecs::Entity;
 use crcbl::phys::PhysicsSystem;

@@ -38,8 +38,16 @@ use std::process::ExitCode;
 use crcbl_store::settings::LaunchLayers;
 
 use crate::backend::GpuBackend;
-use crate::engine::{FrameLimit, GpuOptions, LoopConfig, Pacing};
-use crate::hal::{BindingModel, GeometryPath};
+use crate::engine::{
+    FrameLimit,
+    GpuOptions,
+    LoopConfig,
+    Pacing,
+};
+use crate::hal::{
+    BindingModel,
+    GeometryPath,
+};
 
 /// The shared `OPTIONS:` block, so the samples' help texts cannot drift.
 ///
@@ -1081,7 +1089,10 @@ mod tests {
     /// scale or effects ceiling from whichever home directory it runs in.
     #[test]
     fn a_headless_run_s_gpu_reads_no_settings_file() {
-        use crate::engine::{GpuContextDesc, SettingsSource};
+        use crate::engine::{
+            GpuContextDesc,
+            SettingsSource,
+        };
 
         let headless = GpuContextDesc::from(parsed(&["--headless"]).gpu());
         assert!(matches!(headless.settings, SettingsSource::None));

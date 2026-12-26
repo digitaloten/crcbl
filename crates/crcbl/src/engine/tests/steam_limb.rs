@@ -2,7 +2,11 @@
 //! lent by the fixture game — not a fake Steam client, and nothing that can
 //! sign anyone in.
 
-use std::{cell::RefCell, collections::VecDeque, rc::Rc};
+use std::{
+    cell::RefCell,
+    collections::VecDeque,
+    rc::Rc,
+};
 
 use super::*;
 use crate::steam::SteamEvent;
@@ -75,7 +79,13 @@ fn a_closed_overlay_leaves_the_game_paused() {
 #[test]
 fn an_opened_overlay_releases_a_held_pad_button() {
     use crate::input::{
-        ActionDecl, ActionKind, Binding, GamepadEvent, GamepadId, GamepadSnapshot, PadButton,
+        ActionDecl,
+        ActionKind,
+        Binding,
+        GamepadEvent,
+        GamepadId,
+        GamepadSnapshot,
+        PadButton,
         PadKind,
     };
     let mut engine = with_steam();

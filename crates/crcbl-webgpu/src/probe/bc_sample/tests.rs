@@ -1,22 +1,41 @@
 use crcbl_hal::DeviceCaps;
 
 use super::shim::{
-    __crcbl_web_gpu_probe_bc_sample, __crcbl_web_gpu_probe_bc_sample_bytes_len,
-    __crcbl_web_gpu_probe_bc_sample_bytes_ptr, __crcbl_web_gpu_probe_bc_sample_poll,
-    __crcbl_web_gpu_probe_bc_sample_reason_len, __crcbl_web_gpu_probe_bc_sample_reason_ptr,
-    __crcbl_web_gpu_probe_bc_sample_state, __crcbl_web_gpu_probe_bc_sample_supported,
+    __crcbl_web_gpu_probe_bc_sample,
+    __crcbl_web_gpu_probe_bc_sample_bytes_len,
+    __crcbl_web_gpu_probe_bc_sample_bytes_ptr,
+    __crcbl_web_gpu_probe_bc_sample_poll,
+    __crcbl_web_gpu_probe_bc_sample_reason_len,
+    __crcbl_web_gpu_probe_bc_sample_reason_ptr,
+    __crcbl_web_gpu_probe_bc_sample_state,
+    __crcbl_web_gpu_probe_bc_sample_supported,
 };
 use super::*;
-use crate::probe::shim::{__crcbl_web_gpu_probe_device, __crcbl_web_gpu_probe_device_state};
+use crate::probe::shim::{
+    __crcbl_web_gpu_probe_device,
+    __crcbl_web_gpu_probe_device_state,
+};
 use crate::probe::tests::{
-    deliver, device_caps, export_reason, grant, granted, open_device, take_frame,
+    deliver,
+    device_caps,
+    export_reason,
+    grant,
+    granted,
+    open_device,
+    take_frame,
 };
 use crate::probe::{
-    DEVICE_OPENED, PROBE, PROBE_TEXTURE_SAMPLE_CLEAR_BYTES, PROBE_TEXTURE_SAMPLE_SAMPLER,
+    DEVICE_OPENED,
+    PROBE,
+    PROBE_TEXTURE_SAMPLE_CLEAR_BYTES,
+    PROBE_TEXTURE_SAMPLE_SAMPLER,
     PROBE_TEXTURE_SAMPLE_SOURCE_IMAGE,
 };
 use crate::web::shim::__crcbl_web_gpu_stream_len;
-use crate::{Command, ReplyWriter};
+use crate::{
+    Command,
+    ReplyWriter,
+};
 
 /// Direct3D 11.3's `UNORMPromote` (functional specification §19.5.3),
 /// transcribed — MSB extension, which is bit replication for these widths.

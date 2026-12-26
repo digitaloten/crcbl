@@ -7,7 +7,10 @@
 
 use glam::UVec2;
 
-use super::{CellGrid, GridCell};
+use super::{
+    CellGrid,
+    GridCell,
+};
 use crate::tree::Direction;
 use crate::widget::WidgetId;
 

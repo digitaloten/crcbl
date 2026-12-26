@@ -2,12 +2,24 @@
 //! every call recorded as one line — its name, then its arguments,
 //! `|`-separated — in order, for the tests to read back.
 
-use std::ffi::{CStr, c_char, c_void};
+use std::ffi::{
+    CStr,
+    c_char,
+    c_void,
+};
 
-use super::{accessor, script};
+use super::{
+    accessor,
+    script,
+};
 use crate::ffi::{
-    ISteamInventory, SteamApiCall, SteamInventoryResult, SteamItemDef, SteamItemInstanceId,
-    manifest::InventoryFns, structs::SteamItemDetails,
+    ISteamInventory,
+    SteamApiCall,
+    SteamInventoryResult,
+    SteamItemDef,
+    SteamItemInstanceId,
+    manifest::InventoryFns,
+    structs::SteamItemDetails,
 };
 
 /// What the fake inventory answers, and what it has seen.

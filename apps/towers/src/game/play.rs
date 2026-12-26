@@ -47,16 +47,42 @@
 //! the same reason.
 
 use std::path::Path;
-use std::sync::{Arc, Mutex};
+use std::sync::{
+    Arc,
+    Mutex,
+};
 
 use crcbl::assets::AssetSource;
-use crcbl::ecs::{ClientInputs, ComponentHash, Entity, GameModule, System, World};
+use crcbl::ecs::{
+    ClientInputs,
+    ComponentHash,
+    Entity,
+    GameModule,
+    System,
+    World,
+};
 use crcbl::math::DVec3;
 use crcbl::phys::ColliderId;
-use crcbl::registry::{OrientedBox, Placement, Registry};
+use crcbl::registry::{
+    OrientedBox,
+    Placement,
+    Registry,
+};
 
-use super::{DEFAULT_TICK_HZ, Stage, TowersModule, lock};
-use crate::map::{BOLT_RADIUS, CREEP_RADIUS, Map, TOWER_HEIGHT, TOWER_RADIUS, UPGRADED_SCALE};
+use super::{
+    DEFAULT_TICK_HZ,
+    Stage,
+    TowersModule,
+    lock,
+};
+use crate::map::{
+    BOLT_RADIUS,
+    CREEP_RADIUS,
+    Map,
+    TOWER_HEIGHT,
+    TOWER_RADIUS,
+    UPGRADED_SCALE,
+};
 use crate::tower::Tier;
 
 mod controls;
@@ -396,9 +422,16 @@ impl GameModule for FieldPlay {
 mod tests {
     use super::*;
 
-    use crate::scene::{FIELD, built_in_source};
+    use crate::scene::{
+        FIELD,
+        built_in_source,
+    };
     use crate::tower;
-    use crate::wave::{GAP_S, STARTING_LIVES, WAVES};
+    use crate::wave::{
+        GAP_S,
+        STARTING_LIVES,
+        WAVES,
+    };
 
     /// A played field in a world of its own, registered as a tool registers it.
     fn played() -> (FieldPlay, World) {
@@ -727,7 +760,12 @@ mod tests {
         use std::collections::HashMap;
 
         use crate::game::Burst;
-        use crate::tower::{BOLT_SPEED, BURST_S, Bolt, Kind};
+        use crate::tower::{
+            BOLT_SPEED,
+            BURST_S,
+            Bolt,
+            Kind,
+        };
 
         /// How far above the creep each bolt is dropped from, in metres, by
         /// its id: the first lands first, a tick or two after the tick that

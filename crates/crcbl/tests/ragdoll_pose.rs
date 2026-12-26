@@ -1,12 +1,35 @@
 //! The animation pose bridge driven by the ordinary contact and joint solver.
 
-use crcbl::anim::ragdoll::{BodyJoint, RagdollBinding};
-use crcbl::anim::{Joint as Bone, Palette, Pose, Skeleton, Trs};
+use crcbl::anim::ragdoll::{
+    BodyJoint,
+    RagdollBinding,
+};
+use crcbl::anim::{
+    Joint as Bone,
+    Palette,
+    Pose,
+    Skeleton,
+    Trs,
+};
 use crcbl::ecs::Entity;
-use crcbl::math::{DVec3, Mat4, Quat, Vec3};
+use crcbl::math::{
+    DVec3,
+    Mat4,
+    Quat,
+    Vec3,
+};
 use crcbl::phys::{
-    ColliderComponent, ContactSettings, GravityForce, Joint, JointKind, MassProperties,
-    PhysicsSystem, RigidBody, SphericalJoint, SurfaceMaterial, Transform,
+    ColliderComponent,
+    ContactSettings,
+    GravityForce,
+    Joint,
+    JointKind,
+    MassProperties,
+    PhysicsSystem,
+    RigidBody,
+    SphericalJoint,
+    SurfaceMaterial,
+    Transform,
 };
 
 const DT: f64 = 1.0 / 60.0;

@@ -27,8 +27,15 @@
 //! that does nothing.
 
 use crcbl::engine::FIRST_GAME_ID;
-use crcbl::render::{EffectRequest, RenderEffects};
-use crcbl::ui::menu::{Menu, MenuItem, MenuSet};
+use crcbl::render::{
+    EffectRequest,
+    RenderEffects,
+};
+use crcbl::ui::menu::{
+    Menu,
+    MenuItem,
+    MenuSet,
+};
 
 /// Which camera the frame is drawn from.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -217,7 +224,11 @@ pub fn pause_menu(
     device: RenderEffects,
     occlusion_view: bool,
 ) -> Menu {
-    use crcbl::engine::{DEBUG_OVERLAY_ID, FULLSCREEN_ID, RESUME_ID};
+    use crcbl::engine::{
+        DEBUG_OVERLAY_ID,
+        FULLSCREEN_ID,
+        RESUME_ID,
+    };
     let resolved = request.resolve(device);
     let mut items = vec![
         MenuItem::new(RESUME_ID, "RESUME", "ESC"),

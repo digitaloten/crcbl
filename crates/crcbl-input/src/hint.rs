@@ -40,9 +40,17 @@
 
 mod labels;
 
-pub use labels::{DefaultLabels, HintLabels};
+pub use labels::{
+    DefaultLabels,
+    HintLabels,
+};
 
-use crate::{ActionMap, Binding, Device, PadKind};
+use crate::{
+    ActionMap,
+    Binding,
+    Device,
+    PadKind,
+};
 
 /// How one action's binding is shown to the player — see the
 /// [module docs](self).

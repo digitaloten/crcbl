@@ -34,19 +34,45 @@
 
 use crcbl::core::input::KeyCode;
 use crcbl::engine::{
-    Booted, Clock, FrameInfo, HostedGame, PointerUpdate, RunSummary, open_window,
+    Booted,
+    Clock,
+    FrameInfo,
+    HostedGame,
+    PointerUpdate,
+    RunSummary,
+    open_window,
     wait_for_configure,
 };
 use crcbl::prelude::*;
-use crcbl::render::{EffectRequest, Flyer, RenderEffects};
-use crcbl::shell::{PointerMode, WindowDesc, WindowId};
+use crcbl::render::{
+    EffectRequest,
+    Flyer,
+    RenderEffects,
+};
+use crcbl::shell::{
+    PointerMode,
+    WindowDesc,
+    WindowId,
+};
 use crcbl::ui::draw_list::DrawList;
 
 use crate::args::Options;
 use crate::court;
-use crate::gpu::{Gpu, OcclusionCost, Paths};
-use crate::menu::{self, AlcoveAction, CameraMode, Menus};
-use crate::occlusion::{self, Knobs};
+use crate::gpu::{
+    Gpu,
+    OcclusionCost,
+    Paths,
+};
+use crate::menu::{
+    self,
+    AlcoveAction,
+    CameraMode,
+    Menus,
+};
+use crate::occlusion::{
+    self,
+    Knobs,
+};
 
 /// How often [`Alcove::log_heartbeat`] logs, in ticks.
 ///

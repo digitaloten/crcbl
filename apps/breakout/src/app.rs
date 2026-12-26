@@ -30,15 +30,37 @@
 
 use crcbl::core::input::KeyCode;
 use crcbl::engine::{
-    Booted, Clock, FrameInfo, HostedGame, PauseControl, PointerUpdate, RunSummary, TouchUpdate,
+    Booted,
+    Clock,
+    FrameInfo,
+    HostedGame,
+    PauseControl,
+    PointerUpdate,
+    RunSummary,
+    TouchUpdate,
     wait_for_configure,
 };
 use crcbl::prelude::*;
-use crcbl::shell::{CursorIcon, DisplayMode, PointerMode, WindowId};
+use crcbl::shell::{
+    CursorIcon,
+    DisplayMode,
+    PointerMode,
+    WindowId,
+};
 
-use crate::game::{self, Game, GameState, RenderState};
+use crate::game::{
+    self,
+    Game,
+    GameState,
+    RenderState,
+};
 use crate::gpu::Gpu;
-use crate::menu::{self, Launch, MenuKind, Menus};
+use crate::menu::{
+    self,
+    Launch,
+    MenuKind,
+    Menus,
+};
 
 pub use crate::args::Options;
 
@@ -621,19 +643,31 @@ fn draw_hud(dl: &mut crcbl::ui::draw_list::DrawList, hud: &HudStrings) {
 mod tests {
     use crcbl::args::Common;
     use crcbl::engine::{
-        DEBUG_OVERLAY_KEY, ExitReason, FULLSCREEN_KEY, MENU_ACTIVATE_KEY, MENU_DOWN_KEY, PAUSE_KEY,
+        DEBUG_OVERLAY_KEY,
+        ExitReason,
+        FULLSCREEN_KEY,
+        MENU_ACTIVATE_KEY,
+        MENU_DOWN_KEY,
+        PAUSE_KEY,
     };
 
     use super::*;
     use core::time::Duration;
     use crcbl_sample_test::{
-        assert_menu_art_above_the_cut_and_under, headless_common, pass_labels, row_value,
-        ui_images, ui_text,
+        assert_menu_art_above_the_cut_and_under,
+        headless_common,
+        pass_labels,
+        row_value,
+        ui_images,
+        ui_text,
     };
 
     use crcbl::core::input::KeyCode;
     use crcbl::engine::Flow;
-    use crcbl::shell::{HeadlessShell, ShellBackend as Backend};
+    use crcbl::shell::{
+        HeadlessShell,
+        ShellBackend as Backend,
+    };
 
     fn headless(frames: u64) -> Options {
         Options {
@@ -761,7 +795,10 @@ mod tests {
     /// the draw list.
     #[test]
     fn the_frame_hands_the_board_to_the_sprite_pass_and_the_hud_to_the_ui_pass() {
-        use crcbl::ui::draw_list::{DrawCommand, DrawList};
+        use crcbl::ui::draw_list::{
+            DrawCommand,
+            DrawList,
+        };
 
         let mut engine = scripted(&headless(4));
         engine.frame().expect("a frame");
@@ -1197,7 +1234,10 @@ mod tests {
     #[test]
     fn a_focusing_click_off_every_button_leaves_the_game_paused() {
         use crcbl::core::input::PointerButton;
-        use crcbl::shell::{ButtonState as PointerState, PhysicalPoint};
+        use crcbl::shell::{
+            ButtonState as PointerState,
+            PhysicalPoint,
+        };
 
         /// Matches `FOCUS_CLICK_INSET` in `web/tools/browser-e2e.mjs`.
         const INSET: f32 = 8.0;
@@ -1341,7 +1381,10 @@ mod tests {
     #[test]
     fn a_tap_beside_a_menu_does_not_reach_the_game() {
         use crcbl::core::input::PointerButton;
-        use crcbl::shell::{ButtonState as PointerState, PhysicalPoint};
+        use crcbl::shell::{
+            ButtonState as PointerState,
+            PhysicalPoint,
+        };
 
         let mut engine = scripted(&headless(60));
         let window = engine.window();
@@ -1526,8 +1569,15 @@ mod tests {
     /// phone is.
     #[test]
     fn a_finger_on_the_pause_button_pauses_the_run_without_moving_the_paddle() {
-        use crcbl::core::input::{ContactId, PointerButton, TouchPhase};
-        use crcbl::shell::{ButtonState as PointerState, PhysicalPoint};
+        use crcbl::core::input::{
+            ContactId,
+            PointerButton,
+            TouchPhase,
+        };
+        use crcbl::shell::{
+            ButtonState as PointerState,
+            PhysicalPoint,
+        };
 
         let mut engine = scripted(&headless(120));
         let window = engine.window();
@@ -1931,7 +1981,10 @@ mod tests {
     #[test]
     fn a_click_on_resume_resumes_the_game() {
         use crcbl::core::input::PointerButton;
-        use crcbl::shell::{ButtonState as PointerState, PhysicalPoint};
+        use crcbl::shell::{
+            ButtonState as PointerState,
+            PhysicalPoint,
+        };
 
         let mut engine = scripted(&headless(60));
         let window = engine.window();

@@ -45,20 +45,44 @@
 //! else changes. So [`Viewer::tick`] is empty and there is no `GameModule`
 //! below, and their absence is the exception rather than an oversight.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::rc::Rc;
 
-use crcbl::core::input::{KeyCode, PointerButton, ScrollDelta};
+use crcbl::core::input::{
+    KeyCode,
+    PointerButton,
+    ScrollDelta,
+};
 use crcbl::engine::{
-    Booted, Clock, FrameInfo, HostedGame, LoopError, PointerUpdate, RunSummary, open_shell,
-    open_window, requested_window_size, wait_for_configure,
+    Booted,
+    Clock,
+    FrameInfo,
+    HostedGame,
+    LoopError,
+    PointerUpdate,
+    RunSummary,
+    open_shell,
+    open_window,
+    requested_window_size,
+    wait_for_configure,
 };
 use crcbl::prelude::*;
 use crcbl::render::cull::Aabb;
-use crcbl::render::{DebugView, OrbitCamera, RenderEffects};
+use crcbl::render::{
+    DebugView,
+    OrbitCamera,
+    RenderEffects,
+};
 use crcbl::scene::gltf_render::Skip;
 use crcbl::shell::CursorIcon;
-use crcbl::ui::{DebugModule, DebugSection, draw_list::DrawList};
+use crcbl::ui::{
+    DebugModule,
+    DebugSection,
+    draw_list::DrawList,
+};
 
 use crate::args::Options;
 use crate::controls::Controls;
@@ -66,8 +90,15 @@ use crate::controls::Controls;
 use crate::gpu::Background;
 use crate::gpu::Gpu;
 use crate::listing::Listing;
-use crate::menu::{MenuKind, Menus};
-use crate::model::{self, LoadError, Model};
+use crate::menu::{
+    MenuKind,
+    Menus,
+};
+use crate::model::{
+    self,
+    LoadError,
+    Model,
+};
 use crate::opening::Door;
 #[cfg(not(target_arch = "wasm32"))]
 use crate::opening::Opening;
@@ -1971,7 +2002,10 @@ fn aspect_of(extent: (u32, u32)) -> f32 {
 mod tests {
     use super::*;
     use crcbl::args::Common;
-    use crcbl_sample_test::{row_value, ui_text};
+    use crcbl_sample_test::{
+        row_value,
+        ui_text,
+    };
 
     /// A skip whose three fields are distinguishable in a message.
     fn skip(feature: &'static str, at: &str, why: &str) -> Skip {
@@ -2045,13 +2079,24 @@ mod tests {
     }
 
     use crcbl::engine::{
-        DEBUG_OVERLAY_KEY, ExitReason, FULLSCREEN_KEY, Flow, MENU_ACTIVATE_KEY, MENU_DOWN_KEY,
-        MENU_LEFT_KEY, MENU_RIGHT_KEY, MENU_UP_KEY, PAUSE_KEY,
+        DEBUG_OVERLAY_KEY,
+        ExitReason,
+        FULLSCREEN_KEY,
+        Flow,
+        MENU_ACTIVATE_KEY,
+        MENU_DOWN_KEY,
+        MENU_LEFT_KEY,
+        MENU_RIGHT_KEY,
+        MENU_UP_KEY,
+        PAUSE_KEY,
     };
     use crcbl::math::Vec2;
     use crcbl::math::Vec3;
     use crcbl::render::PageKind;
-    use crcbl::shell::{HeadlessShell, PhysicalPoint};
+    use crcbl::shell::{
+        HeadlessShell,
+        PhysicalPoint,
+    };
 
     use crate::fixture;
 

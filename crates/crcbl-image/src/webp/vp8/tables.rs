@@ -6,7 +6,11 @@
 //! extracted from that text by a script and checked equal to the copies in
 //! the RFC's reference decoder source (its sections 20.3, 20.13 and 20.18).
 
-use super::{BMode, Mode, Token};
+use super::{
+    BMode,
+    Mode,
+    Token,
+};
 
 /// The probabilities of the key-frame luma mode tree, RFC 6386 section 11.2.
 pub(super) const KF_YMODE_PROB: [u8; 4] = [145, 156, 163, 128];

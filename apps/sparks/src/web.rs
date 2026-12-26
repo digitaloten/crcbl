@@ -38,7 +38,10 @@
 //! [`__crcbl_sparks_error_ptr`], [`__crcbl_sparks_error_len`],
 //! [`__crcbl_sparks_log_take`], [`__crcbl_sparks_log_ptr`].
 
-use crate::app::{Loop, PendingLoop};
+use crate::app::{
+    Loop,
+    PendingLoop,
+};
 use crate::args::Options;
 
 // ---------------------------------------------------------------------------

@@ -83,7 +83,11 @@ fn stretch_order(a: f32, b: f32) -> Ordering {
 
 /// The styles tried for `desired`, in order.
 fn style_order(desired: FontStyle) -> [FontStyle; 3] {
-    use FontStyle::{Italic, Normal, Oblique};
+    use FontStyle::{
+        Italic,
+        Normal,
+        Oblique,
+    };
     match desired {
         Normal => [Normal, Oblique, Italic],
         Italic => [Italic, Oblique, Normal],
@@ -118,7 +122,11 @@ fn weight_rank(desired: u16, candidate: u16) -> (u8, u16) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use FontStyle::{Italic, Normal, Oblique};
+    use FontStyle::{
+        Italic,
+        Normal,
+        Oblique,
+    };
 
     fn face(weight: u16, style: FontStyle) -> Attributes {
         Attributes {

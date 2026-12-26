@@ -18,14 +18,29 @@
 //! so a refusal names the entry that broke one at the tick it happened, and
 //! the file it finishes is one [`FileTransport`](super::FileTransport) reads.
 
-use std::io::{Read, Seek, SeekFrom, Write};
+use std::io::{
+    Read,
+    Seek,
+    SeekFrom,
+    Write,
+};
 
 use crcbl_core::TickId;
 use crcbl_net::ConsoleSet;
 
 use super::RecordedPeerTick;
-use super::input::{self, RecordedSimSet, RecordedStateHash};
-use super::spool::{self, RecordKind, SpoolEnd, SpoolError, Tally};
+use super::input::{
+    self,
+    RecordedSimSet,
+    RecordedStateHash,
+};
+use super::spool::{
+    self,
+    RecordKind,
+    SpoolEnd,
+    SpoolError,
+    Tally,
+};
 use crate::StorageError;
 
 /// Writes a `.crpl` file — no output entries, and an input section — as a
@@ -219,11 +234,18 @@ impl<S: Read + Write + Seek> ReplayStream<S> {
 
 #[cfg(test)]
 mod tests {
-    use std::io::{self, Cursor};
+    use std::io::{
+        self,
+        Cursor,
+    };
 
     use super::*;
     use crate::replay::{
-        FileTransport, InputSectionError, RecordedPeerFrames, RecordedRosterChange, ReplayWriter,
+        FileTransport,
+        InputSectionError,
+        RecordedPeerFrames,
+        RecordedRosterChange,
+        ReplayWriter,
         RosterChangeKind,
     };
 

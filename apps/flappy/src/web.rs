@@ -36,7 +36,10 @@ use std::rc::Rc;
 
 use crcbl::store::web::FetchSource;
 
-use crate::app::{Loop, PendingLoop};
+use crate::app::{
+    Loop,
+    PendingLoop,
+};
 use crate::args::Options;
 
 // ---------------------------------------------------------------------------

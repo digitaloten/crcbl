@@ -47,23 +47,43 @@
 use std::{
     cell::RefCell,
     collections::VecDeque,
-    ffi::{CStr, CString},
+    ffi::{
+        CStr,
+        CString,
+    },
     marker::PhantomData,
-    path::{Path, PathBuf},
+    path::{
+        Path,
+        PathBuf,
+    },
     rc::Rc,
     sync::Arc,
 };
 
 use crcbl_input::{
-    GamepadEvent, GamepadId, GamepadSnapshot, PadAxis, PadButton, PadKind, Stick, Trigger,
+    GamepadEvent,
+    GamepadId,
+    GamepadSnapshot,
+    PadAxis,
+    PadButton,
+    PadKind,
+    Stick,
+    Trigger,
 };
 
 use crate::{
-    Steam, SteamError,
+    Steam,
+    SteamError,
     client::Client,
     ffi::{
-        InputActionSetHandle, InputAnalogActionHandle, InputDigitalActionHandle, InputHandle,
-        structs::{InputAnalogActionData, InputDigitalActionData},
+        InputActionSetHandle,
+        InputAnalogActionHandle,
+        InputDigitalActionHandle,
+        InputHandle,
+        structs::{
+            InputAnalogActionData,
+            InputDigitalActionData,
+        },
     },
 };
 

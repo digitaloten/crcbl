@@ -104,41 +104,102 @@
 use std::path::PathBuf;
 use std::time::Duration;
 
-use crcbl::core::input::{Modifiers, PointerButton, ScrollDelta};
-use crcbl::engine::{
-    Clock, ExitReason, Flow, FrameBudget, FrameOutcome, GpuContext, GpuContextDesc, GpuError,
-    Handled, LoopError, ModeRequest, PAUSE_KEY, Pending, PointerCapture, RunSummary,
-    SettingsSource, open_window, wait_for_configure,
+use crcbl::core::input::{
+    Modifiers,
+    PointerButton,
+    ScrollDelta,
 };
-use crcbl::hal::{CommandEncoderDesc, ImageUsage};
+use crcbl::engine::{
+    Clock,
+    ExitReason,
+    Flow,
+    FrameBudget,
+    FrameOutcome,
+    GpuContext,
+    GpuContextDesc,
+    GpuError,
+    Handled,
+    LoopError,
+    ModeRequest,
+    PAUSE_KEY,
+    Pending,
+    PointerCapture,
+    RunSummary,
+    SettingsSource,
+    open_window,
+    wait_for_configure,
+};
+use crcbl::hal::{
+    CommandEncoderDesc,
+    ImageUsage,
+};
 use crcbl::input::ActionMap;
-use crcbl::math::{Vec2, Vec3};
+use crcbl::math::{
+    Vec2,
+    Vec3,
+};
 use crcbl::ragdoll::RagdollDesc;
 use crcbl::reflect::Value;
 use crcbl::render::grid::GridStyle;
 use crcbl::render::{
-    Aabb, DirectionalLight, ForwardRenderer, OrbitCamera, Projection, RenderGraph,
-    TransientImageDesc, TransientPool, UiRenderer, UiTexture, ViewRay,
+    Aabb,
+    DirectionalLight,
+    ForwardRenderer,
+    OrbitCamera,
+    Projection,
+    RenderGraph,
+    TransientImageDesc,
+    TransientPool,
+    UiRenderer,
+    UiTexture,
+    ViewRay,
 };
 use crcbl::scene::scn::SceneEntityId;
 use crcbl::shell::{
-    ButtonState, ClipboardContent, ClipboardOffer, DisplayMode, Shell, ShellEvent, WindowDesc,
-    WindowId, open,
+    ButtonState,
+    ClipboardContent,
+    ClipboardOffer,
+    DisplayMode,
+    Shell,
+    ShellEvent,
+    WindowDesc,
+    WindowId,
+    open,
 };
 use crcbl::store::settings::SettingsStack;
 use crcbl::text_input::TextPump;
-use crcbl::ui::tree::{DockLayout, SelectMode};
+use crcbl::ui::tree::{
+    DockLayout,
+    SelectMode,
+};
 
 use crate::args::Options;
-use crate::clipboard::{Paste, PasteTarget};
+use crate::clipboard::{
+    Paste,
+    PasteTarget,
+};
 use crate::command::EditCommand;
 use crate::document::{
-    Document, EditError, HISTORY, HistoryError, Hit, PlayState, RecoveryCopy, lock_scene,
+    Document,
+    EditError,
+    HISTORY,
+    HistoryError,
+    Hit,
+    PlayState,
+    RecoveryCopy,
+    lock_scene,
 };
 use crate::gizmo;
 use crate::keys::Action;
 use crate::layout;
-use crate::panel::{FieldTarget, PanelInput, Panels, RigEdit, Tone, VIEWPORT_TEXTURE};
+use crate::panel::{
+    FieldTarget,
+    PanelInput,
+    Panels,
+    RigEdit,
+    Tone,
+    VIEWPORT_TEXTURE,
+};
 
 mod assets;
 mod drop;

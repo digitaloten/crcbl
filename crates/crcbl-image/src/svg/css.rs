@@ -7,7 +7,10 @@
 //! combinator, an attribute selector, a pseudo-class or an at-rule is
 //! refused rather than matched wrongly or not at all.
 
-use super::xml::{Element, Namespace};
+use super::xml::{
+    Element,
+    Namespace,
+};
 use crate::ImageError;
 
 fn unsupported(what: impl core::fmt::Display) -> ImageError {

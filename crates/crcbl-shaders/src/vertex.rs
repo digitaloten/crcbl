@@ -416,7 +416,11 @@ fn rotate(q: [f32; 4], v: [f32; 3]) -> [f32; 3] {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use glam::{EulerRot, Quat, Vec3};
+    use glam::{
+        EulerRot,
+        Quat,
+        Vec3,
+    };
 
     /// The frame a rotation makes: the canonical axes taken through it, with
     /// the bitangent flipped for a left-handed one. Built with `glam` rather

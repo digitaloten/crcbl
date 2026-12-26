@@ -101,17 +101,32 @@ pub use crcbl_image::raster;
 
 use core::fmt;
 #[cfg(feature = "parsed-font")]
-use std::sync::atomic::{AtomicU32, Ordering};
-use std::sync::{Arc, OnceLock};
+use std::sync::atomic::{
+    AtomicU32,
+    Ordering,
+};
+use std::sync::{
+    Arc,
+    OnceLock,
+};
 #[cfg(feature = "parsed-font")]
-use std::sync::{Mutex, PoisonError};
+use std::sync::{
+    Mutex,
+    PoisonError,
+};
 
 #[cfg(feature = "parsed-font")]
-use skrifa::instance::{LocationRef, Size};
+use skrifa::instance::{
+    LocationRef,
+    Size,
+};
 #[cfg(feature = "parsed-font")]
 use skrifa::raw::TableProvider;
 #[cfg(feature = "parsed-font")]
-use skrifa::{FontRef, MetadataProvider};
+use skrifa::{
+    FontRef,
+    MetadataProvider,
+};
 
 use face::Synthesis;
 

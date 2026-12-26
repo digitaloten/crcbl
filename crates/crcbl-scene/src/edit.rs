@@ -163,18 +163,37 @@
 //!
 //! [`Value`]: crcbl_reflect::Value
 
-use crcbl_reflect::{PathError, Reflect, get_path, restore_path, set_path, snapshot_path};
+use crcbl_reflect::{
+    PathError,
+    Reflect,
+    get_path,
+    restore_path,
+    set_path,
+    snapshot_path,
+};
 // The two payloads a command carries, re-exported so a tool building one —
 // the decoder fuzz target, a CLI — names this module and not the crate under it.
-pub use crcbl_reflect::{Snapshot, Value};
+pub use crcbl_reflect::{
+    Snapshot,
+    Value,
+};
 
-use crate::scn::{EntityName, SceneEntityId};
+use crate::scn::{
+    EntityName,
+    SceneEntityId,
+};
 
 mod wire;
 
 pub use wire::{
-    EditOp, MAX_BATCH_DEPTH, MAX_SNAPSHOT_DEPTH, OpDecodeError, OpEncodeError, WIRE_VERSION,
-    decode_op, encode_op,
+    EditOp,
+    MAX_BATCH_DEPTH,
+    MAX_SNAPSHOT_DEPTH,
+    OpDecodeError,
+    OpEncodeError,
+    WIRE_VERSION,
+    decode_op,
+    encode_op,
 };
 
 /// One undoable edit, as a value that could be sent rather than performed.

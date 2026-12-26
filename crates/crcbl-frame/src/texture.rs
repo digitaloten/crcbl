@@ -73,12 +73,32 @@
 mod batch;
 mod cleared;
 
-pub use batch::{PendingUpload, UploadBatch, require_frame_queue, stage_region};
-pub use cleared::{ClearedTextureDesc, upload_cleared_texture};
+pub use batch::{
+    PendingUpload,
+    UploadBatch,
+    require_frame_queue,
+    stage_region,
+};
+pub use cleared::{
+    ClearedTextureDesc,
+    upload_cleared_texture,
+};
 
 use crcbl_hal::{
-    BufferDesc, BufferUsage, Device, Extent3d, Format, HalError, ImageAspect, ImageHandle,
-    ImageSubresourceRange, ImageType, ImageViewHandle, ImageViewType, MemoryLocation, Offset3d,
+    BufferDesc,
+    BufferUsage,
+    Device,
+    Extent3d,
+    Format,
+    HalError,
+    ImageAspect,
+    ImageHandle,
+    ImageSubresourceRange,
+    ImageType,
+    ImageViewHandle,
+    ImageViewType,
+    MemoryLocation,
+    Offset3d,
     QueueHandle,
 };
 

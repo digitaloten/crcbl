@@ -66,8 +66,15 @@
 //! in the engine calls it: the working LOD system is the cluster DAG, and this
 //! chain is kept as the proof of why a chain cannot work.
 
-use crate::meshlet::{MeshletBuild, MeshletError, build_meshlets};
-use crate::simplify::{SimplifyError, simplify};
+use crate::meshlet::{
+    MeshletBuild,
+    MeshletError,
+    build_meshlets,
+};
+use crate::simplify::{
+    SimplifyError,
+    simplify,
+};
 
 /// The default chain: each level half the triangles of the one above.
 ///
@@ -275,8 +282,16 @@ fn target_triangles(base_triangles: usize, ratio: f32) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::meshlet::tests::{decoded, sorted, triangles_of};
-    use crate::simplify::tests::{height_field, spikes, torus};
+    use crate::meshlet::tests::{
+        decoded,
+        sorted,
+        triangles_of,
+    };
+    use crate::simplify::tests::{
+        height_field,
+        spikes,
+        torus,
+    };
 
     /// Every level's triangle count, LOD0 first.
     fn triangle_counts(chain: &[LodLevel]) -> Vec<usize> {

@@ -1,10 +1,24 @@
 use glam::DVec3;
 
-use crate::collider::{BoxCollider, LyingCapsule};
-use crate::world::{ColliderId, PhysicsWorld};
+use crate::collider::{
+    BoxCollider,
+    LyingCapsule,
+};
+use crate::world::{
+    ColliderId,
+    PhysicsWorld,
+};
 
-use super::lying_move_tests::{floor, lying_at, prone_config};
-use super::{CharacterController, LyingMoveOutcome, SlideContact};
+use super::lying_move_tests::{
+    floor,
+    lying_at,
+    prone_config,
+};
+use super::{
+    CharacterController,
+    LyingMoveOutcome,
+    SlideContact,
+};
 
 /// Where the wall behind a body lying at the origin facing `-Z` begins, with
 /// room between it and the body's back end for most of a one-metre move.

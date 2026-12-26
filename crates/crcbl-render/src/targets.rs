@@ -6,7 +6,10 @@
 //! renderer's frame — the HDR scene target, the depth pyramid, the bloom chain
 //! — and a caller drawing only a UI has none of them.
 
-use crcbl_hal::{Format, ImageUsage};
+use crcbl_hal::{
+    Format,
+    ImageUsage,
+};
 
 use crate::transient::TransientImageDesc;
 

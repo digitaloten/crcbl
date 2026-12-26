@@ -34,12 +34,23 @@
 
 use crcbl::math::DVec3;
 use crcbl::phys::{
-    BoxCollider, CharacterConfig, CharacterController, ColliderId, MoveOutcome, PhysicsWorld,
+    BoxCollider,
+    CharacterConfig,
+    CharacterController,
+    ColliderId,
+    MoveOutcome,
+    PhysicsWorld,
     SlideContact,
 };
 
 use crate::map::{
-    HALF_DEPTH, HALF_WIDTH, MAX_PLOTS, Map, SLAB_THICKNESS, ground_collider, pad_collider,
+    HALF_DEPTH,
+    HALF_WIDTH,
+    MAX_PLOTS,
+    Map,
+    SLAB_THICKNESS,
+    ground_collider,
+    pad_collider,
     tower_collider,
 };
 use crate::tower::Tier;

@@ -2,11 +2,18 @@
 //! held without a GPU where that is possible and on the null backend where it is
 //! not.
 
-use crcbl_hal::{CompareOp, Device};
+use crcbl_hal::{
+    CompareOp,
+    Device,
+};
 use crcbl_shaders::grass::TILE_BYTES;
 
 use super::*;
-use crate::grass::field::tests::{flat_cover, flat_ground, one_blade};
+use crate::grass::field::tests::{
+    flat_cover,
+    flat_ground,
+    one_blade,
+};
 use crate::partial::Partial;
 use crate::texture::UploadBatch;
 
@@ -27,7 +34,11 @@ fn field() -> GrassField {
 /// A device on the null backend, which records every seam call and checks the
 /// obligations without a GPU.
 fn null() -> (Box<dyn Device>, crcbl_hal::QueueHandle) {
-    use crcbl_hal::{DeviceDesc, Instance, null::NullInstance};
+    use crcbl_hal::{
+        DeviceDesc,
+        Instance,
+        null::NullInstance,
+    };
     let instance = NullInstance::gpu_driven();
     let adapter = instance.adapters().remove(0);
     let device = instance
@@ -464,8 +475,12 @@ fn a_misshapen_wind_layer_is_refused() {
 #[test]
 fn the_pipelines_build_and_release() {
     use crcbl_hal::{
-        DeviceDesc, Instance,
-        null::{NullInstance, Recorder},
+        DeviceDesc,
+        Instance,
+        null::{
+            NullInstance,
+            Recorder,
+        },
     };
     let recorder = Recorder::new();
     let instance = NullInstance::gpu_driven().with_recorder(recorder.clone());

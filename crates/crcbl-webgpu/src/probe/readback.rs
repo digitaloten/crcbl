@@ -1,14 +1,43 @@
 //! Clear-and-readback probe: state codes, fixtures, [`Probe`] methods, and wasm exports.
 
 use crcbl_hal::{
-    BufferDesc, BufferImageCopy, BufferUsage, ClearValue, ColorAttachment, CommandBufferHandle,
-    CommandEncoderDesc, Extent3d, Format, ImageAspect, ImageDesc, ImageSubresourceLayers,
-    ImageSubresourceRange, ImageType, ImageUsage, ImageViewDesc, ImageViewType, LoadOp,
-    MemoryLocation, Offset3d, QueueHandle, ReadbackDesc, ReadbackHandle, Rect2d, RenderPassDesc,
-    StoreOp, SubmitInfo,
+    BufferDesc,
+    BufferImageCopy,
+    BufferUsage,
+    ClearValue,
+    ColorAttachment,
+    CommandBufferHandle,
+    CommandEncoderDesc,
+    Extent3d,
+    Format,
+    ImageAspect,
+    ImageDesc,
+    ImageSubresourceLayers,
+    ImageSubresourceRange,
+    ImageType,
+    ImageUsage,
+    ImageViewDesc,
+    ImageViewType,
+    LoadOp,
+    MemoryLocation,
+    Offset3d,
+    QueueHandle,
+    ReadbackDesc,
+    ReadbackHandle,
+    Rect2d,
+    RenderPassDesc,
+    StoreOp,
+    SubmitInfo,
 };
 
-use super::{PROBE_BUFFER, PROBE_IMAGE, PROBE_IMAGE_VIEW, Probe, ReadbackState, probe_handle};
+use super::{
+    PROBE_BUFFER,
+    PROBE_IMAGE,
+    PROBE_IMAGE_VIEW,
+    Probe,
+    ReadbackState,
+    probe_handle,
+};
 
 /// Nothing has been asked, or there is no channel to ask through.
 pub const READBACK_UNASKED: u32 = 0;

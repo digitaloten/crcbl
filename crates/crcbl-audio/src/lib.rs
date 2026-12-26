@@ -165,7 +165,11 @@ impl AudioStream {
         let alive_weak = Arc::downgrade(&alive);
         let source = Arc::new(source);
 
-        use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
+        use cpal::traits::{
+            DeviceTrait,
+            HostTrait,
+            StreamTrait,
+        };
 
         let host = cpal::default_host();
         let device = host.default_output_device()?;
@@ -396,8 +400,14 @@ mod tests {
     /// makes it slow on every other one.
     #[test]
     fn source_fill_receives_stereo_buffer() {
-        use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
-        use std::time::{Duration, Instant};
+        use std::sync::atomic::{
+            AtomicUsize,
+            Ordering::Relaxed,
+        };
+        use std::time::{
+            Duration,
+            Instant,
+        };
 
         /// Generous enough that a loaded CI machine does not decide it, short
         /// enough that a stream that never fills fails rather than hangs.
@@ -581,7 +591,10 @@ mod tests {
     #[test]
     fn the_null_stream_fills_its_source_until_it_is_dropped() {
         use std::sync::atomic::Ordering::Relaxed;
-        use std::time::{Duration, Instant};
+        use std::time::{
+            Duration,
+            Instant,
+        };
 
         /// Generous enough that a loaded CI machine does not decide it, short
         /// enough that a stream that never fills fails rather than hangs.

@@ -51,7 +51,11 @@ use core::ffi::c_char;
 
 use crate::MimeType;
 
-use super::ffi::{self, Connection, Lib};
+use super::ffi::{
+    self,
+    Connection,
+    Lib,
+};
 
 /// One row of the table: the wire name, and which field of [`Atoms`] it fills.
 ///

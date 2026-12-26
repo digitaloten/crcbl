@@ -1,21 +1,45 @@
-use crcbl_hal::{CompositeAlpha, Format, PresentMode};
+use crcbl_hal::{
+    CompositeAlpha,
+    Format,
+    PresentMode,
+};
 
 use super::shim::{
-    __crcbl_web_gpu_probe_reconfigure, __crcbl_web_gpu_probe_reconfigure_bytes_len,
-    __crcbl_web_gpu_probe_reconfigure_bytes_ptr, __crcbl_web_gpu_probe_reconfigure_poll,
-    __crcbl_web_gpu_probe_reconfigure_reason_len, __crcbl_web_gpu_probe_reconfigure_reason_ptr,
+    __crcbl_web_gpu_probe_reconfigure,
+    __crcbl_web_gpu_probe_reconfigure_bytes_len,
+    __crcbl_web_gpu_probe_reconfigure_bytes_ptr,
+    __crcbl_web_gpu_probe_reconfigure_poll,
+    __crcbl_web_gpu_probe_reconfigure_reason_len,
+    __crcbl_web_gpu_probe_reconfigure_reason_ptr,
     __crcbl_web_gpu_probe_reconfigure_state,
 };
 use super::*;
-use crate::probe::shim::{__crcbl_web_gpu_probe_device, __crcbl_web_gpu_probe_device_state};
-use crate::probe::tests::{deliver, export_reason, grant, granted, open_device, take_frame};
+use crate::probe::shim::{
+    __crcbl_web_gpu_probe_device,
+    __crcbl_web_gpu_probe_device_state,
+};
+use crate::probe::tests::{
+    deliver,
+    export_reason,
+    grant,
+    granted,
+    open_device,
+    take_frame,
+};
 use crate::probe::{
-    DEVICE_WAITING, PROBE, PROBE_PRESENT_IMAGE, PROBE_PRESENT_READBACK, PROBE_READBACK_SIZE,
+    DEVICE_WAITING,
+    PROBE,
+    PROBE_PRESENT_IMAGE,
+    PROBE_PRESENT_READBACK,
+    PROBE_READBACK_SIZE,
     ReadbackState,
 };
 use crate::reply::Reply;
 use crate::web::shim::__crcbl_web_gpu_stream_len;
-use crate::{Command, ReplyWriter};
+use crate::{
+    Command,
+    ReplyWriter,
+};
 
 /// The reconfigure probe's bytes, read the way JS reads them.
 fn reconfigure_bytes() -> Vec<u8> {

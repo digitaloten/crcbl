@@ -16,7 +16,14 @@
 //! carries that.
 
 use crate::harness::Headless;
-use crcbl_hal::{Extent3d, Format, HalError, ImageDesc, ImageType, ImageUsage};
+use crcbl_hal::{
+    Extent3d,
+    Format,
+    HalError,
+    ImageDesc,
+    ImageType,
+    ImageUsage,
+};
 
 /// The rules `ImageDesc::check` states, asked of a real device.
 ///

@@ -25,7 +25,11 @@
 //! Vulkan, and on Metal it raises — which aborts the process rather than
 //! returning something a caller could report.
 
-use crate::{DrawIndirect, DrawIndirectCount, HalError};
+use crate::{
+    DrawIndirect,
+    DrawIndirectCount,
+    HalError,
+};
 
 /// Alignment an indirect draw's argument offset must have.
 ///

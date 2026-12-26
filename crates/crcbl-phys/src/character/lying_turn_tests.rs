@@ -1,18 +1,44 @@
-use std::f64::consts::{FRAC_PI_2, PI, TAU};
+use std::f64::consts::{
+    FRAC_PI_2,
+    PI,
+    TAU,
+};
 
 use crcbl_ecs::Entity;
 use glam::DVec3;
 
-use crate::collider::{Aabb, BoxCollider, Capsule, LyingCapsule, Sphere};
-use crate::components::{ColliderComponent, Transform};
+use crate::collider::{
+    Aabb,
+    BoxCollider,
+    Capsule,
+    LyingCapsule,
+    Sphere,
+};
+use crate::components::{
+    ColliderComponent,
+    Transform,
+};
 use crate::compound_shape::CompoundShape;
 use crate::integrator::rotation_from_scaled_axis;
 use crate::mesh::TriangleMesh;
 use crate::system::PhysicsSystem;
-use crate::world::{ColliderId, PhysicsWorld};
+use crate::world::{
+    ColliderId,
+    PhysicsWorld,
+};
 
-use super::lying_move_tests::{BODY, floor, lying_at, off_plane, prone_config, slope};
-use super::{CharacterController, LyingTurnOutcome};
+use super::lying_move_tests::{
+    BODY,
+    floor,
+    lying_at,
+    off_plane,
+    prone_config,
+    slope,
+};
+use super::{
+    CharacterController,
+    LyingTurnOutcome,
+};
 
 /// Where the wall beside a body lying at the origin facing `-Z` begins: its
 /// `-X` face. The feet end swinging toward `+X` meets it at a yaw whose sine

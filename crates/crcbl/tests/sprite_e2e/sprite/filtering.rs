@@ -18,8 +18,16 @@
 
 use crate::harness::Headless;
 use crate::sprite::{
-    SPRITE_EXTENT, assert_the_camera_maps_a_world_unit_to_a_pixel, close, quad_sheet,
-    register_sheet, render_sprites, report_goldens, rgb, sprite_golden, world_to_pixel,
+    SPRITE_EXTENT,
+    assert_the_camera_maps_a_world_unit_to_a_pixel,
+    close,
+    quad_sheet,
+    register_sheet,
+    render_sprites,
+    report_goldens,
+    rgb,
+    sprite_golden,
+    world_to_pixel,
 };
 
 /// **`Pixel` and `Smooth` are visibly different pictures at a non-integer

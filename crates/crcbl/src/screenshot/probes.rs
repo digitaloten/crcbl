@@ -6,10 +6,23 @@ use super::*;
 mod volumes;
 
 pub use volumes::{
-    SCROLL_COUNT, SCROLL_SPACING, SEALED_BAND_X, SEALED_BAND_Z, SLAB_ARRIVED_AT, SLAB_CAMERA_UP,
-    SLAB_ORIGIN, SLAB_SPACING, probe_clipmap_forward, probe_clipmap_grid, probe_scroll_forward,
-    probe_scroll_grid, probe_sealed_forward, probe_sealed_grid, probe_slab_forward,
-    probe_slab_grid, slab_follow_point,
+    SCROLL_COUNT,
+    SCROLL_SPACING,
+    SEALED_BAND_X,
+    SEALED_BAND_Z,
+    SLAB_ARRIVED_AT,
+    SLAB_CAMERA_UP,
+    SLAB_ORIGIN,
+    SLAB_SPACING,
+    probe_clipmap_forward,
+    probe_clipmap_grid,
+    probe_scroll_forward,
+    probe_scroll_grid,
+    probe_sealed_forward,
+    probe_sealed_grid,
+    probe_slab_forward,
+    probe_slab_grid,
+    slab_follow_point,
 };
 
 /// How wide the narrow interpolation interval in [`Scene::Probes`] is, in world

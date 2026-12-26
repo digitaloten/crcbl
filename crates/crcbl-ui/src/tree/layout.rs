@@ -22,24 +22,60 @@
 //! them, and a frame's node ids are not stable across rebuilds for a stored
 //! list to survive one.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{
+    HashMap,
+    HashSet,
+};
 use std::sync::Arc;
 
 use taffy::{
-    AvailableSpace, Cache, CacheTree, Layout, LayoutContainingBlock, LayoutFlexboxContainer,
-    LayoutInput, LayoutOutput, LayoutPartialTree, NodeId, RoundTree, RunMode, Size,
-    TraversePartialTree, TraverseTree, compute_cached_layout, compute_flexbox_layout,
-    compute_hidden_layout, compute_leaf_layout, compute_oof_layout,
+    AvailableSpace,
+    Cache,
+    CacheTree,
+    Layout,
+    LayoutContainingBlock,
+    LayoutFlexboxContainer,
+    LayoutInput,
+    LayoutOutput,
+    LayoutPartialTree,
+    NodeId,
+    RoundTree,
+    RunMode,
+    Size,
+    TraversePartialTree,
+    TraverseTree,
+    compute_cached_layout,
+    compute_flexbox_layout,
+    compute_hidden_layout,
+    compute_leaf_layout,
+    compute_oof_layout,
 };
 
 use super::ellipsis::KeptCut;
-use super::paragraph::{inline_runs, measure_runs};
+use super::paragraph::{
+    inline_runs,
+    measure_runs,
+};
 use super::store::NodeStore;
-use super::style::{Display, NodeStyle, Position, WhiteSpace};
-use super::{Content, FrameNode};
+use super::style::{
+    Display,
+    NodeStyle,
+    Position,
+    WhiteSpace,
+};
+use super::{
+    Content,
+    FrameNode,
+};
 use crate::font::Font;
-use crate::font::layout::{TextLayout, wrap_width};
-use crate::text::{FontAtlas, LINE_HEIGHT};
+use crate::font::layout::{
+    TextLayout,
+    wrap_width,
+};
+use crate::text::{
+    FontAtlas,
+    LINE_HEIGHT,
+};
 use crate::widget::NATURAL_FONT_SIZE;
 
 /// Which width a text measurement was asked under.

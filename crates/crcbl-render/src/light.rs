@@ -16,7 +16,10 @@
 //!
 //! [`ForwardRenderer::begin_frame`]: crate::forward::ForwardRenderer::begin_frame
 
-use crcbl_shaders::light::{self, GpuLight};
+use crcbl_shaders::light::{
+    self,
+    GpuLight,
+};
 use glam::Vec3;
 
 use crate::camera::DirectionalLight;

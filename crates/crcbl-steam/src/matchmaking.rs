@@ -15,16 +15,33 @@
 
 use std::{
     marker::PhantomData,
-    rc::{Rc, Weak},
+    rc::{
+        Rc,
+        Weak,
+    },
     sync::Arc,
 };
 
 use crate::{
     SteamId,
-    call::{CallRow, SteamCall, private::Answer},
-    callbacks::{Base, read},
-    client::{Client, Steam},
-    error::{EResult, SteamError, c_string},
+    call::{
+        CallRow,
+        SteamCall,
+        private::Answer,
+    },
+    callbacks::{
+        Base,
+        read,
+    },
+    client::{
+        Client,
+        Steam,
+    },
+    error::{
+        EResult,
+        SteamError,
+        c_string,
+    },
     ffi::structs,
 };
 
@@ -686,9 +703,17 @@ impl Answer for LobbyEntered {
 mod tests {
     use super::*;
     use crate::{
-        AppId, CallState, SteamEvent,
+        AppId,
+        CallState,
+        SteamEvent,
         client::init_on,
-        testing::{self, FakeMsg, completion, lobby_enter, script},
+        testing::{
+            self,
+            FakeMsg,
+            completion,
+            lobby_enter,
+            script,
+        },
     };
 
     /// The lobby every test joins.

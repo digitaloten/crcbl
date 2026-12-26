@@ -8,7 +8,13 @@
 use proc_macro2::Span;
 use syn::parse::ParseStream;
 use syn::spanned::Spanned;
-use syn::{Attribute, Lit, LitStr, Path, Token};
+use syn::{
+    Attribute,
+    Lit,
+    LitStr,
+    Path,
+    Token,
+};
 
 /// The attribute on the type itself.
 ///
@@ -184,7 +190,10 @@ fn number(input: ParseStream<'_>) -> syn::Result<f64> {
 mod tests {
     use super::*;
     use quote::ToTokens;
-    use syn::{DeriveInput, parse_quote};
+    use syn::{
+        DeriveInput,
+        parse_quote,
+    };
 
     /// The attributes of `input`'s first field.
     fn first_field(input: &DeriveInput) -> syn::Result<FieldAttrs> {

@@ -6,12 +6,25 @@
 
 use std::collections::BTreeMap;
 
-use crcbl::net::{EditGesture, EditOutcome};
+use crcbl::net::{
+    EditGesture,
+    EditOutcome,
+};
 use crcbl::reflect::Value;
-use crcbl::scene::edit::{EditCommand, EditOp};
+use crcbl::scene::edit::{
+    EditCommand,
+    EditOp,
+};
 use crcbl::scene::scn::SceneEntityId;
 
-use super::tests::{FRAME, Rig, TempDir, field_copy, move_entry, scene_files};
+use super::tests::{
+    FRAME,
+    Rig,
+    TempDir,
+    field_copy,
+    move_entry,
+    scene_files,
+};
 use super::*;
 
 /// Plot 6 in towers' field: what another program relabels here.

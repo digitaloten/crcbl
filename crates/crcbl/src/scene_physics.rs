@@ -90,21 +90,53 @@ use std::fmt;
 use std::path::Path;
 
 use glam::DVec3;
-use serde::{Deserialize, Serialize};
+use serde::{
+    Deserialize,
+    Serialize,
+};
 
 use crcbl_assets::AssetSource;
 use crcbl_ecs::{
-    Access, ClientInputs, ComponentHash, DebugCtx, Entity, GameModule, System, SystemTrait, World,
+    Access,
+    ClientInputs,
+    ComponentHash,
+    DebugCtx,
+    Entity,
+    GameModule,
+    System,
+    SystemTrait,
+    World,
 };
 use crcbl_phys::{
-    ColliderComponent, ContactSettings, GravityForce, MassProperties, PhysicsSystem, RigidBody,
-    SurfaceMaterial, Transform,
+    ColliderComponent,
+    ContactSettings,
+    GravityForce,
+    MassProperties,
+    PhysicsSystem,
+    RigidBody,
+    SurfaceMaterial,
+    Transform,
 };
-use crcbl_reflect::{Reflect, Value, get_path, set_path};
-use crcbl_scene::scn::{Scene, SceneEntityId};
+use crcbl_reflect::{
+    Reflect,
+    Value,
+    get_path,
+    set_path,
+};
+use crcbl_scene::scn::{
+    Scene,
+    SceneEntityId,
+};
 
 use crate::registry::{
-    ENGINE_GROUP, FieldError, OrientedBox, POSITION, Placement, ROTATION, Registry, Rotation,
+    ENGINE_GROUP,
+    FieldError,
+    OrientedBox,
+    POSITION,
+    Placement,
+    ROTATION,
+    Registry,
+    Rotation,
     Validate,
 };
 

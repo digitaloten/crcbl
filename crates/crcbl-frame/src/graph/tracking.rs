@@ -1,6 +1,11 @@
 //! Per-resource and per-subresource state tracking during compilation.
 
-use crcbl_hal::{ImageSubresourceRange, QueueHandle, QueueTransfer, ResourceState};
+use crcbl_hal::{
+    ImageSubresourceRange,
+    QueueHandle,
+    QueueTransfer,
+    ResourceState,
+};
 
 use crate::transient::TransientUse;
 

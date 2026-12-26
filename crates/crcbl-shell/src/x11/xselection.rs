@@ -57,8 +57,20 @@
 //! races.
 
 use super::{
-    ClipboardContent, ClipboardRequestId, Delivery, MimeType, Read, ReceivedMime, ShellEvent, Step,
-    Write, X11Shell, ffi, read_wire, selection, window,
+    ClipboardContent,
+    ClipboardRequestId,
+    Delivery,
+    MimeType,
+    Read,
+    ReceivedMime,
+    ShellEvent,
+    Step,
+    Write,
+    X11Shell,
+    ffi,
+    read_wire,
+    selection,
+    window,
 };
 
 impl X11Shell {

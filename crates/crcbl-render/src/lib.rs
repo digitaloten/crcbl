@@ -141,7 +141,13 @@
 // the graph, the transient pool, the texture uploads, the mip chains and the
 // frame counters live in `crcbl-frame`, which a program that draws only a UI
 // depends on without the rest of this crate.
-pub use crcbl_frame::{counters, graph, mip, texture, transient};
+pub use crcbl_frame::{
+    counters,
+    graph,
+    mip,
+    texture,
+    transient,
+};
 
 mod atlas_view;
 mod bind_group_cache;
@@ -210,95 +216,289 @@ mod upscale;
 mod volumetric;
 mod water;
 
-pub use camera::{Atmosphere, Camera, DirectionalLight, Fog, Projection, Sky, ViewRay};
-pub use cluster_pool::{ClusterPool, ClusterRange};
-pub use counters::{FrameCounters, INDIRECT, UNKNOWN};
+pub use camera::{
+    Atmosphere,
+    Camera,
+    DirectionalLight,
+    Fog,
+    Projection,
+    Sky,
+    ViewRay,
+};
+pub use cluster_pool::{
+    ClusterPool,
+    ClusterRange,
+};
+pub use counters::{
+    FrameCounters,
+    INDIRECT,
+    UNKNOWN,
+};
 /// Re-exported because [`SheetDesc::sample`] is spelled in it: a crate whose
 /// public API names a foreign type and does not export it is one every caller
 /// has to add a dependency for.
 ///
 /// [`NineSlice`] and [`Rect`] are here for the same reason —
 /// [`NineSliceSource`]'s fields are spelled in both.
-pub use crcbl_sprite::{NineSlice, Rect, SampleMode};
+pub use crcbl_sprite::{
+    NineSlice,
+    Rect,
+    SampleMode,
+};
 /// Re-exported for the same reason: [`menu_skin`] returns a [`MenuSkin`], and
 /// a caller that can name this crate's menu art should not have to add a second
 /// dependency to lay out and draw the menu it skins. It is also what lets an
 /// end-to-end suite that depends on this crate take a golden image of the real
 /// menu rather than of a replica.
-pub use crcbl_ui::menu::{Menu, MenuItem, MenuItemLayout, MenuLayout, MenuSkin, MenuStyle};
+pub use crcbl_ui::menu::{
+    Menu,
+    MenuItem,
+    MenuItemLayout,
+    MenuLayout,
+    MenuSkin,
+    MenuStyle,
+};
 pub use crcbl_ui::text::FontAtlas;
 /// Re-exported for the same reason as [`Menu`]: [`MenuSkin`]'s buttons are a
 /// [`ButtonSkin`] drawn per [`ButtonState`], and its insets are
 /// [`SkinInsets`].
-pub use crcbl_ui::{ButtonSkin, ButtonState, SkinInsets};
+pub use crcbl_ui::{
+    ButtonSkin,
+    ButtonState,
+    SkinInsets,
+};
 /// Re-exported because [`ForwardRenderer::set_water`] is spelled in them, on
 /// [`SampleMode`]'s terms below: a caller setting water should not need a
 /// dependency of its own to name what it sets.
-pub use crcbl_water::{BodyError, Medium, WaterBody};
-pub use cull::{Aabb, Frustum, visible_instances};
-pub use cull_stats::{ClusterCull, CullStats, CullStatsRing, OcclusionCull};
-pub use debug_draw::{DebugDraw, DebugVertex, frustum_corners};
-pub use draw_gen::{
-    DrawGen, DrawGenDesc, DrawGenPipelines, FrameCull, GeneratedDraws, OcclusionFrame,
-    PyramidInputs, Selection,
+pub use crcbl_water::{
+    BodyError,
+    Medium,
+    WaterBody,
 };
-pub use effects::{Antialiasing, EffectOverride, EffectRequest, RenderEffects, ray_tracing_note};
-pub use exposure::{ExposureAdaptation, ExposureBuffers};
-pub use fly::{Flyer, LOOK, SPEED, TURN};
+pub use cull::{
+    Aabb,
+    Frustum,
+    visible_instances,
+};
+pub use cull_stats::{
+    ClusterCull,
+    CullStats,
+    CullStatsRing,
+    OcclusionCull,
+};
+pub use debug_draw::{
+    DebugDraw,
+    DebugVertex,
+    frustum_corners,
+};
+pub use draw_gen::{
+    DrawGen,
+    DrawGenDesc,
+    DrawGenPipelines,
+    FrameCull,
+    GeneratedDraws,
+    OcclusionFrame,
+    PyramidInputs,
+    Selection,
+};
+pub use effects::{
+    Antialiasing,
+    EffectOverride,
+    EffectRequest,
+    RenderEffects,
+    ray_tracing_note,
+};
+pub use exposure::{
+    ExposureAdaptation,
+    ExposureBuffers,
+};
+pub use fly::{
+    Flyer,
+    LOOK,
+    SPEED,
+    TURN,
+};
 pub use forward::{
-    DEFAULT_ANISOTROPY, DebugView, EXPOSURE_MAX, EXPOSURE_MIN, ForwardOverlayTargets,
-    ForwardRenderer, FrameTargets, MAX_VIEWS, MIN_RENDER_SCALE, SCENE_CLEAR, SHADOW_LOD_BIAS,
-    SkinnedInstanceDesc, ViewBackground, ViewDesc, ViewId, ViewLighting, ViewMask, ViewTarget,
+    DEFAULT_ANISOTROPY,
+    DebugView,
+    EXPOSURE_MAX,
+    EXPOSURE_MIN,
+    ForwardOverlayTargets,
+    ForwardRenderer,
+    FrameTargets,
+    MAX_VIEWS,
+    MIN_RENDER_SCALE,
+    SCENE_CLEAR,
+    SHADOW_LOD_BIAS,
+    SkinnedInstanceDesc,
+    ViewBackground,
+    ViewDesc,
+    ViewId,
+    ViewLighting,
+    ViewMask,
+    ViewTarget,
 };
 pub use graph::{
-    Attachment, BufferId, CompiledGraph, CompiledPass, GraphBarriers, GraphBufferBarrier,
-    GraphError, GraphImageBarrier, ImageId, ImportField, ImportedBuffer, ImportedImage,
-    InitialClaim, PassBuilder, PassContext, PassKind, RenderGraph,
+    Attachment,
+    BufferId,
+    CompiledGraph,
+    CompiledPass,
+    GraphBarriers,
+    GraphBufferBarrier,
+    GraphError,
+    GraphImageBarrier,
+    ImageId,
+    ImportField,
+    ImportedBuffer,
+    ImportedImage,
+    InitialClaim,
+    PassBuilder,
+    PassContext,
+    PassKind,
+    RenderGraph,
 };
 pub use instance_pool::{
-    Instance, InstanceHandle, InstancePool, InstancePoolDesc, InstancePoolError,
+    Instance,
+    InstanceHandle,
+    InstancePool,
+    InstancePoolDesc,
+    InstancePoolError,
 };
-pub use layers::{Layer, LayerStack, Parallax};
-pub use light::{Light, PointLight, RectLight, SpotLight, sun_row};
-pub use light_grid::{FROXEL_CAPACITY, FrameView, Grid, LightGrid, LightGridDesc};
+pub use layers::{
+    Layer,
+    LayerStack,
+    Parallax,
+};
+pub use light::{
+    Light,
+    PointLight,
+    RectLight,
+    SpotLight,
+    sun_row,
+};
+pub use light_grid::{
+    FROXEL_CAPACITY,
+    FrameView,
+    Grid,
+    LightGrid,
+    LightGridDesc,
+};
 pub use material_table::{
-    Material, MaterialHandle, MaterialTable, MaterialTableDesc, MaterialTableError,
+    Material,
+    MaterialHandle,
+    MaterialTable,
+    MaterialTableDesc,
+    MaterialTableError,
 };
 pub use menu::menu_skin;
 pub use mesh_pool::{
-    Mesh, MeshHandle, MeshPool, MeshPoolDesc, MeshPoolError, MeshRange, MeshUpload, UPLOAD_TIMEOUT,
+    Mesh,
+    MeshHandle,
+    MeshPool,
+    MeshPoolDesc,
+    MeshPoolError,
+    MeshRange,
+    MeshUpload,
+    UPLOAD_TIMEOUT,
 };
-pub use nine_slice::{NineQuads, NineSliceSource, SliceQuad};
+pub use nine_slice::{
+    NineQuads,
+    NineSliceSource,
+    SliceQuad,
+};
 pub use occlusion_cull::OcclusionCulling;
 pub use orbit::OrbitCamera;
 pub use pass_stats::PassStats;
 pub use scene::{
-    Capacities, Geometry, InstanceDesc, MeshDesc, PageDesc, PageKind, ProbeGrid, ProbeUpdate,
-    SceneBoundsError, SceneDesc,
+    Capacities,
+    Geometry,
+    InstanceDesc,
+    MeshDesc,
+    PageDesc,
+    PageKind,
+    ProbeGrid,
+    ProbeUpdate,
+    SceneBoundsError,
+    SceneDesc,
 };
 pub use shadow::Cascades;
 pub use skinning::{
-    SkinRange, SkinnedMesh, SkinnedRegion, Skinning, SkinningDesc, SkinningError, blend,
-    normal_basis, skin_vertex,
+    SkinRange,
+    SkinnedMesh,
+    SkinnedRegion,
+    Skinning,
+    SkinningDesc,
+    SkinningError,
+    blend,
+    normal_basis,
+    skin_vertex,
 };
 pub use sprite_pass::{
-    ATLAS_FORMAT, ATLAS_FORMATS, AtlasDesc, AtlasSlot, CONSTANTS_BYTES, INSTANCE_STRIDE,
-    SAMPLE_PIXEL, SAMPLE_SMOOTH, SheetDesc, SheetError, SheetId, SlotCopy, Sprite, SpriteConstants,
-    SpriteInstance, SpriteRenderer, sheet_lane,
+    ATLAS_FORMAT,
+    ATLAS_FORMATS,
+    AtlasDesc,
+    AtlasSlot,
+    CONSTANTS_BYTES,
+    INSTANCE_STRIDE,
+    SAMPLE_PIXEL,
+    SAMPLE_SMOOTH,
+    SheetDesc,
+    SheetError,
+    SheetId,
+    SlotCopy,
+    Sprite,
+    SpriteConstants,
+    SpriteInstance,
+    SpriteRenderer,
+    sheet_lane,
 };
-pub use ssao::{r_ssao_bent_normals, r_ssao_blur_passes, r_ssao_slices};
-pub use ssr::{MIN_SSR_RESOLUTION, r_ssr_resolution};
+pub use ssao::{
+    r_ssao_bent_normals,
+    r_ssao_blur_passes,
+    r_ssao_slices,
+};
+pub use ssr::{
+    MIN_SSR_RESOLUTION,
+    r_ssr_resolution,
+};
 pub use stack::{
-    AmbientOcclusionPass, AntialiasingPass, AutoExposurePass, BloomPass, CameraStack,
-    ContactShadowsPass, ReflectionsPass, ShadowsPass, StackError, VolumetricFogPass,
+    AmbientOcclusionPass,
+    AntialiasingPass,
+    AutoExposurePass,
+    BloomPass,
+    CameraStack,
+    ContactShadowsPass,
+    ReflectionsPass,
+    ShadowsPass,
+    StackError,
+    VolumetricFogPass,
 };
 pub use texture::{
-    ClearedTextureDesc, TexturePatch, UploadBatch, UploadedTexture, upload_cleared_texture,
-    upload_texture, upload_texture_layers, upload_texture_mip_layers,
+    ClearedTextureDesc,
+    TexturePatch,
+    UploadBatch,
+    UploadedTexture,
+    upload_cleared_texture,
+    upload_texture,
+    upload_texture_layers,
+    upload_texture_mip_layers,
 };
-pub use timing::{FrameTimings, MAX_TIMED_PASSES, PassTimers, PassTiming};
-pub use transient::{TransientBufferDesc, TransientImageDesc, TransientPool, TransientUse};
-pub use ui_pass::{UiRenderer, UiTexture};
+pub use timing::{
+    FrameTimings,
+    MAX_TIMED_PASSES,
+    PassTimers,
+    PassTiming,
+};
+pub use transient::{
+    TransientBufferDesc,
+    TransientImageDesc,
+    TransientPool,
+    TransientUse,
+};
+pub use ui_pass::{
+    UiRenderer,
+    UiTexture,
+};
 pub use volumetric::FroxelBuffers;
 
 /// Everything this crate exposes to the debug console.

@@ -125,11 +125,23 @@ use std::any::TypeId;
 use std::fmt;
 
 use crcbl_reflect::{
-    Kind, Range, Reflect, Snapshot, Value, ValueKind, get_path, set_path, set_variant_path,
+    Kind,
+    Range,
+    Reflect,
+    Snapshot,
+    Value,
+    ValueKind,
+    get_path,
+    set_path,
+    set_variant_path,
     snapshot_path,
 };
 
-use super::{Ui, WidgetKind, typed};
+use super::{
+    Ui,
+    WidgetKind,
+    typed,
+};
 use crate::tree::Response;
 
 /// The step a [`ValueKind::Float`] field with no `#[reflect(step)]` is dragged

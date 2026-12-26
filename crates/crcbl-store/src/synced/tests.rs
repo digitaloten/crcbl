@@ -1,7 +1,10 @@
 //! The load table, row by row, over in-memory clouds shared between
 //! simulated devices.
 
-use std::sync::{Arc, Mutex};
+use std::sync::{
+    Arc,
+    Mutex,
+};
 
 use super::*;
 use crate::MemoryStorage;

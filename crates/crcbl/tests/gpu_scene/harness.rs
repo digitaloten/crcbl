@@ -40,14 +40,29 @@
 //! harness run.
 
 use core::ops::Deref;
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use crcbl::adapter::ADAPTER_ENV_VAR;
-use crcbl::backend::{BACKEND_ENV_VAR, GpuBackend};
+use crcbl::backend::{
+    BACKEND_ENV_VAR,
+    GpuBackend,
+};
 use crcbl::core::SurfaceTarget;
 use crcbl::hal::{
-    CompositeAlpha, Device, DeviceDesc, Features, Format, HalError, Instance, PresentMode,
-    ReadbackDesc, ReadbackState, SwapchainDesc,
+    CompositeAlpha,
+    Device,
+    DeviceDesc,
+    Features,
+    Format,
+    HalError,
+    Instance,
+    PresentMode,
+    ReadbackDesc,
+    ReadbackState,
+    SwapchainDesc,
 };
 
 /// The byte every readback destination is filled with before it is polled.

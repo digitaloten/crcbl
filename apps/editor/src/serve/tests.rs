@@ -10,16 +10,33 @@ use std::time::Duration;
 use crcbl::client::Client;
 use crcbl::ecs::World;
 use crcbl::net::{
-    EditNotice, EditOutcome, EditRefusal, EditReply, InMemoryTransport, ProtocolCompatibility,
+    EditNotice,
+    EditOutcome,
+    EditRefusal,
+    EditReply,
+    InMemoryTransport,
+    ProtocolCompatibility,
 };
 use crcbl::reflect::Value;
-use crcbl::scene::edit::{EditCommand, EditOp, SystemRow, decode_op, encode_op};
-use crcbl::scene::scn::{EntityName, SceneEntityId};
+use crcbl::scene::edit::{
+    EditCommand,
+    EditOp,
+    SystemRow,
+    decode_op,
+    encode_op,
+};
+use crcbl::scene::scn::{
+    EntityName,
+    SceneEntityId,
+};
 use crcbl::server::HostConfig;
 
 use super::*;
 use crate::document::Document;
-use crate::scene::{BLOCKS, vocabulary};
+use crate::scene::{
+    BLOCKS,
+    vocabulary,
+};
 
 const COMPATIBILITY: ProtocolCompatibility = ProtocolCompatibility {
     protocol_version: ProtocolCompatibility::DEFAULT.protocol_version,

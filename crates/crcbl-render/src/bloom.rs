@@ -68,17 +68,53 @@
 //! `blendable` in WebGPU, Metal and D3D12 alike.
 
 use crcbl_hal::{
-    BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource, BlendFactor, BlendOp,
-    BlendState, BufferDesc, BufferHandle, BufferUsage, ClearValue, ColorTargetState, ColorWrites,
-    Device, FilterMode, Format, GraphicsPipelineHandle, HalError, ImageViewHandle, ImageViewType,
-    LoadOp, MemoryLocation, PipelineLayoutDesc, PipelineLayoutHandle, SampleType,
-    SamplerAddressMode, SamplerDesc, SamplerHandle, ShaderStages, StoreOp,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    BlendFactor,
+    BlendOp,
+    BlendState,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    ClearValue,
+    ColorTargetState,
+    ColorWrites,
+    Device,
+    FilterMode,
+    Format,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageViewHandle,
+    ImageViewType,
+    LoadOp,
+    MemoryLocation,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    SampleType,
+    SamplerAddressMode,
+    SamplerDesc,
+    SamplerHandle,
+    ShaderStages,
+    StoreOp,
     check_portable_storage_buffers,
 };
-use crcbl_shaders::{BLOOM_COMPOSITE, BLOOM_DOWN, BLOOM_UP, bloom};
+use crcbl_shaders::{
+    BLOOM_COMPOSITE,
+    BLOOM_DOWN,
+    BLOOM_UP,
+    bloom,
+};
 
-use crate::graph::{ImageId, RenderGraph};
+use crate::graph::{
+    ImageId,
+    RenderGraph,
+};
 use crate::partial::Partial;
 use crate::ssao::cached_group;
 

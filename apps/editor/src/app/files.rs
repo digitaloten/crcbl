@@ -58,10 +58,27 @@ use std::net::SocketAddr;
 use crcbl::assets::DirSource;
 use crcbl::shell::Shell;
 
-use super::unsaved::{Guarded, Saving};
-use super::{Editor, EditorError, scene_bounds};
-use crate::document::{Document, EditError, PlayState, lock_scene, open_target, save_target};
-use crate::panel::{Panels, Tone};
+use super::unsaved::{
+    Guarded,
+    Saving,
+};
+use super::{
+    Editor,
+    EditorError,
+    scene_bounds,
+};
+use crate::document::{
+    Document,
+    EditError,
+    PlayState,
+    lock_scene,
+    open_target,
+    save_target,
+};
+use crate::panel::{
+    Panels,
+    Tone,
+};
 
 /// What the status line says once a new scene is in place.
 pub(super) const NEW_SCENE: &str =

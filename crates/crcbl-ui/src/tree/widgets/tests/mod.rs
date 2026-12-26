@@ -25,8 +25,16 @@ use glam::Vec2;
 use crate::style::Declaration;
 use crate::text::FontAtlas;
 use crate::tree::{
-    AvailableSpace, Direction, FlexDirection, InspectorOptions, LengthAuto, NavInput, NodeKey,
-    NodeStyle, TextInput, Ui,
+    AvailableSpace,
+    Direction,
+    FlexDirection,
+    InspectorOptions,
+    LengthAuto,
+    NavInput,
+    NodeKey,
+    NodeStyle,
+    TextInput,
+    Ui,
 };
 use crate::widget::PointerInput;
 

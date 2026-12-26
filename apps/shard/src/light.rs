@@ -77,12 +77,33 @@
 //! rows this module hands over are zero, so a frame drawn before the updater
 //! has run is that floor and nothing else.
 
-use crcbl::math::{DVec3, Vec3};
+use crcbl::math::{
+    DVec3,
+    Vec3,
+};
 use crcbl::render::scene::ProbeGrid;
-use crcbl::render::{Light, PointLight, ProbeUpdate, SpotLight};
-use crcbl::shaders::probe::{GpuProbe, ProbeSteps, ProbeVolume};
+use crcbl::render::{
+    Light,
+    PointLight,
+    ProbeUpdate,
+    SpotLight,
+};
+use crcbl::shaders::probe::{
+    GpuProbe,
+    ProbeSteps,
+    ProbeVolume,
+};
 
-use crate::zone::{BRAZIER_HEIGHT, COLS, Cell, ROWS, TILE_M, WALL_TOP_Y, tile_centre, tiles};
+use crate::zone::{
+    BRAZIER_HEIGHT,
+    COLS,
+    Cell,
+    ROWS,
+    TILE_M,
+    WALL_TOP_Y,
+    tile_centre,
+    tiles,
+};
 
 // ---------------------------------------------------------------------------
 // The torches

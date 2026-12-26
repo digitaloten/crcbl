@@ -18,8 +18,15 @@
 //! and `docs/backlog/towers-play-gaps.md` records what an art pass would
 //! replace.
 
-use crcbl::sprite::load::{Loaded, load_baked};
-use crcbl::ui::image::{AtlasError, AtlasImage, ImageAtlas};
+use crcbl::sprite::load::{
+    Loaded,
+    load_baked,
+};
+use crcbl::ui::image::{
+    AtlasError,
+    AtlasImage,
+    ImageAtlas,
+};
 
 use crate::tower;
 

@@ -8,9 +8,19 @@ use crcbl_core::log::Level;
 use crcbl_core::log::console::Record;
 
 use super::*;
-use crate::draw_list::{ClipRect, DrawCommand};
-use crate::edit::{ClipboardOp, Motion};
-use crate::tree::{ClipboardAnswer, ClipboardReply, DOUBLE_CLICK_TIME};
+use crate::draw_list::{
+    ClipRect,
+    DrawCommand,
+};
+use crate::edit::{
+    ClipboardOp,
+    Motion,
+};
+use crate::tree::{
+    ClipboardAnswer,
+    ClipboardReply,
+    DOUBLE_CLICK_TIME,
+};
 
 /// The five extents every "it is on screen" test in this repository uses.
 const EXTENTS: [(u32, u32); 5] = [

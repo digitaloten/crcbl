@@ -74,19 +74,40 @@ use std::collections::HashMap;
 #[cfg(feature = "parsed-font")]
 use glam::Vec2;
 #[cfg(feature = "parsed-font")]
-use skrifa::instance::{LocationRef, Size};
-#[cfg(feature = "parsed-font")]
-use skrifa::outline::{
-    DrawSettings, HintingInstance, HintingOptions, OutlinePen, SmoothMode, Target,
+use skrifa::instance::{
+    LocationRef,
+    Size,
 };
 #[cfg(feature = "parsed-font")]
-use skrifa::{FontRef, MetadataProvider};
+use skrifa::outline::{
+    DrawSettings,
+    HintingInstance,
+    HintingOptions,
+    OutlinePen,
+    SmoothMode,
+    Target,
+};
+#[cfg(feature = "parsed-font")]
+use skrifa::{
+    FontRef,
+    MetadataProvider,
+};
 
 #[cfg(feature = "parsed-font")]
-use super::face::{SYNTHETIC_BOLD_EM, SYNTHETIC_ITALIC_SLANT};
+use super::face::{
+    SYNTHETIC_BOLD_EM,
+    SYNTHETIC_ITALIC_SLANT,
+};
 #[cfg(feature = "parsed-font")]
-use super::raster::{Point, Rasterizer};
-use super::{Font, FontId, GlyphId};
+use super::raster::{
+    Point,
+    Rasterizer,
+};
+use super::{
+    Font,
+    FontId,
+    GlyphId,
+};
 use crate::image::TexelRect;
 
 /// The page size the UI pass uses: 1024 texels square, a mebibyte of R8 each.

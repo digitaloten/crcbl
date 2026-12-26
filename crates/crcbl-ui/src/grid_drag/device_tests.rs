@@ -2,7 +2,16 @@
 //! finger's long press — and what every hand shares: the ghost, and the
 //! quick actions asked of a focused cell.
 
-use super::tests::{GRID, ITEM, ORIGIN, OTHER, centre, press, release, source};
+use super::tests::{
+    GRID,
+    ITEM,
+    ORIGIN,
+    OTHER,
+    centre,
+    press,
+    release,
+    source,
+};
 use super::*;
 use crcbl_core::input::TouchPhase;
 

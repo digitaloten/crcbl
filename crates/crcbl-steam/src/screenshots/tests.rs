@@ -2,9 +2,15 @@
 
 use super::*;
 use crate::{
-    AppId, EResult, SteamEvent,
+    AppId,
+    EResult,
+    SteamEvent,
     client::init_on,
-    testing::{self, FakeMsg, FakeScreenshots},
+    testing::{
+        self,
+        FakeMsg,
+        FakeScreenshots,
+    },
 };
 
 fn steam() -> Steam {

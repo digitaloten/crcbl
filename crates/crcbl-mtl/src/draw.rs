@@ -79,12 +79,20 @@
 // `crcbl_hal::plan_mesh_indirect`, which this module has no `MTLBuffer` to
 // add to.
 use crcbl_hal::{
-    DRAW_ARGS_BYTES, DRAW_INDEXED_ARGS_BYTES, DrawIndirect, HalError, IndexFormat, IndirectPlan,
+    DRAW_ARGS_BYTES,
+    DRAW_INDEXED_ARGS_BYTES,
+    DrawIndirect,
+    HalError,
+    IndexFormat,
+    IndirectPlan,
     plan_structures,
 };
 use objc2::rc::Retained;
 use objc2::runtime::ProtocolObject;
-use objc2_metal::{MTLBuffer, MTLIndexType};
+use objc2_metal::{
+    MTLBuffer,
+    MTLIndexType,
+};
 
 /// The index buffer a later draw will read, held because Metal takes it at the
 /// draw call. See the module docs.

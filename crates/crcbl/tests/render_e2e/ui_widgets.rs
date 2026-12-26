@@ -7,10 +7,22 @@
 //! `ui_widgets_layout` is read to know *where to look*, and nowhere else.
 
 use crcbl::screenshot::{
-    Scene, UI_WIDGETS_ACCENT, UI_WIDGETS_AFTER, UI_WIDGETS_BODY, UI_WIDGETS_COLUMN_GAP,
-    UI_WIDGETS_LIST_TARGET, UI_WIDGETS_PAGE, UI_WIDGETS_RING, UI_WIDGETS_ROW_HEIGHT,
-    UI_WIDGETS_SLIDER_START, UI_WIDGETS_STRIPE_EVEN, UI_WIDGETS_STRIPE_ODD, UI_WIDGETS_STRIPE_STEP,
-    UI_WIDGETS_VOLUME, UiWidgetsLayout, ui_widgets_layout,
+    Scene,
+    UI_WIDGETS_ACCENT,
+    UI_WIDGETS_AFTER,
+    UI_WIDGETS_BODY,
+    UI_WIDGETS_COLUMN_GAP,
+    UI_WIDGETS_LIST_TARGET,
+    UI_WIDGETS_PAGE,
+    UI_WIDGETS_RING,
+    UI_WIDGETS_ROW_HEIGHT,
+    UI_WIDGETS_SLIDER_START,
+    UI_WIDGETS_STRIPE_EVEN,
+    UI_WIDGETS_STRIPE_ODD,
+    UI_WIDGETS_STRIPE_STEP,
+    UI_WIDGETS_VOLUME,
+    UiWidgetsLayout,
+    ui_widgets_layout,
 };
 use crcbl_golden::Image;
 use glam::Vec2;

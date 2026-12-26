@@ -19,7 +19,11 @@
 //! that fixes that, and it is derived from the face rather than typed in.
 
 use crcbl::math::Vec3;
-use crcbl::render::{Camera, Flyer, Projection};
+use crcbl::render::{
+    Camera,
+    Flyer,
+    Projection,
+};
 
 use crate::face;
 

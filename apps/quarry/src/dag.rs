@@ -27,12 +27,29 @@
 
 use std::borrow::Cow;
 
-use crcbl::render::scene::{Capacities, Geometry, MeshDesc, PageDesc, ProbeGrid, SceneDesc};
-use crcbl::scene::cluster_dag::{ClusterDagError, build_cluster_dag};
+use crcbl::render::scene::{
+    Capacities,
+    Geometry,
+    MeshDesc,
+    PageDesc,
+    ProbeGrid,
+    SceneDesc,
+};
+use crcbl::scene::cluster_dag::{
+    ClusterDagError,
+    build_cluster_dag,
+};
 use crcbl::shaders::cluster_dag::ClusterDag;
 
-use crate::face::{Face, normals_of};
-use crate::scene::{HEADROOM, ROCK, vertex_bytes};
+use crate::face::{
+    Face,
+    normals_of,
+};
+use crate::scene::{
+    HEADROOM,
+    ROCK,
+    vertex_bytes,
+};
 
 /// The face's cluster DAG: level 0 is the face itself, and each level above it
 /// is the one below grouped, simplified and resplit.

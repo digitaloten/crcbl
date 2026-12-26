@@ -5,8 +5,14 @@
 use std::collections::BTreeMap;
 
 use super::*;
-use crate::bars::{self, Bar};
-use crate::cue::{Sound, Watcher};
+use crate::bars::{
+    self,
+    Bar,
+};
+use crate::cue::{
+    Sound,
+    Watcher,
+};
 
 /// The frame every bar here is laid out for: the default window.
 const EXTENT: (u32, u32) = (960, 720);

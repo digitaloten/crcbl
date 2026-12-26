@@ -1,5 +1,14 @@
-use super::{ColourMarkers, Component, Frame, malformed};
-use crate::{ImageError, Limits, Rgba8Image};
+use super::{
+    ColourMarkers,
+    Component,
+    Frame,
+    malformed,
+};
+use crate::{
+    ImageError,
+    Limits,
+    Rgba8Image,
+};
 
 /// The IJG "islow" constants: each the named cosine product times 2^13,
 /// rounded, as `jidctint.c` gives them.

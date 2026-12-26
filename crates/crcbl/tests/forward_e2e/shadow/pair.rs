@@ -15,9 +15,20 @@
 //! either caster, and a pair of assertions that cannot tell one shadow from the
 //! other is a pair one working map passes.
 
-use super::harness::{ShadowFrame, ShadowScene, render_scene, tile};
-use super::point::{point_band, point_camera};
-use super::spot::{SPOT_FLOOR_SCALE, SPOT_SHADOW_RATIO};
+use super::harness::{
+    ShadowFrame,
+    ShadowScene,
+    render_scene,
+    tile,
+};
+use super::point::{
+    point_band,
+    point_camera,
+};
+use super::spot::{
+    SPOT_FLOOR_SCALE,
+    SPOT_SHADOW_RATIO,
+};
 
 /// Where the point light hangs.
 ///

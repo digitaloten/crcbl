@@ -1,7 +1,17 @@
 //! Swapchain acquisition, retirement, extent, and surface-caps tests.
 
-use crcbl_core::{Handle, SurfaceTarget};
-use crcbl_hal::{Device, DeviceDesc, Instance, PendingDevice, SurfaceHandle, SwapchainDesc};
+use crcbl_core::{
+    Handle,
+    SurfaceTarget,
+};
+use crcbl_hal::{
+    Device,
+    DeviceDesc,
+    Instance,
+    PendingDevice,
+    SurfaceHandle,
+    SwapchainDesc,
+};
 
 use crate::decode_stream;
 

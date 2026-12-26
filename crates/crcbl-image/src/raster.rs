@@ -69,7 +69,12 @@
 //! a gamma of one, with no contrast curve — and the shader multiplies it into
 //! alpha unchanged.
 
-use core::ops::{Add, Mul, Neg, Sub};
+use core::ops::{
+    Add,
+    Mul,
+    Neg,
+    Sub,
+};
 
 /// A point, or a vector between two, in mask pixels.
 ///

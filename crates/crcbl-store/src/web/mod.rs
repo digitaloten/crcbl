@@ -175,8 +175,16 @@ use std::path::Path;
 
 use crate::StorageError;
 
-pub use fetch::{FetchSource, FetchState, FetchStats};
-pub use opfs::{OpfsEnvironment, OpfsStats, OpfsStorage};
+pub use fetch::{
+    FetchSource,
+    FetchState,
+    FetchStats,
+};
+pub use opfs::{
+    OpfsEnvironment,
+    OpfsStats,
+    OpfsStorage,
+};
 
 // ---------------------------------------------------------------------------
 // Keys

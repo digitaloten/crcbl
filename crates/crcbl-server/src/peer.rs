@@ -10,19 +10,57 @@
 use std::time::Duration;
 
 use crcbl_core::TickId;
-use crcbl_ecs::{Inspector, World};
-use crcbl_net::auth::{AUTH_OVERHEAD, SessionCrypto};
-use crcbl_net::rate_limit::{InboundRateLimitConfig, InboundRateLimiter};
+use crcbl_ecs::{
+    Inspector,
+    World,
+};
+use crcbl_net::auth::{
+    AUTH_OVERHEAD,
+    SessionCrypto,
+};
+use crcbl_net::rate_limit::{
+    InboundRateLimitConfig,
+    InboundRateLimiter,
+};
 use crcbl_net::{
-    Baseline, ConsoleReply, ConsoleSet, DEFAULT_RELEVANCE, DeltaCodec, EditOutcome, EditRefusal,
-    EditReply, EditRequest, HandshakeResult, Message, OversizedUpdate, RejectReason, ResumeToken,
-    SceneOutcome, SceneReply, SectorId, SessionConfig, SessionEndReason, SessionId, SessionManager,
-    SessionState, SnapshotWriter, Transport, TransportError, Trust, snapshot_budget,
+    Baseline,
+    ConsoleReply,
+    ConsoleSet,
+    DEFAULT_RELEVANCE,
+    DeltaCodec,
+    EditOutcome,
+    EditRefusal,
+    EditReply,
+    EditRequest,
+    HandshakeResult,
+    Message,
+    OversizedUpdate,
+    RejectReason,
+    ResumeToken,
+    SceneOutcome,
+    SceneReply,
+    SectorId,
+    SessionConfig,
+    SessionEndReason,
+    SessionId,
+    SessionManager,
+    SessionState,
+    SnapshotWriter,
+    Transport,
+    TransportError,
+    Trust,
+    snapshot_budget,
 };
 
 use crate::cadence::SnapshotCadence;
-use crate::input_buffer::{Arrival, InputBuffer};
-use crate::{KEYFRAME_RECOVERY_SNAPSHOTS, replicated_system_id};
+use crate::input_buffer::{
+    Arrival,
+    InputBuffer,
+};
+use crate::{
+    KEYFRAME_RECOVERY_SNAPSHOTS,
+    replicated_system_id,
+};
 
 /// The message an edit is refused with by a server serving no scene for
 /// editing: a [`Server`](crate::Server), or a [`Host`](crate::Host) that was

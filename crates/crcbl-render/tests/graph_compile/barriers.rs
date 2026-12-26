@@ -1,13 +1,30 @@
 //! Pass ordering, barriers, dynamic state, timers and subresource ranges.
 
-use super::{EXTENT, Harness, scene_color, scene_depth};
+use super::{
+    EXTENT,
+    Harness,
+    scene_color,
+    scene_depth,
+};
 use crcbl_hal::null::Command;
 use crcbl_hal::{
-    Format, ImageAspect, ImageSubresourceRange, ImageUsage, QuerySetHandle, QueueKind,
+    Format,
+    ImageAspect,
+    ImageSubresourceRange,
+    ImageUsage,
+    QuerySetHandle,
+    QueueKind,
     ResourceState,
 };
-use crcbl_render::graph::{GraphBarriers, ImportedBuffer};
-use crcbl_render::transient::{TransientBufferDesc, TransientImageDesc, TransientPool};
+use crcbl_render::graph::{
+    GraphBarriers,
+    ImportedBuffer,
+};
+use crcbl_render::transient::{
+    TransientBufferDesc,
+    TransientImageDesc,
+    TransientPool,
+};
 
 /// The frame `apps/sandbox` actually draws, compiled and recorded.
 ///

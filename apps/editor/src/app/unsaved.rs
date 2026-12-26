@@ -110,12 +110,28 @@
 use std::net::SocketAddr;
 use std::path::PathBuf;
 
-use crcbl::engine::{ExitReason, Flow, LoopError, accept_close};
-use crcbl::shell::{CloseReply, Shell};
+use crcbl::engine::{
+    ExitReason,
+    Flow,
+    LoopError,
+    accept_close,
+};
+use crcbl::shell::{
+    CloseReply,
+    Shell,
+};
 
-use super::{Editor, EditorError};
+use super::{
+    Editor,
+    EditorError,
+};
 use crate::args::Options;
-use crate::document::{Document, EditError, PlayState, RECOVERY_DIR};
+use crate::document::{
+    Document,
+    EditError,
+    PlayState,
+    RECOVERY_DIR,
+};
 use crate::keys::Unsaved;
 use crate::panel::Tone;
 

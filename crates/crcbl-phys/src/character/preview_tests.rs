@@ -4,11 +4,28 @@
 use glam::DVec3;
 
 use crate::broadphase::Segment;
-use crate::collider::{Aabb, BoxCollider, Capsule};
-use crate::query::{Penetration, ShapeHit};
-use crate::world::{BroadphaseStats, ColliderId, PhysicsWorld, QueryFilter, QueryScratch};
+use crate::collider::{
+    Aabb,
+    BoxCollider,
+    Capsule,
+};
+use crate::query::{
+    Penetration,
+    ShapeHit,
+};
+use crate::world::{
+    BroadphaseStats,
+    ColliderId,
+    PhysicsWorld,
+    QueryFilter,
+    QueryScratch,
+};
 
-use super::{CharacterConfig, CharacterController, UprightPreview};
+use super::{
+    CharacterConfig,
+    CharacterController,
+    UprightPreview,
+};
 
 /// How closely a position or fraction worked out by hand has to agree with
 /// the move's: every sweep here is closed-form against a box, so only

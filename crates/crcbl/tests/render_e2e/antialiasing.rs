@@ -1,13 +1,24 @@
 //! Antialiasing resolve scene, held to its golden, cross-path parity,
 //! and supersampled reference.
 
-use crcbl::screenshot::{OffscreenSetup, Scene};
+use crcbl::screenshot::{
+    OffscreenSetup,
+    Scene,
+};
 use crcbl_golden::Image;
-use crcbl_render::{Antialiasing, RenderEffects};
+use crcbl_render::{
+    Antialiasing,
+    RenderEffects,
+};
 
 use super::{
-    EXTENT, Offscreen, SUITE, channel_order, draw_scene_and_match_its_golden,
-    draw_scene_on_every_geometry_path, scene_referred,
+    EXTENT,
+    Offscreen,
+    SUITE,
+    channel_order,
+    draw_scene_and_match_its_golden,
+    draw_scene_on_every_geometry_path,
+    scene_referred,
 };
 
 /// The anti-vacuity floor for [`Scene::Aa`].

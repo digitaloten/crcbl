@@ -26,10 +26,31 @@
 //! error instead of a silently dropped one.
 
 use crcbl_hal::{
-    BindingKind, BindingResource, BlendFactor, BlendOp, CompareOp, CompositeAlpha, CullMode,
-    DeviceType, FilterMode, Format, FrontFace, ImageType, ImageViewType, IndexFormat, LoadOp,
-    MemoryLocation, PolygonMode, PresentMode, PrimitiveTopology, QueryKind, ResourceState,
-    SampleType, SamplerAddressMode, StencilOp, StoreOp,
+    BindingKind,
+    BindingResource,
+    BlendFactor,
+    BlendOp,
+    CompareOp,
+    CompositeAlpha,
+    CullMode,
+    DeviceType,
+    FilterMode,
+    Format,
+    FrontFace,
+    ImageType,
+    ImageViewType,
+    IndexFormat,
+    LoadOp,
+    MemoryLocation,
+    PolygonMode,
+    PresentMode,
+    PrimitiveTopology,
+    QueryKind,
+    ResourceState,
+    SampleType,
+    SamplerAddressMode,
+    StencilOp,
+    StoreOp,
 };
 
 use crate::reply::SurfaceCapsFailure;

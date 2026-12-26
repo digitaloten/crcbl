@@ -90,15 +90,40 @@ mod pass;
 mod pipelines;
 mod scene;
 
-use crcbl_hal::{BufferHandle, HalError, ImageViewHandle};
+use crcbl_hal::{
+    BufferHandle,
+    HalError,
+    ImageViewHandle,
+};
 use crcbl_shaders::grass::GenParams;
 
 pub use field::{
-    BladeLod, BladeLook, BladeNormal, BladeShape, BladeStyle, BladeType, CELLS_PER_TILE, Clumping,
-    CoverMap, GrassError, GrassField, Heightfield, MAX_BLADES, MAX_TILES, SLOT_CAPACITY, Shells,
+    BladeLod,
+    BladeLook,
+    BladeNormal,
+    BladeShape,
+    BladeStyle,
+    BladeType,
+    CELLS_PER_TILE,
+    Clumping,
+    CoverMap,
+    GrassError,
+    GrassField,
+    Heightfield,
+    MAX_BLADES,
+    MAX_TILES,
+    SLOT_CAPACITY,
+    Shells,
 };
-pub(crate) use pass::{Grass, GrassImages, GrassInputs};
-pub(crate) use pipelines::{GrassLayouts, GrassPipelines};
+pub(crate) use pass::{
+    Grass,
+    GrassImages,
+    GrassInputs,
+};
+pub(crate) use pipelines::{
+    GrassLayouts,
+    GrassPipelines,
+};
 pub(crate) use scene::GrassScene;
 
 /// One authored wind layer, as the texels `crcbl_wind` encodes them into.

@@ -1,23 +1,57 @@
 //! One UDP link as a [`crate::Transport`].
 
 use std::io;
-use std::net::{Ipv4Addr, Ipv6Addr, SocketAddr, UdpSocket};
+use std::net::{
+    Ipv4Addr,
+    Ipv6Addr,
+    SocketAddr,
+    UdpSocket,
+};
 use std::sync::Arc;
 use std::time::Duration;
 
 use hmac::digest::zeroize::Zeroizing;
 
-use super::hello::{Challenge, HELLO_NONCE_BYTES, Hello, Reply};
+use super::hello::{
+    Challenge,
+    HELLO_NONCE_BYTES,
+    Hello,
+    Reply,
+};
 use super::listener::Shared;
-use super::session::{Session, send};
+use super::session::{
+    Session,
+    send,
+};
 use super::token::NO_TOKEN;
-use super::{CONNECT_TIMEOUT, HELLO_RESEND_INTERVAL, RECEIVE_BUDGET, RECEIVE_BUFFER_BYTES};
+use super::{
+    CONNECT_TIMEOUT,
+    HELLO_RESEND_INTERVAL,
+    RECEIVE_BUDGET,
+    RECEIVE_BUFFER_BYTES,
+};
 use crate::reliable::{
-    Channel, Delivery, Endpoint, EndpointState, EndpointStats, MAX_RELIABLE_MESSAGE_BYTES,
+    Channel,
+    Delivery,
+    Endpoint,
+    EndpointState,
+    EndpointStats,
+    MAX_RELIABLE_MESSAGE_BYTES,
     MAX_UNRELIABLE_PAYLOAD,
 };
-use crate::seal::{KeyPair, Role, X25519_BYTES, agree_channel};
-use crate::{Clock, Message, SystemClock, Transport, TransportError};
+use crate::seal::{
+    KeyPair,
+    Role,
+    X25519_BYTES,
+    agree_channel,
+};
+use crate::{
+    Clock,
+    Message,
+    SystemClock,
+    Transport,
+    TransportError,
+};
 
 /// Why a link ended.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

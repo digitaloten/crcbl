@@ -54,11 +54,22 @@
 //! Items are keyed by their label, as a drop-down's options are, so two items
 //! of one label in one menu are a duplicate key.
 
-use super::{Ui, WidgetKind, WidgetState};
+use super::{
+    Ui,
+    WidgetKind,
+    WidgetState,
+};
 use crate::style::PseudoClasses;
 use crate::tree::popup_nav::ListItem;
 use crate::tree::{
-    Behavior, Direction, KeySource, NavInput, NodeKey, Placement, hash_of, popup::OpenPopup,
+    Behavior,
+    Direction,
+    KeySource,
+    NavInput,
+    NodeKey,
+    Placement,
+    hash_of,
+    popup::OpenPopup,
 };
 use crate::widget::PointerInput;
 

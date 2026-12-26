@@ -1,7 +1,10 @@
 //! The cook-time fit: the GGX lobe, its error objective and the Nelder-Mead
 //! search that produces each texel's transform.
 
-use super::{LTC_BYTES, LTC_SIZE};
+use super::{
+    LTC_BYTES,
+    LTC_SIZE,
+};
 use crate::dfg::axis_value;
 
 /// Samples along each axis of the stratified square the fit's error integral

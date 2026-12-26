@@ -4,14 +4,26 @@
 //! followed by a short pause for loopback to deliver, and every wait is
 //! bounded by [`MAX_FRAMES`].
 
-use std::net::{Ipv4Addr, SocketAddr};
+use std::net::{
+    Ipv4Addr,
+    SocketAddr,
+};
 use std::thread;
 use std::time::Duration;
 
 use crcbl::ecs::World;
-use crcbl::lan::{LanGame, LanHost};
-use crcbl::net::udp::discovery::{Browser, BrowserConfig};
-use crcbl::net::{ProtocolCompatibility, SystemClock};
+use crcbl::lan::{
+    LanGame,
+    LanHost,
+};
+use crcbl::net::udp::discovery::{
+    Browser,
+    BrowserConfig,
+};
+use crcbl::net::{
+    ProtocolCompatibility,
+    SystemClock,
+};
 use crcbl::ui::menu::CaptionTone;
 
 use super::*;

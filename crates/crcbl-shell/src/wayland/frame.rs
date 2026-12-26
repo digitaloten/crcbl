@@ -23,10 +23,18 @@
 //! `WaylandShell::destroy_objects`), and a `done` already on its way for it is
 //! dropped by the dispatcher, which no longer knows the proxy.
 
-use crate::{ShellError, ShellEvent, WindowId};
+use crate::{
+    ShellError,
+    ShellEvent,
+    WindowId,
+};
 
 use super::protocol::wayland::wl_surface;
-use super::{ObjectKind, WaylandShell, WlProxy};
+use super::{
+    ObjectKind,
+    WaylandShell,
+    WlProxy,
+};
 
 impl WaylandShell {
     /// [`Shell::request_frame`](crate::Shell::request_frame).

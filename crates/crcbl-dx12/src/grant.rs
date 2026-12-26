@@ -8,7 +8,13 @@
 //! [`HalError::Unsupported`]: the descriptor has no field to correct.
 
 use crcbl_hal::{
-    BackendKind, DeviceCaps, Features, HalError, PolygonMode, PrimitiveState, QueryKind,
+    BackendKind,
+    DeviceCaps,
+    Features,
+    HalError,
+    PolygonMode,
+    PrimitiveState,
+    QueryKind,
     SamplerDesc,
 };
 

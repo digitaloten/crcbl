@@ -153,21 +153,46 @@
 //! so [`align_event_clock`](Shell::align_event_clock) only has to subtract the
 //! `performance.now()` of the last frame from the engine's own elapsed reading.
 
-use std::cell::{Cell, RefCell};
+use std::cell::{
+    Cell,
+    RefCell,
+};
 use std::collections::VecDeque;
 use std::rc::Rc;
 
 use core::time::Duration;
 
 use crcbl_core::{
-    EventTime, KeyCode, SurfaceTarget,
-    input::{Keysym, Scancode},
+    EventTime,
+    KeyCode,
+    SurfaceTarget,
+    input::{
+        Keysym,
+        Scancode,
+    },
 };
 
 use crate::{
-    ClipboardOffer, ClipboardRequestId, CloseReply, CursorIcon, DisplayMode, MonitorId,
-    MonitorInfo, PhysicalPoint, PhysicalRect, PhysicalSize, PointerMode, Shell, ShellBackend,
-    ShellCaps, ShellError, ShellEvent, SizeConstraints, WindowConfiguration, WindowDesc, WindowId,
+    ClipboardOffer,
+    ClipboardRequestId,
+    CloseReply,
+    CursorIcon,
+    DisplayMode,
+    MonitorId,
+    MonitorInfo,
+    PhysicalPoint,
+    PhysicalRect,
+    PhysicalSize,
+    PointerMode,
+    Shell,
+    ShellBackend,
+    ShellCaps,
+    ShellError,
+    ShellEvent,
+    SizeConstraints,
+    WindowConfiguration,
+    WindowDesc,
+    WindowId,
     WindowState,
 };
 
@@ -439,11 +464,28 @@ fn text_of(key: &str) -> Option<String> {
 /// a shim that cannot be there.
 pub(crate) mod shim {
     use super::{
-        CANVAS, KEY_SCRATCH, KEY_SCRATCH_CAPACITY, PhysicalPoint, PhysicalSize, ShellEvent,
-        event_time, key_code_of, keysym_of, queue_for, scancode_of, text_of, with_bridge,
+        CANVAS,
+        KEY_SCRATCH,
+        KEY_SCRATCH_CAPACITY,
+        PhysicalPoint,
+        PhysicalSize,
+        ShellEvent,
+        event_time,
+        key_code_of,
+        keysym_of,
+        queue_for,
+        scancode_of,
+        text_of,
+        with_bridge,
     };
     use crcbl_core::input::{
-        ButtonState, ContactId, DeviceId, Modifiers, PointerButton, ScrollDelta, TouchPhase,
+        ButtonState,
+        ContactId,
+        DeviceId,
+        Modifiers,
+        PointerButton,
+        ScrollDelta,
+        TouchPhase,
     };
 
     /// `event.ctrlKey`.
@@ -1555,10 +1597,22 @@ pub fn open(canvas_id: u32) -> Result<WebShell, ShellError> {
 #[cfg(test)]
 mod tests {
     use super::shim::{
-        STATE_ALT, STATE_ALT_GRAPH, STATE_CTRL, STATE_EDGE, STATE_REPEAT, STATE_SHIFT, STATE_SUPER,
+        STATE_ALT,
+        STATE_ALT_GRAPH,
+        STATE_CTRL,
+        STATE_EDGE,
+        STATE_REPEAT,
+        STATE_SHIFT,
+        STATE_SUPER,
     };
     use super::*;
-    use crcbl_core::input::{ButtonState, ContactId, Modifiers, PointerButton, TouchPhase};
+    use crcbl_core::input::{
+        ButtonState,
+        ContactId,
+        Modifiers,
+        PointerButton,
+        TouchPhase,
+    };
 
     /// **The shim packs the state word with the engine's bits**: every
     /// `STATE_` constant `web/engine/shell.js` exports is the one this module
@@ -2522,7 +2576,12 @@ mod tests {
     /// test.
     #[test]
     fn every_contact_reaches_the_queue_with_its_own_id_and_place() {
-        use shim::{TOUCH_BEGAN, TOUCH_CANCELLED, TOUCH_ENDED, TOUCH_MOVED};
+        use shim::{
+            TOUCH_BEGAN,
+            TOUCH_CANCELLED,
+            TOUCH_ENDED,
+            TOUCH_MOVED,
+        };
         let (mut shell, window) = shell_with_window(0);
         // SAFETY: the shim ABI; nothing is dereferenced by this entry point.
         unsafe {

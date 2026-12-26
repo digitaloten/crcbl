@@ -4,13 +4,25 @@ use core::sync::atomic::Ordering;
 
 use ash::vk;
 use ash::vk::Handle as _;
-use crcbl_hal::{CommandBufferHandle, HalError, QueueHandle, SubmitInfo};
+use crcbl_hal::{
+    CommandBufferHandle,
+    HalError,
+    QueueHandle,
+    SubmitInfo,
+};
 
 use crate::conv;
-use crate::handle::{lookup, lookup_mut, take_owned};
+use crate::handle::{
+    lookup,
+    lookup_mut,
+    take_owned,
+};
 
 use super::reclaim::trash_raw;
-use super::{KeptPool, VkDevice};
+use super::{
+    KeptPool,
+    VkDevice,
+};
 
 impl VkDevice {
     pub(super) fn wait_idle_impl(&self) -> Result<(), HalError> {

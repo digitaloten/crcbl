@@ -86,46 +86,117 @@
 
 use core::mem::ManuallyDrop;
 use core::ops::Range;
-use std::collections::{HashMap, HashSet};
+use std::collections::{
+    HashMap,
+    HashSet,
+};
 use std::sync::Arc;
 
 use crcbl_hal::{
-    BackendKind, Barriers, BindGroupHandle, BufferCopy, BufferHandle, BufferImageCopy,
-    CommandBufferHandle, CommandEncoder, CommandEncoderDesc, ComputePassDesc,
-    ComputePipelineHandle, DrawIndirect, DrawIndirectCount, Extent3d, Format,
-    GraphicsPipelineHandle, HalError, ImageAspect, ImageCopy, ImageHandle, ImageSubresourceLayers,
-    ImageType, IndexFormat, LoadOp, MemoryLocation, Offset3d, PassStatisticsWrites,
-    PassTimestampWrites, PipelineLayoutHandle, QuerySetHandle, QueueTransfer, Rect2d,
-    RenderPassDesc, ShaderStages, Viewport,
+    BackendKind,
+    Barriers,
+    BindGroupHandle,
+    BufferCopy,
+    BufferHandle,
+    BufferImageCopy,
+    CommandBufferHandle,
+    CommandEncoder,
+    CommandEncoderDesc,
+    ComputePassDesc,
+    ComputePipelineHandle,
+    DrawIndirect,
+    DrawIndirectCount,
+    Extent3d,
+    Format,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageAspect,
+    ImageCopy,
+    ImageHandle,
+    ImageSubresourceLayers,
+    ImageType,
+    IndexFormat,
+    LoadOp,
+    MemoryLocation,
+    Offset3d,
+    PassStatisticsWrites,
+    PassTimestampWrites,
+    PipelineLayoutHandle,
+    QuerySetHandle,
+    QueueTransfer,
+    Rect2d,
+    RenderPassDesc,
+    ShaderStages,
+    Viewport,
 };
 use windows::Win32::Foundation::RECT;
 use windows::Win32::Graphics::Direct3D12::{
-    D3D12_BOX, D3D12_CLEAR_FLAG_DEPTH, D3D12_CLEAR_FLAG_STENCIL, D3D12_CLEAR_FLAGS,
-    D3D12_CPU_DESCRIPTOR_HANDLE, D3D12_INDEX_BUFFER_VIEW, D3D12_PLACED_SUBRESOURCE_FOOTPRINT,
-    D3D12_QUERY_TYPE, D3D12_RESOURCE_BARRIER, D3D12_RESOURCE_BARRIER_0,
-    D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES, D3D12_RESOURCE_BARRIER_FLAG_NONE,
-    D3D12_RESOURCE_BARRIER_TYPE_TRANSITION, D3D12_RESOURCE_BARRIER_TYPE_UAV,
-    D3D12_RESOURCE_STATE_RENDER_TARGET, D3D12_RESOURCE_STATE_RESOLVE_DEST,
-    D3D12_RESOURCE_STATE_RESOLVE_SOURCE, D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
-    D3D12_RESOURCE_STATES, D3D12_RESOURCE_TRANSITION_BARRIER, D3D12_RESOURCE_UAV_BARRIER,
-    D3D12_ROOT_PARAMETER_TYPE_CBV, D3D12_ROOT_PARAMETER_TYPE_SRV, D3D12_SUBRESOURCE_FOOTPRINT,
-    D3D12_TEXTURE_COPY_LOCATION, D3D12_TEXTURE_COPY_LOCATION_0,
-    D3D12_TEXTURE_COPY_TYPE_PLACED_FOOTPRINT, D3D12_TEXTURE_COPY_TYPE_SUBRESOURCE_INDEX,
-    D3D12_TEXTURE_DATA_PITCH_ALIGNMENT, D3D12_TEXTURE_DATA_PLACEMENT_ALIGNMENT, D3D12_VIEWPORT,
-    ID3D12CommandAllocator, ID3D12CommandSignature, ID3D12GraphicsCommandList,
-    ID3D12GraphicsCommandList6, ID3D12QueryHeap, ID3D12Resource, ID3D12RootSignature,
+    D3D12_BOX,
+    D3D12_CLEAR_FLAG_DEPTH,
+    D3D12_CLEAR_FLAG_STENCIL,
+    D3D12_CLEAR_FLAGS,
+    D3D12_CPU_DESCRIPTOR_HANDLE,
+    D3D12_INDEX_BUFFER_VIEW,
+    D3D12_PLACED_SUBRESOURCE_FOOTPRINT,
+    D3D12_QUERY_TYPE,
+    D3D12_RESOURCE_BARRIER,
+    D3D12_RESOURCE_BARRIER_0,
+    D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES,
+    D3D12_RESOURCE_BARRIER_FLAG_NONE,
+    D3D12_RESOURCE_BARRIER_TYPE_TRANSITION,
+    D3D12_RESOURCE_BARRIER_TYPE_UAV,
+    D3D12_RESOURCE_STATE_RENDER_TARGET,
+    D3D12_RESOURCE_STATE_RESOLVE_DEST,
+    D3D12_RESOURCE_STATE_RESOLVE_SOURCE,
+    D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
+    D3D12_RESOURCE_STATES,
+    D3D12_RESOURCE_TRANSITION_BARRIER,
+    D3D12_RESOURCE_UAV_BARRIER,
+    D3D12_ROOT_PARAMETER_TYPE_CBV,
+    D3D12_ROOT_PARAMETER_TYPE_SRV,
+    D3D12_SUBRESOURCE_FOOTPRINT,
+    D3D12_TEXTURE_COPY_LOCATION,
+    D3D12_TEXTURE_COPY_LOCATION_0,
+    D3D12_TEXTURE_COPY_TYPE_PLACED_FOOTPRINT,
+    D3D12_TEXTURE_COPY_TYPE_SUBRESOURCE_INDEX,
+    D3D12_TEXTURE_DATA_PITCH_ALIGNMENT,
+    D3D12_TEXTURE_DATA_PLACEMENT_ALIGNMENT,
+    D3D12_VIEWPORT,
+    ID3D12CommandAllocator,
+    ID3D12CommandSignature,
+    ID3D12GraphicsCommandList,
+    ID3D12GraphicsCommandList6,
+    ID3D12QueryHeap,
+    ID3D12Resource,
+    ID3D12RootSignature,
 };
 use windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT;
 use windows::core::Interface;
 
 use crate::conv;
 use crate::device::{
-    AttachmentRef, BoundCompute, BoundPipeline, BoundRoot, BufferRef, CommandBufferEntry,
-    DeviceInner, ImageRef, QuerySetRef, ZERO_SOURCE_BYTES,
+    AttachmentRef,
+    BoundCompute,
+    BoundPipeline,
+    BoundRoot,
+    BufferRef,
+    CommandBufferEntry,
+    DeviceInner,
+    ImageRef,
+    QuerySetRef,
+    ZERO_SOURCE_BYTES,
 };
-use crate::draw::{IndirectKind, check_count, plan_index_binding, plan_indirect};
+use crate::draw::{
+    IndirectKind,
+    check_count,
+    plan_index_binding,
+    plan_indirect,
+};
 use crate::query::QueryLayout;
-use crate::{query, resolve};
+use crate::{
+    query,
+    resolve,
+};
 
 /// A batch of resource-state transitions, and the references they borrowed.
 ///

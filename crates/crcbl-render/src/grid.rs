@@ -55,18 +55,55 @@
 
 use crcbl_frame::shader_entry;
 use crcbl_hal::{
-    BindGroupDesc, BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource, BlendState, BufferDesc,
-    BufferHandle, BufferUsage, ColorTargetState, ColorWrites, CompareOp, DepthBias,
-    DepthStencilState, Device, Format, GraphicsPipelineDesc, GraphicsPipelineHandle, HalError,
-    LoadOp, MemoryLocation, MultisampleState, PipelineLayoutDesc, PipelineLayoutHandle,
-    PrimitiveState, ShaderEntry, ShaderModuleDesc, ShaderStages, StoreOp,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    BlendState,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    ColorTargetState,
+    ColorWrites,
+    CompareOp,
+    DepthBias,
+    DepthStencilState,
+    Device,
+    Format,
+    GraphicsPipelineDesc,
+    GraphicsPipelineHandle,
+    HalError,
+    LoadOp,
+    MemoryLocation,
+    MultisampleState,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    PrimitiveState,
+    ShaderEntry,
+    ShaderModuleDesc,
+    ShaderStages,
+    StoreOp,
     check_portable_storage_buffers,
 };
-use crcbl_shaders::{GRID, Stage};
-use glam::{Mat4, Vec2, Vec3};
+use crcbl_shaders::{
+    GRID,
+    Stage,
+};
+use glam::{
+    Mat4,
+    Vec2,
+    Vec3,
+};
 
-use crate::graph::{ImageId, RenderGraph};
+use crate::graph::{
+    ImageId,
+    RenderGraph,
+};
 use crate::partial::Partial;
 
 /// Vertices in the over-sized full-screen triangle `grid.slang` generates from
@@ -670,13 +707,25 @@ mod tests {
         }
     }
 
-    use crcbl_hal::null::{NullInstance, Recorder};
+    use crcbl_hal::null::{
+        NullInstance,
+        Recorder,
+    };
     use crcbl_hal::{
-        CommandEncoderDesc, DeviceDesc, Features, ImageUsage, Instance, QueueHandle, QueueKind,
+        CommandEncoderDesc,
+        DeviceDesc,
+        Features,
+        ImageUsage,
+        Instance,
+        QueueHandle,
+        QueueKind,
         ResourceState,
     };
 
-    use crate::transient::{TransientImageDesc, TransientPool};
+    use crate::transient::{
+        TransientImageDesc,
+        TransientPool,
+    };
 
     /// The source the artifacts in `crcbl-shaders` were built from — the
     /// manifest hash-pins it, so this is the same file, and reading it is how

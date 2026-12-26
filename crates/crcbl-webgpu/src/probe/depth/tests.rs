@@ -1,15 +1,29 @@
 use super::shim::{
-    __crcbl_web_gpu_probe_depth, __crcbl_web_gpu_probe_depth_bytes_len,
-    __crcbl_web_gpu_probe_depth_bytes_ptr, __crcbl_web_gpu_probe_depth_poll,
-    __crcbl_web_gpu_probe_depth_reason_len, __crcbl_web_gpu_probe_depth_reason_ptr,
+    __crcbl_web_gpu_probe_depth,
+    __crcbl_web_gpu_probe_depth_bytes_len,
+    __crcbl_web_gpu_probe_depth_bytes_ptr,
+    __crcbl_web_gpu_probe_depth_poll,
+    __crcbl_web_gpu_probe_depth_reason_len,
+    __crcbl_web_gpu_probe_depth_reason_ptr,
     __crcbl_web_gpu_probe_depth_state,
 };
 use super::*;
-use crate::probe::tests::{deliver, export_reason, open_device, take_frame};
-use crate::probe::{PROBE, PROBE_INDIRECT_DRAW_IMAGE};
+use crate::probe::tests::{
+    deliver,
+    export_reason,
+    open_device,
+    take_frame,
+};
+use crate::probe::{
+    PROBE,
+    PROBE_INDIRECT_DRAW_IMAGE,
+};
 use crate::reply::Reply;
 use crate::web::shim::__crcbl_web_gpu_stream_len;
-use crate::{Command, ReplyWriter};
+use crate::{
+    Command,
+    ReplyWriter,
+};
 
 /// The depth probe's bytes, read the way JS reads them.
 fn depth_bytes() -> Vec<u8> {

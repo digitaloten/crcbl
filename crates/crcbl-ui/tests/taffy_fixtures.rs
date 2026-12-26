@@ -33,13 +33,28 @@
 //! one Taffy's own harness uses would be a new dependency for a test.
 
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 use crcbl_ui::FontAtlas;
 use crcbl_ui::PointerInput;
 use crcbl_ui::tree::{
-    Align, Available, AvailableSpace, Display, FlexDirection, FlexWrap, Justify, Length,
-    LengthAuto, NodeKey, NodeStyle, Overflow, Position, Ui,
+    Align,
+    Available,
+    AvailableSpace,
+    Display,
+    FlexDirection,
+    FlexWrap,
+    Justify,
+    Length,
+    LengthAuto,
+    NodeKey,
+    NodeStyle,
+    Overflow,
+    Position,
+    Ui,
 };
 use glam::Vec2;
 

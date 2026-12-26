@@ -69,12 +69,30 @@
 use std::collections::HashMap;
 use std::fmt;
 
-use serde::de::{self, DeserializeSeed, SeqAccess, Visitor};
-use serde::{Deserialize, Serialize};
+use serde::de::{
+    self,
+    DeserializeSeed,
+    SeqAccess,
+    Visitor,
+};
+use serde::{
+    Deserialize,
+    Serialize,
+};
 
 use crate::{
-    ActionDecl, ActionKind, ActionMap, ActionMapError, Binding, BindingParseError, Device,
-    DoubleTap, GAMEPLAY_CONTEXT, Hold, Pattern, Tap,
+    ActionDecl,
+    ActionKind,
+    ActionMap,
+    ActionMapError,
+    Binding,
+    BindingParseError,
+    Device,
+    DoubleTap,
+    GAMEPLAY_CONTEXT,
+    Hold,
+    Pattern,
+    Tap,
 };
 
 /// The devices a record groups its bindings by, in the order their lists are

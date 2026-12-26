@@ -4,10 +4,22 @@ use std::path::Path;
 
 use super::*;
 use crate::{
-    AppId, CallResult, CallState, SteamEvent,
+    AppId,
+    CallResult,
+    CallState,
+    SteamEvent,
     client::init_on,
-    ffi::structs::{self, SteamUgcDetails},
-    testing::{self, FakeMsg, FakeWorkshop, completion, payload},
+    ffi::structs::{
+        self,
+        SteamUgcDetails,
+    },
+    testing::{
+        self,
+        FakeMsg,
+        FakeWorkshop,
+        completion,
+        payload,
+    },
 };
 
 fn steam() -> Steam {
@@ -743,7 +755,10 @@ fn a_call_steam_does_not_start_is_refused_naming_it() {
 #[test]
 fn installs_and_finished_downloads_arrive_as_events() {
     use core::mem::offset_of;
-    use structs::{DownloadItemResult as D, ItemInstalled as I};
+    use structs::{
+        DownloadItemResult as D,
+        ItemInstalled as I,
+    };
     let mut steam = steam();
     let installed = payload::<I>(&[
         (offset_of!(I, app), &480_u32.to_le_bytes()),

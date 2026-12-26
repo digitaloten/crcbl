@@ -2,9 +2,30 @@
 //! selection, intensity scaling and radius clamping.
 
 use super::harness::{
-    BENT_OPEN_COLUMN, Chain, EXTENT, FOV_Y, HALO_LINE_Y, Knobs, LINE_Y, MIN_SWING, NEAR,
-    OCCLUSION_EXTENT, PLATE_COLUMNS, PLATE_LIFT, RADIUS, Run, SILHOUETTE_SKIP, Technique,
-    UNOCCLUDED, WALL_Z, WINDOW, depth_image, depth_of, lifted_depth, plateaus, run_passes,
+    BENT_OPEN_COLUMN,
+    Chain,
+    EXTENT,
+    FOV_Y,
+    HALO_LINE_Y,
+    Knobs,
+    LINE_Y,
+    MIN_SWING,
+    NEAR,
+    OCCLUSION_EXTENT,
+    PLATE_COLUMNS,
+    PLATE_LIFT,
+    RADIUS,
+    Run,
+    SILHOUETTE_SKIP,
+    Technique,
+    UNOCCLUDED,
+    WALL_Z,
+    WINDOW,
+    depth_image,
+    depth_of,
+    lifted_depth,
+    plateaus,
+    run_passes,
 };
 use crate::harness::Headless;
 use crcbl::hal::Features;

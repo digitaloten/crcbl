@@ -38,4 +38,8 @@ pub use error::Error;
 pub use rng::Rng;
 
 #[cfg(target_arch = "wasm32")]
-pub use entropy::{__crcbl_web_seed_entropy, __crcbl_web_seed_entropy_ptr, seed_entropy};
+pub use entropy::{
+    __crcbl_web_seed_entropy,
+    __crcbl_web_seed_entropy_ptr,
+    seed_entropy,
+};

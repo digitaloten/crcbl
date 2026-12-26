@@ -62,12 +62,45 @@ pub mod styled;
 #[cfg(target_arch = "wasm32")]
 pub mod web;
 
-pub use app::{Hud, HudError, Loop, PendingLoop, Summary, run, start, with_shell};
-pub use args::{Invocation, Options, USAGE, parse};
-pub use game::{
-    ABILITIES, ABILITY_COUNT, AbilitySpec, AbilityView, DAMAGE_LANES, DAMAGE_LIFETIME,
-    DEFAULT_SEED, DEFAULT_TICK_HZ, Damage, DamageView, Game, GameError, HEALTH_FLOOR, HEALTH_MAX,
-    HEARTBEAT_TICKS, HudStats, MANA_MAX, RenderState, WAVE_TICKS,
+pub use app::{
+    Hud,
+    HudError,
+    Loop,
+    PendingLoop,
+    Summary,
+    run,
+    start,
+    with_shell,
 };
-pub use menu::{MenuKind, Menus};
+pub use args::{
+    Invocation,
+    Options,
+    USAGE,
+    parse,
+};
+pub use game::{
+    ABILITIES,
+    ABILITY_COUNT,
+    AbilitySpec,
+    AbilityView,
+    DAMAGE_LANES,
+    DAMAGE_LIFETIME,
+    DEFAULT_SEED,
+    DEFAULT_TICK_HZ,
+    Damage,
+    DamageView,
+    Game,
+    GameError,
+    HEALTH_FLOOR,
+    HEALTH_MAX,
+    HEARTBEAT_TICKS,
+    HudStats,
+    MANA_MAX,
+    RenderState,
+    WAVE_TICKS,
+};
+pub use menu::{
+    MenuKind,
+    Menus,
+};
 pub use page::PageStats;

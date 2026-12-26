@@ -2,11 +2,25 @@
 //! that builds it and the aerial-perspective LUT beside it.
 
 use super::aerial::{
-    AERIAL_ROW_ENTRIES, AERIAL_VIEW_HEIGHT, AERIAL_VIEW_SLICES, AERIAL_VIEW_WIDTH, AerialView,
+    AERIAL_ROW_ENTRIES,
+    AERIAL_VIEW_HEIGHT,
+    AERIAL_VIEW_SLICES,
+    AERIAL_VIEW_WIDTH,
+    AerialView,
     aerial_axis_value,
 };
-use super::march::{ViewRay, march, march_checkpoints, meets_the_ground};
-use super::{Atmosphere, axis_taps, axis_value, sample_transmittance};
+use super::march::{
+    ViewRay,
+    march,
+    march_checkpoints,
+    meets_the_ground,
+};
+use super::{
+    Atmosphere,
+    axis_taps,
+    axis_value,
+    sample_transmittance,
+};
 use crate::probe::GpuProbe;
 
 /// Texels across the sky-view LUT — the azimuth away from the sun, through

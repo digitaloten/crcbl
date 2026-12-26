@@ -4,8 +4,19 @@
 //! [`crcbl_ecs::System<T>`] arrays. They carry no storage or scheduling logic —
 //! that belongs to the physics system (see [`crate::system`]).
 
-use crcbl_ecs::quantize::{self, Codec, Field, Fixed, Quantized, SmallestThree};
-use glam::{DMat3, DQuat, DVec3};
+use crcbl_ecs::quantize::{
+    self,
+    Codec,
+    Field,
+    Fixed,
+    Quantized,
+    SmallestThree,
+};
+use glam::{
+    DMat3,
+    DQuat,
+    DVec3,
+};
 
 use crate::compound_shape::CompoundShape;
 use crate::mesh::TriangleMesh;

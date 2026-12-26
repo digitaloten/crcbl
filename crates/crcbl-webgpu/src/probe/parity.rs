@@ -3,11 +3,21 @@
 use core::fmt::Write as _;
 use std::sync::Arc;
 
-use crcbl_hal::{Capability, Device, ParityVerdict, divergence, parity_verdict};
+use crcbl_hal::{
+    Capability,
+    Device,
+    ParityVerdict,
+    divergence,
+    parity_verdict,
+};
 
 use super::Probe;
 use crate::hal::instance::SurfaceTable;
-use crate::hal::{HandlePool, SharedChannel, WebGpuDevice};
+use crate::hal::{
+    HandlePool,
+    SharedChannel,
+    WebGpuDevice,
+};
 
 /// Nothing has run the report, or there is no channel to have opened a device
 /// through.

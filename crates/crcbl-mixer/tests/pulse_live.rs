@@ -12,13 +12,26 @@
 #![cfg(target_os = "linux")]
 
 use std::sync::Arc;
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{
+    AtomicUsize,
+    Ordering,
+};
 
-use crcbl_mixer::{Action, Direction, Mixer, Target};
+use crcbl_mixer::{
+    Action,
+    Direction,
+    Mixer,
+    Target,
+};
 
 #[path = "support/pactl.rs"]
 mod pactl;
-use pactl::{default, pactl, sink_inputs, until};
+use pactl::{
+    default,
+    pactl,
+    sink_inputs,
+    until,
+};
 
 /// The mixer on the server `PULSE_SERVER` names, and how often it woke.
 fn open() -> (Mixer, Arc<AtomicUsize>) {

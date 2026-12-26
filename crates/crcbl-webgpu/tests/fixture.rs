@@ -18,7 +18,10 @@
 mod corpus;
 mod replies;
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 use crcbl_webgpu::decode_replies;
 

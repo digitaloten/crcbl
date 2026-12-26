@@ -102,9 +102,15 @@
 //! | [`__crcbl_sundial_sun_running`] | `(i32) -> i32` | Whether the clock is moving — the `P` key. `1`/`0`. |
 //! | [`__crcbl_sundial_reset`] | `()` | Both knobs and the clock back to where a fresh run opens — the `R` key. |
 
-use crate::app::{Loop, PendingLoop};
+use crate::app::{
+    Loop,
+    PendingLoop,
+};
 use crate::args::Options;
-use crate::{filter, sun};
+use crate::{
+    filter,
+    sun,
+};
 
 // ---------------------------------------------------------------------------
 // This sample's half of the lifecycle

@@ -9,11 +9,19 @@
 
 #![cfg(target_os = "linux")]
 
-use crcbl_mixer::{Direction, Mixer};
+use crcbl_mixer::{
+    Direction,
+    Mixer,
+};
 
 #[path = "support/pactl.rs"]
 mod pactl;
-use pactl::{default, pactl, sink_inputs, until};
+use pactl::{
+    default,
+    pactl,
+    sink_inputs,
+    until,
+};
 
 /// **Every device `pactl` reports, the mixer reports with the same id, name,
 /// volume and mute, and the same default**, for both directions. The id is the
@@ -87,7 +95,10 @@ fn the_mixer_agrees_with_pactl_on_every_device() {
 #[ignore = "needs a running PipeWire with this laptop's HDMI sinks, and pactl as the witness"]
 fn volume_and_mute_reach_the_server_on_both_paths() {
     use std::sync::Arc;
-    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::atomic::{
+        AtomicUsize,
+        Ordering,
+    };
 
     let wakes = Arc::new(AtomicUsize::new(0));
     let counter = Arc::clone(&wakes);
@@ -184,7 +195,10 @@ fn silence(path: &std::path::Path) {
 #[ignore = "needs a running PipeWire with this laptop's HDMI3 sink, and pw-play"]
 fn a_stream_wakes_a_streams_app_a_few_times_and_a_devices_app_never() {
     use std::sync::Arc;
-    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::atomic::{
+        AtomicUsize,
+        Ordering,
+    };
 
     let path = std::env::temp_dir().join(format!("crcbl-mixer-silence-{}.wav", std::process::id()));
     silence(&path);

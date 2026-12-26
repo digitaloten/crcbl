@@ -50,7 +50,12 @@
 //! to build anyway — and has no variadic ABI in it at all. It is the entry
 //! point libwayland's own non-inline path uses.
 
-use core::ffi::{CStr, c_char, c_int, c_void};
+use core::ffi::{
+    CStr,
+    c_char,
+    c_int,
+    c_void,
+};
 use core::ptr;
 use std::sync::OnceLock;
 
@@ -277,7 +282,16 @@ const RTLD_NOW: c_int = 2;
 /// one is copied from `wayland-client-core.h` and is ABI-stable across all of
 /// libwayland 1.x.
 mod prototype {
-    use super::{DispatcherFn, WlArgument, WlDisplay, WlInterface, WlProxy, c_char, c_int, c_void};
+    use super::{
+        DispatcherFn,
+        WlArgument,
+        WlDisplay,
+        WlInterface,
+        WlProxy,
+        c_char,
+        c_int,
+        c_void,
+    };
 
     /// `struct wl_display *wl_display_connect(const char *name)`
     pub type DisplayConnect = unsafe extern "C" fn(*const c_char) -> *mut WlDisplay;

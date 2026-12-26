@@ -1,7 +1,11 @@
 //! The lossless (`VP8L`) bitstream of RFC 9649, decoded to RGBA8.
 
 use super::malformed;
-use crate::{ImageError, Limits, Rgba8Image};
+use crate::{
+    ImageError,
+    Limits,
+    Rgba8Image,
+};
 
 /// The byte every lossless bitstream starts with.
 const VP8L_SIGNATURE: u8 = 0x2f;

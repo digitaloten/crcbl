@@ -117,16 +117,41 @@ mod ffi;
 mod linux;
 mod map;
 
-use crate::{GamepadEvent, GamepadId, GamepadSnapshot};
-use ffi::{ABS_CNT, EV_ABS, EV_KEY, EV_SYN, InputEvent, KeyBits, SYN_DROPPED, SYN_REPORT};
+use crate::{
+    GamepadEvent,
+    GamepadId,
+    GamepadSnapshot,
+};
+use ffi::{
+    ABS_CNT,
+    EV_ABS,
+    EV_KEY,
+    EV_SYN,
+    InputEvent,
+    KeyBits,
+    SYN_DROPPED,
+    SYN_REPORT,
+};
 #[cfg(target_os = "linux")]
 pub use linux::Evdev;
-use map::{Layout, Probe};
-pub use map::{stick_axis, trigger_axis};
+use map::{
+    Layout,
+    Probe,
+};
+pub use map::{
+    stick_axis,
+    trigger_axis,
+};
 use std::collections::HashSet;
 use std::io;
-use std::path::{Path, PathBuf};
-use std::time::{Duration, Instant};
+use std::path::{
+    Path,
+    PathBuf,
+};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 /// What went wrong reading evdev. Each variant carries the OS error's text.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -420,9 +445,26 @@ impl<D: Device> Poller<D> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{ActionDecl, ActionKind, ActionMap, Binding, PadAxis, PadButton, PadKind};
-    use ffi::{ABS_X, ABS_Y, BTN_EAST, BTN_SOUTH, ENODEV};
-    use map::tests::{XPAD_STICK, xpad};
+    use crate::{
+        ActionDecl,
+        ActionKind,
+        ActionMap,
+        Binding,
+        PadAxis,
+        PadButton,
+        PadKind,
+    };
+    use ffi::{
+        ABS_X,
+        ABS_Y,
+        BTN_EAST,
+        BTN_SOUTH,
+        ENODEV,
+    };
+    use map::tests::{
+        XPAD_STICK,
+        xpad,
+    };
     use std::cell::RefCell;
     use std::collections::BTreeMap;
     use std::rc::Rc;

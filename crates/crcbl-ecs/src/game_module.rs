@@ -19,7 +19,10 @@
 //!    runs, for game-specific per-tick logic (spawn/despawn decisions, scoring,
 //!    win/lose checks), and handed the [`ClientInputs`] for that tick.
 
-use crcbl_core::{PlayerId, TickId};
+use crcbl_core::{
+    PlayerId,
+    TickId,
+};
 
 use crate::World;
 

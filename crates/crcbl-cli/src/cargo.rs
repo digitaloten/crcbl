@@ -33,12 +33,22 @@
 //! carries `"use": "web/build.sh"` so a script can branch on it without
 //! matching prose.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::process::Command;
 
-use crate::args::{BuildArgs, RunArgs, Target};
+use crate::args::{
+    BuildArgs,
+    RunArgs,
+    Target,
+};
 use crate::json::Json;
-use crate::report::{Failure, Outcome};
+use crate::report::{
+    Failure,
+    Outcome,
+};
 
 /// Runs the project in the current directory.
 ///

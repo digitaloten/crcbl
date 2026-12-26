@@ -26,19 +26,42 @@
 //! scales, flips and quarter turns.
 
 use super::{
-    DESCRIPTIVE, Renderer, bounding_box_units, check_attributes, fraction, transform_box, union,
+    DESCRIPTIVE,
+    Renderer,
+    bounding_box_units,
+    check_attributes,
+    fraction,
+    transform_box,
+    union,
     units,
 };
 use crate::ImageError;
 use crate::svg::canvas::Canvas;
 use crate::svg::filter::{
-    self, Area, IDENTITY_MATRIX, Input, Kind, LUMINANCE_TO_ALPHA, MAX_PRIMITIVES, Operator, Plan,
+    self,
+    Area,
+    IDENTITY_MATRIX,
+    Input,
+    Kind,
+    LUMINANCE_TO_ALPHA,
+    MAX_PRIMITIVES,
+    Operator,
+    Plan,
     Primitive,
 };
-use crate::svg::path::{Rect, number_list};
+use crate::svg::path::{
+    Rect,
+    number_list,
+};
 use crate::svg::transform::Transform;
-use crate::svg::xml::{Element, Namespace};
-use crate::svg::{malformed, unsupported};
+use crate::svg::xml::{
+    Element,
+    Namespace,
+};
+use crate::svg::{
+    malformed,
+    unsupported,
+};
 
 impl Renderer<'_> {
     /// The filter `id` applied to an element whose user space maps to pixels

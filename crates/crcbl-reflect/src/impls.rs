@@ -41,7 +41,14 @@
 //! The matrices and the affine types are absent for a plainer reason: a
 //! property panel does not edit a `Mat4` cell by cell.
 
-use crate::{Field, Kind, Reflect, SetError, Value, ValueKind};
+use crate::{
+    Field,
+    Kind,
+    Reflect,
+    SetError,
+    Value,
+    ValueKind,
+};
 
 /// The [`SetError::Kind`] for a leaf of `type_name` handed the wrong kind.
 fn mismatch(type_name: &'static str, expected: ValueKind, actual: &Value) -> SetError {

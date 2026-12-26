@@ -7,12 +7,19 @@
 //! below.
 
 use crcbl::screenshot::{
-    Scene, UI_PRIMITIVES_CHECKER, UI_PRIMITIVES_NINE_CENTRE, UI_PRIMITIVES_NINE_CORNERS,
-    UI_PRIMITIVES_NINE_EDGE, ui_primitives_layout,
+    Scene,
+    UI_PRIMITIVES_CHECKER,
+    UI_PRIMITIVES_NINE_CENTRE,
+    UI_PRIMITIVES_NINE_CORNERS,
+    UI_PRIMITIVES_NINE_EDGE,
+    ui_primitives_layout,
 };
 use crcbl_golden::Image;
 
-use super::{EXTENT, differ};
+use super::{
+    EXTENT,
+    differ,
+};
 
 /// The anti-vacuity colour count: the clear, two fills, a border, two checker
 /// colours, four corners, an edge band and a centre — twelve before a single

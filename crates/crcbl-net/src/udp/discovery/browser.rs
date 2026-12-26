@@ -2,16 +2,35 @@
 
 use std::collections::HashMap;
 use std::io;
-use std::net::{Ipv4Addr, SocketAddr, SocketAddrV4, ToSocketAddrs, UdpSocket};
+use std::net::{
+    Ipv4Addr,
+    SocketAddr,
+    SocketAddrV4,
+    ToSocketAddrs,
+    UdpSocket,
+};
 use std::time::Duration;
 
-use super::wire::{ANNOUNCE_TAG, Announcement, Refusal, encode_query};
+use super::wire::{
+    ANNOUNCE_TAG,
+    Announcement,
+    Refusal,
+    encode_query,
+};
 use super::{
-    DEFAULT_MAX_HOSTS, DISCOVERY_BUFFER_BYTES, DISCOVERY_PORT, HOST_EXPIRY, QUERY_INTERVAL,
+    DEFAULT_MAX_HOSTS,
+    DISCOVERY_BUFFER_BYTES,
+    DISCOVERY_PORT,
+    HOST_EXPIRY,
+    QUERY_INTERVAL,
 };
 use crate::udp::RECEIVE_BUDGET;
 use crate::udp::session::send;
-use crate::{Clock, ProtocolCompatibility, SystemClock};
+use crate::{
+    Clock,
+    ProtocolCompatibility,
+    SystemClock,
+};
 
 /// One host a [`Browser`] has heard from — a hint, not a verified host; see
 /// [`super`]'s docs.

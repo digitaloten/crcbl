@@ -15,7 +15,11 @@
 
 use std::process::ExitCode;
 
-use crcbl_editor::{USAGE, parse, run};
+use crcbl_editor::{
+    USAGE,
+    parse,
+    run,
+};
 
 fn main() -> ExitCode {
     crcbl::args::run_front_end(

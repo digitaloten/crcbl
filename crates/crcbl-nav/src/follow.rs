@@ -326,7 +326,11 @@ fn ground_distance(a: DVec3, b: DVec3) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::grid::{GridCell, GroundGrid, GroundGridConfig};
+    use crate::grid::{
+        GridCell,
+        GroundGrid,
+        GroundGridConfig,
+    };
 
     const CELL_M: f64 = 0.5;
 

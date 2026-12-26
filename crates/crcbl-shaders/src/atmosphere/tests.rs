@@ -1,6 +1,15 @@
 use super::aerial::aerial_axis_value;
-use super::bake::{densities, distance_to_top, hits_the_ground, medium};
-use super::march::{ViewRay, march, march_checkpoints};
+use super::bake::{
+    densities,
+    distance_to_top,
+    hits_the_ground,
+    medium,
+};
+use super::march::{
+    ViewRay,
+    march,
+    march_checkpoints,
+};
 use super::sky_view::texel_direction;
 use super::*;
 

@@ -6,17 +6,36 @@
 //!
 //! [`LanHost`]: crate::lan::LanHost
 
-use std::net::{Ipv4Addr, SocketAddr};
-use std::sync::{Arc, Mutex};
+use std::net::{
+    Ipv4Addr,
+    SocketAddr,
+};
+use std::sync::{
+    Arc,
+    Mutex,
+};
 use std::time::Duration;
 
 use super::*;
 use crate::client::Client;
-use crate::console::{ConVar, Flags, Registry, Table};
+use crate::console::{
+    ConVar,
+    Flags,
+    Registry,
+    Table,
+};
 use crate::core::FrameClock;
 use crate::ecs::World;
-use crate::lan::{LanBind, LanError, LanGame, LanHost};
-use crate::net::{InMemoryTransport, ProtocolCompatibility};
+use crate::lan::{
+    LanBind,
+    LanError,
+    LanGame,
+    LanHost,
+};
+use crate::net::{
+    InMemoryTransport,
+    ProtocolCompatibility,
+};
 use crate::server::HostConfig;
 use crate::store::NativeStorage;
 use crate::store::replay::SpoolEnd;

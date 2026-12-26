@@ -30,9 +30,19 @@
 //! other — a handful of records against a few dozen bindings, beside a
 //! pipeline state object compile.
 
-use crcbl_hal::{BindGroupLayoutEntry, BindingFlags, BindingKind, HalError, ImageViewType, Limits};
+use crcbl_hal::{
+    BindGroupLayoutEntry,
+    BindingFlags,
+    BindingKind,
+    HalError,
+    ImageViewType,
+    Limits,
+};
 
-use crate::dxil::{PsvResource, RegisterClass};
+use crate::dxil::{
+    PsvResource,
+    RegisterClass,
+};
 use crate::root;
 
 /// Where one layout binding lands in a root signature.
@@ -315,10 +325,17 @@ const fn accepts(kind: BindingKind, resource: u32) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use crcbl_hal::{SampleType, ShaderStages};
+    use crcbl_hal::{
+        SampleType,
+        ShaderStages,
+    };
 
     use super::*;
-    use crate::dxil::{Dxil, KIND_PIXEL, test_container};
+    use crate::dxil::{
+        Dxil,
+        KIND_PIXEL,
+        test_container,
+    };
 
     /// A record of a container's resource table.
     fn record(class: RegisterClass, space: u32, register: u32, kind: u32) -> PsvResource {

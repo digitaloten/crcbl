@@ -13,7 +13,10 @@
 //! while there is still an exit code to refuse the run with, and `Options`
 //! carries the parsed value rather than the path.
 
-use crcbl::args::{Common, Consumed};
+use crcbl::args::{
+    Common,
+    Consumed,
+};
 
 use crate::scene::Board;
 

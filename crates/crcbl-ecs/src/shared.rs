@@ -2,7 +2,13 @@
 //! knows it by.
 
 use std::fmt;
-use std::sync::{Arc, PoisonError, RwLock, RwLockReadGuard, RwLockWriteGuard};
+use std::sync::{
+    Arc,
+    PoisonError,
+    RwLock,
+    RwLockReadGuard,
+    RwLockWriteGuard,
+};
 
 /// A named handle to state that more than one system — or a system and the
 /// code driving the world — holds: the seam a system's

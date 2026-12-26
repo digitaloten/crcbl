@@ -235,7 +235,12 @@ mod work;
 pub use work::MAX_SCANS;
 
 use crate::orientation::EXIF_IDENTIFIER;
-use crate::{ImageError, Limits, Orientation, Rgba8Image};
+use crate::{
+    ImageError,
+    Limits,
+    Orientation,
+    Rgba8Image,
+};
 use work::Work;
 
 /// The most bytes a frame of `components` components may decode its
@@ -1442,7 +1447,11 @@ fn decode_ac_refine(
 
 #[cfg(test)]
 mod tests {
-    use super::libjpeg::{cmyk_to_rgb, idct, ycc_to_rgb};
+    use super::libjpeg::{
+        cmyk_to_rgb,
+        idct,
+        ycc_to_rgb,
+    };
     use super::stb::tests::stb_fixture;
     use super::*;
     use crate::WorkBound;

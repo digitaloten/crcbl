@@ -45,22 +45,50 @@
 //! type, one renamed field, one changed pragma, one wrong version string and
 //! one wrong callback offset each fail it.
 
-use std::{collections::HashSet, path::Path};
+use std::{
+    collections::HashSet,
+    path::Path,
+};
 
 use super::{
-    manifest::{BINDINGS, BoundFn, INTERFACES},
-    structs::{DECLS, Pack, StructDecl},
+    manifest::{
+        BINDINGS,
+        BoundFn,
+        INTERFACES,
+    },
+    structs::{
+        DECLS,
+        Pack,
+        StructDecl,
+    },
     versions::Interface,
 };
 use crate::{
-    MAX_CHANGE_NOTE_LENGTH, MAX_CLOUD_FILE_BYTES, MAX_CLOUD_PATH_BYTES,
-    MAX_ITEM_DESCRIPTION_LENGTH, MAX_ITEM_METADATA_LENGTH, MAX_ITEM_TITLE_LENGTH,
-    MAX_LEADERBOARD_DETAILS, MAX_LEADERBOARD_NAME_LENGTH, MAX_LOBBY_KEY_LENGTH,
-    MAX_PHASE_ID_LENGTH, MAX_RICH_PRESENCE_KEY_LENGTH, MAX_RICH_PRESENCE_KEYS,
-    MAX_RICH_PRESENCE_VALUE_LENGTH, MAX_STAT_NAME_LENGTH, MAX_TIMELINE_PRIORITY,
+    MAX_CHANGE_NOTE_LENGTH,
+    MAX_CLOUD_FILE_BYTES,
+    MAX_CLOUD_PATH_BYTES,
+    MAX_ITEM_DESCRIPTION_LENGTH,
+    MAX_ITEM_METADATA_LENGTH,
+    MAX_ITEM_TITLE_LENGTH,
+    MAX_LEADERBOARD_DETAILS,
+    MAX_LEADERBOARD_NAME_LENGTH,
+    MAX_LOBBY_KEY_LENGTH,
+    MAX_PHASE_ID_LENGTH,
+    MAX_RICH_PRESENCE_KEY_LENGTH,
+    MAX_RICH_PRESENCE_KEYS,
+    MAX_RICH_PRESENCE_VALUE_LENGTH,
+    MAX_STAT_NAME_LENGTH,
+    MAX_TIMELINE_PRIORITY,
     UGC_RESULTS_PER_PAGE,
-    call::{CALL_ROWS, CallRow},
-    callbacks::{Base, ROWS, Row},
+    call::{
+        CALL_ROWS,
+        CallRow,
+    },
+    callbacks::{
+        Base,
+        ROWS,
+        Row,
+    },
     input::MAX_ORIGINS,
 };
 

@@ -3,11 +3,26 @@
 
 use super::*;
 use crate::input::{
-    ActionDecl, ActionKind, GamepadEvent, GamepadId, GamepadSnapshot, PadKind, TracedInput,
+    ActionDecl,
+    ActionKind,
+    GamepadEvent,
+    GamepadId,
+    GamepadSnapshot,
+    PadKind,
+    TracedInput,
 };
-use crcbl_core::input::{KeyCode, PointerButton};
-use crcbl_ui::draw_list::{DrawCommand, DrawList};
-use crcbl_ui::{DebugPanel, FontAtlas};
+use crcbl_core::input::{
+    KeyCode,
+    PointerButton,
+};
+use crcbl_ui::draw_list::{
+    DrawCommand,
+    DrawList,
+};
+use crcbl_ui::{
+    DebugPanel,
+    FontAtlas,
+};
 
 /// `jump` on Space and South in gameplay, `walk` on WASD, `accept` on Space
 /// in a `menu` context, and `close` on Escape in a modal `inventory`; tracing.

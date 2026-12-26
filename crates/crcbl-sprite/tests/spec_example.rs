@@ -28,7 +28,11 @@
 
 #![cfg(feature = "bake")]
 
-use crcbl_sprite::{SampleMode, bake, crpix};
+use crcbl_sprite::{
+    SampleMode,
+    bake,
+    crpix,
+};
 
 /// Kept byte-for-byte in step with §8 of the spec.
 const EXAMPLE: &str = include_str!("spec_example.crpix");

@@ -6,11 +6,30 @@
 //! [`crate::reader`], which is the pairing the round-trip suite exists to hold.
 
 use crcbl_hal::{
-    BindGroupEntry, BindGroupLayoutEntry, BindingKind, BindingResource, BlendState, BufferBarrier,
-    ClearValue, ColorAttachment, ColorTargetState, DepthStencilAttachment, DepthStencilState,
-    Extent3d, ImageBarrier, ImageSubresourceLayers, ImageSubresourceRange, MultisampleState,
-    Offset3d, PassTimestampWrites, PrimitiveState, QueueTransfer, Rect2d, SemaphoreSignal,
-    SemaphoreWait, StencilFaceState,
+    BindGroupEntry,
+    BindGroupLayoutEntry,
+    BindingKind,
+    BindingResource,
+    BlendState,
+    BufferBarrier,
+    ClearValue,
+    ColorAttachment,
+    ColorTargetState,
+    DepthStencilAttachment,
+    DepthStencilState,
+    Extent3d,
+    ImageBarrier,
+    ImageSubresourceLayers,
+    ImageSubresourceRange,
+    MultisampleState,
+    Offset3d,
+    PassTimestampWrites,
+    PrimitiveState,
+    QueueTransfer,
+    Rect2d,
+    SemaphoreSignal,
+    SemaphoreWait,
+    StencilFaceState,
 };
 
 use crate::bytes::ByteWriter;

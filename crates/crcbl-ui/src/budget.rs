@@ -36,7 +36,11 @@
 use core::fmt;
 use core::time::Duration;
 
-use crate::debug::{DEFAULT_FRAME_WINDOW, DebugModule, DebugSection};
+use crate::debug::{
+    DEFAULT_FRAME_WINDOW,
+    DebugModule,
+    DebugSection,
+};
 
 /// Samples a window needs before [`BudgetStats`] reports a percentile.
 ///

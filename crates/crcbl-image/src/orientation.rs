@@ -27,7 +27,11 @@
 //! neither, so a file oriented only that way decodes as stored here and
 //! turned in Pillow.
 
-use crate::{ImageError, Limits, Rgba8Image};
+use crate::{
+    ImageError,
+    Limits,
+    Rgba8Image,
+};
 
 /// The eight orientations EXIF records, each named for the change that
 /// brings the stored pixels upright.

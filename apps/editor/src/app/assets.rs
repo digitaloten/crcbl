@@ -1,13 +1,20 @@
 //! Asset-browser drags, placement and the bounds shown before a drop.
 
 use crcbl::engine::Pending;
-use crcbl::math::{DVec3, Vec3};
+use crcbl::math::{
+    DVec3,
+    Vec3,
+};
 use crcbl::registry::Placement;
 use crcbl::scene_mesh::Mesh;
 use crcbl::shell::Shell;
 
 use super::Editor;
-use crate::document::{Document, EditError, PlayState};
+use crate::document::{
+    Document,
+    EditError,
+    PlayState,
+};
 use crate::panel::Tone;
 
 impl<S: Shell + ?Sized> Editor<S> {

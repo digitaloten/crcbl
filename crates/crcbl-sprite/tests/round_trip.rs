@@ -11,7 +11,14 @@
 
 #![cfg(all(feature = "bake", feature = "load"))]
 
-use crcbl_sprite::{Direction, Rect, SampleMode, bake, crpix, load};
+use crcbl_sprite::{
+    Direction,
+    Rect,
+    SampleMode,
+    bake,
+    crpix,
+    load,
+};
 
 /// Kept byte-for-byte in step with §8 of the spec.
 const EXAMPLE: &str = include_str!("spec_example.crpix");

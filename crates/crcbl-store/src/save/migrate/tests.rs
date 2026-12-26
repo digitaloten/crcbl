@@ -2,13 +2,27 @@
 
 use std::path::Path;
 
-use super::super::tests::{sealed, written};
+use super::super::tests::{
+    sealed,
+    written,
+};
 use super::super::{
-    CHECKSUM_SIZE, MIN_SECTOR_ENTRY_SIZE, SECTOR_ID_SIZE, SaveHeader, SaveReader, SaveWriter,
-    SectorSave, decode, version_of,
+    CHECKSUM_SIZE,
+    MIN_SECTOR_ENTRY_SIZE,
+    SECTOR_ID_SIZE,
+    SaveHeader,
+    SaveReader,
+    SaveWriter,
+    SectorSave,
+    decode,
+    version_of,
 };
 use super::*;
-use crate::{MemoryStorage, StorageError, StorageSource};
+use crate::{
+    MemoryStorage,
+    StorageError,
+    StorageSource,
+};
 use crcbl_core::TickId;
 use crcbl_net::types::SectorId;
 

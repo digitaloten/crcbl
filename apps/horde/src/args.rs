@@ -14,9 +14,15 @@
 //! to say: a seed, an enemy cap, a prefill for the scale measurement, and the
 //! `--wall-clock` escape hatch that lets a headless run read the real clock.
 
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{
+    AtomicUsize,
+    Ordering,
+};
 
-use crcbl::args::{Common, Consumed};
+use crcbl::args::{
+    Common,
+    Consumed,
+};
 
 /// The `--help` text.
 ///

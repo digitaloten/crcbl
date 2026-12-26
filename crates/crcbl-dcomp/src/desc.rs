@@ -1,9 +1,16 @@
 //! The DXGI descriptor a window swapchain is created with.
 
-use windows::Win32::Graphics::Dxgi::Common::{DXGI_ALPHA_MODE, DXGI_FORMAT, DXGI_SAMPLE_DESC};
+use windows::Win32::Graphics::Dxgi::Common::{
+    DXGI_ALPHA_MODE,
+    DXGI_FORMAT,
+    DXGI_SAMPLE_DESC,
+};
 use windows::Win32::Graphics::Dxgi::{
-    DXGI_SCALING_STRETCH, DXGI_SWAP_CHAIN_DESC1, DXGI_SWAP_CHAIN_FLAG,
-    DXGI_SWAP_EFFECT_FLIP_DISCARD, DXGI_USAGE_RENDER_TARGET_OUTPUT,
+    DXGI_SCALING_STRETCH,
+    DXGI_SWAP_CHAIN_DESC1,
+    DXGI_SWAP_CHAIN_FLAG,
+    DXGI_SWAP_EFFECT_FLIP_DISCARD,
+    DXGI_USAGE_RENDER_TARGET_OUTPUT,
 };
 use windows::core::BOOL;
 
@@ -54,7 +61,9 @@ pub fn swap_chain_desc(
 mod tests {
     use super::*;
     use windows::Win32::Graphics::Dxgi::Common::{
-        DXGI_ALPHA_MODE_IGNORE, DXGI_ALPHA_MODE_PREMULTIPLIED, DXGI_FORMAT_B8G8R8A8_UNORM,
+        DXGI_ALPHA_MODE_IGNORE,
+        DXGI_ALPHA_MODE_PREMULTIPLIED,
+        DXGI_FORMAT_B8G8R8A8_UNORM,
     };
     use windows::Win32::Graphics::Dxgi::DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING;
 

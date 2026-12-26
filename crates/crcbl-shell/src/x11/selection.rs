@@ -84,7 +84,13 @@ use core::time::Duration;
 
 use crcbl_core::EventTime;
 
-use crate::{ClipboardContent, ClipboardRequestId, MimeType, PhysicalPoint, WindowId};
+use crate::{
+    ClipboardContent,
+    ClipboardRequestId,
+    MimeType,
+    PhysicalPoint,
+    WindowId,
+};
 
 /// How long a read may make no progress before it is abandoned.
 ///

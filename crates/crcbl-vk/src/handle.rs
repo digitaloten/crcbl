@@ -1,7 +1,14 @@
 //! Which device issued a handle, and the lookups that check it.
 
-use crcbl_core::{Handle, Pool};
-use crcbl_hal::{HalError, QueueHandle, QueueKind};
+use crcbl_core::{
+    Handle,
+    Pool,
+};
+use crcbl_hal::{
+    HalError,
+    QueueHandle,
+    QueueKind,
+};
 
 use crate::device::DeviceInner;
 

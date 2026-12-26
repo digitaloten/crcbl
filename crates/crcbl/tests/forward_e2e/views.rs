@@ -9,21 +9,67 @@
 //! which no picture composited onto an opaque swapchain shows at all.
 
 use crcbl::hal::{
-    BufferDesc, BufferImageCopy, BufferUsage, CommandEncoderDesc, Extent3d, Features, Format,
-    ImageAspect, ImageDesc, ImageHandle, ImageSubresourceLayers, ImageSubresourceRange, ImageType,
-    ImageUsage, ImageViewDesc, ImageViewHandle, ImageViewType, MemoryLocation, PresentInfo,
-    ResourceState, SubmitInfo,
+    BufferDesc,
+    BufferImageCopy,
+    BufferUsage,
+    CommandEncoderDesc,
+    Extent3d,
+    Features,
+    Format,
+    ImageAspect,
+    ImageDesc,
+    ImageHandle,
+    ImageSubresourceLayers,
+    ImageSubresourceRange,
+    ImageType,
+    ImageUsage,
+    ImageViewDesc,
+    ImageViewHandle,
+    ImageViewType,
+    MemoryLocation,
+    PresentInfo,
+    ResourceState,
+    SubmitInfo,
 };
-use crcbl::math::{Mat4, Vec3};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
 use crcbl::render::{
-    AtlasDesc, Camera, DirectionalLight, EffectRequest, ForwardRenderer, FrameTargets,
-    ImportedImage, InitialClaim, InstanceHandle, RenderEffects, RenderGraph, SampleMode, Sky,
-    SlotCopy, Sprite, SpriteRenderer, TransientPool, ViewBackground, ViewDesc, ViewId,
-    ViewLighting, ViewMask, ViewTarget,
+    AtlasDesc,
+    Camera,
+    DirectionalLight,
+    EffectRequest,
+    ForwardRenderer,
+    FrameTargets,
+    ImportedImage,
+    InitialClaim,
+    InstanceHandle,
+    RenderEffects,
+    RenderGraph,
+    SampleMode,
+    Sky,
+    SlotCopy,
+    Sprite,
+    SpriteRenderer,
+    TransientPool,
+    ViewBackground,
+    ViewDesc,
+    ViewId,
+    ViewLighting,
+    ViewMask,
+    ViewTarget,
 };
 
-use crate::harness::{Headless, poisoned};
-use crate::mesh_scene::{MESH_EXTENT, mesh_camera, place};
+use crate::harness::{
+    Headless,
+    poisoned,
+};
+use crate::mesh_scene::{
+    MESH_EXTENT,
+    mesh_camera,
+    place,
+};
 
 /// The view's target: square, and a width whose four-byte rows meet the 256-byte
 /// copy pitch wgpu and D3D12 enforce.

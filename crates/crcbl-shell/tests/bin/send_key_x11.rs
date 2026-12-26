@@ -72,7 +72,10 @@
 //! anything is the failure this harness exists to avoid.
 
 #[cfg(desktop_unix)]
-use std::io::{BufRead, Write};
+use std::io::{
+    BufRead,
+    Write,
+};
 use std::process::ExitCode;
 
 #[cfg(not(desktop_unix))]

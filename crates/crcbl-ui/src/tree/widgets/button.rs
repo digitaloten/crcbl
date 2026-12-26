@@ -6,9 +6,16 @@
 
 use std::panic::Location;
 
-use super::{Ui, WidgetKind, typed};
+use super::{
+    Ui,
+    WidgetKind,
+    typed,
+};
 use crate::style::PseudoClasses;
-use crate::tree::{Behavior, Response};
+use crate::tree::{
+    Behavior,
+    Response,
+};
 
 impl Ui {
     /// A button: a `button` block holding its label, a `.button-label` span.

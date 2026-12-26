@@ -1,12 +1,24 @@
 //! Core cube, dunes, sprite, and UI scene goldens, ring-pass stability,
 //! odd extents, and per-scene frame assertions.
 
-use crcbl::hal::{Features, GeometryPath};
-use crcbl::screenshot::{OffscreenSetup, Scene};
+use crcbl::hal::{
+    Features,
+    GeometryPath,
+};
+use crcbl::screenshot::{
+    OffscreenSetup,
+    Scene,
+};
 use crcbl_golden::Image;
 
 use super::{
-    EXTENT, EXTENT_ODD, Offscreen, SUITE, block_brightness, channel_order, differ,
+    EXTENT,
+    EXTENT_ODD,
+    Offscreen,
+    SUITE,
+    block_brightness,
+    channel_order,
+    differ,
     draw_scene_and_match_its_golden,
 };
 

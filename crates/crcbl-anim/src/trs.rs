@@ -1,7 +1,11 @@
 //! The translation/rotation/scale triple a joint's local transform is spelled
 //! in, and its one composition rule.
 
-use glam::{Mat4, Quat, Vec3};
+use glam::{
+    Mat4,
+    Quat,
+    Vec3,
+};
 
 /// A local transform as its three animatable components.
 ///
@@ -92,7 +96,11 @@ impl Default for Trs {
 #[cfg(test)]
 mod tests {
     use super::Trs;
-    use glam::{Mat4, Quat, Vec3};
+    use glam::{
+        Mat4,
+        Quat,
+        Vec3,
+    };
 
     /// `T * R * S` and not `S * R * T`: the two disagree the moment translation
     /// and scale are both non-trivial, and this case is the difference.

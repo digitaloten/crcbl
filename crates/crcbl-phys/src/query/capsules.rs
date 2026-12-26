@@ -25,15 +25,34 @@
 //!
 //! [`ContactShape::placed`]: crate::contact::shape::ContactShape::placed
 
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
 use super::{
-    OverlapHit, Penetration, ShapeHit, capsule_penetration_vs_capsule, ray_vs_capsule,
-    sphere_overlap_vs_capsule, swept_capsule_vs_capsule, swept_sphere_vs_capsule,
+    OverlapHit,
+    Penetration,
+    ShapeHit,
+    capsule_penetration_vs_capsule,
+    ray_vs_capsule,
+    sphere_overlap_vs_capsule,
+    swept_capsule_vs_capsule,
+    swept_sphere_vs_capsule,
 };
-use crate::broadphase::{Ray, Segment};
-use crate::collider::{Aabb, Capsule, Sphere};
-use crate::contact::manifold::{closest_between_segments, gap};
+use crate::broadphase::{
+    Ray,
+    Segment,
+};
+use crate::collider::{
+    Aabb,
+    Capsule,
+    Sphere,
+};
+use crate::contact::manifold::{
+    closest_between_segments,
+    gap,
+};
 use crate::contact::shape::ContactShape;
 use crate::contact::sweep::time_of_contact;
 

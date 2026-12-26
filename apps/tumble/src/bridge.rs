@@ -40,15 +40,42 @@
 
 use std::collections::VecDeque;
 
-use crcbl::ecs::{Entity, SystemTrait as _};
-use crcbl::math::{DQuat, DVec3};
+use crcbl::ecs::{
+    Entity,
+    SystemTrait as _,
+};
+use crcbl::math::{
+    DQuat,
+    DVec3,
+};
 use crcbl::phys::{
-    ColliderComponent, ContactSettings, DistanceJoint, GravityForce, Joint, JointId, JointKind,
-    MassProperties, PhysicsDebugLine, PhysicsSystem, RevoluteJoint, RigidBody, SphericalJoint,
-    SurfaceMaterial, Transform, TriangleMesh, rotation_from_scaled_axis,
+    ColliderComponent,
+    ContactSettings,
+    DistanceJoint,
+    GravityForce,
+    Joint,
+    JointId,
+    JointKind,
+    MassProperties,
+    PhysicsDebugLine,
+    PhysicsSystem,
+    RevoluteJoint,
+    RigidBody,
+    SphericalJoint,
+    SurfaceMaterial,
+    Transform,
+    TriangleMesh,
+    rotation_from_scaled_axis,
 };
 
-use crate::scene::{GRAVITY, Room, Shape, Tally, Tint, entity};
+use crate::scene::{
+    GRAVITY,
+    Room,
+    Shape,
+    Tally,
+    Tint,
+    entity,
+};
 
 /// Where the room stands: the middle of its floor.
 pub const BRIDGE_AT: DVec3 = DVec3::new(92.0, 0.0, 0.0);

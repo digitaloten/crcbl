@@ -6,10 +6,20 @@ use std::time::Duration;
 
 use glam::Vec2;
 
-use super::tests::{cache_is_empty, frame, idle};
+use super::tests::{
+    cache_is_empty,
+    frame,
+    idle,
+};
 use super::*;
 use crate::draw_list::DrawList;
-use crate::style::{CACHE_CAPACITY, Declaration, STYLESHEET_POLL_INTERVAL, Severity, StyleStats};
+use crate::style::{
+    CACHE_CAPACITY,
+    Declaration,
+    STYLESHEET_POLL_INTERVAL,
+    Severity,
+    StyleStats,
+};
 
 const RED: [f32; 4] = [1.0, 0.0, 0.0, 1.0];
 const GREEN: [f32; 4] = [0.0, 1.0, 0.0, 1.0];

@@ -2,11 +2,20 @@
 
 use std::sync::Arc;
 
-use crcbl_hal::{BackendKind, DeviceRequestState, HalError, PendingDevice};
+use crcbl_hal::{
+    BackendKind,
+    DeviceRequestState,
+    HalError,
+    PendingDevice,
+};
 
 use crate::device::DeviceRequest;
 
-use super::channel::{HandlePool, SharedChannel, refused_replies};
+use super::channel::{
+    HandlePool,
+    SharedChannel,
+    refused_replies,
+};
 use super::device::WebGpuDevice;
 use super::instance::SurfaceTable;
 

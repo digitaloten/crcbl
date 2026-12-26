@@ -82,24 +82,61 @@
 
 use crcbl::core::input::KeyCode;
 use crcbl::engine::{
-    Booted, Clock, ExitReason, FrameInfo, HostedGame, RunSummary, wait_for_configure,
+    Booted,
+    Clock,
+    ExitReason,
+    FrameInfo,
+    HostedGame,
+    RunSummary,
+    wait_for_configure,
 };
-use crcbl::input::{ActionDecl, ActionKind, ActionMap, Binding, GLOBAL_CONTEXT};
+use crcbl::input::{
+    ActionDecl,
+    ActionKind,
+    ActionMap,
+    Binding,
+    GLOBAL_CONTEXT,
+};
 use crcbl::prelude::*;
 use crcbl::shell::DisplayMode;
 
 use crate::audio::Audio;
-use crate::build_menu::{BuildMenu, Pick};
+use crate::build_menu::{
+    BuildMenu,
+    Pick,
+};
 use crate::cue::Watcher;
-use crate::dev_camera::{DevCamera, Mode, Steer};
-use crate::game::{Controls, Game, RenderState, Stats};
-use crate::gpu::{Gpu, Paths};
-use crate::menu::{MenuAction, MenuKind, Menus};
+use crate::dev_camera::{
+    DevCamera,
+    Mode,
+    Steer,
+};
+use crate::game::{
+    Controls,
+    Game,
+    RenderState,
+    Stats,
+};
+use crate::gpu::{
+    Gpu,
+    Paths,
+};
+use crate::menu::{
+    MenuAction,
+    MenuKind,
+    Menus,
+};
 use crate::page::PageStats;
 use crate::save::Vault;
 use crate::tower;
 use crate::wave::Outcome;
-use crcbl::save::{SaveDesk, SaveFailure, SaveRequest, SaveTrigger, Saved};
+use crcbl::save::{
+    SaveDesk,
+    SaveFailure,
+    SaveRequest,
+    SaveTrigger,
+    Saved,
+};
 
 pub use crate::args::Options;
 
@@ -782,7 +819,10 @@ impl Towers {
     /// failed, or how its session ended.
     #[cfg(not(target_arch = "wasm32"))]
     fn joining_panel(&self) -> crcbl::ui::menu::Menu {
-        use crcbl::ui::menu::{Caption, Menu};
+        use crcbl::ui::menu::{
+            Caption,
+            Menu,
+        };
 
         let mut menu = Menu::new(crate::lobby::JOINING_TITLE, Vec::new());
         if let Some(warning) = &self.panel_warning {
@@ -1023,8 +1063,16 @@ fn open_game(
     #[cfg(not(target_arch = "wasm32"))]
     {
         use crate::game::GameError;
-        use crate::lan::{JOIN_TIMEOUT, Joining, SESSION};
-        use crcbl::lan::{LanBind, LanClient, LanMode};
+        use crate::lan::{
+            JOIN_TIMEOUT,
+            Joining,
+            SESSION,
+        };
+        use crcbl::lan::{
+            LanBind,
+            LanClient,
+            LanMode,
+        };
 
         let client = match options.lan {
             LanMode::Off => {
@@ -1534,8 +1582,14 @@ mod tests {
     use super::*;
     use crcbl::args::Common;
     use crcbl::engine::ExitReason;
-    use crcbl::shell::{HeadlessShell, ShellBackend as Backend};
-    use crcbl_sample_test::{headless_common, ui_text};
+    use crcbl::shell::{
+        HeadlessShell,
+        ShellBackend as Backend,
+    };
+    use crcbl_sample_test::{
+        headless_common,
+        ui_text,
+    };
 
     pub(super) fn scripted(options: &Options) -> Loop<HeadlessShell> {
         with_shell(Box::new(HeadlessShell::new()), options).expect("headless always starts")
@@ -1935,7 +1989,10 @@ mod tests {
         announcer: Option<std::net::SocketAddr>,
         timeout: std::time::Duration,
     ) -> Loop<HeadlessShell> {
-        use crate::lan::tests::{loopback_browser, on_loopback};
+        use crate::lan::tests::{
+            loopback_browser,
+            on_loopback,
+        };
 
         let mut engine = scripted(&headless(4000));
         engine.game_mut().lobby = Some(
@@ -2042,7 +2099,12 @@ mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn the_lobbys_keys_pick_a_host_it_heard_and_the_game_joins_it() {
-        use crate::lan::tests::{FRAME, MAX_FRAMES, PAUSE, another_map};
+        use crate::lan::tests::{
+            FRAME,
+            MAX_FRAMES,
+            PAUSE,
+            another_map,
+        };
         use crate::menu::FIRST_LISTED_ID;
 
         let map = another_map();
@@ -2164,7 +2226,12 @@ mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn a_refused_join_returns_to_the_lobby_saying_why() {
-        use crate::lan::tests::{FRAME, MAX_FRAMES, PAUSE, on_loopback};
+        use crate::lan::tests::{
+            FRAME,
+            MAX_FRAMES,
+            PAUSE,
+            on_loopback,
+        };
 
         let mut old = crcbl::lan::LanHost::open(
             crcbl::lan::LanGame {
@@ -2254,7 +2321,12 @@ mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn a_command_line_join_waits_under_its_panel_and_plays_the_hosts_map() {
-        use crate::lan::tests::{FRAME, MAX_FRAMES, PAUSE, another_map};
+        use crate::lan::tests::{
+            FRAME,
+            MAX_FRAMES,
+            PAUSE,
+            another_map,
+        };
 
         let map = another_map();
         let (mut host, address) = loopback_host_on(&map);
@@ -2299,7 +2371,11 @@ mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn a_joiner_and_its_host_show_the_netgraph() {
-        use crate::lan::tests::{FRAME, MAX_FRAMES, PAUSE};
+        use crate::lan::tests::{
+            FRAME,
+            MAX_FRAMES,
+            PAUSE,
+        };
 
         let (mut host, address) = loopback_host();
         let mut engine = scripted(&Options {
@@ -2380,7 +2456,11 @@ mod tests {
         what: &str,
         done: impl Fn(&Loop<HeadlessShell>) -> bool,
     ) {
-        use crate::lan::tests::{FRAME, MAX_FRAMES, PAUSE};
+        use crate::lan::tests::{
+            FRAME,
+            MAX_FRAMES,
+            PAUSE,
+        };
 
         for _ in 0..MAX_FRAMES {
             if done(engine) {

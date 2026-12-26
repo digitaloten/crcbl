@@ -78,7 +78,10 @@
 use std::cell::RefCell;
 use std::path::Path;
 
-use crcbl_console::{Context, Fault};
+use crcbl_console::{
+    Context,
+    Fault,
+};
 use crcbl_store::StorageError;
 use crcbl_store::settings::SettingsStack;
 
@@ -517,7 +520,14 @@ impl Drop for Nesting {
 
 #[cfg(test)]
 mod tests {
-    use crcbl_console::{Binding, Flags, Kind, Registry, Table, Value};
+    use crcbl_console::{
+        Binding,
+        Flags,
+        Kind,
+        Registry,
+        Table,
+        Value,
+    };
     use crcbl_store::settings::SettingsStack;
 
     use super::*;

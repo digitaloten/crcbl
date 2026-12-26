@@ -1,7 +1,12 @@
 //! Instance open and device request tests.
 
 use crcbl_core::SurfaceTarget;
-use crcbl_hal::{DeviceDesc, HalError, Instance, PendingDevice};
+use crcbl_hal::{
+    DeviceDesc,
+    HalError,
+    Instance,
+    PendingDevice,
+};
 
 use super::*;
 

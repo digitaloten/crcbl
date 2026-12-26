@@ -1,12 +1,23 @@
 //! Skeleton joints as rigid frames, and the bodies placed on them.
 
-use crcbl_anim::{Palette, Pose, Skeleton};
+use crcbl_anim::{
+    Palette,
+    Pose,
+    Skeleton,
+};
 use crcbl_phys::Transform;
 use crcbl_phys::contact::manifold::collide;
 use crcbl_phys::contact::shape::ContactShape;
-use glam::{Mat4, Vec3};
+use glam::{
+    Mat4,
+    Vec3,
+};
 
-use crate::rig::{RigBody, RigJoint, compose};
+use crate::rig::{
+    RigBody,
+    RigJoint,
+    compose,
+};
 
 /// How close two unjointed bodies' rest shapes may come, in metres, before a
 /// generated rig, or an authored one with `ignore_rest_overlaps`, keeps them

@@ -43,9 +43,18 @@ use glam::Vec2;
 
 use crate::draw_list::DrawList;
 use crate::text::FontAtlas;
-use crate::widget::{ButtonState, NATURAL_FONT_SIZE, PointerInput, UiState, WidgetId};
+use crate::widget::{
+    ButtonState,
+    NATURAL_FONT_SIZE,
+    PointerInput,
+    UiState,
+    WidgetId,
+};
 
-use super::{ConsoleStyle, panel::SEND_ID};
+use super::{
+    ConsoleStyle,
+    panel::SEND_ID,
+};
 
 /// The share of the frame's height a **letter** layer covers, along the bottom
 /// edge.
@@ -491,7 +500,10 @@ impl TouchKeyboard {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::text::{FIRST_CHAR, LAST_CHAR};
+    use crate::text::{
+        FIRST_CHAR,
+        LAST_CHAR,
+    };
 
     /// The five extents every "it is on screen" test in this repository uses.
     const EXTENTS: [Vec2; 5] = [

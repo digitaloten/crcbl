@@ -51,19 +51,54 @@
 
 use std::any::Any;
 
-use crcbl_console::{Context, Fault, History, Registry, SimSet, Table};
-use crcbl_core::input::{KeyCode, ScrollDelta};
-use crcbl_input::{ActionMap, Binding};
-use crcbl_shell::{ButtonState, ShellEvent};
-use crcbl_ui::console::{ConsoleInput, ConsoleLayout, ConsolePanel, KeyCap};
+use crcbl_console::{
+    Context,
+    Fault,
+    History,
+    Registry,
+    SimSet,
+    Table,
+};
+use crcbl_core::input::{
+    KeyCode,
+    ScrollDelta,
+};
+use crcbl_input::{
+    ActionMap,
+    Binding,
+};
+use crcbl_shell::{
+    ButtonState,
+    ShellEvent,
+};
+use crcbl_ui::console::{
+    ConsoleInput,
+    ConsoleLayout,
+    ConsolePanel,
+    KeyCap,
+};
 use crcbl_ui::edit::Edit;
-use crcbl_ui::tree::{ClipboardRequest, TextInput};
-use crcbl_ui::{FontAtlas, PointerInput, UiState, draw_list::DrawList};
+use crcbl_ui::tree::{
+    ClipboardRequest,
+    TextInput,
+};
+use crcbl_ui::{
+    FontAtlas,
+    PointerInput,
+    UiState,
+    draw_list::DrawList,
+};
 
 use crate::engine::SettingsSource;
 use crate::profile::CaptureAsk;
-use crate::save::{SaveRequest, SaveTrigger};
-use crate::settings::{ConsoleHost, SharedSettings};
+use crate::save::{
+    SaveRequest,
+    SaveTrigger,
+};
+use crate::settings::{
+    ConsoleHost,
+    SharedSettings,
+};
 
 /// Cycles the panel's own level filter, while the console is open.
 ///
@@ -112,7 +147,16 @@ const LEVELS: [crcbl_core::log::LevelFilter; 6] = [
 mod commands;
 
 pub use commands::{
-    BindAsk, EngineLink, apply_bind, bind, fps, pause, profile_capture, quit, save, unbind,
+    BindAsk,
+    EngineLink,
+    apply_bind,
+    bind,
+    fps,
+    pause,
+    profile_capture,
+    quit,
+    save,
+    unbind,
 };
 
 #[cfg(test)]
@@ -201,7 +245,10 @@ pub struct Console {
 #[cfg(feature = "system-fonts")]
 fn system_fallbacks() -> Vec<crcbl_ui::font::Font> {
     use crcbl_ui::font::Font;
-    use crcbl_ui::font::system::crcbl_font::{FontQuery, SystemFonts};
+    use crcbl_ui::font::system::crcbl_font::{
+        FontQuery,
+        SystemFonts,
+    };
     let started = std::time::Instant::now();
     let faces: Vec<Font> = SystemFonts::new()
         .fallbacks(&FontQuery::new("monospace"))

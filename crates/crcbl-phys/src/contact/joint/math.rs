@@ -3,7 +3,11 @@
 //! `src/math_functions.c` (github.com/erincatto/box3d, commit `9e5a4cde`),
 //! in `f64`.
 
-use glam::{DMat3, DQuat, DVec3};
+use glam::{
+    DMat3,
+    DQuat,
+    DVec3,
+};
 
 use crate::contact::solver::Softness;
 

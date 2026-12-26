@@ -158,7 +158,10 @@ pub fn set_present_mode(stack: &mut SettingsStack, pacing: Pacing) -> Result<(),
 mod tests {
     use super::*;
 
-    use crate::settings::tests::{round_trip, stack_from};
+    use crate::settings::tests::{
+        round_trip,
+        stack_from,
+    };
 
     /// **Each mode and each pacing survives the file**, written by its writer
     /// and read back by its reader through the real loader.

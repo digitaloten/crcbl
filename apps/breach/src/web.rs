@@ -78,7 +78,10 @@
 //! | --- | --- | --- |
 //! | [`__crcbl_breach_map`] | `(u32) -> u32` | Which map to open, as an index into [`MapChoice::ALL`](crate::map::MapChoice::ALL). **Before `boot`**. `1` if it was recorded, `0` if it was refused. |
 
-use crate::app::{Loop, PendingLoop};
+use crate::app::{
+    Loop,
+    PendingLoop,
+};
 use crate::args::Options;
 
 // `STATUS_PREPARED` is the shim's wire format and has exactly one definition;

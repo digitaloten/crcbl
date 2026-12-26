@@ -30,7 +30,10 @@
 
 use glam::DVec3;
 
-use crate::components::{RigidBody, Transform};
+use crate::components::{
+    RigidBody,
+    Transform,
+};
 use crate::forces::ForceProvider;
 
 /// An exponential atmosphere around a spherical body.
@@ -226,7 +229,10 @@ impl ForceProvider for AtmosphericDrag {
 mod tests {
     use super::*;
     use crate::forces::GravityForce;
-    use crate::integrator::{Integrator, SemiImplicitEuler};
+    use crate::integrator::{
+        Integrator,
+        SemiImplicitEuler,
+    };
     use glam::DQuat;
 
     /// A planet-sized sphere at the origin, so altitude is just the radius

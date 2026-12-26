@@ -978,7 +978,12 @@ mod tests {
     fn the_packed_tables_decode_at_the_offsets_they_report() {
         use crate::cluster_dag::GroupBounds;
         use crate::cluster_select::GroupCost;
-        use crate::level_select::{LEVEL_GROUP_STRIDE, LevelGroup, MESH_LEVELS_STRIDE, MeshLevels};
+        use crate::level_select::{
+            LEVEL_GROUP_STRIDE,
+            LevelGroup,
+            MESH_LEVELS_STRIDE,
+            MeshLevels,
+        };
 
         let bucket_meshes = [7u32, 8, 9];
         // Two modes over three buckets, so a packer that wrote the mesh ids into

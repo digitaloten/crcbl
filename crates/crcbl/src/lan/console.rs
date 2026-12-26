@@ -16,8 +16,15 @@
 //! input at its end from the start, under a service manager say — serves on,
 //! and the end is logged once. Only the reader thread ends.
 
-use std::io::{self, BufRead};
-use std::sync::mpsc::{self, Receiver, TryRecvError};
+use std::io::{
+    self,
+    BufRead,
+};
+use std::sync::mpsc::{
+    self,
+    Receiver,
+    TryRecvError,
+};
 use std::thread;
 use std::time::Duration;
 

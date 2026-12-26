@@ -203,16 +203,51 @@ fn main() {
 
 #[cfg(target_os = "macos")]
 mod macos {
-    use std::time::{Duration, Instant};
+    use std::time::{
+        Duration,
+        Instant,
+    };
 
     use crcbl_core::log::Filter;
     use crcbl_shell::{
-        ButtonState, ClipboardContent, ClipboardOffer, CursorIcon, DisplayMode, KeyCode, Keysym,
-        LogicalPoint, LogicalRect, LogicalSize, MimeType, MonitorId, PanelAnchor, PanelDesc,
-        PanelKeyboard, PanelLayer, PhysicalPoint, PhysicalRect, PhysicalSize, PointerButton,
-        PointerMode, PopupDesc, PopupInput, PopupPlacement, ReceivedMime, ScrollDelta, Shell,
-        ShellBackend, ShellCaps, ShellError, ShellEvent, SizeConstraints, TextPurpose, WindowDesc,
-        WindowId, WindowRole, open_backend, session_support,
+        ButtonState,
+        ClipboardContent,
+        ClipboardOffer,
+        CursorIcon,
+        DisplayMode,
+        KeyCode,
+        Keysym,
+        LogicalPoint,
+        LogicalRect,
+        LogicalSize,
+        MimeType,
+        MonitorId,
+        PanelAnchor,
+        PanelDesc,
+        PanelKeyboard,
+        PanelLayer,
+        PhysicalPoint,
+        PhysicalRect,
+        PhysicalSize,
+        PointerButton,
+        PointerMode,
+        PopupDesc,
+        PopupInput,
+        PopupPlacement,
+        ReceivedMime,
+        ScrollDelta,
+        Shell,
+        ShellBackend,
+        ShellCaps,
+        ShellError,
+        ShellEvent,
+        SizeConstraints,
+        TextPurpose,
+        WindowDesc,
+        WindowId,
+        WindowRole,
+        open_backend,
+        session_support,
     };
 
     /// The window's title, which is **how this session finds its own window**.
@@ -2690,7 +2725,11 @@ mod macos {
     /// `objc_msgSend` per call site, which is the only form of the call that is
     /// correct on `aarch64-apple-darwin` — see [`msg_send`].
     mod frontmost {
-        use core::ffi::{CStr, c_char, c_void};
+        use core::ffi::{
+            CStr,
+            c_char,
+            c_void,
+        };
 
         /// Any Objective-C object pointer: `id`, and also `Class`.
         type Id = *mut c_void;

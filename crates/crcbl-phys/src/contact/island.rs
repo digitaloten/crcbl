@@ -39,8 +39,16 @@ use std::collections::HashMap;
 
 use crcbl_core::Pool;
 
-use crate::components::{RigidBody, Transform};
-use crate::system::{AwakeSet, BodyId, BodyRecord, BodySet};
+use crate::components::{
+    RigidBody,
+    Transform,
+};
+use crate::system::{
+    AwakeSet,
+    BodyId,
+    BodyRecord,
+    BodySet,
+};
 
 /// An island's slot.
 pub(crate) type IslandId = u32;

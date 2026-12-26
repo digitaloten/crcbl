@@ -152,7 +152,18 @@ fn named(name: &str) -> Option<Role> {
 /// under a thigh of its side, and a hand only at the end of its forearm.
 /// The trunk, and a clavicle or thigh, may hang from anything.
 fn fits_under(role: Role, above: Option<Role>) -> bool {
-    use Role::{Ball, Calf, Finger, Foot, Hand, LowerArm, Metacarpal, Thigh, Toe, UpperArm};
+    use Role::{
+        Ball,
+        Calf,
+        Finger,
+        Foot,
+        Hand,
+        LowerArm,
+        Metacarpal,
+        Thigh,
+        Toe,
+        UpperArm,
+    };
     match (role, above) {
         (UpperArm(_), Some(above)) => {
             !matches!(above, Thigh(_) | Calf(_) | Foot(_) | Ball(_) | Toe(_))

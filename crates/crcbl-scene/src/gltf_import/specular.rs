@@ -101,8 +101,15 @@ mod tests {
 
     use super::*;
     use crate::gltf_fixture::{
-        BIN_CHUNK_BUFFER, IMAGE_TEXELS, glb, import_glb, import_glb_bytes_as, png_bytes, replacing,
-        textured_parts, triangle_json,
+        BIN_CHUNK_BUFFER,
+        IMAGE_TEXELS,
+        glb,
+        import_glb,
+        import_glb_bytes_as,
+        png_bytes,
+        replacing,
+        textured_parts,
+        triangle_json,
     };
 
     /// The fixture's one material with `extensions` spliced in beside its

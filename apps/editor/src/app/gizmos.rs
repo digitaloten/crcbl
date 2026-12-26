@@ -2,14 +2,22 @@
 
 use crcbl::core::input::Modifiers;
 use crcbl::engine::Pending;
-use crcbl::math::{DQuat, DVec3, Vec2, Vec3};
+use crcbl::math::{
+    DQuat,
+    DVec3,
+    Vec2,
+    Vec3,
+};
 use crcbl::reflect::Value;
 use crcbl::registry::Rotation;
 use crcbl::scene::scn::SceneEntityId;
 use crcbl::shell::Shell;
 
 use super::rig_hold::Part;
-use super::{Drag, Editor};
+use super::{
+    Drag,
+    Editor,
+};
 use crate::command::EditCommand;
 use crate::gizmo;
 use crate::panel::Tone;

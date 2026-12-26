@@ -25,9 +25,16 @@
 
 use core::fmt;
 
-use crcbl_reflect::{Kind, Reflect, Value};
+use crcbl_reflect::{
+    Kind,
+    Reflect,
+    Value,
+};
 
-use super::{DebugModule, DebugSection};
+use super::{
+    DebugModule,
+    DebugSection,
+};
 
 /// How many decimal places a float in a [`ReflectedSection`] shows.
 ///
@@ -189,7 +196,10 @@ mod tests {
 
     use super::*;
     use crate::debug::DebugOverlay;
-    use crate::draw_list::{DrawCommand, DrawList};
+    use crate::draw_list::{
+        DrawCommand,
+        DrawList,
+    };
     use crate::text::FontAtlas;
 
     #[derive(Reflect)]

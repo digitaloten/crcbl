@@ -155,7 +155,15 @@ pub fn path_from_file_url(url: &str) -> Option<PathBuf> {
 }
 
 #[cfg(target_os = "macos")]
-pub(super) use system::{change_count, clear, declare, file_urls, general, get, put};
+pub(super) use system::{
+    change_count,
+    clear,
+    declare,
+    file_urls,
+    general,
+    get,
+    put,
+};
 
 /// The half that talks to the pasteboard server.
 #[cfg(target_os = "macos")]
@@ -163,7 +171,14 @@ mod system {
     use core::ffi::c_void;
     use core::ptr;
 
-    use super::super::ffi::{self, Id, NSInteger, NSUInteger, ObjcBool, Sel};
+    use super::super::ffi::{
+        self,
+        Id,
+        NSInteger,
+        NSUInteger,
+        ObjcBool,
+        Sel,
+    };
 
     /// `+[NSPasteboard generalPasteboard]`, or `None` if this image has no
     /// AppKit.

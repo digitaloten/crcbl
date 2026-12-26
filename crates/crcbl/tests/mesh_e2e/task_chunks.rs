@@ -27,20 +27,56 @@
 
 use crate::SUITE;
 use crate::harness::Headless;
-use crate::mesh_scene::{MESH_EXTENT, place, render_mesh};
-use crate::occlusion_cull::{Readable, read_back};
-use crcbl::hal::{Features, GeometryPath, ResourceState};
-use crcbl::math::{Mat4, Vec3};
-use crcbl::render::cull::{ClusterVerdict, cluster_cull_verdict};
+use crate::mesh_scene::{
+    MESH_EXTENT,
+    place,
+    render_mesh,
+};
+use crate::occlusion_cull::{
+    Readable,
+    read_back,
+};
+use crcbl::hal::{
+    Features,
+    GeometryPath,
+    ResourceState,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
+use crcbl::render::cull::{
+    ClusterVerdict,
+    cluster_cull_verdict,
+};
 use crcbl::render::scene::{
-    DEMO_CUBE, DEMO_DUNES, DEMO_OPEN_BOX, DEMO_PYRAMID, DEMO_UNTINTED, SceneDesc,
+    DEMO_CUBE,
+    DEMO_DUNES,
+    DEMO_OPEN_BOX,
+    DEMO_PYRAMID,
+    DEMO_UNTINTED,
+    SceneDesc,
 };
 use crcbl::render::{
-    Camera, ClusterCull, CullStats, ForwardRenderer, Frustum, OcclusionCulling, Projection,
+    Camera,
+    ClusterCull,
+    CullStats,
+    ForwardRenderer,
+    Frustum,
+    OcclusionCulling,
+    Projection,
     TransientPool,
 };
-use crcbl::shaders::draw_gen::{DRAW_ARGS_WORDS, EARLY_REGION, LATE_REGION, MESH_ARGS_WORDS};
-use crcbl::shaders::meshlet::{TASK_LANES, task_extents};
+use crcbl::shaders::draw_gen::{
+    DRAW_ARGS_WORDS,
+    EARLY_REGION,
+    LATE_REGION,
+    MESH_ARGS_WORDS,
+};
+use crcbl::shaders::meshlet::{
+    TASK_LANES,
+    task_extents,
+};
 
 /// The field's meshes, one bucket each, in bucket order.
 const SHAPES: [usize; 3] = [DEMO_CUBE, DEMO_PYRAMID, DEMO_OPEN_BOX];

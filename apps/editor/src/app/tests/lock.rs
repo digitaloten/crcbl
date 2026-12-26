@@ -12,11 +12,22 @@ use super::*;
 use std::collections::BTreeMap;
 
 use crate::document::origin_tests::tree;
-use crate::document::{HISTORY, SCENE_LOCK, lock_scene};
+use crate::document::{
+    HISTORY,
+    SCENE_LOCK,
+    lock_scene,
+};
 use crate::panel::Asking;
 
-use super::files::{chord, type_and_enter};
-use super::unsaved::{close_pending, press, request_close};
+use super::files::{
+    chord,
+    type_and_enter,
+};
+use super::unsaved::{
+    close_pending,
+    press,
+    request_close,
+};
 
 /// The frames each editor here may run.
 pub(super) const FRAMES: u64 = 256;

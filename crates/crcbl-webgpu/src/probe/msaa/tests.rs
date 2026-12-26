@@ -1,19 +1,43 @@
 use super::shim::{
-    __crcbl_web_gpu_probe_msaa, __crcbl_web_gpu_probe_msaa_bytes_len,
-    __crcbl_web_gpu_probe_msaa_bytes_ptr, __crcbl_web_gpu_probe_msaa_poll,
-    __crcbl_web_gpu_probe_msaa_reason_len, __crcbl_web_gpu_probe_msaa_reason_ptr,
-    __crcbl_web_gpu_probe_msaa_samples, __crcbl_web_gpu_probe_msaa_state,
+    __crcbl_web_gpu_probe_msaa,
+    __crcbl_web_gpu_probe_msaa_bytes_len,
+    __crcbl_web_gpu_probe_msaa_bytes_ptr,
+    __crcbl_web_gpu_probe_msaa_poll,
+    __crcbl_web_gpu_probe_msaa_reason_len,
+    __crcbl_web_gpu_probe_msaa_reason_ptr,
+    __crcbl_web_gpu_probe_msaa_samples,
+    __crcbl_web_gpu_probe_msaa_state,
 };
 use super::*;
-use crate::probe::shim::{__crcbl_web_gpu_probe_device, __crcbl_web_gpu_probe_device_state};
-use crate::probe::tests::{
-    deliver, device_caps, export_reason, grant, granted, open_device, take_frame,
+use crate::probe::shim::{
+    __crcbl_web_gpu_probe_device,
+    __crcbl_web_gpu_probe_device_state,
 };
-use crate::probe::{DEVICE_OPENED, PROBE, PROBE_STENCIL_IMAGE};
+use crate::probe::tests::{
+    deliver,
+    device_caps,
+    export_reason,
+    grant,
+    granted,
+    open_device,
+    take_frame,
+};
+use crate::probe::{
+    DEVICE_OPENED,
+    PROBE,
+    PROBE_STENCIL_IMAGE,
+};
 use crate::reply::Reply;
 use crate::web::shim::__crcbl_web_gpu_stream_len;
-use crate::{Command, ReplyWriter};
-use crcbl_hal::{DeviceCaps, Features, Limits};
+use crate::{
+    Command,
+    ReplyWriter,
+};
+use crcbl_hal::{
+    DeviceCaps,
+    Features,
+    Limits,
+};
 
 /// The MSAA probe's bytes, read the way JS reads them.
 fn msaa_bytes() -> Vec<u8> {

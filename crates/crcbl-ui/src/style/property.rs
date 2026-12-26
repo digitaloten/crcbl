@@ -136,16 +136,53 @@
 
 use crcbl_core::input::CursorIcon;
 use crcbl_core::srgb;
-use cssparser::color::{parse_hash_color, parse_named_color};
-use cssparser::{ParseError, Parser, Token, match_ignore_ascii_case};
+use cssparser::color::{
+    parse_hash_color,
+    parse_named_color,
+};
+use cssparser::{
+    ParseError,
+    Parser,
+    Token,
+    match_ignore_ascii_case,
+};
 
-use super::value::{Corners, Declaration, Sides};
-use crate::font::face::{FontStyle, FontWeight};
+use super::value::{
+    Corners,
+    Declaration,
+    Sides,
+};
+use crate::font::face::{
+    FontStyle,
+    FontWeight,
+};
 use crate::font::is_reserved_family;
 use crate::tree::{
-    Align, BorderImage, BorderImageWidth, Direction, Display, Edges, FamilyName, FlexDirection,
-    FlexWrap, FontFamily, ImageName, Justify, Length, LengthAuto, LineHeight, NavId, NavTarget,
-    NavWrap, NodeStyle, Overflow, Position, TextAlign, TextDecoration, TextOverflow, WhiteSpace,
+    Align,
+    BorderImage,
+    BorderImageWidth,
+    Direction,
+    Display,
+    Edges,
+    FamilyName,
+    FlexDirection,
+    FlexWrap,
+    FontFamily,
+    ImageName,
+    Justify,
+    Length,
+    LengthAuto,
+    LineHeight,
+    NavId,
+    NavTarget,
+    NavWrap,
+    NodeStyle,
+    Overflow,
+    Position,
+    TextAlign,
+    TextDecoration,
+    TextOverflow,
+    WhiteSpace,
 };
 
 /// A property a stylesheet can name, longhand or shorthand.
@@ -221,7 +258,13 @@ fn invalid<T>() -> Result<T, Invalid> {
 impl Property {
     /// The property `name` spells, ignoring ASCII case.
     pub fn from_name(name: &str) -> Option<Self> {
-        use Sides::{All, Bottom, Left, Right, Top};
+        use Sides::{
+            All,
+            Bottom,
+            Left,
+            Right,
+            Top,
+        };
         Some(match_ignore_ascii_case! { name,
             "display" => Self::Display,
             "position" => Self::Position,

@@ -249,7 +249,10 @@ fn specular_swing_at(column: usize) -> f32 {
 /// specular antialiasing is about.
 pub(super) fn specular_plate_mesh() -> crate::render::scene::MeshDesc<'static> {
     use crate::shaders::mesh::MeshVertex;
-    use crate::shaders::meshlet::{MeshClusters, Meshlet};
+    use crate::shaders::meshlet::{
+        MeshClusters,
+        Meshlet,
+    };
 
     let range = crate::shaders::mesh::demo_uv_range();
     let tint = [1.0, 1.0, 1.0, 1.0];

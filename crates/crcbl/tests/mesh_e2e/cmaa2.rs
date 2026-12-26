@@ -57,11 +57,29 @@
 //! different rasteriser.
 
 use crate::harness::Headless;
-use crate::mesh_scene::{MESH_EXTENT, MESH_SECONDS, mesh_camera, place, place_cube, render_mesh};
-use crcbl::math::{Mat4, Vec3};
-use crcbl::render::scene::{DEMO_CUBE, DEMO_UNTINTED};
+use crate::mesh_scene::{
+    MESH_EXTENT,
+    MESH_SECONDS,
+    mesh_camera,
+    place,
+    place_cube,
+    render_mesh,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
+use crcbl::render::scene::{
+    DEMO_CUBE,
+    DEMO_UNTINTED,
+};
 use crcbl::render::{
-    Camera, EffectOverride, EffectRequest, ForwardRenderer, Projection, RenderEffects,
+    Camera,
+    EffectOverride,
+    EffectRequest,
+    ForwardRenderer,
+    Projection,
+    RenderEffects,
     TransientPool,
 };
 use crcbl_golden::Image;

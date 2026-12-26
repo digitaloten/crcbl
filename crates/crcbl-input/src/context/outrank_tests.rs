@@ -4,7 +4,14 @@
 //! reload.
 
 use super::*;
-use crate::{ActionDecl, ActionOverride, GamepadEvent, GamepadId, GamepadSnapshot, PadKind};
+use crate::{
+    ActionDecl,
+    ActionOverride,
+    GamepadEvent,
+    GamepadId,
+    GamepadSnapshot,
+    PadKind,
+};
 
 const TICK: f32 = 1.0 / 60.0;
 const PAD: GamepadId = GamepadId(7);

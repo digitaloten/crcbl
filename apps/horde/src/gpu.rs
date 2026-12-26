@@ -29,20 +29,44 @@
 //! UI pass after the game: its scrim dims what is already in the target, and its
 //! labels go into the draw list after its art.
 
-use crcbl::engine::{FrameOutcome, GpuContext, GpuContextDesc, GpuError, GpuOptions};
+use crcbl::engine::{
+    FrameOutcome,
+    GpuContext,
+    GpuContextDesc,
+    GpuError,
+    GpuOptions,
+};
 use crcbl::hal::CommandEncoderDesc;
 use crcbl::math::DVec3;
 use crcbl::math::Vec3;
 use crcbl::render::{
-    Camera, ForwardRenderer, MAX_TIMED_PASSES, PassTimers, Projection, RenderGraph, SpriteRenderer,
-    TransientPool, UiRenderer,
+    Camera,
+    ForwardRenderer,
+    MAX_TIMED_PASSES,
+    PassTimers,
+    Projection,
+    RenderGraph,
+    SpriteRenderer,
+    TransientPool,
+    UiRenderer,
 };
 use crcbl::ui::draw_list::DrawList;
 use crcbl::ui::menu::MenuSkin;
 use crcbl::ui::text::FontAtlas;
 
-use crate::art::{GROUND, Scene, SceneStats, TEXELS_PER_UNIT};
-use crate::game::{ARENA_HALF_HEIGHT, ARENA_HALF_WIDTH, RenderState, VIEW_HALF_HEIGHT, clamp_axis};
+use crate::art::{
+    GROUND,
+    Scene,
+    SceneStats,
+    TEXELS_PER_UNIT,
+};
+use crate::game::{
+    ARENA_HALF_HEIGHT,
+    ARENA_HALF_WIDTH,
+    RenderState,
+    VIEW_HALF_HEIGHT,
+    clamp_axis,
+};
 
 const FRAMES_IN_FLIGHT: usize = crcbl::engine::FRAMES_IN_FLIGHT;
 

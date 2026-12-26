@@ -1,7 +1,16 @@
 //! Binary codec for [`ClusterDag`]: encoding, decoding, and bounds checks.
 
-use super::{ClusterDag, ClusterGroup, DagLevel, GroupBounds};
-use crate::meshlet::{MESHLET_STRIDE, MeshClusters, Meshlet};
+use super::{
+    ClusterDag,
+    ClusterGroup,
+    DagLevel,
+    GroupBounds,
+};
+use crate::meshlet::{
+    MESHLET_STRIDE,
+    MeshClusters,
+    Meshlet,
+};
 
 /// Why a committed DAG could not be decoded.
 ///

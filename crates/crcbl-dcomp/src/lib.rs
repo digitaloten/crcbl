@@ -26,8 +26,16 @@ mod desc;
 mod shared;
 
 #[cfg(target_os = "windows")]
-pub use composition::{Binding, Composition};
+pub use composition::{
+    Binding,
+    Composition,
+};
 #[cfg(target_os = "windows")]
 pub use desc::swap_chain_desc;
 #[cfg(target_os = "windows")]
-pub use shared::{Interop, SHARED_FORMATS, SharedPresenter, client_extent};
+pub use shared::{
+    Interop,
+    SHARED_FORMATS,
+    SharedPresenter,
+    client_extent,
+};

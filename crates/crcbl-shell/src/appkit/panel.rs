@@ -26,11 +26,27 @@
 use core::ptr;
 
 use crate::{
-    LogicalSize, Margins, MonitorId, PanelAnchor, PanelDesc, PanelKeyboard, PanelLayer, Reserve,
-    Shell, ShellError, WindowId,
+    LogicalSize,
+    Margins,
+    MonitorId,
+    PanelAnchor,
+    PanelDesc,
+    PanelKeyboard,
+    PanelLayer,
+    Reserve,
+    Shell,
+    ShellError,
+    WindowId,
 };
 
-use super::ffi::{self, Id, NSPoint, NSRect, NSSize, Sel};
+use super::ffi::{
+    self,
+    Id,
+    NSPoint,
+    NSRect,
+    NSSize,
+    Sel,
+};
 use super::geometry;
 use super::monitors::Screen;
 use super::shell::AppKitShell;

@@ -68,9 +68,19 @@
 //! let go. The cost is one client message per pointer motion during a drag,
 //! which is the rate the pointer already generates.
 
-use crate::{ClipboardContent, PhysicalPoint, ShellEvent, WindowId};
+use crate::{
+    ClipboardContent,
+    PhysicalPoint,
+    ShellEvent,
+    WindowId,
+};
 
-use super::{Delivery, Read, X11Shell, ffi};
+use super::{
+    Delivery,
+    Read,
+    X11Shell,
+    ffi,
+};
 
 /// The XDND version this target publishes in `XdndAware`.
 ///

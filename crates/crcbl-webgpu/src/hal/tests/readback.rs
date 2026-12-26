@@ -1,6 +1,11 @@
 //! Buffer readback and out-of-band error reporting tests.
 
-use crcbl_hal::{Device, HalError, ReadbackDesc, ReadbackState};
+use crcbl_hal::{
+    Device,
+    HalError,
+    ReadbackDesc,
+    ReadbackState,
+};
 
 use crate::decode_stream;
 

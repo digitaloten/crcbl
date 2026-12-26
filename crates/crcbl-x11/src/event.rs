@@ -10,12 +10,31 @@
 
 use core::ptr;
 
-use crate::connection::{Atom, Plain, Timestamp, Window, XError};
-use crate::ffi::{
-    GenericError, GenericEvent, RandrCrtcChange, RandrNotifyEvent, RandrOutputChange,
-    RandrOutputProperty, RandrScreenChangeNotifyEvent, randr_notify,
+use crate::connection::{
+    Atom,
+    Plain,
+    Timestamp,
+    Window,
+    XError,
 };
-use crate::randr::{Crtc, Mode, Output, OutputConnection, Rotation, SubPixel};
+use crate::ffi::{
+    GenericError,
+    GenericEvent,
+    RandrCrtcChange,
+    RandrNotifyEvent,
+    RandrOutputChange,
+    RandrOutputProperty,
+    RandrScreenChangeNotifyEvent,
+    randr_notify,
+};
+use crate::randr::{
+    Crtc,
+    Mode,
+    Output,
+    OutputConnection,
+    Rotation,
+    SubPixel,
+};
 
 /// One event off the connection.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

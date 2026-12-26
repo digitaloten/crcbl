@@ -156,11 +156,21 @@
 mod reader;
 mod writer;
 
-use crcbl_hal::{AdapterInfo, DeviceCaps, Features, QuerySetHandle, ReadbackHandle, SurfaceCaps};
+use crcbl_hal::{
+    AdapterInfo,
+    DeviceCaps,
+    Features,
+    QuerySetHandle,
+    ReadbackHandle,
+    SurfaceCaps,
+};
 
 use crate::tag;
 
-pub use reader::{ReplyReader, decode_replies};
+pub use reader::{
+    ReplyReader,
+    decode_replies,
+};
 pub use writer::ReplyWriter;
 
 // ── SurfaceCapsFailure ────────────────────────────────────────────────────────

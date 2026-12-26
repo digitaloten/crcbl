@@ -3,9 +3,25 @@
 
 use std::ops::Range;
 
-use crcbl_hal::{BufferDesc, BufferHandle, BufferUsage, Device, HalError, MemoryLocation};
-use crcbl_shaders::water::{MEDIUM_STRIDE, VERTEX_STRIDE, WaterMedium, WaterVertex};
-use crcbl_water::{BodyError, WaterBody, surface_mesh};
+use crcbl_hal::{
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    Device,
+    HalError,
+    MemoryLocation,
+};
+use crcbl_shaders::water::{
+    MEDIUM_STRIDE,
+    VERTEX_STRIDE,
+    WaterMedium,
+    WaterVertex,
+};
+use crcbl_water::{
+    BodyError,
+    WaterBody,
+    surface_mesh,
+};
 
 /// The grid spacing every body's surface is meshed at, in metres.
 ///

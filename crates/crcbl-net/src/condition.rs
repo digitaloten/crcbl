@@ -38,10 +38,21 @@
 //! reproducible. See [`ConditionSimulator::with_clock`].
 
 use std::sync::Arc;
-use std::sync::atomic::{AtomicU64, Ordering};
-use std::time::{Duration, Instant};
+use std::sync::atomic::{
+    AtomicU64,
+    Ordering,
+};
+use std::time::{
+    Duration,
+    Instant,
+};
 
-use crate::{Message, MessageKind, Transport, TransportError};
+use crate::{
+    Message,
+    MessageKind,
+    Transport,
+    TransportError,
+};
 
 // ── Clock ────────────────────────────────────────────────────────────────────
 
@@ -631,7 +642,10 @@ fn deterministic_shuffle<T>(items: &mut [T], positions: &[usize], seed: &mut u64
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{IN_MEMORY_CHANNEL_CAPACITY, InMemoryTransport};
+    use crate::{
+        IN_MEMORY_CHANNEL_CAPACITY,
+        InMemoryTransport,
+    };
     use std::thread;
 
     // ── Helpers ──────────────────────────────────────────────────────────

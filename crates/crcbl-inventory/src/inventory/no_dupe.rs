@@ -18,13 +18,19 @@
 //! The run then checks it reached every command both applied and refused, so
 //! it cannot pass by generating nothing that lands.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{
+    BTreeMap,
+    BTreeSet,
+};
 
 use crcbl_rand::Rng;
 
 use super::*;
 use crate::catalog::ItemDef;
-use crate::shape::{Cell, Rotation};
+use crate::shape::{
+    Cell,
+    Rotation,
+};
 use crate::test_items::items;
 
 /// How many command streams run, each from its own seed.

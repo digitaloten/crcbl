@@ -76,16 +76,48 @@
 //! field as cards and as shells as well, changing nothing but each row's look.
 
 use crcbl_render::grass::{
-    BladeLod, BladeLook, BladeNormal, BladeShape, BladeStyle, BladeType, Clumping, CoverMap,
-    GrassField, Heightfield, WindLayer, WindLayers,
+    BladeLod,
+    BladeLook,
+    BladeNormal,
+    BladeShape,
+    BladeStyle,
+    BladeType,
+    Clumping,
+    CoverMap,
+    GrassField,
+    Heightfield,
+    WindLayer,
+    WindLayers,
 };
-use crcbl_wind::{Beaufort, DirectionLayer, IntensityLayer, LayerGrid, Weather, WindField};
+use crcbl_wind::{
+    Beaufort,
+    DirectionLayer,
+    IntensityLayer,
+    LayerGrid,
+    Weather,
+    WindField,
+};
 
-use crate::hal::{Device, Format, GeometryPath, QueueHandle};
+use crate::hal::{
+    Device,
+    Format,
+    GeometryPath,
+    QueueHandle,
+};
 use crate::render::scene::SceneDesc;
-use crate::render::{Camera, ForwardRenderer, Projection};
+use crate::render::{
+    Camera,
+    ForwardRenderer,
+    Projection,
+};
 
-use super::{ForwardScene, OffscreenError, SceneState, place, plate_mesh};
+use super::{
+    ForwardScene,
+    OffscreenError,
+    SceneState,
+    place,
+    plate_mesh,
+};
 
 /// Tiles along each axis. Four, which is the smallest number that gives a
 /// dense/sparse pair and a windy/calm pair at once.

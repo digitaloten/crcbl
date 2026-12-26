@@ -6,12 +6,24 @@
 
 use crcbl_core::TickId;
 use crcbl_net::ConsoleSet;
-use crcbl_net::command::{MAX_CONSOLE_NAME_BYTES, MAX_CONSOLE_VALUE_BYTES};
+use crcbl_net::command::{
+    MAX_CONSOLE_NAME_BYTES,
+    MAX_CONSOLE_VALUE_BYTES,
+};
 
 mod peers;
 
-pub use peers::{RecordedPeerFrames, RecordedPeerTick, RecordedRosterChange, RosterChangeKind};
-pub(super) use peers::{check_tick, decode_tick, encode_tick};
+pub use peers::{
+    RecordedPeerFrames,
+    RecordedPeerTick,
+    RecordedRosterChange,
+    RosterChangeKind,
+};
+pub(super) use peers::{
+    check_tick,
+    decode_tick,
+    encode_tick,
+};
 
 /// The smallest `SimSetEntry`: a tick and two empty texts.
 const MIN_SIM_SET_BYTES: usize = 8 + 2 + 2;

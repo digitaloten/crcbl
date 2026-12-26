@@ -126,14 +126,40 @@
 //! `DrawList` quad was six vertices uploaded per frame, and an instanced sprite
 //! is not.
 
-use crcbl::hal::{Device, HalError};
+use crcbl::hal::{
+    Device,
+    HalError,
+};
 use crcbl::math::DVec3;
-use crcbl::render::{Layer, LayerStack, Parallax, SheetId, Sprite, SpriteRenderer};
-use crcbl::sprite::load::{Loaded, load_baked};
-use crcbl::sprite::{Clip, Playback, Sheet};
+use crcbl::render::{
+    Layer,
+    LayerStack,
+    Parallax,
+    SheetId,
+    Sprite,
+    SpriteRenderer,
+};
+use crcbl::sprite::load::{
+    Loaded,
+    load_baked,
+};
+use crcbl::sprite::{
+    Clip,
+    Playback,
+    Sheet,
+};
 
-use crate::game::{EnemyKind, Facing, PickupKind, PropKind, RenderState};
-use crate::gpu::{camera_centre, view_half_width};
+use crate::game::{
+    EnemyKind,
+    Facing,
+    PickupKind,
+    PropKind,
+    RenderState,
+};
+use crate::gpu::{
+    camera_centre,
+    view_half_width,
+};
 
 // `build.rs` writes this: one `*_PNG` and one `*_JSON` per `assets/*.crpix`,
 // with the sidecar `None` for art that needs no metadata.
@@ -862,12 +888,28 @@ fn frame(sheet: SheetId, description: &Sheet, name: &str) -> FrameArt {
 mod tests {
     use super::*;
     use crcbl::hal::null::NullInstance;
-    use crcbl::hal::{DeviceDesc, Format, Instance, QueueKind};
-    use crcbl::sprite::{Direction, SampleMode};
+    use crcbl::hal::{
+        DeviceDesc,
+        Format,
+        Instance,
+        QueueKind,
+    };
+    use crcbl::sprite::{
+        Direction,
+        SampleMode,
+    };
 
     use crate::game::{
-        ARENA_HALF_HEIGHT, ARENA_HALF_WIDTH, BOLT_RADIUS, EnemyView, LOOT_RADIUS, PLAYER_RADIUS,
-        PickupView, PropView, STAFF_MUZZLE, VIEW_HALF_HEIGHT,
+        ARENA_HALF_HEIGHT,
+        ARENA_HALF_WIDTH,
+        BOLT_RADIUS,
+        EnemyView,
+        LOOT_RADIUS,
+        PLAYER_RADIUS,
+        PickupView,
+        PropView,
+        STAFF_MUZZLE,
+        VIEW_HALF_HEIGHT,
     };
 
     /// The wizard's frames: the standing frame, then the walk cycle in the order

@@ -53,10 +53,19 @@
 
 use crcbl::math::DVec3;
 
-use crate::creep::{self, CreepView};
-use crate::map::{MUZZLE_Y, Map};
+use crate::creep::{
+    self,
+    CreepView,
+};
+use crate::map::{
+    MUZZLE_Y,
+    Map,
+};
 use crate::replica::Decoded;
-use crate::tower::{self, Tier};
+use crate::tower::{
+    self,
+    Tier,
+};
 use crate::wave::Outcome;
 
 /// How far apart two snapshots may be and still be heard as one game playing,

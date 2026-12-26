@@ -22,7 +22,11 @@
 
 use core::ops::Range;
 
-use unicode_linebreak::{BreakClass, break_property, linebreaks};
+use unicode_linebreak::{
+    BreakClass,
+    break_property,
+    linebreaks,
+};
 
 use super::cluster;
 

@@ -14,7 +14,10 @@
 //! floor. The cube and the sphere are centred on the origin, because a die and a
 //! ball have no up.
 
-use std::f32::consts::{PI, TAU};
+use std::f32::consts::{
+    PI,
+    TAU,
+};
 
 use crcbl_render::scene::Geometry;
 use glam::Vec3;

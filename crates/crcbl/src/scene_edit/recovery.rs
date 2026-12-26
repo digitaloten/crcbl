@@ -32,21 +32,38 @@
 //! stale one, reads its meshes from no asset root until a save-as gives it a
 //! directory, and says why ([`Document::take_recovery_notes`]).
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 use crate::registry::Registry;
-use crate::store::{NativeStorage, StorageSource};
+use crate::store::{
+    NativeStorage,
+    StorageSource,
+};
 
 use super::origin::AssetRoot;
-use super::{Document, EditError};
+use super::{
+    Document,
+    EditError,
+};
 use crate::scene::edit::UndoLog;
 
 mod copies;
 mod sidecar;
 
 pub use copies::{
-    IN_USE_SUFFIX, InUse, KEEP_NEWEST, MAX_AGE, Pruned, RecoveryCopy, list_copies, mark_in_use,
-    prune_copies, remove_copy,
+    IN_USE_SUFFIX,
+    InUse,
+    KEEP_NEWEST,
+    MAX_AGE,
+    Pruned,
+    RecoveryCopy,
+    list_copies,
+    mark_in_use,
+    prune_copies,
+    remove_copy,
 };
 pub use sidecar::SIDECAR;
 

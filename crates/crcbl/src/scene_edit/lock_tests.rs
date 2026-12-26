@@ -2,7 +2,11 @@
 //! scene changed on disk behind the document's back — `scene_edit::lock`'s
 //! module docs hold the decisions.
 
-use super::tests::{BLOCKS, one_block, vocabulary};
+use super::tests::{
+    BLOCKS,
+    one_block,
+    vocabulary,
+};
 use super::*;
 
 /// The one block's scene saved into a fresh directory under `base`, as the

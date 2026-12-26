@@ -34,13 +34,23 @@
 //! the previous hook's report, and `emit` would print a second copy there.
 
 use std::fs::File;
-use std::io::{self, Write as _};
-use std::panic::{self, PanicHookInfo};
+use std::io::{
+    self,
+    Write as _,
+};
+use std::panic::{
+    self,
+    PanicHookInfo,
+};
 use std::sync::PoisonError;
 use std::thread;
 use std::time::Instant;
 
-use super::{Level, StderrLogger, line};
+use super::{
+    Level,
+    StderrLogger,
+    line,
+};
 
 /// The target the panic's line carries, where a log line carries its module.
 const PANIC_TARGET: &str = "panic";
@@ -126,14 +136,21 @@ mod tests {
     use std::panic::Location;
     use std::path::Path;
     use std::process::Stdio;
-    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::atomic::{
+        AtomicUsize,
+        Ordering,
+    };
     use std::sync::mpsc;
     use std::thread::ThreadId;
     use std::time::Duration;
 
     use super::super::file::tests::TempDir;
     use super::super::{
-        Filter, LOGGER, attach_file, attach_file_without_panic_hook, try_init_logging,
+        Filter,
+        LOGGER,
+        attach_file,
+        attach_file_without_panic_hook,
+        try_init_logging,
     };
     use super::*;
 

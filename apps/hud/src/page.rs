@@ -34,11 +34,19 @@
 //! [`DrawList::text`] takes an owned `String` either way.
 
 use crcbl::math::Vec2;
-use crcbl::ui::draw_list::{DrawCommand, DrawList};
+use crcbl::ui::draw_list::{
+    DrawCommand,
+    DrawList,
+};
 use crcbl::ui::text::FontAtlas;
 use crcbl::ui::widget::NATURAL_FONT_SIZE;
 
-use crate::game::{ABILITIES, ABILITY_COUNT, DAMAGE_LANES, RenderState};
+use crate::game::{
+    ABILITIES,
+    ABILITY_COUNT,
+    DAMAGE_LANES,
+    RenderState,
+};
 
 // ---- palette -----------------------------------------------------------------
 
@@ -248,7 +256,12 @@ fn centred(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::game::{AbilityView, DamageView, HEALTH_MAX, MANA_MAX};
+    use crate::game::{
+        AbilityView,
+        DamageView,
+        HEALTH_MAX,
+        MANA_MAX,
+    };
 
     const SCREEN: Vec2 = Vec2::new(960.0, 720.0);
 

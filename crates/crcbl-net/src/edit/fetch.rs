@@ -42,9 +42,19 @@
 use std::collections::BTreeMap;
 use std::fmt;
 
-use super::{EditRefusal, EditTooLong, invalid_length, read_refusal, write_refusal};
+use super::{
+    EditRefusal,
+    EditTooLong,
+    invalid_length,
+    read_refusal,
+    write_refusal,
+};
 use crate::auth::AUTH_OVERHEAD;
-use crate::codec::{ByteReader, DecodeError, SCENE_REPLY_TAG};
+use crate::codec::{
+    ByteReader,
+    DecodeError,
+    SCENE_REPLY_TAG,
+};
 
 /// The kind byte of a scene fetch, the command kind after
 /// [`EDIT_KIND`](super::EDIT_KIND).

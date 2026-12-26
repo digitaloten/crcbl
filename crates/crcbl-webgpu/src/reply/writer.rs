@@ -2,10 +2,19 @@
 //! [`ReplyWriter`].
 
 use crcbl_hal::{
-    AdapterInfo, DeviceCaps, Features, Limits, QuerySetHandle, ReadbackHandle, SurfaceCaps,
+    AdapterInfo,
+    DeviceCaps,
+    Features,
+    Limits,
+    QuerySetHandle,
+    ReadbackHandle,
+    SurfaceCaps,
 };
 
-use super::{SurfaceCapsFailure, message_field};
+use super::{
+    SurfaceCapsFailure,
+    message_field,
+};
 use crate::bytes::ByteWriter;
 use crate::tag;
 

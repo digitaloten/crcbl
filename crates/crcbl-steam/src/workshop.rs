@@ -35,18 +35,41 @@
 mod query;
 mod update;
 
-pub use query::{ItemDetails, QueryPage, UgcQuery};
-pub use update::{ItemUpdate, Submission, UpdateProgress, UpdateStatus};
+pub use query::{
+    ItemDetails,
+    QueryPage,
+    UgcQuery,
+};
+pub use update::{
+    ItemUpdate,
+    Submission,
+    UpdateProgress,
+    UpdateStatus,
+};
 
-use std::{path::PathBuf, sync::Arc};
+use std::{
+    path::PathBuf,
+    sync::Arc,
+};
 
 use core::ffi::c_char;
 
 use crate::{
-    EResult, Steam, SteamCall, SteamError, SteamId,
+    EResult,
+    Steam,
+    SteamCall,
+    SteamError,
+    SteamId,
     apps::grow,
-    call::{CallRow, private::Answer},
-    callbacks::{Base, fixed_string, read},
+    call::{
+        CallRow,
+        private::Answer,
+    },
+    callbacks::{
+        Base,
+        fixed_string,
+        read,
+    },
     client::Client,
     error::c_string,
     ffi::structs,

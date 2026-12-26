@@ -36,19 +36,41 @@
 //! and a minute of climbing, which is a demo rather than a commute. Every
 //! constant below says which real quantity it stands in for.
 
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+};
 use std::time::Duration;
 
 use crcbl::core::WorldPos;
 use crcbl::core::rand::hash_u64;
-use crcbl::ecs::{ClientInputs, GameModule, World};
+use crcbl::ecs::{
+    ClientInputs,
+    GameModule,
+    World,
+};
 use crcbl::net::ProtocolCompatibility;
 use crcbl::phys::{
-    Atmosphere, AtmosphericDrag, FrameId, Frames, Integrator, Orbit, PointGravity, RigidBody,
-    SemiImplicitEuler, State, Transform, propagate, sphere_of_influence,
+    Atmosphere,
+    AtmosphericDrag,
+    FrameId,
+    Frames,
+    Integrator,
+    Orbit,
+    PointGravity,
+    RigidBody,
+    SemiImplicitEuler,
+    State,
+    Transform,
+    propagate,
+    sphere_of_influence,
 };
 use crcbl::session::Loopback;
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
 /// Distinct from every other sample's, because they are distinct protocols: a
 /// client built for one must not hand-shake with a server running another. The

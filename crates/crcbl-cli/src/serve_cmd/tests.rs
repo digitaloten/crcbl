@@ -13,21 +13,49 @@
 //! is bounded by [`MAX_FRAMES`].
 
 use std::collections::BTreeMap;
-use std::net::{Ipv4Addr, SocketAddr, UdpSocket};
+use std::net::{
+    Ipv4Addr,
+    SocketAddr,
+    UdpSocket,
+};
 use std::sync::mpsc;
 
-use crcbl::client::{Client, Ended};
+use crcbl::client::{
+    Client,
+    Ended,
+};
 use crcbl::ecs::World;
 use crcbl::net::udp::UdpTransport;
-use crcbl::net::{EditGesture, EditOutcome, EditRefusal, InMemoryTransport, Message, Transport};
+use crcbl::net::{
+    EditGesture,
+    EditOutcome,
+    EditRefusal,
+    InMemoryTransport,
+    Message,
+    Transport,
+};
 use crcbl::reflect::Value;
-use crcbl::scene::edit::{EditCommand, EditOp, encode_op};
+use crcbl::scene::edit::{
+    EditCommand,
+    EditOp,
+    encode_op,
+};
 use crcbl::scene::scn::SceneEntityId;
-use crcbl::scene_edit::{HISTORY, SCENE_LOCK, SceneFollower, lock_scene};
+use crcbl::scene_edit::{
+    HISTORY,
+    SCENE_LOCK,
+    SceneFollower,
+    lock_scene,
+};
 
 use super::*;
 use crate::report::EXIT_LOCKED;
-use crate::scene_args::{EditArgs, SceneArgs, SceneEdit, SceneVerb};
+use crate::scene_args::{
+    EditArgs,
+    SceneArgs,
+    SceneEdit,
+    SceneVerb,
+};
 
 /// One frame at [`EDIT_TICK_HZ`].
 pub(super) const FRAME: Duration = Duration::from_nanos(1_000_000_000 / EDIT_TICK_HZ as u64);

@@ -44,7 +44,11 @@
 
 use std::collections::HashMap;
 
-use crate::{ImageError, Limits, Rgba8Image};
+use crate::{
+    ImageError,
+    Limits,
+    Rgba8Image,
+};
 
 /// The most characters one pixel may take. Real files use one to three; the
 /// cap keeps each key small.

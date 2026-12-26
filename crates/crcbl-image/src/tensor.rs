@@ -99,7 +99,10 @@ pub fn normalised_rgb(image: &Rgba8Image, mean: [f32; 3], std: [f32; 3]) -> Vec<
 mod tests {
     use super::*;
     use crate::Limits;
-    use crate::resize::{PillowFilter, resize_pillow};
+    use crate::resize::{
+        PillowFilter,
+        resize_pillow,
+    };
 
     /// SigLIP's mean and deviation, every channel alike.
     const SIGLIP: ([f32; 3], [f32; 3]) = ([0.5; 3], [0.5; 3]);

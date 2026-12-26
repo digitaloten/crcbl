@@ -20,8 +20,17 @@
 
 use std::borrow::Cow;
 
-use crate::path::{resolve, resolve_mut};
-use crate::{Kind, PathError, Reflect, SetError, Value};
+use crate::path::{
+    resolve,
+    resolve_mut,
+};
+use crate::{
+    Kind,
+    PathError,
+    Reflect,
+    SetError,
+    Value,
+};
 
 /// Everything a reflected value holds, read by [`Snapshot::of`] and written
 /// back by [`Snapshot::restore`].

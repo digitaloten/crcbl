@@ -17,7 +17,10 @@
 //! Its tests are ignored under Miri, as the drift gate's own scanner tests
 //! are left out: string handling with no `unsafe` in it.
 
-use super::manifest::{BINDINGS, BoundFn};
+use super::manifest::{
+    BINDINGS,
+    BoundFn,
+};
 
 /// Each C type name a declaration uses, and the Rust type the manifest spells
 /// it as. Typedefs map to the alias `ffi` declares for them where there is
@@ -223,10 +226,24 @@ mod tests {
 
     use super::*;
     use crate::ffi::{
-        HSteamListenSocket, HSteamNetConnection, HSteamPipe, HSteamUser, InputActionSetHandle,
-        InputAnalogActionHandle, InputDigitalActionHandle, InputHandle, PublishedFileId,
-        ScreenshotHandle, SteamApiCall, SteamInventoryResult, SteamItemDef, SteamItemInstanceId,
-        SteamLeaderboard, SteamLeaderboardEntries, TimelineEventHandle, UgcQueryHandle,
+        HSteamListenSocket,
+        HSteamNetConnection,
+        HSteamPipe,
+        HSteamUser,
+        InputActionSetHandle,
+        InputAnalogActionHandle,
+        InputDigitalActionHandle,
+        InputHandle,
+        PublishedFileId,
+        ScreenshotHandle,
+        SteamApiCall,
+        SteamInventoryResult,
+        SteamItemDef,
+        SteamItemInstanceId,
+        SteamLeaderboard,
+        SteamLeaderboardEntries,
+        TimelineEventHandle,
+        UgcQueryHandle,
         UgcUpdateHandle,
     };
 

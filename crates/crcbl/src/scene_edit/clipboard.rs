@@ -51,7 +51,10 @@
 
 use crate::ron;
 use crate::scene::edit::SystemRow;
-use serde::{Deserialize, Serialize};
+use serde::{
+    Deserialize,
+    Serialize,
+};
 
 /// The clipboard text: every entity copied, in the order it was copied.
 #[derive(Debug, Serialize, Deserialize)]

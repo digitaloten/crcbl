@@ -20,9 +20,22 @@
 
 use std::borrow::Cow;
 
-use crcbl::render::scene::{Capacities, Geometry, MeshDesc, PageDesc, ProbeGrid, SceneDesc};
-use crcbl::scene::meshlet::{MeshletError, build_meshlets};
-use crcbl::shaders::mesh::{GpuMaterial, MeshVertex};
+use crcbl::render::scene::{
+    Capacities,
+    Geometry,
+    MeshDesc,
+    PageDesc,
+    ProbeGrid,
+    SceneDesc,
+};
+use crcbl::scene::meshlet::{
+    MeshletError,
+    build_meshlets,
+};
+use crcbl::shaders::mesh::{
+    GpuMaterial,
+    MeshVertex,
+};
 use crcbl::shaders::vertex::UvRange;
 
 use crate::face::Face;

@@ -7,12 +7,27 @@
 //! pipeline over a long run, not of the box manifold alone, whose known values
 //! are unit tests beside it.
 
-use crcbl_ecs::{Entity, SystemTrait as _};
-use crcbl_phys::{
-    ColliderComponent, ContactSettings, DistanceJoint, GravityForce, Joint, JointKind,
-    MassProperties, PhysicsSystem, RigidBody, SurfaceMaterial, Transform,
+use crcbl_ecs::{
+    Entity,
+    SystemTrait as _,
 };
-use glam::{DQuat, DVec3};
+use crcbl_phys::{
+    ColliderComponent,
+    ContactSettings,
+    DistanceJoint,
+    GravityForce,
+    Joint,
+    JointKind,
+    MassProperties,
+    PhysicsSystem,
+    RigidBody,
+    SurfaceMaterial,
+    Transform,
+};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
 /// The tick every test steps by: the engine's default 60 Hz.
 const DT: f64 = 1.0 / 60.0;

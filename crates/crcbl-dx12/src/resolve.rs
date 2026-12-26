@@ -40,7 +40,12 @@
 //! subresource index that is wrong by one array layer resolves the wrong slice
 //! and reports nothing.
 
-use crcbl_hal::{Format, HalError, ImageType, ImageViewType};
+use crcbl_hal::{
+    Format,
+    HalError,
+    ImageType,
+    ImageViewType,
+};
 
 /// What one colour attachment view addresses, in the terms a resolve is planned
 /// in.

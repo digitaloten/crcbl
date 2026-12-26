@@ -71,11 +71,22 @@
 //! with the stack step observable.
 
 use core::num::NonZeroUsize;
-use core::sync::atomic::{AtomicU32, Ordering};
+use core::sync::atomic::{
+    AtomicU32,
+    Ordering,
+};
 use std::collections::VecDeque;
-use std::sync::{Mutex, MutexGuard, TryLockError};
+use std::sync::{
+    Mutex,
+    MutexGuard,
+    TryLockError,
+};
 
-use crate::spawn::{Spawn, SpawnError, Work};
+use crate::spawn::{
+    Spawn,
+    SpawnError,
+    Work,
+};
 
 /// Bytes of stack each worker gets.
 ///
@@ -247,7 +258,13 @@ impl Spawn for Workers {
 pub mod shim {
     use core::sync::atomic::Ordering;
 
-    use super::{ALIGNMENT, HOST_WORKERS, WORKER_STACK_BYTES, hold, leak};
+    use super::{
+        ALIGNMENT,
+        HOST_WORKERS,
+        WORKER_STACK_BYTES,
+        hold,
+        leak,
+    };
 
     /// The host announces that it can start workers, and how many the machine
     /// has.

@@ -8,8 +8,14 @@
 //! the file open, and resident only where a glyph was read; the kernel drops
 //! and refetches them under pressure rather than swapping them.
 
-use std::fs::{File, Metadata};
-use std::io::{self, Read};
+use std::fs::{
+    File,
+    Metadata,
+};
+use std::io::{
+    self,
+    Read,
+};
 use std::path::Path;
 
 /// One face's bytes, as a font file of its own: a mapping of the font file

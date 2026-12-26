@@ -35,7 +35,10 @@
 //! image's colours is a job for the tool that drew it.
 
 use crate::crpix::Header;
-use crate::{NineSlice, SampleMode};
+use crate::{
+    NineSlice,
+    SampleMode,
+};
 use core::fmt;
 
 /// One frame's pixels, as given to [`trace`].

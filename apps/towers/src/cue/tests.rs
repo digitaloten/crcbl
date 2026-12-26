@@ -1,6 +1,9 @@
 use super::*;
 use crate::creep::CreepView;
-use crate::tower::{BurstView, TowerView};
+use crate::tower::{
+    BurstView,
+    TowerView,
+};
 
 /// The ticks the first snapshot of every test is at: well into a run.
 const AT: u64 = 1_000;

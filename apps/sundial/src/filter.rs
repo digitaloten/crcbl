@@ -32,7 +32,10 @@
 
 use crcbl::console::ConVar;
 use crcbl::knob::Knob;
-use crcbl::render::shadow::{self, Filter};
+use crcbl::render::shadow::{
+    self,
+    Filter,
+};
 
 /// Which filter the near side of the seam runs.
 pub const FILTER: &str = "r_shadow_filter";
@@ -481,7 +484,10 @@ pub(crate) fn held() -> Held {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl::console::{Kind, Value};
+    use crcbl::console::{
+        Kind,
+        Value,
+    };
 
     /// **Every name this sample drives is one the engine declares**, and each is
     /// the kind the code above assumes.

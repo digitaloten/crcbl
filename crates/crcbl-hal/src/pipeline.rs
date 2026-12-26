@@ -27,8 +27,18 @@
 use crcbl_core::Handle;
 
 use crate::{
-    BackendKind, DeviceCaps, Features, Format, HalError, ImageViewHandle, ImageViewType, Limits,
-    SamplerHandle, ShaderEntry, ShaderStages, resource::BufferHandle,
+    BackendKind,
+    DeviceCaps,
+    Features,
+    Format,
+    HalError,
+    ImageViewHandle,
+    ImageViewType,
+    Limits,
+    SamplerHandle,
+    ShaderEntry,
+    ShaderStages,
+    resource::BufferHandle,
 };
 
 /// Marker type for pipeline-layout handles. Uninhabited.

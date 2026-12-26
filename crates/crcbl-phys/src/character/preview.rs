@@ -4,9 +4,18 @@
 
 use glam::DVec3;
 
-use super::{CharacterController, GroundContact, MoveOutcome, SlideContact, WorldReader};
+use super::{
+    CharacterController,
+    GroundContact,
+    MoveOutcome,
+    SlideContact,
+    WorldReader,
+};
 use crate::collider::Capsule;
-use crate::world::{OverlapQueries, QueryScratch};
+use crate::world::{
+    OverlapQueries,
+    QueryScratch,
+};
 
 /// Where a [`move_and_slide_into`] would leave a character, and what it would
 /// meet on the way, from [`CharacterController::preview_upright`].

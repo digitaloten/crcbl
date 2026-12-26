@@ -2,14 +2,34 @@
 //! batching, draw coverage, and teardown on the null backend.
 
 use super::*;
-use crcbl_hal::null::{Command, Event, NullInstance, Recorder};
+use crcbl_hal::null::{
+    Command,
+    Event,
+    NullInstance,
+    Recorder,
+};
 use crcbl_hal::{
-    CommandEncoderDesc, DeviceCaps, DeviceDesc, Extent3d, Features, ImageDesc,
-    ImageSubresourceRange, ImageType, ImageUsage, ImageViewDesc, ImageViewType, Instance, Limits,
-    QueueKind, ResourceState,
+    CommandEncoderDesc,
+    DeviceCaps,
+    DeviceDesc,
+    Extent3d,
+    Features,
+    ImageDesc,
+    ImageSubresourceRange,
+    ImageType,
+    ImageUsage,
+    ImageViewDesc,
+    ImageViewType,
+    Instance,
+    Limits,
+    QueueKind,
+    ResourceState,
 };
 
-use crate::graph::{ImportedImage, InitialClaim};
+use crate::graph::{
+    ImportedImage,
+    InitialClaim,
+};
 use crate::transient::TransientPool;
 
 const TARGET: Format = Format::Bgra8UnormSrgb;
@@ -784,7 +804,10 @@ fn three_batches_record_three_draws_over_the_ranges_they_claim() {
 /// two sheets alternating instead of two clean batches.
 #[test]
 fn the_back_layer_is_drawn_before_the_front_one() {
-    use crate::layers::{LayerStack, Parallax};
+    use crate::layers::{
+        LayerStack,
+        Parallax,
+    };
 
     let recorder = Recorder::new();
     let (device, queue) = open(&recorder);
@@ -1136,8 +1159,15 @@ fn both_modes_share_one_linear_sampler_and_differ_only_on_the_instance() {
 /// question `load` already answered against the picture.
 #[test]
 fn a_baked_sheet_is_registered_at_the_size_of_its_image() {
-    use crcbl_sprite::load::{Loaded, Rgba8};
-    use crcbl_sprite::{Frame, Rect, Sheet};
+    use crcbl_sprite::load::{
+        Loaded,
+        Rgba8,
+    };
+    use crcbl_sprite::{
+        Frame,
+        Rect,
+        Sheet,
+    };
 
     let recorder = Recorder::new();
     let (device, queue) = open(&recorder);

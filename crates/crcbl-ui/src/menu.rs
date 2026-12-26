@@ -109,18 +109,45 @@ use std::sync::Arc;
 
 use glam::Vec2;
 
-use crate::draw_list::{DrawCommand, DrawList};
+use crate::draw_list::{
+    DrawCommand,
+    DrawList,
+};
 use crate::font::Font;
-use crate::image::{AtlasImage, NineSliceImage};
-use crate::style::{Declaration, Diagnostic, PseudoClasses, Severity, SheetId, Sides, Stylesheet};
+use crate::image::{
+    AtlasImage,
+    NineSliceImage,
+};
+use crate::style::{
+    Declaration,
+    Diagnostic,
+    PseudoClasses,
+    Severity,
+    SheetId,
+    Sides,
+    Stylesheet,
+};
 use crate::text::FontAtlas;
 #[cfg(test)]
 use crate::text::LINE_HEIGHT;
 use crate::tree::{
-    AvailableSpace, FamilyName, Length, LengthAuto, LineHeight, NodeKey, Overflow, Ui,
+    AvailableSpace,
+    FamilyName,
+    Length,
+    LengthAuto,
+    LineHeight,
+    NodeKey,
+    Overflow,
+    Ui,
 };
 use crate::widget::{
-    ButtonSkin, ButtonState, NATURAL_FONT_SIZE, PointerInput, SkinInsets, UiState, WidgetId,
+    ButtonSkin,
+    ButtonState,
+    NATURAL_FONT_SIZE,
+    PointerInput,
+    SkinInsets,
+    UiState,
+    WidgetId,
 };
 
 // ---------------------------------------------------------------------------

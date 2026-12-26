@@ -1,10 +1,18 @@
 //! The fake half of `ISteamUser` slice 12 binds: tickets issued from a
 //! script, and every cancel, begin and end counted.
 
-use std::ffi::{CStr, c_char, c_void};
+use std::ffi::{
+    CStr,
+    c_char,
+    c_void,
+};
 
 use super::script;
-use crate::ffi::{ISteamUser, SteamApiCall, structs::SteamNetworkingIdentity};
+use crate::ffi::{
+    ISteamUser,
+    SteamApiCall,
+    structs::SteamNetworkingIdentity,
+};
 
 /// What the fake answers for tickets, and what it has seen.
 #[derive(Debug, Default)]

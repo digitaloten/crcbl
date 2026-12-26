@@ -34,14 +34,30 @@
 use std::sync::Arc;
 
 use ash::vk;
-use crcbl_dcomp::{Composition, SHARED_FORMATS, SharedPresenter};
+use crcbl_dcomp::{
+    Composition,
+    SHARED_FORMATS,
+    SharedPresenter,
+};
 use crcbl_hal::{
-    AcquiredFrame, CompositeAlpha, HalError, PresentMode, SurfaceCaps, SurfaceError, SwapchainDesc,
+    AcquiredFrame,
+    CompositeAlpha,
+    HalError,
+    PresentMode,
+    SurfaceCaps,
+    SurfaceError,
+    SwapchainDesc,
 };
 
 use crate::conv;
-use crate::device::{DeviceInner, VkDevice};
-use crate::swapchain::{self, SwapchainEntry};
+use crate::device::{
+    DeviceInner,
+    VkDevice,
+};
+use crate::swapchain::{
+    self,
+    SwapchainEntry,
+};
 
 /// The fewest images a composed ring has: one being drawn while D3D11 copies
 /// the last.

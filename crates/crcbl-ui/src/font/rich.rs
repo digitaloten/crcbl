@@ -28,7 +28,12 @@ use glam::Vec2;
 use super::Font;
 use super::layout::TextAlign;
 use crate::text::FontAtlas;
-use crate::tree::inline::{InlineLayout, InlineRun, RunFont, Wrap};
+use crate::tree::inline::{
+    InlineLayout,
+    InlineRun,
+    RunFont,
+    Wrap,
+};
 
 /// One run of a [`RichLayout`]: text in one font at one size.
 #[derive(Clone, Copy, Debug)]

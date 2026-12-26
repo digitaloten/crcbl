@@ -17,9 +17,31 @@
 
 use std::rc::Rc;
 
-use crcbl_hal::{AdapterId, AdapterInfo, BackendKind, DeviceCaps, DeviceType, Features, Limits};
-use crcbl_webgpu::web::{StreamChannel, install, is_installed, shim, uninstall};
-use crcbl_webgpu::{Command, DecodeError, Reply, ReplyWriter, StreamReader, decode_stream, tag};
+use crcbl_hal::{
+    AdapterId,
+    AdapterInfo,
+    BackendKind,
+    DeviceCaps,
+    DeviceType,
+    Features,
+    Limits,
+};
+use crcbl_webgpu::web::{
+    StreamChannel,
+    install,
+    is_installed,
+    shim,
+    uninstall,
+};
+use crcbl_webgpu::{
+    Command,
+    DecodeError,
+    Reply,
+    ReplyWriter,
+    StreamReader,
+    decode_stream,
+    tag,
+};
 
 /// The lock every test here holds; see the module docs for why.
 static SHIM: std::sync::Mutex<()> = std::sync::Mutex::new(());

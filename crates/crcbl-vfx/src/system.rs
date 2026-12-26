@@ -2,11 +2,28 @@
 
 use glam::Vec3;
 
-use crate::effect::{EffectDesc, EffectError, Spawn};
-use crate::particle::{Life, life, motion};
-use crate::pool::{Live, ParticlePool};
-use crate::ranges::{RangeAllocator, SlotRange};
-use crate::stats::{EffectStats, PoolStats};
+use crate::effect::{
+    EffectDesc,
+    EffectError,
+    Spawn,
+};
+use crate::particle::{
+    Life,
+    life,
+    motion,
+};
+use crate::pool::{
+    Live,
+    ParticlePool,
+};
+use crate::ranges::{
+    RangeAllocator,
+    SlotRange,
+};
+use crate::stats::{
+    EffectStats,
+    PoolStats,
+};
 
 /// A handle to an effect instance, valid until the effect is removed or
 /// finishes on its own.

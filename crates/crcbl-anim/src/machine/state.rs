@@ -1,8 +1,17 @@
 //! The per-character runtime state: small, `Copy`, and hashed field by field.
 
-use std::hash::{Hash, Hasher};
+use std::hash::{
+    Hash,
+    Hasher,
+};
 
-use super::asset::{BoolParam, FloatParam, MAX_PARAMETERS, StateId, TriggerParam};
+use super::asset::{
+    BoolParam,
+    FloatParam,
+    MAX_PARAMETERS,
+    StateId,
+    TriggerParam,
+};
 
 /// A crossfade in flight: the state being faded out of, and how far through
 /// the fade the machine is.
@@ -200,8 +209,16 @@ impl Hash for MachineState {
 
 #[cfg(test)]
 mod tests {
-    use super::{Fade, MachineState, StateId};
-    use std::hash::{DefaultHasher, Hash, Hasher};
+    use super::{
+        Fade,
+        MachineState,
+        StateId,
+    };
+    use std::hash::{
+        DefaultHasher,
+        Hash,
+        Hasher,
+    };
 
     fn hash_of(state: &MachineState) -> u64 {
         let mut hasher = DefaultHasher::new();

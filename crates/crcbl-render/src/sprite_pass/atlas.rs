@@ -110,16 +110,41 @@
 
 use std::borrow::Cow;
 
-use crcbl_core::{Handle, Pool};
+use crcbl_core::{
+    Handle,
+    Pool,
+};
 use crcbl_hal::{
-    BufferHandle, BufferImageCopy, Device, Extent3d, Format, HalError, ImageAspect, ImageCopy,
-    ImageHandle, ImageSubresourceLayers, ImageUsage, Offset3d, ResourceState,
+    BufferHandle,
+    BufferImageCopy,
+    Device,
+    Extent3d,
+    Format,
+    HalError,
+    ImageAspect,
+    ImageCopy,
+    ImageHandle,
+    ImageSubresourceLayers,
+    ImageUsage,
+    Offset3d,
+    ResourceState,
 };
 use crcbl_sprite::SampleMode;
 
-use super::{SheetId, SpriteRenderer};
-use crate::graph::{ImageId, ImportedImage, InitialClaim, RenderGraph};
-use crate::texture::{UploadedTexture, stage_region};
+use super::{
+    SheetId,
+    SpriteRenderer,
+};
+use crate::graph::{
+    ImageId,
+    ImportedImage,
+    InitialClaim,
+    RenderGraph,
+};
+use crate::texture::{
+    UploadedTexture,
+    stage_region,
+};
 
 /// Texels between two cells, and between a cell and the atlas's edge.
 ///
@@ -851,11 +876,28 @@ fn cell_copy(
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod tests {
     use super::*;
-    use crate::sprite_pass::tests::{open, target};
-    use crate::sprite_pass::{FRAMES_IN_FLIGHT, Sprite};
-    use crate::transient::{TransientImageDesc, TransientPool};
-    use crcbl_hal::null::{Command, ObjectKind, Recorder};
-    use crcbl_hal::{CommandEncoderDesc, Device, QueueHandle};
+    use crate::sprite_pass::tests::{
+        open,
+        target,
+    };
+    use crate::sprite_pass::{
+        FRAMES_IN_FLIGHT,
+        Sprite,
+    };
+    use crate::transient::{
+        TransientImageDesc,
+        TransientPool,
+    };
+    use crcbl_hal::null::{
+        Command,
+        ObjectKind,
+        Recorder,
+    };
+    use crcbl_hal::{
+        CommandEncoderDesc,
+        Device,
+        QueueHandle,
+    };
 
     const CELL: (u32, u32) = (4, 2);
 

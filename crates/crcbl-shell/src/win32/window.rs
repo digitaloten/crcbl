@@ -37,15 +37,44 @@ use core::ptr;
 use std::sync::OnceLock;
 
 use crate::{
-    DisplayMode, MonitorId, MonitorInfo, PhysicalSize, Shell, ShellBackend, ShellError,
+    DisplayMode,
+    MonitorId,
+    MonitorInfo,
+    PhysicalSize,
+    Shell,
+    ShellBackend,
+    ShellError,
     WindowConfiguration,
 };
 
-use super::ffi::{self, Handle, Rect, WindowPlacement, WndClassExW, dwm, style, value};
-use super::geometry::{self, Frame, Styles};
-use super::icon::{IconSource, class_icon};
-use super::proc::{self, Limits};
-use super::shell::{Saved, Win32Shell, WinWindow};
+use super::ffi::{
+    self,
+    Handle,
+    Rect,
+    WindowPlacement,
+    WndClassExW,
+    dwm,
+    style,
+    value,
+};
+use super::geometry::{
+    self,
+    Frame,
+    Styles,
+};
+use super::icon::{
+    IconSource,
+    class_icon,
+};
+use super::proc::{
+    self,
+    Limits,
+};
+use super::shell::{
+    Saved,
+    Win32Shell,
+    WinWindow,
+};
 
 /// The window class every window of this backend belongs to.
 ///

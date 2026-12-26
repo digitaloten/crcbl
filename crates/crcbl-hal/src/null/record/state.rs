@@ -1,14 +1,30 @@
 //! The state behind a recorder: its object pools, its logs and the behaviour a
 //! test has injected.
 
-use crcbl_core::{Handle, Pool};
+use crcbl_core::{
+    Handle,
+    Pool,
+};
 
 #[cfg(doc)]
 use super::Recorder;
-use super::{Event, ObjectKind, PipelineRecord, ValidationError};
+use super::{
+    Event,
+    ObjectKind,
+    PipelineRecord,
+    ValidationError,
+};
 use crate::{
-    AdapterId, BindGroupEntry, BindGroupLayoutEntry, BindGroupLayoutHandle, BufferHandle,
-    CompositeAlpha, ImageHandle, MemoryLocation, PushConstantRange, ShaderSources,
+    AdapterId,
+    BindGroupEntry,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BufferHandle,
+    CompositeAlpha,
+    ImageHandle,
+    MemoryLocation,
+    PushConstantRange,
+    ShaderSources,
 };
 
 /// Backend-side detail attached to a tracked object.

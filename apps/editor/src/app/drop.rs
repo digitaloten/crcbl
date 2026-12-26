@@ -32,19 +32,43 @@
 //! fall, as it lets the scene's bodies.
 
 use crcbl::anim::ragdoll::RagdollError;
-use crcbl::anim::{Palette, Pose};
-use crcbl::ecs::Entity;
-use crcbl::math::{DVec3, Mat4};
-use crcbl::phys::{
-    ColliderComponent, ContactSettings, GravityForce, PhysicsSystem, SurfaceMaterial, Transform,
+use crcbl::anim::{
+    Palette,
+    Pose,
 };
-use crcbl::ragdoll::{DebugLine, Handoff, Ragdoll, RagdollRig, SpawnError};
+use crcbl::ecs::Entity;
+use crcbl::math::{
+    DVec3,
+    Mat4,
+};
+use crcbl::phys::{
+    ColliderComponent,
+    ContactSettings,
+    GravityForce,
+    PhysicsSystem,
+    SurfaceMaterial,
+    Transform,
+};
+use crcbl::ragdoll::{
+    DebugLine,
+    Handoff,
+    Ragdoll,
+    RagdollRig,
+    SpawnError,
+};
 use crcbl::registry::OrientedBox;
 use crcbl::scene::scn::SceneEntityId;
-use crcbl::scene_physics::{BODIES, Body, Simulation};
+use crcbl::scene_physics::{
+    BODIES,
+    Body,
+    Simulation,
+};
 
 use super::meshes::Rig;
-use crate::document::{Document, PlayState};
+use crate::document::{
+    Document,
+    PlayState,
+};
 
 /// The step the preview advances by each frame, in seconds.
 pub(super) const STEP: f64 = 1.0 / 60.0;

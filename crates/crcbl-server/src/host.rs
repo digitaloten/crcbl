@@ -50,21 +50,58 @@
 use std::fmt;
 use std::time::Duration;
 
-use crcbl_console::{Registry, SimVars};
-use crcbl_core::{FrameClock, PlayerId, TickId};
-use crcbl_ecs::{ClientInputs, World};
-use crcbl_net::rate_limit::{InboundRateLimitConfig, InboundRateLimiter};
+use crcbl_console::{
+    Registry,
+    SimVars,
+};
+use crcbl_core::{
+    FrameClock,
+    PlayerId,
+    TickId,
+};
+use crcbl_ecs::{
+    ClientInputs,
+    World,
+};
+use crcbl_net::rate_limit::{
+    InboundRateLimitConfig,
+    InboundRateLimiter,
+};
 use crcbl_net::reliable::EndpointStats;
 use crcbl_net::{
-    ConsoleReply, ConsoleSet, EditNotice, EditRefusal, EditReply, EditRequest, EditTooLong,
-    HandshakeGate, HandshakeResult, Hello, ProtocolCompatibility, RejectReason, ResumeToken,
-    SceneOutcome, SceneReply, SectorId, SessionConfig, SessionEndReason, SessionId, SessionState,
-    Transport, TransportError,
+    ConsoleReply,
+    ConsoleSet,
+    EditNotice,
+    EditRefusal,
+    EditReply,
+    EditRequest,
+    EditTooLong,
+    HandshakeGate,
+    HandshakeResult,
+    Hello,
+    ProtocolCompatibility,
+    RejectReason,
+    ResumeToken,
+    SceneOutcome,
+    SceneReply,
+    SectorId,
+    SessionConfig,
+    SessionEndReason,
+    SessionId,
+    SessionState,
+    Transport,
+    TransportError,
 };
 
 use crate::bans::Denylist;
 use crate::peer::{
-    self, Counters, PartSent, PeerSession, PeerStats, SnapshotTooLarge, UpdateTooLarge,
+    self,
+    Counters,
+    PartSent,
+    PeerSession,
+    PeerStats,
+    SnapshotTooLarge,
+    UpdateTooLarge,
 };
 
 mod admission;
@@ -76,12 +113,23 @@ mod scene_stream;
 mod sim;
 
 use record::PeerLog;
-pub use record::{PeerFrames, RosterChange, TickInputs};
-pub use resim::{FramesFault, ResimError, RosterFault};
+pub use record::{
+    PeerFrames,
+    RosterChange,
+    TickInputs,
+};
+pub use resim::{
+    FramesFault,
+    ResimError,
+    RosterFault,
+};
 pub use scene_stream::SCENE_FETCH_BYTES_PER_SECOND;
 use scene_stream::SceneStream;
 pub use sim::AppliedSimSet;
-use sim::{Origin, SimConsole};
+use sim::{
+    Origin,
+    SimConsole,
+};
 
 /// How long a pending transport may go without a hello before it is dropped.
 ///

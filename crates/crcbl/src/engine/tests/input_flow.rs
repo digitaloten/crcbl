@@ -254,7 +254,10 @@ fn a_backend_with_no_raw_motion_differences_positions_and_forgets_on_leave() {
 /// it.
 #[test]
 fn the_wheel_and_the_non_primary_buttons_survive_the_fold() {
-    use crcbl_core::input::{PointerButton, ScrollDelta};
+    use crcbl_core::input::{
+        PointerButton,
+        ScrollDelta,
+    };
     let (mut shell, window) = shell();
     let at = Some(crcbl_shell::PhysicalPoint { x: 5.0, y: 6.0 });
     for (button, state) in [
@@ -308,7 +311,10 @@ fn the_wheel_and_the_non_primary_buttons_survive_the_fold() {
 /// nothing.
 #[test]
 fn a_batch_carries_every_contact_and_a_move_names_the_one_that_moved() {
-    use crcbl_core::input::{ContactId, TouchPhase};
+    use crcbl_core::input::{
+        ContactId,
+        TouchPhase,
+    };
     let (mut shell, window) = shell();
     let point = |x: f64, y: f64| crcbl_shell::PhysicalPoint { x, y };
 
@@ -374,7 +380,10 @@ fn a_batch_carries_every_contact_and_a_move_names_the_one_that_moved() {
 /// finger that was never down.
 #[test]
 fn a_tap_inside_one_batch_keeps_both_of_its_phases() {
-    use crcbl_core::input::{ContactId, TouchPhase};
+    use crcbl_core::input::{
+        ContactId,
+        TouchPhase,
+    };
     let (mut shell, window) = shell();
     let at = crcbl_shell::PhysicalPoint { x: 8.0, y: 9.0 };
     shell
@@ -483,7 +492,10 @@ fn only_a_real_press_of_a_reserved_key_toggles() {
 /// existing test would still pass.
 #[test]
 fn contacts_and_pointers_survive_the_round_trip_through_the_surface() {
-    use crcbl_core::input::{ContactId, TouchPhase};
+    use crcbl_core::input::{
+        ContactId,
+        TouchPhase,
+    };
     const EXTENT: (u32, u32) = (960, 720);
 
     // Named corners, so a mirrored conversion fails on the value rather
@@ -537,7 +549,10 @@ fn contacts_and_pointers_survive_the_round_trip_through_the_surface() {
 /// menu that never had the key.
 #[test]
 fn a_capturing_game_hears_every_input_and_the_menu_none() {
-    use crate::input::{GamepadEvent, PadButton};
+    use crate::input::{
+        GamepadEvent,
+        PadButton,
+    };
     let mut engine = with_a_menu();
     let pads = scripted_pads(&mut engine);
     let play = menu_button(&engine);

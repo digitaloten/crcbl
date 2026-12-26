@@ -10,7 +10,11 @@
 //! keyboard speaking, and neither does a zero delta. It is tracked from every
 //! event the map receives, whether or not any binding reads that input.
 
-use super::{ActionMap, Binding, PadKind};
+use super::{
+    ActionMap,
+    Binding,
+    PadKind,
+};
 
 /// A kind of input device.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -110,8 +114,14 @@ impl Binding {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{PadButton, PointerAxis};
-    use crcbl_core::input::{KeyCode, PointerButton};
+    use crate::{
+        PadButton,
+        PointerAxis,
+    };
+    use crcbl_core::input::{
+        KeyCode,
+        PointerButton,
+    };
 
     /// A binding that reads two devices belongs to the one its value comes
     /// from, as [`Binding::device`] documents.
@@ -163,7 +173,13 @@ mod tests {
     /// it.
     #[test]
     fn the_last_device_changes_on_a_real_press_and_not_on_drift() {
-        use crate::{GamepadEvent, GamepadId, GamepadSnapshot, PAD_ACTIVITY_THRESHOLD, PadAxis};
+        use crate::{
+            GamepadEvent,
+            GamepadId,
+            GamepadSnapshot,
+            PAD_ACTIVITY_THRESHOLD,
+            PadAxis,
+        };
 
         let pad = |map: &mut ActionMap, edit: &dyn Fn(&mut GamepadSnapshot)| {
             let mut snapshot = GamepadSnapshot::neutral(PadKind::Xbox);

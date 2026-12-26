@@ -18,15 +18,28 @@
 //! because this sample always has a panel up.
 
 use crcbl::core::input::KeyCode;
-use crcbl::input::{ActionDecl, ActionKind, ActionMap, Binding, PadButton};
-use crcbl::rebind::{RebindIds, RebindRow, Rebinder};
+use crcbl::input::{
+    ActionDecl,
+    ActionKind,
+    ActionMap,
+    Binding,
+    PadButton,
+};
+use crcbl::rebind::{
+    RebindIds,
+    RebindRow,
+    Rebinder,
+};
 use crcbl::store::profile::ProfileStore;
 use crcbl::ui::WidgetId;
 use crcbl::ui::menu::Menu;
 
 use crate::menu::PRESENT_MODE_ID;
 
-pub use crcbl::rebind::{Capture, LISTENING_HINT};
+pub use crcbl::rebind::{
+    Capture,
+    LISTENING_HINT,
+};
 
 /// The page's state: [`crcbl::rebind`]'s flow over [`ACTIONS`].
 pub type Controls = Rebinder;

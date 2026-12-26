@@ -9,9 +9,15 @@
 
 pub use crcbl_wayland::ffi::*;
 
-use core::ffi::{c_int, c_long};
+use core::ffi::{
+    c_int,
+    c_long,
+};
 
-use crate::linux::{CLOCK_MONOTONIC, Nfds};
+use crate::linux::{
+    CLOCK_MONOTONIC,
+    Nfds,
+};
 
 // The symbols come from libc, which `std` already links on every Unix target.
 unsafe extern "C" {

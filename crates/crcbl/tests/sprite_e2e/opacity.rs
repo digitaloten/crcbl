@@ -11,7 +11,14 @@ use crcbl::math::Vec2;
 use crcbl::ui::draw_list::DrawList;
 
 use crate::harness::Headless;
-use crate::sprite::{SPRITE_CLEAR, SPRITE_EXTENT, close, render_ui, rgb, srgb_byte};
+use crate::sprite::{
+    SPRITE_CLEAR,
+    SPRITE_EXTENT,
+    close,
+    render_ui,
+    rgb,
+    srgb_byte,
+};
 
 /// The bottom command's colour, in linear light and opaque.
 const BOTTOM: [f32; 4] = [0.80, 0.10, 0.05, 1.0];

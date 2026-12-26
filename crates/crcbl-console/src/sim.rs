@@ -21,9 +21,20 @@
 
 use std::fmt;
 
-use crate::registry::{Entry, Registry, cmp_names};
-use crate::value::{Fault, Value};
-use crate::var::{ConVar, Flags, Var};
+use crate::registry::{
+    Entry,
+    Registry,
+    cmp_names,
+};
+use crate::value::{
+    Fault,
+    Value,
+};
+use crate::var::{
+    ConVar,
+    Flags,
+    Var,
+};
 
 /// One checked set of a [`Flags::SIM`] variable: its name and a value its kind
 /// admits, waiting for a tick boundary.

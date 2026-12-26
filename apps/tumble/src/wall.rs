@@ -30,14 +30,34 @@
 use std::collections::VecDeque;
 
 use crcbl::core::rand::hash_unit;
-use crcbl::ecs::{Entity, SystemTrait as _};
-use crcbl::math::{DQuat, DVec3};
+use crcbl::ecs::{
+    Entity,
+    SystemTrait as _,
+};
+use crcbl::math::{
+    DQuat,
+    DVec3,
+};
 use crcbl::phys::{
-    ColliderComponent, ContactSettings, GravityForce, MassProperties, PhysicsDebugLine,
-    PhysicsSystem, RigidBody, SurfaceMaterial, Transform, rotation_from_scaled_axis,
+    ColliderComponent,
+    ContactSettings,
+    GravityForce,
+    MassProperties,
+    PhysicsDebugLine,
+    PhysicsSystem,
+    RigidBody,
+    SurfaceMaterial,
+    Transform,
+    rotation_from_scaled_axis,
 };
 
-use crate::scene::{Room, Shape, Tally, Tint, entity};
+use crate::scene::{
+    Room,
+    Shape,
+    Tally,
+    Tint,
+    entity,
+};
 
 /// Where the wall stands: the middle of its floor.
 pub const WALL_AT: DVec3 = DVec3::new(12.0, 0.0, 0.0);

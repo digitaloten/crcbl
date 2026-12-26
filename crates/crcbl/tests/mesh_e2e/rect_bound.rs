@@ -52,16 +52,52 @@
 //! the ceiling on what the tighter bound could ever save.
 
 use crcbl::hal::{
-    Barriers, BufferBarrier, BufferCopy, BufferDesc, BufferUsage, CommandEncoderDesc, Features,
-    MemoryLocation, ResourceState, SubmitInfo, depth,
+    Barriers,
+    BufferBarrier,
+    BufferCopy,
+    BufferDesc,
+    BufferUsage,
+    CommandEncoderDesc,
+    Features,
+    MemoryLocation,
+    ResourceState,
+    SubmitInfo,
+    depth,
 };
-use crcbl::math::{Mat4, Vec3, Vec4};
-use crcbl::render::{Camera, ForwardRenderer, Grid, Light, Projection, RectLight};
-use crcbl::shaders::light::{CLUSTER_LIGHT_CAPACITY, CLUSTER_STRIDE, slice_near};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+    Vec4,
+};
+use crcbl::render::{
+    Camera,
+    ForwardRenderer,
+    Grid,
+    Light,
+    Projection,
+    RectLight,
+};
+use crcbl::shaders::light::{
+    CLUSTER_LIGHT_CAPACITY,
+    CLUSTER_STRIDE,
+    slice_near,
+};
 
-use crate::area_light::{PRICE_WARMUP, dim_sun, forward_pass_prices, price_frame, slab_scene};
-use crate::harness::{Headless, poisoned};
-use crate::mesh_scene::{mesh_camera, render_mesh_lit};
+use crate::area_light::{
+    PRICE_WARMUP,
+    dim_sun,
+    forward_pass_prices,
+    price_frame,
+    slab_scene,
+};
+use crate::harness::{
+    Headless,
+    poisoned,
+};
+use crate::mesh_scene::{
+    mesh_camera,
+    render_mesh_lit,
+};
 
 /// The frame the froxel counts are taken at.
 ///

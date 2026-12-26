@@ -100,27 +100,71 @@
 //! this seam; a backend that "corrected" either would apply it twice.
 
 use crcbl_hal::{
-    ComputePipelineDesc, ComputePipelineHandle, DepthStencilState, GraphicsPipelineDesc,
-    GraphicsPipelineHandle, HalError, MultisampleState, PipelineLayoutDesc, PipelineLayoutHandle,
-    ShaderEntry, ShaderModuleDesc, ShaderModuleHandle, ShaderSources, StencilState,
+    ComputePipelineDesc,
+    ComputePipelineHandle,
+    DepthStencilState,
+    GraphicsPipelineDesc,
+    GraphicsPipelineHandle,
+    HalError,
+    MultisampleState,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    ShaderEntry,
+    ShaderModuleDesc,
+    ShaderModuleHandle,
+    ShaderSources,
+    StencilState,
 };
 use objc2::rc::Retained;
 use objc2::runtime::ProtocolObject;
-use objc2_foundation::{NSProcessInfo, NSString};
+use objc2_foundation::{
+    NSProcessInfo,
+    NSString,
+};
 use objc2_metal::{
-    MTLBinding, MTLBindingType, MTLCompareFunction, MTLComputePipelineDescriptor,
-    MTLComputePipelineState, MTLCullMode, MTLDepthClipMode, MTLDepthStencilDescriptor,
-    MTLDepthStencilState, MTLDevice, MTLFunction, MTLGPUFamily, MTLLibrary,
-    MTLMeshRenderPipelineDescriptor, MTLPipelineOption, MTLPixelFormat, MTLPrimitiveType,
-    MTLRenderPipelineColorAttachmentDescriptorArray, MTLRenderPipelineDescriptor,
-    MTLRenderPipelineReflection, MTLRenderPipelineState, MTLSize, MTLStencilDescriptor,
-    MTLStencilOperation, MTLTriangleFillMode, MTLWinding,
+    MTLBinding,
+    MTLBindingType,
+    MTLCompareFunction,
+    MTLComputePipelineDescriptor,
+    MTLComputePipelineState,
+    MTLCullMode,
+    MTLDepthClipMode,
+    MTLDepthStencilDescriptor,
+    MTLDepthStencilState,
+    MTLDevice,
+    MTLFunction,
+    MTLGPUFamily,
+    MTLLibrary,
+    MTLMeshRenderPipelineDescriptor,
+    MTLPipelineOption,
+    MTLPixelFormat,
+    MTLPrimitiveType,
+    MTLRenderPipelineColorAttachmentDescriptorArray,
+    MTLRenderPipelineDescriptor,
+    MTLRenderPipelineReflection,
+    MTLRenderPipelineState,
+    MTLSize,
+    MTLStencilDescriptor,
+    MTLStencilOperation,
+    MTLTriangleFillMode,
+    MTLWinding,
 };
 
 use crate::bind_cache::Stage;
-use crate::binding_mask::{BindingMask, Reflected, Table};
+use crate::binding_mask::{
+    BindingMask,
+    Reflected,
+    Table,
+};
 use crate::conv;
-use crate::device::{DeviceInner, MetalDevice, Owned, lookup, owned, to_ns};
+use crate::device::{
+    DeviceInner,
+    MetalDevice,
+    Owned,
+    lookup,
+    owned,
+    to_ns,
+};
 
 /// A compiled `MTLLibrary`, and the functions a pipeline pulls out of it.
 #[derive(Debug)]

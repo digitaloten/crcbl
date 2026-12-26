@@ -42,8 +42,17 @@
 //! are about divergence and about the values resampling introduces.
 
 use crate::harness::Headless;
-use crate::mesh_scene::{mesh_camera, place_cube, render_mesh};
-use crcbl::render::{ForwardRenderer, MIN_RENDER_SCALE, Projection, TransientPool};
+use crate::mesh_scene::{
+    mesh_camera,
+    place_cube,
+    render_mesh,
+};
+use crcbl::render::{
+    ForwardRenderer,
+    MIN_RENDER_SCALE,
+    Projection,
+    TransientPool,
+};
 use crcbl_golden::Image;
 
 /// The middle scale: half in each dimension, a quarter of the pixels.

@@ -594,7 +594,10 @@ mod tests {
 
     #[test]
     fn reachable_cells_stop_at_walls_and_the_step_budget() {
-        use GridCell::{Blocked, Walkable};
+        use GridCell::{
+            Blocked,
+            Walkable,
+        };
         // A 4×1 corridor with a wall in the third cell.
         let corridor = grid(4, 1, vec![Walkable, Walkable, Blocked, Walkable]);
         let reached = corridor
@@ -687,7 +690,10 @@ mod tests {
     /// **The start comes first and the counts never go down**, walls or not.
     #[test]
     fn reachable_within_lists_the_start_first_in_breadth_first_order() {
-        use GridCell::{Blocked, Walkable};
+        use GridCell::{
+            Blocked,
+            Walkable,
+        };
         #[rustfmt::skip]
         let cells = vec![
             Walkable, Walkable, Walkable, Walkable,
@@ -720,7 +726,10 @@ mod tests {
 
     #[test]
     fn a_blocked_start_or_goal_has_no_route() {
-        use GridCell::{Blocked, Walkable};
+        use GridCell::{
+            Blocked,
+            Walkable,
+        };
         let grid = grid(3, 1, vec![Blocked, Walkable, Blocked]);
         let middle = DVec3::new(1.5, 0.0, 0.5);
 
@@ -741,7 +750,10 @@ mod tests {
     /// A goal walled into its own pocket, with open ground all round the start.
     #[test]
     fn an_enclosed_goal_is_unreachable() {
-        use GridCell::{Blocked, Walkable};
+        use GridCell::{
+            Blocked,
+            Walkable,
+        };
         #[rustfmt::skip]
         let cells = vec![
             Walkable, Walkable, Walkable, Walkable, Walkable,
@@ -848,7 +860,10 @@ mod tests {
     /// position did not.
     #[test]
     fn nearest_walkable_snaps_a_blocked_position_to_the_closest_walkable_centre() {
-        use GridCell::{Blocked as B, Walkable as W};
+        use GridCell::{
+            Blocked as B,
+            Walkable as W,
+        };
         // Row z = 0: walkable, blocked, blocked, walkable. Row z = 1 all
         // blocked but its last cell.
         let grid = grid(4, 2, vec![W, B, B, W, B, B, B, W]);

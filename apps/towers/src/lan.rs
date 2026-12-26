@@ -88,15 +88,44 @@ use std::time::Duration;
 use crcbl::client::Client;
 use crcbl::core::FrameClock;
 use crcbl::ecs::World;
-use crcbl::lan::{LanBind, LanClient, LanGame, LanHost, how_it_ended};
+use crcbl::lan::{
+    LanBind,
+    LanClient,
+    LanGame,
+    LanHost,
+    how_it_ended,
+};
 use crcbl::net::udp::CONNECT_TIMEOUT;
-use crcbl::net::{InMemoryTransport, PlayerId};
-use crcbl::server::{Host, PeerEvent, PeerId};
+use crcbl::net::{
+    InMemoryTransport,
+    PlayerId,
+};
+use crcbl::server::{
+    Host,
+    PeerEvent,
+    PeerId,
+};
 
-use crate::game::{COMPATIBILITY, Field, Game, GameError, Refusal, TowersModule};
-use crate::map::{Map, MapWireError};
-use crate::replica::{self, Decoded};
-use event::{Event, EventError};
+use crate::game::{
+    COMPATIBILITY,
+    Field,
+    Game,
+    GameError,
+    Refusal,
+    TowersModule,
+};
+use crate::map::{
+    Map,
+    MapWireError,
+};
+use crate::replica::{
+    self,
+    Decoded,
+};
+use event::{
+    Event,
+    EventError,
+};
 
 /// The most players a towers session holds, the host's own among them: the
 /// "one to four players" of towers' scope (`docs/samples.md`).

@@ -2,14 +2,28 @@
 //! ray reaches, or the angle it sweeps round a ring, and the values that put
 //! the entity — its place, its size or its turn — there.
 
-use crcbl::math::{DQuat, DVec3, Vec2};
+use crcbl::math::{
+    DQuat,
+    DVec3,
+    Vec2,
+};
 use crcbl::registry::Rotation;
 use crcbl::render::ViewRay;
 use crcbl::scene::scn::SceneEntityId;
 
 use crate::command::Gesture;
 
-use super::{Axis, Grip, HANDLE_PX, POSITION, Plane, ROTATION, Snap, Space, widen};
+use super::{
+    Axis,
+    Grip,
+    HANDLE_PX,
+    POSITION,
+    Plane,
+    ROTATION,
+    Snap,
+    Space,
+    widen,
+};
 
 /// The least half extent a scale drag writes, in metres, so the smallest box
 /// a drag leaves is a centimetre across.

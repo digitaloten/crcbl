@@ -64,9 +64,15 @@
 //! of magnitude over the budget, and no browser row can name a document the
 //! site does not carry.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
-use crate::model::{LoadError, Model};
+use crate::model::{
+    LoadError,
+    Model,
+};
 
 /// The upstream repository every shelf model comes from.
 pub const UPSTREAM_REPO: &str = "https://github.com/KhronosGroup/glTF-Sample-Assets";

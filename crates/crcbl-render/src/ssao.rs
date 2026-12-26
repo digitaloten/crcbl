@@ -148,20 +148,50 @@
 //! needs a row of its own.
 
 use crcbl_hal::{
-    BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource, BufferDesc, BufferHandle,
-    BufferUsage, ClearValue, ColorTargetState, Device, Format, GraphicsPipelineHandle, HalError,
-    ImageViewHandle, ImageViewType, LoadOp, MemoryLocation, PipelineLayoutDesc,
-    PipelineLayoutHandle, Rect2d, SampleType, ShaderStages, StoreOp,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    ClearValue,
+    ColorTargetState,
+    Device,
+    Format,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageViewHandle,
+    ImageViewType,
+    LoadOp,
+    MemoryLocation,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    Rect2d,
+    SampleType,
+    ShaderStages,
+    StoreOp,
     check_portable_storage_buffers,
 };
 use crcbl_shaders::{
-    SSAO, SSAO_BLUR, SSAO_BLUR_BENTLESS, SSAO_HEMISPHERE, SSAO_UPSAMPLE, SSAO_UPSAMPLE_BENTLESS,
+    SSAO,
+    SSAO_BLUR,
+    SSAO_BLUR_BENTLESS,
+    SSAO_HEMISPHERE,
+    SSAO_UPSAMPLE,
+    SSAO_UPSAMPLE_BENTLESS,
     ssao,
 };
 
 pub(crate) use crate::bind_group_cache::cached_group;
-use crate::graph::{ImageId, RenderGraph};
+use crate::graph::{
+    ImageId,
+    RenderGraph,
+};
 use crate::partial::Partial;
 
 mod settings;
@@ -169,14 +199,29 @@ mod settings;
 #[cfg(test)]
 pub(crate) use settings::TECHNIQUE_SWITCH;
 pub(crate) use settings::{
-    Technique, bent_normals, blur_passes, intensity, radius, slice_count, split_at, technique,
+    Technique,
+    bent_normals,
+    blur_passes,
+    intensity,
+    radius,
+    slice_count,
+    split_at,
+    technique,
     writes_bent,
 };
 pub use settings::{
-    r_ssao_bent_normals, r_ssao_blur_passes, r_ssao_intensity, r_ssao_radius, r_ssao_slices,
-    r_ssao_split, r_ssao_technique,
+    r_ssao_bent_normals,
+    r_ssao_blur_passes,
+    r_ssao_intensity,
+    r_ssao_radius,
+    r_ssao_slices,
+    r_ssao_split,
+    r_ssao_technique,
 };
-use settings::{shipped, shipped_technique};
+use settings::{
+    shipped,
+    shipped_technique,
+};
 
 /// Vertices in the over-sized full-screen triangle `ssao.slang` and
 /// `ssao_blur.slang` generate from `SV_VertexID`. No geometry is bound anywhere.

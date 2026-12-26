@@ -5,7 +5,12 @@ use std::path::Path;
 
 use crcbl::assets::MemorySource;
 use crcbl_scene::gltf_fixture::{
-    BIN_CHUNK_BUFFER, glb, rigged_bin, rigged_json, triangle_bin, triangle_json,
+    BIN_CHUNK_BUFFER,
+    glb,
+    rigged_bin,
+    rigged_json,
+    triangle_bin,
+    triangle_json,
 };
 
 use super::Shelf;

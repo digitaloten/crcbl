@@ -29,9 +29,17 @@
 //! the server throws the run away. A menu that reached into the stage would be
 //! a client mutating server state, which rule 2 has no exemption for.
 
-use crcbl::engine::{FIRST_GAME_ID, PAUSE_TITLE, pause_items};
+use crcbl::engine::{
+    FIRST_GAME_ID,
+    PAUSE_TITLE,
+    pause_items,
+};
 use crcbl::ui::WidgetId;
-use crcbl::ui::menu::{Menu, MenuItem, MenuSet};
+use crcbl::ui::menu::{
+    Menu,
+    MenuItem,
+    MenuSet,
+};
 
 /// The pause panel's own row.
 pub const RESTART_ID: WidgetId = FIRST_GAME_ID;
@@ -156,7 +164,12 @@ pub fn menus() -> Menus {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl::engine::{DEBUG_OVERLAY_ID, FULLSCREEN_ID, HostedGame as _, RESUME_ID};
+    use crcbl::engine::{
+        DEBUG_OVERLAY_ID,
+        FULLSCREEN_ID,
+        HostedGame as _,
+        RESUME_ID,
+    };
 
     /// Pause is the only thing that puts a panel on screen here, and it always
     /// does — this sample has no other state a menu could belong to.

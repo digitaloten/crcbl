@@ -1,18 +1,33 @@
 use super::shim::{
-    __crcbl_web_gpu_probe_indirect_draw, __crcbl_web_gpu_probe_indirect_draw_bytes_len,
-    __crcbl_web_gpu_probe_indirect_draw_bytes_ptr, __crcbl_web_gpu_probe_indirect_draw_poll,
-    __crcbl_web_gpu_probe_indirect_draw_reason_len, __crcbl_web_gpu_probe_indirect_draw_reason_ptr,
+    __crcbl_web_gpu_probe_indirect_draw,
+    __crcbl_web_gpu_probe_indirect_draw_bytes_len,
+    __crcbl_web_gpu_probe_indirect_draw_bytes_ptr,
+    __crcbl_web_gpu_probe_indirect_draw_poll,
+    __crcbl_web_gpu_probe_indirect_draw_reason_len,
+    __crcbl_web_gpu_probe_indirect_draw_reason_ptr,
     __crcbl_web_gpu_probe_indirect_draw_state,
 };
 use super::*;
-use crate::probe::tests::{deliver, export_reason, open_device, take_frame};
+use crate::probe::tests::{
+    deliver,
+    export_reason,
+    open_device,
+    take_frame,
+};
 use crate::probe::{
-    PROBE, PROBE_DRAW_IMAGE, PROBE_DRAW_READBACK, PROBE_READBACK_CLEAR_BYTES, PROBE_READBACK_SIZE,
+    PROBE,
+    PROBE_DRAW_IMAGE,
+    PROBE_DRAW_READBACK,
+    PROBE_READBACK_CLEAR_BYTES,
+    PROBE_READBACK_SIZE,
     ReadbackState,
 };
 use crate::reply::Reply;
 use crate::web::shim::__crcbl_web_gpu_stream_len;
-use crate::{Command, ReplyWriter};
+use crate::{
+    Command,
+    ReplyWriter,
+};
 
 /// The indirect probe's bytes, read the way JS reads them —
 /// [`draw_bytes`]'s indirect sibling.

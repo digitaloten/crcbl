@@ -69,14 +69,31 @@
 
 use std::path::Path;
 
-use crate::assets::{AssetSource, DirSource};
+use crate::assets::{
+    AssetSource,
+    DirSource,
+};
 use crate::reflect::get_path;
-use crate::scene::edit::{EditCommand, SystemRow};
-use crate::scene::scn::{ChunkDiff, RowChange, Scene, chunk_text, diff_chunk};
+use crate::scene::edit::{
+    EditCommand,
+    SystemRow,
+};
+use crate::scene::scn::{
+    ChunkDiff,
+    RowChange,
+    Scene,
+    chunk_text,
+    diff_chunk,
+};
 
 use super::environment::Environment;
 use super::field::texts_of;
-use super::{Document, EditError, Performed, load};
+use super::{
+    Document,
+    EditError,
+    Performed,
+    load,
+};
 
 /// What a reload does when the document has edits it has not saved — see
 /// the `scene_edit::reload` module docs.

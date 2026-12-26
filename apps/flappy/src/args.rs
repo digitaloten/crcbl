@@ -13,7 +13,10 @@
 //! them differently. This file is flappy's own: its usage prose, its `--seed`,
 //! and the default seed that goes with it.
 
-use crcbl::args::{Common, Consumed};
+use crcbl::args::{
+    Common,
+    Consumed,
+};
 
 /// The `--help` text.
 ///

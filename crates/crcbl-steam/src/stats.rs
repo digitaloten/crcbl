@@ -11,7 +11,11 @@
 
 use std::ffi::CString;
 
-use crate::{Steam, error::SteamError, matchmaking::refused_unless};
+use crate::{
+    Steam,
+    error::SteamError,
+    matchmaking::refused_unless,
+};
 
 /// The longest stat or achievement name, in bytes: `k_cchStatNameMax`
 /// (`isteamuserstats.h`) sizes the `char` arrays names travel in, the NUL

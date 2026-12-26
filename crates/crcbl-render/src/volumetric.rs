@@ -87,26 +87,83 @@
 //! [`ForwardRenderer::add_passes`]: crate::forward::ForwardRenderer::add_passes
 
 use crcbl_hal::{
-    BindGroupDesc, BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc, BindGroupLayoutEntry,
-    BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource, BufferDesc, BufferHandle,
-    BufferUsage, ClearValue, ColorTargetState, ComputePipelineHandle, Device, Format,
-    GraphicsPipelineHandle, HalError, ImageViewHandle, ImageViewType, LoadOp, MemoryLocation,
-    PipelineLayoutDesc, PipelineLayoutHandle, ResourceState, SampleType, SamplerHandle,
-    ShaderStages, StoreOp, check_portable_storage_buffers,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    ClearValue,
+    ColorTargetState,
+    ComputePipelineHandle,
+    Device,
+    Format,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageViewHandle,
+    ImageViewType,
+    LoadOp,
+    MemoryLocation,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    ResourceState,
+    SampleType,
+    SamplerHandle,
+    ShaderStages,
+    StoreOp,
+    check_portable_storage_buffers,
 };
-use crcbl_shaders::sky::{ATMOSPHERE_OFF, ATMOSPHERE_ON};
+use crcbl_shaders::sky::{
+    ATMOSPHERE_OFF,
+    ATMOSPHERE_ON,
+};
 use crcbl_shaders::volumetric::{
-    FROXEL_STRIDE, LIGHTING_STRIDE, LOCAL_COLUMN_OFF, LOCAL_COLUMN_ON, PARAMS_BYTES,
-    VolumetricParams, WORKGROUP_SIZE,
+    FROXEL_STRIDE,
+    LIGHTING_STRIDE,
+    LOCAL_COLUMN_OFF,
+    LOCAL_COLUMN_ON,
+    PARAMS_BYTES,
+    VolumetricParams,
+    WORKGROUP_SIZE,
 };
-use crcbl_shaders::{VOLUMETRIC, VOLUMETRIC_COMPOSITE};
+use crcbl_shaders::{
+    VOLUMETRIC,
+    VOLUMETRIC_COMPOSITE,
+};
 
-use crate::camera::{DirectionalLight, Fog};
-use crate::draw_gen::{UINT_STRIDE, bound, compute_pipeline_entry, storage, uniform};
-use crate::graph::{BufferId, ImageId, ImportedBuffer, RenderGraph};
-use crate::light_grid::{FrameView, Grid, LightGrid};
+use crate::camera::{
+    DirectionalLight,
+    Fog,
+};
+use crate::draw_gen::{
+    UINT_STRIDE,
+    bound,
+    compute_pipeline_entry,
+    storage,
+    uniform,
+};
+use crate::graph::{
+    BufferId,
+    ImageId,
+    ImportedBuffer,
+    RenderGraph,
+};
+use crate::light_grid::{
+    FrameView,
+    Grid,
+    LightGrid,
+};
 use crate::partial::Partial;
-use crate::shadow::{self, Cascades};
+use crate::shadow::{
+    self,
+    Cascades,
+};
 use crate::ssao::cached_group;
 
 /// Vertices in the over-sized full-screen triangle `volumetric_composite.slang`

@@ -20,14 +20,25 @@
 //! (`docs/backlog/net-replay-recording-gaps.md`).
 
 use std::collections::BTreeMap;
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 use crcbl_store::NativeStorage;
-use crcbl_store::replay::{FileTransport, RecordedPeerTick, RosterChangeKind, SpoolEnd};
+use crcbl_store::replay::{
+    FileTransport,
+    RecordedPeerTick,
+    RosterChangeKind,
+    SpoolEnd,
+};
 
 use crate::args::ReplayArgs;
 use crate::json::Json;
-use crate::report::{Failure, Outcome};
+use crate::report::{
+    Failure,
+    Outcome,
+};
 
 /// Runs `crcbl replay`.
 pub fn run(args: &ReplayArgs) -> Result<Outcome, Failure> {
@@ -319,7 +330,10 @@ mod tests {
     use crcbl::core::TickId;
     use crcbl::net::ConsoleSet;
     use crcbl_store::replay::ReplayWriter;
-    use crcbl_store::{MemoryStorage, StorageSource};
+    use crcbl_store::{
+        MemoryStorage,
+        StorageSource,
+    };
     use std::path::PathBuf;
 
     #[test]
@@ -418,7 +432,10 @@ mod tests {
     #[test]
     fn replay_command_reports_the_peer_track() {
         use crcbl::net::PlayerId;
-        use crcbl_store::replay::{RecordedPeerFrames, RecordedRosterChange};
+        use crcbl_store::replay::{
+            RecordedPeerFrames,
+            RecordedRosterChange,
+        };
 
         let frames = |peer, count: u64, dropped| RecordedPeerFrames {
             peer,

@@ -57,9 +57,23 @@
 use std::collections::HashMap;
 
 use crcbl_hal::{
-    BufferDesc, BufferHandle, BufferUsage, Device, Format, HalError, ImageDesc, ImageHandle,
-    ImageSubresourceRange, ImageType, ImageUsage, ImageViewDesc, ImageViewHandle, ImageViewType,
-    MemoryLocation, QueueHandle, ResourceState,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    Device,
+    Format,
+    HalError,
+    ImageDesc,
+    ImageHandle,
+    ImageSubresourceRange,
+    ImageType,
+    ImageUsage,
+    ImageViewDesc,
+    ImageViewHandle,
+    ImageViewType,
+    MemoryLocation,
+    QueueHandle,
+    ResourceState,
 };
 
 /// Frames a pooled resource may go unused before it is destroyed.
@@ -539,7 +553,10 @@ impl TransientPool {
 mod tests {
     use super::*;
     use crcbl_hal::null::NullInstance;
-    use crcbl_hal::{DeviceDesc, Instance};
+    use crcbl_hal::{
+        DeviceDesc,
+        Instance,
+    };
 
     fn device() -> Box<dyn Device> {
         let instance = NullInstance::gpu_driven();

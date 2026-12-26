@@ -24,16 +24,46 @@ use std::sync::Arc;
 
 use crate::role::KeptPanel;
 use crate::{
-    DisplayMode, LogicalSize, PanelAnchor, PanelDesc, PanelKeyboard, PanelLayer, Reserve, Shell,
-    ShellError, ShellEvent, WindowConfiguration, WindowId,
+    DisplayMode,
+    LogicalSize,
+    PanelAnchor,
+    PanelDesc,
+    PanelKeyboard,
+    PanelLayer,
+    Reserve,
+    Shell,
+    ShellError,
+    ShellEvent,
+    WindowConfiguration,
+    WindowId,
 };
 
-use super::ffi::{self, WlProxy};
-use super::owed::{Geometry, OwedPanel, PanelReply, WindowFacts};
-use super::present::{self, Region};
-use super::protocol::layer_shell::{zwlr_layer_shell_v1, zwlr_layer_surface_v1};
-use super::protocol::wayland::{wl_region, wl_surface};
-use super::{WaylandShell, round_logical};
+use super::ffi::{
+    self,
+    WlProxy,
+};
+use super::owed::{
+    Geometry,
+    OwedPanel,
+    PanelReply,
+    WindowFacts,
+};
+use super::present::{
+    self,
+    Region,
+};
+use super::protocol::layer_shell::{
+    zwlr_layer_shell_v1,
+    zwlr_layer_surface_v1,
+};
+use super::protocol::wayland::{
+    wl_region,
+    wl_surface,
+};
+use super::{
+    WaylandShell,
+    round_logical,
+};
 
 /// `zwlr_layer_shell_v1` 4 is the lowest version with
 /// [`PanelKeyboard::OnDemand`]'s `on_demand` interactivity. 5 adds only
@@ -379,8 +409,21 @@ impl WaylandShell {
 
 #[cfg(test)]
 mod tests {
-    use super::{anchor_of, exclusive_zone, keyboard_of, layer_of, layer_size};
-    use crate::{LogicalSize, PanelAnchor, PanelDesc, PanelKeyboard, PanelLayer, Reserve};
+    use super::{
+        anchor_of,
+        exclusive_zone,
+        keyboard_of,
+        layer_of,
+        layer_size,
+    };
+    use crate::{
+        LogicalSize,
+        PanelAnchor,
+        PanelDesc,
+        PanelKeyboard,
+        PanelLayer,
+        Reserve,
+    };
 
     const BAR: LogicalSize = LogicalSize::new(0.0, 30.0);
 

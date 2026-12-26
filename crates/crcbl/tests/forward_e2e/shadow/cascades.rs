@@ -2,7 +2,14 @@
 //! cascade debug overlay checks.
 
 use super::harness::{
-    ShadowFrame, ShadowScene, band_brightness, difference, render_scene, render_shadowed, sun, tile,
+    ShadowFrame,
+    ShadowScene,
+    band_brightness,
+    difference,
+    render_scene,
+    render_shadowed,
+    sun,
+    tile,
 };
 use crate::mesh_scene::MESH_EXTENT;
 

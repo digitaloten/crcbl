@@ -148,7 +148,12 @@ mod tests {
     /// table.
     #[test]
     fn a_grid_moves_to_the_adjacent_cell_and_stops_at_its_edges() {
-        use Direction::{Down, Left, Right, Up};
+        use Direction::{
+            Down,
+            Left,
+            Right,
+            Up,
+        };
         let cells = grid();
         let table: &[(&str, [Option<&str>; 4])] = &[
             //        up          right       down        left

@@ -8,13 +8,25 @@
 use std::time::Instant;
 
 use crcbl::core::rand::hash_u64;
-use crcbl::jobs::{Pool, PoolStats, default_spawner};
+use crcbl::jobs::{
+    Pool,
+    PoolStats,
+    default_spawner,
+};
 
 use crate::args::BenchArgs;
 use crate::json::Json;
-use crate::report::{Failure, Outcome};
+use crate::report::{
+    Failure,
+    Outcome,
+};
 
-use super::{base_environment, environment_line, nanos, timing};
+use super::{
+    base_environment,
+    environment_line,
+    nanos,
+    timing,
+};
 
 /// The seed every `jobs` run builds its items from.
 ///
@@ -313,7 +325,10 @@ fn pool_fields(stats: PoolStats) -> Vec<(&'static str, Json)> {
 mod tests {
     use super::*;
     use crate::args::{
-        BenchScenario, DEFAULT_BENCH_BODIES, DEFAULT_BENCH_ENTITIES, DEFAULT_BENCH_EXTENT,
+        BenchScenario,
+        DEFAULT_BENCH_BODIES,
+        DEFAULT_BENCH_ENTITIES,
+        DEFAULT_BENCH_EXTENT,
         DEFAULT_BENCH_TICKS,
     };
     use crate::bench::profile;

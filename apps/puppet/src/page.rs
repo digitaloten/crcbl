@@ -35,7 +35,10 @@
 //! offscreen ring at whatever `--size` asked for.
 
 use crcbl::ui::draw_list::DrawList;
-use crcbl::ui::readout::{ReadoutPanel, ReadoutRow};
+use crcbl::ui::readout::{
+    ReadoutPanel,
+    ReadoutRow,
+};
 use crcbl::ui::text::FontAtlas;
 
 use crate::game::RenderState;
@@ -130,7 +133,10 @@ pub fn draw(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl::math::{DVec3, Vec2};
+    use crcbl::math::{
+        DVec3,
+        Vec2,
+    };
     use crcbl::ui::readout::NATURAL_SCALE;
     use crcbl::ui::widget::NATURAL_FONT_SIZE;
 
@@ -143,7 +149,13 @@ mod tests {
     /// longest words the label table has for these bindings — the widest line
     /// the page is ever handed.
     fn generic_pad_prompt() -> String {
-        use crcbl::input::{GamepadEvent, GamepadId, GamepadSnapshot, PadButton, PadKind};
+        use crcbl::input::{
+            GamepadEvent,
+            GamepadId,
+            GamepadSnapshot,
+            PadButton,
+            PadKind,
+        };
         let mut actions = crate::bindings::action_map();
         let mut snapshot = GamepadSnapshot::neutral(PadKind::Generic);
         snapshot.buttons.insert(PadButton::South);

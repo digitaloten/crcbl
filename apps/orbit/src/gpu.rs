@@ -28,7 +28,14 @@
 //! begin-frame → graph → compile → present. What is left here is this sample's name, its
 //! clear colour, and the forwards the engine's macros resolve against.
 
-use crcbl::engine::{FrameOutcome, GpuContext, GpuContextDesc, GpuError, GpuOptions, PageBundle};
+use crcbl::engine::{
+    FrameOutcome,
+    GpuContext,
+    GpuContextDesc,
+    GpuError,
+    GpuOptions,
+    PageBundle,
+};
 use crcbl::ui::draw_list::DrawList;
 use crcbl::ui::menu::MenuSkin;
 use crcbl::ui::text::FontAtlas;

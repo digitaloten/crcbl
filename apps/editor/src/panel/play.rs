@@ -40,10 +40,21 @@
 
 use std::collections::BTreeMap;
 
-use crcbl::registry::{ParamKind, PlayAction, PlayArg, PlayControls};
-use crcbl::ui::tree::{NodeKey, Ui};
+use crcbl::registry::{
+    ParamKind,
+    PlayAction,
+    PlayArg,
+    PlayControls,
+};
+use crcbl::ui::tree::{
+    NodeKey,
+    Ui,
+};
 
-use crate::document::{Document, EditError};
+use crate::document::{
+    Document,
+    EditError,
+};
 
 /// Where one choice of one action is kept: the controls' system, the
 /// action's index and the parameter's index.

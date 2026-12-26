@@ -10,7 +10,13 @@ use std::time::Duration;
 
 use super::*;
 use crate::{
-    Clock, ConditionSimulator, InMemoryTransport, ManualClock, Message, SimConditions, Transport,
+    Clock,
+    ConditionSimulator,
+    InMemoryTransport,
+    ManualClock,
+    Message,
+    SimConditions,
+    Transport,
     TransportError,
 };
 

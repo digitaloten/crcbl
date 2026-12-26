@@ -8,8 +8,21 @@
 //! tangent scaling has an effect, and a spline on a rotation whose unnormalized
 //! result is measurably short.
 
-use crcbl_anim::{Channel, Clip, Interpolation, Joint, Pose, Skeleton, Track, Trs};
-use glam::{Mat4, Quat, Vec3};
+use crcbl_anim::{
+    Channel,
+    Clip,
+    Interpolation,
+    Joint,
+    Pose,
+    Skeleton,
+    Track,
+    Trs,
+};
+use glam::{
+    Mat4,
+    Quat,
+    Vec3,
+};
 
 /// A skeleton of `count` unparented joints, each resting at the identity.
 fn loose_joints(count: usize) -> Skeleton {

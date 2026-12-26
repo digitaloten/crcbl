@@ -67,10 +67,20 @@
 
 use std::borrow::Cow;
 
-use crcbl_reflect::{Snapshot, Value};
+use crcbl_reflect::{
+    Snapshot,
+    Value,
+};
 
-use super::{EditCommand, SystemRow};
-use crate::scn::{EntityName, NameError, SceneEntityId};
+use super::{
+    EditCommand,
+    SystemRow,
+};
+use crate::scn::{
+    EntityName,
+    NameError,
+    SceneEntityId,
+};
 
 /// The wire version this build writes and the one it reads.
 ///

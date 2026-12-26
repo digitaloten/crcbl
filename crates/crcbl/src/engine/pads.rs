@@ -43,7 +43,11 @@
 
 use std::collections::BTreeMap;
 
-use crcbl_input::{GamepadEvent, GamepadId, PadKind};
+use crcbl_input::{
+    GamepadEvent,
+    GamepadId,
+    PadKind,
+};
 
 /// A source of [`GamepadEvent`]s, polled once a frame.
 ///

@@ -82,20 +82,44 @@ use core::time::Duration;
 use std::sync::Arc;
 
 use crcbl_hal::{
-    CommandBufferHandle, CompositeAlpha, Format, HalError, ImageHandle, ImageViewHandle,
-    PresentMode, SurfaceError, SwapchainDesc,
+    CommandBufferHandle,
+    CompositeAlpha,
+    Format,
+    HalError,
+    ImageHandle,
+    ImageViewHandle,
+    PresentMode,
+    SurfaceError,
+    SwapchainDesc,
 };
-use windows::Win32::Foundation::{CloseHandle, HANDLE, WAIT_OBJECT_0, WAIT_TIMEOUT};
+use windows::Win32::Foundation::{
+    CloseHandle,
+    HANDLE,
+    WAIT_OBJECT_0,
+    WAIT_TIMEOUT,
+};
 use windows::Win32::Graphics::Direct3D12::{
-    D3D12_REQ_TEXTURE2D_U_OR_V_DIMENSION, ID3D12CommandQueue, ID3D12Device, ID3D12Resource,
+    D3D12_REQ_TEXTURE2D_U_OR_V_DIMENSION,
+    ID3D12CommandQueue,
+    ID3D12Device,
+    ID3D12Resource,
 };
 use windows::Win32::Graphics::Dxgi::Common::{
-    DXGI_ALPHA_MODE, DXGI_ALPHA_MODE_IGNORE, DXGI_ALPHA_MODE_PREMULTIPLIED,
+    DXGI_ALPHA_MODE,
+    DXGI_ALPHA_MODE_IGNORE,
+    DXGI_ALPHA_MODE_PREMULTIPLIED,
 };
 use windows::Win32::Graphics::Dxgi::{
-    DXGI_ERROR_DEVICE_REMOVED, DXGI_ERROR_DEVICE_RESET, DXGI_MWA_NO_ALT_ENTER, DXGI_PRESENT,
-    DXGI_PRESENT_ALLOW_TEARING, DXGI_SWAP_CHAIN_FLAG, DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING,
-    DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT, IDXGIFactory4, IDXGISwapChain3,
+    DXGI_ERROR_DEVICE_REMOVED,
+    DXGI_ERROR_DEVICE_RESET,
+    DXGI_MWA_NO_ALT_ENTER,
+    DXGI_PRESENT,
+    DXGI_PRESENT_ALLOW_TEARING,
+    DXGI_SWAP_CHAIN_FLAG,
+    DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING,
+    DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT,
+    IDXGIFactory4,
+    IDXGISwapChain3,
 };
 use windows::Win32::System::Threading::WaitForSingleObjectEx;
 use windows::core::Interface;
@@ -104,8 +128,14 @@ use crate::conv;
 use crate::debug;
 use crate::handle::Owned;
 use crate::instance::SurfaceWindow;
-use crate::present::{self, PresentLedger};
-use crcbl_dcomp::{Binding, swap_chain_desc};
+use crate::present::{
+    self,
+    PresentLedger,
+};
+use crcbl_dcomp::{
+    Binding,
+    swap_chain_desc,
+};
 
 /// What a swapchain handle resolves to.
 #[derive(Debug)]
@@ -748,22 +778,57 @@ mod tests {
 
     use crcbl_core::SurfaceTarget;
     use crcbl_hal::{
-        Barriers, BufferDesc, BufferHandle, BufferImageCopy, BufferUsage, ClearValue,
-        ColorAttachment, CommandEncoderDesc, CompositeAlpha, Device as _, Extent3d, ImageAspect,
-        ImageBarrier, ImageSubresourceLayers, ImageSubresourceRange, Instance as _, LoadOp,
-        MemoryLocation, Offset3d, PresentInfo, QueueKind, ReadbackDesc, Rect2d, RenderPassDesc,
-        ResourceState, StoreOp, SubmitInfo, SurfaceCaps, SurfaceHandle, SwapchainDesc,
+        Barriers,
+        BufferDesc,
+        BufferHandle,
+        BufferImageCopy,
+        BufferUsage,
+        ClearValue,
+        ColorAttachment,
+        CommandEncoderDesc,
+        CompositeAlpha,
+        Device as _,
+        Extent3d,
+        ImageAspect,
+        ImageBarrier,
+        ImageSubresourceLayers,
+        ImageSubresourceRange,
+        Instance as _,
+        LoadOp,
+        MemoryLocation,
+        Offset3d,
+        PresentInfo,
+        QueueKind,
+        ReadbackDesc,
+        Rect2d,
+        RenderPassDesc,
+        ResourceState,
+        StoreOp,
+        SubmitInfo,
+        SurfaceCaps,
+        SurfaceHandle,
+        SwapchainDesc,
         SwapchainHandle,
     };
     use windows::Win32::Foundation::HWND;
     use windows::Win32::UI::WindowsAndMessaging::{
-        CreateWindowExW, DestroyWindow, SW_SHOWNOACTIVATE, ShowWindow, WINDOW_EX_STYLE,
-        WS_EX_NOREDIRECTIONBITMAP, WS_EX_TOOLWINDOW, WS_POPUP,
+        CreateWindowExW,
+        DestroyWindow,
+        SW_SHOWNOACTIVATE,
+        ShowWindow,
+        WINDOW_EX_STYLE,
+        WS_EX_NOREDIRECTIONBITMAP,
+        WS_EX_TOOLWINDOW,
+        WS_POPUP,
     };
     use windows::core::PCWSTR;
 
     use crate::device::Dx12Device;
-    use crate::device::tests::{drain, open_device, readback_buffer};
+    use crate::device::tests::{
+        drain,
+        open_device,
+        readback_buffer,
+    };
     use crate::instance::tests::pinned_adapter;
 
     /// The window and swapchain size. Small, because nothing looks at the

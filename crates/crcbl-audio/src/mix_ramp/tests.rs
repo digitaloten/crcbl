@@ -1,9 +1,24 @@
 use crate::itd::ITD_RAMP_FRAMES;
 use crate::itd::tests::{
-    BLOCK, MEASURE_FROM, PERIOD, STEP_MARGIN, digest, largest_step, tone, tone_slope,
+    BLOCK,
+    MEASURE_FROM,
+    PERIOD,
+    STEP_MARGIN,
+    digest,
+    largest_step,
+    tone,
+    tone_slope,
 };
-use crate::mixer::{Mixer, Voice, VoiceMix};
-use crate::{AudioSource, CHANNELS, INTERNAL_SAMPLE_RATE};
+use crate::mixer::{
+    Mixer,
+    Voice,
+    VoiceMix,
+};
+use crate::{
+    AudioSource,
+    CHANNELS,
+    INTERNAL_SAMPLE_RATE,
+};
 
 /// The frame the mix changes at, a block boundary.
 const CHANGE_FRAME: usize = 8 * BLOCK;

@@ -14,15 +14,28 @@
 //! and end as soon as what they wait for arrives.
 
 use std::io;
-use std::net::{Ipv4Addr, SocketAddr, UdpSocket};
+use std::net::{
+    Ipv4Addr,
+    SocketAddr,
+    UdpSocket,
+};
 use std::num::NonZeroU16;
 use std::thread;
-use std::time::{Duration, Instant};
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use super::browser::Hosts;
-use super::wire::{Announcement, encode_query};
+use super::wire::{
+    Announcement,
+    encode_query,
+};
 use super::*;
-use crate::{ManualClock, ProtocolCompatibility};
+use crate::{
+    ManualClock,
+    ProtocolCompatibility,
+};
 
 const PROTOCOL: u32 = 0x4352_4342;
 

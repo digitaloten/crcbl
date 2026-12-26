@@ -14,15 +14,44 @@
 //! without the wind, which every one of those claims avoids by reading only the
 //! calm half, where the lean is exactly zero.
 
-use crcbl::render::grass::placement::{self, Blade};
-use crcbl::render::grass::{BladeLod, BladeLook, BladeStyle, BladeType, Clumping, GrassField};
-use crcbl::screenshot::{MEADOW_BLADE_LOD, MEADOW_PATH_HALF_WIDTH, MeadowWind, Scene};
-use crcbl::shaders::grass::{DEFAULT_SHELLS, GrassInstance, INSTANCE_STRIDE};
+use crcbl::render::grass::placement::{
+    self,
+    Blade,
+};
+use crcbl::render::grass::{
+    BladeLod,
+    BladeLook,
+    BladeStyle,
+    BladeType,
+    Clumping,
+    GrassField,
+};
+use crcbl::screenshot::{
+    MEADOW_BLADE_LOD,
+    MEADOW_PATH_HALF_WIDTH,
+    MeadowWind,
+    Scene,
+};
+use crcbl::shaders::grass::{
+    DEFAULT_SHELLS,
+    GrassInstance,
+    INSTANCE_STRIDE,
+};
 use crcbl_golden::Image;
 
 use super::EXTENT;
-use super::grass::{Slot, cells_of, frame_of, generated};
-use super::grass_shells::{CLAIM_EXTENT, differing_in, frame_with, meadow_with};
+use super::grass::{
+    Slot,
+    cells_of,
+    frame_of,
+    generated,
+};
+use super::grass_shells::{
+    CLAIM_EXTENT,
+    differing_in,
+    frame_with,
+    meadow_with,
+};
 
 /// The anti-vacuity colour count for [`Scene::MeadowBlades`]: a lit hillside of
 /// shaded, clump-coloured blades over an earth plate under a sky.

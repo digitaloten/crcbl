@@ -13,11 +13,19 @@ use crate::app::rig_hold::Part;
 use crcbl::assets::MemorySource;
 use crcbl::math::DVec3;
 use crcbl_scene::gltf_fixture::{
-    BIN_CHUNK_BUFFER, glb, rigged_bin, rigged_json, triangle_bin, triangle_json,
+    BIN_CHUNK_BUFFER,
+    glb,
+    rigged_bin,
+    rigged_json,
+    triangle_bin,
+    triangle_json,
 };
 
 use crate::app::instances::Desc;
-use crate::document::mesh_tests::{TRIANGLE, props};
+use crate::document::mesh_tests::{
+    TRIANGLE,
+    props,
+};
 
 const RIG: &str = "props/rig.glb";
 

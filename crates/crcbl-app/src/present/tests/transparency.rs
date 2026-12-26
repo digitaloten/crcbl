@@ -155,7 +155,11 @@ fn a_transparent_window_presents_premultiplied_across_reconfigures() {
 #[test]
 fn a_transparent_window_no_adapter_can_composite_is_refused_by_name() {
     use crcbl_hal::AdapterId;
-    use crcbl_hal::null::{NullInstance, ObjectKind, Recorder};
+    use crcbl_hal::null::{
+        NullInstance,
+        ObjectKind,
+        Recorder,
+    };
 
     let opaque = vec![CompositeAlpha::Opaque];
     let both = vec![CompositeAlpha::Opaque, CompositeAlpha::PreMultiplied];

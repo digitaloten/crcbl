@@ -13,11 +13,20 @@ use std::path::PathBuf;
 use crcbl::scene_mesh::MESHES;
 use crcbl::scene_physics::BODIES;
 
-use super::assets::{pixel_of, row_of};
+use super::assets::{
+    pixel_of,
+    row_of,
+};
 use super::clipboard::leaf_field;
-use super::files::{chord, type_and_enter};
+use super::files::{
+    chord,
+    type_and_enter,
+};
 use crate::document::mesh_tests::TRIANGLE;
-use crate::document::origin_tests::{game, tree};
+use crate::document::origin_tests::{
+    game,
+    tree,
+};
 
 /// The frames each editor here may run: enough for every step's clicks and
 /// drags, and for the fall.

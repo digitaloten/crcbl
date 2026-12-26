@@ -7,12 +7,29 @@
 //! y parts — plus the spring, the motor, the two soft zones ([`crate::joint`]'s
 //! soft zones) and the two limits about the axis.
 
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
-use super::math::{self, make_soft};
-use super::{Common, Impulses, Prepared as Joint, Velocities, limit_bias, motion, soft_zone};
+use super::math::{
+    self,
+    make_soft,
+};
+use super::{
+    Common,
+    Impulses,
+    Prepared as Joint,
+    Velocities,
+    limit_bias,
+    motion,
+    soft_zone,
+};
 use crate::components::RigidBody;
-use crate::contact::solver::{Softness, SolverBody};
+use crate::contact::solver::{
+    Softness,
+    SolverBody,
+};
 use crate::joint::RevoluteJoint;
 
 #[derive(Clone, Copy, Debug)]

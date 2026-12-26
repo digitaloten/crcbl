@@ -18,8 +18,15 @@ use std::collections::VecDeque;
 
 use glam::Vec2;
 
-use crcbl_core::log::console::{CONSOLE_RING_LINES, CONSOLE_TARGET, Record};
-use crcbl_core::log::{Level, LevelFilter};
+use crcbl_core::log::console::{
+    CONSOLE_RING_LINES,
+    CONSOLE_TARGET,
+    Record,
+};
+use crcbl_core::log::{
+    Level,
+    LevelFilter,
+};
 
 use crate::text::FontAtlas;
 

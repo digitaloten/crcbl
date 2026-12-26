@@ -1,13 +1,22 @@
 //! Swapchain lifecycle and presentation methods for [`WebGpuDevice`].
 
 use crcbl_hal::{
-    AcquiredFrame, HalError, ImageHandle, ImageViewHandle, PresentInfo, SurfaceError,
-    SwapchainDesc, SwapchainHandle,
+    AcquiredFrame,
+    HalError,
+    ImageHandle,
+    ImageViewHandle,
+    PresentInfo,
+    SurfaceError,
+    SwapchainDesc,
+    SwapchainHandle,
 };
 
 use super::checks::check_swapchain_extent;
 use super::device::WebGpuDevice;
-use super::tracking::{ImageState, SwapchainState};
+use super::tracking::{
+    ImageState,
+    SwapchainState,
+};
 
 impl WebGpuDevice {
     pub(super) fn create_swapchain_impl(

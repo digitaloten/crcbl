@@ -5,9 +5,15 @@ use crcbl::screenshot::Scene;
 use crcbl_golden::Image;
 
 use super::{
-    ClaimFrame, EXTENT, block_brightness, block_channel, block_pixels,
-    draw_scene_and_match_its_golden, draw_scene_and_match_its_golden_measuring,
-    draw_scene_on_every_geometry_path, draw_scene_on_every_geometry_path_measuring,
+    ClaimFrame,
+    EXTENT,
+    block_brightness,
+    block_channel,
+    block_pixels,
+    draw_scene_and_match_its_golden,
+    draw_scene_and_match_its_golden_measuring,
+    draw_scene_on_every_geometry_path,
+    draw_scene_on_every_geometry_path_measuring,
 };
 
 /// The anti-vacuity floor for [`Scene::AlphaMask`].

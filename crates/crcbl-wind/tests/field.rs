@@ -17,10 +17,21 @@ use std::path::Path;
 use crcbl_assets::MemorySource;
 use crcbl_phys::WindQuery;
 use crcbl_wind::{
-    Beaufort, DirectionLayer, IntensityLayer, LayerGrid, ScrollOffset, UNITS_PER_METRE, Weather,
-    WindField, load_direction_layer, load_intensity_layer,
+    Beaufort,
+    DirectionLayer,
+    IntensityLayer,
+    LayerGrid,
+    ScrollOffset,
+    UNITS_PER_METRE,
+    Weather,
+    WindField,
+    load_direction_layer,
+    load_intensity_layer,
 };
-use glam::{DVec2, DVec3};
+use glam::{
+    DVec2,
+    DVec3,
+};
 
 // The generator the committed layers came out of, for the constants that say
 // what those layers describe — where the hollow is, and at what scale each
@@ -32,7 +43,10 @@ use glam::{DVec2, DVec3};
 mod authored;
 
 use authored::{
-    DIRECTION_METRES_PER_TEXEL, INTENSITY_METRES_PER_TEXEL, INTENSITY_TEXELS, SHELTER_CENTRE,
+    DIRECTION_METRES_PER_TEXEL,
+    INTENSITY_METRES_PER_TEXEL,
+    INTENSITY_TEXELS,
+    SHELTER_CENTRE,
 };
 
 /// The tick the whole suite runs at.

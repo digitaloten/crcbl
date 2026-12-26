@@ -35,9 +35,19 @@
 use core::ops::Range;
 
 use skrifa::GlyphId;
-use unicode_bidi::{BidiClass, Level, ParagraphBidiInfo, bidi_class, level};
+use unicode_bidi::{
+    BidiClass,
+    Level,
+    ParagraphBidiInfo,
+    bidi_class,
+    level,
+};
 
-use super::faces::{Faces, FontSource, Glyph};
+use super::faces::{
+    Faces,
+    FontSource,
+    Glyph,
+};
 use crate::ImageError;
 use crate::svg::style::TextStyle;
 use crate::svg::unsupported;

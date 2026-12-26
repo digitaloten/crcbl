@@ -11,7 +11,10 @@
 //! it goes into a `String`, for the same reason `crcbl-hal` does it: the
 //! alternative is losing it or leaking `xcb_generic_error_t` into every caller.
 
-use crate::{ShellBackend, WindowId};
+use crate::{
+    ShellBackend,
+    WindowId,
+};
 
 /// A shell operation failed.
 #[derive(Debug, crcbl_error::Error)]

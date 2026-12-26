@@ -44,13 +44,20 @@
 
 use crcbl::math::Vec3;
 use crcbl::render::orbit::PITCH_MAX_RADIANS;
-use crcbl::render::{Camera, OrbitCamera, Projection};
+use crcbl::render::{
+    Camera,
+    OrbitCamera,
+    Projection,
+};
 
 pub mod walker;
 
 use walker::Walker;
 
-use crate::map::{MAX_PLOTS, Map};
+use crate::map::{
+    MAX_PLOTS,
+    Map,
+};
 use crate::tower::TowerView;
 
 /// The action map context the camera's movement keys are in, pushed while the

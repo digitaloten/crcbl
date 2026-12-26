@@ -34,10 +34,22 @@
 //! under a tolerance and everything else exactly.
 
 use crcbl_shaders::grass::{
-    CLUMP_UNITS, FACING_SALT, SIZE_SALT, TINT_SALT, accepts, clump_of, hash, kept_far, unit_pair,
+    CLUMP_UNITS,
+    FACING_SALT,
+    SIZE_SALT,
+    TINT_SALT,
+    accepts,
+    clump_of,
+    hash,
+    kept_far,
+    unit_pair,
 };
 
-use super::field::{CELLS_PER_TILE, GrassField, SLOT_CAPACITY};
+use super::field::{
+    CELLS_PER_TILE,
+    GrassField,
+    SLOT_CAPACITY,
+};
 
 /// One blade, as the CPU places it.
 ///
@@ -193,8 +205,15 @@ pub fn cover_at(field: &GrassField, x: f32, z: f32) -> Option<f32> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::grass::field::tests::{flat_cover, flat_ground, one_blade};
-    use crate::grass::field::{BladeType, CoverMap};
+    use crate::grass::field::tests::{
+        flat_cover,
+        flat_ground,
+        one_blade,
+    };
+    use crate::grass::field::{
+        BladeType,
+        CoverMap,
+    };
 
     fn field_with(cover: CoverMap, blades: Vec<BladeType>) -> GrassField {
         GrassField::new(

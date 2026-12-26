@@ -15,14 +15,34 @@ mod corpus;
 mod replies;
 
 use crcbl_hal::{
-    AdapterId, AdapterInfo, BackendKind, CompositeAlpha, DeviceCaps, DeviceType, Features, Format,
-    Limits, PresentMode, ReadbackHandle, SurfaceCaps,
+    AdapterId,
+    AdapterInfo,
+    BackendKind,
+    CompositeAlpha,
+    DeviceCaps,
+    DeviceType,
+    Features,
+    Format,
+    Limits,
+    PresentMode,
+    ReadbackHandle,
+    SurfaceCaps,
 };
 use crcbl_webgpu::reply::SurfaceCapsFailure;
-use crcbl_webgpu::{DecodeError, Reply, ReplyReader, ReplyWriter, decode_replies, tag};
+use crcbl_webgpu::{
+    DecodeError,
+    Reply,
+    ReplyReader,
+    ReplyWriter,
+    decode_replies,
+    tag,
+};
 
 use corpus::handle;
-use replies::{encode_all_replies, every_reply};
+use replies::{
+    encode_all_replies,
+    every_reply,
+};
 
 /// One edit to a baseline value, for the suites that walk a record field by
 /// field.

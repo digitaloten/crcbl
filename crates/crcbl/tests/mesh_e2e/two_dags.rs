@@ -49,16 +49,45 @@
 //!
 //! [`Capacities`]: crcbl::render::scene::Capacities
 
-use crate::harness::{Headless, poisoned};
-use crate::lod::selected_level;
-use crate::mesh_scene::{place, place_cube, render_mesh};
-use crcbl::hal::{
-    Barriers, BufferBarrier, BufferCopy, BufferDesc, BufferHandle, BufferUsage, CommandEncoderDesc,
-    Features, MemoryLocation, ResourceState, SubmitInfo,
+use crate::harness::{
+    Headless,
+    poisoned,
 };
-use crcbl::math::{Mat4, Vec3};
-use crcbl::render::scene::{DEMO_DUNES, DEMO_UNTINTED, SceneDesc};
-use crcbl::render::{Camera, ClusterRange, ForwardRenderer, Projection, TransientPool};
+use crate::lod::selected_level;
+use crate::mesh_scene::{
+    place,
+    place_cube,
+    render_mesh,
+};
+use crcbl::hal::{
+    Barriers,
+    BufferBarrier,
+    BufferCopy,
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    CommandEncoderDesc,
+    Features,
+    MemoryLocation,
+    ResourceState,
+    SubmitInfo,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
+use crcbl::render::scene::{
+    DEMO_DUNES,
+    DEMO_UNTINTED,
+    SceneDesc,
+};
+use crcbl::render::{
+    Camera,
+    ClusterRange,
+    ForwardRenderer,
+    Projection,
+    TransientPool,
+};
 use crcbl::shaders::dunes::DUNES_EXTENT;
 
 /// [`crcbl::render::scene::demo`] with its DAG appended a second time, and the

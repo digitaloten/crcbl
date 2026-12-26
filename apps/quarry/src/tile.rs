@@ -35,7 +35,11 @@
 //! same coordinates and therefore the same heights — by construction, with no
 //! stitching pass and nothing to keep in sync.
 
-use crcbl::scene::{Simplified, SimplifyError, simplify};
+use crcbl::scene::{
+    Simplified,
+    SimplifyError,
+    simplify,
+};
 
 use crate::face::height_at;
 

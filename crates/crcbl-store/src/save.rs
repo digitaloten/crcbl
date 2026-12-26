@@ -51,7 +51,10 @@ use std::path::Path;
 use crcbl_core::TickId;
 use crcbl_net::types::SectorId;
 
-use crate::{StorageError, StorageSource};
+use crate::{
+    StorageError,
+    StorageSource,
+};
 
 mod migrate;
 

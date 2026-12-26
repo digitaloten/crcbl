@@ -37,14 +37,30 @@
 //! the refusal is reported with the rule in it rather than silently rewritten.
 
 use std::fmt;
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
-use crcbl::assets::{DirSource, MemorySource};
-use crcbl::math::{Mat4, Vec3};
+use crcbl::assets::{
+    DirSource,
+    MemorySource,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
 use crcbl::render::cull::Aabb;
 use crcbl::scene::GltfScene;
-use crcbl::scene::gltf_render::{RenderScene, Skip};
-use crcbl::scene_rig::{Skinned, reserve_for_skinning, skinned_of};
+use crcbl::scene::gltf_render::{
+    RenderScene,
+    Skip,
+};
+use crcbl::scene_rig::{
+    Skinned,
+    reserve_for_skinning,
+    skinned_of,
+};
 use crcbl::store::StorageError;
 
 /// A document that loaded: what to draw, where it is, and what was lost.

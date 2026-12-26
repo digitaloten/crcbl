@@ -40,20 +40,51 @@
 
 use crcbl::core::input::KeyCode;
 use crcbl::engine::{
-    Booted, Clock as ClockSource, FrameInfo, HostedGame, PointerUpdate, RunSummary, open_window,
+    Booted,
+    Clock as ClockSource,
+    FrameInfo,
+    HostedGame,
+    PointerUpdate,
+    RunSummary,
+    open_window,
     wait_for_configure,
 };
 use crcbl::prelude::*;
-use crcbl::render::{DebugView, EffectRequest, Flyer, RenderEffects};
-use crcbl::shell::{PointerMode, WindowDesc, WindowId};
+use crcbl::render::{
+    DebugView,
+    EffectRequest,
+    Flyer,
+    RenderEffects,
+};
+use crcbl::shell::{
+    PointerMode,
+    WindowDesc,
+    WindowId,
+};
 use crcbl::ui::draw_list::DrawList;
 
 use crate::args::Options;
-use crate::filter::{self, Knobs, Step};
-use crate::gpu::{Gpu, Paths, ShadowCost};
-use crate::menu::{self, CameraMode, Menus, SundialAction};
+use crate::filter::{
+    self,
+    Knobs,
+    Step,
+};
+use crate::gpu::{
+    Gpu,
+    Paths,
+    ShadowCost,
+};
+use crate::menu::{
+    self,
+    CameraMode,
+    Menus,
+    SundialAction,
+};
 use crate::plaza;
-use crate::sun::{Clock, Sky};
+use crate::sun::{
+    Clock,
+    Sky,
+};
 
 /// How often [`Sundial::log_heartbeat`] logs, in ticks.
 ///
@@ -795,7 +826,10 @@ crcbl::impl_pending_loop!(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::sun::{FIXTURE_TICK, SCRUB_STEP};
+    use crate::sun::{
+        FIXTURE_TICK,
+        SCRUB_STEP,
+    };
 
     /// **Every key this sample binds is spelled in the usage text**, and no two
     /// bindings take the same key.

@@ -82,14 +82,43 @@
 
 use std::path::PathBuf;
 
-use crcbl::hal::{AdapterInfo, DeviceCaps, Features, Format, GeometryPath};
+use crcbl::hal::{
+    AdapterInfo,
+    DeviceCaps,
+    Features,
+    Format,
+    GeometryPath,
+};
 use crcbl::math::Vec3;
-use crcbl::render::{Camera, EffectRequest, ForwardRenderer, OrbitCamera, RenderEffects};
-use crcbl::screenshot::{ForwardScene, OffscreenError, OffscreenSetup};
-use crcbl_golden::{ChannelOrder, Golden, Image, Tolerance};
+use crcbl::render::{
+    Camera,
+    EffectRequest,
+    ForwardRenderer,
+    OrbitCamera,
+    RenderEffects,
+};
+use crcbl::screenshot::{
+    ForwardScene,
+    OffscreenError,
+    OffscreenSetup,
+};
+use crcbl_golden::{
+    ChannelOrder,
+    Golden,
+    Image,
+    Tolerance,
+};
 use crcbl_sample_test::Block;
 use crcbl_shard::{
-    DEFAULT_SEED, DEFAULT_TICK_HZ, EXPOSURE, Game, Iso, RenderState, camera, light, zone,
+    DEFAULT_SEED,
+    DEFAULT_TICK_HZ,
+    EXPOSURE,
+    Game,
+    Iso,
+    RenderState,
+    camera,
+    light,
+    zone,
 };
 
 /// The extent the checked-in goldens are blessed at.

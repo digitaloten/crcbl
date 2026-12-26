@@ -51,11 +51,23 @@
 //! [`open_target`] check the text at that boundary, before anything is
 //! written or read.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
-use crate::assets::{DirSource, MemorySource};
+use crate::assets::{
+    DirSource,
+    MemorySource,
+};
 
-use super::{Document, EditError, asset_root, load, ownership};
+use super::{
+    Document,
+    EditError,
+    asset_root,
+    load,
+    ownership,
+};
 use crate::scene::edit::UndoLog;
 
 /// The name a new scene's header carries: what Ctrl+N makes, before anything

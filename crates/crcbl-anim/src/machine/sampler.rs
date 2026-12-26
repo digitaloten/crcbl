@@ -1,9 +1,24 @@
 //! The client's half: a [`MachineState`] it was sent becomes a pose.
 
-use super::asset::{MAX_PARAMETERS, Motion};
-use super::{Machine, MachineState, StateId};
-use crate::blend::{blend_into, locate, sample_at_phase, sample_located};
-use crate::{Pose, Skeleton};
+use super::asset::{
+    MAX_PARAMETERS,
+    Motion,
+};
+use super::{
+    Machine,
+    MachineState,
+    StateId,
+};
+use crate::blend::{
+    blend_into,
+    locate,
+    sample_at_phase,
+    sample_located,
+};
+use crate::{
+    Pose,
+    Skeleton,
+};
 
 /// Poses a skeleton from a [`MachineState`]: the current state's motion at its
 /// time, crossfaded with the outgoing state's while a fade is in flight — and,

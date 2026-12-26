@@ -15,10 +15,20 @@
 //! rather than adding an event to the seam: each costs one exchange with the
 //! compositor, and a caller asks for a token once per click.
 
-use crate::{ShellError, WindowId};
+use crate::{
+    ShellError,
+    WindowId,
+};
 
-use super::protocol::xdg_activation::{xdg_activation_token_v1, xdg_activation_v1};
-use super::{ObjectKind, RawEvent, WaylandShell};
+use super::protocol::xdg_activation::{
+    xdg_activation_token_v1,
+    xdg_activation_v1,
+};
+use super::{
+    ObjectKind,
+    RawEvent,
+    WaylandShell,
+};
 
 /// The most round trips [`WaylandShell::activation_token`] waits through for
 /// `done`. The protocol does not say when it comes; a compositor that has not

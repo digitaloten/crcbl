@@ -67,7 +67,10 @@
 //! is the region handle, a `wl_region` proxy in the backend.
 
 use crate::role::KeptPanel;
-use crate::{LogicalSize, PhysicalSize};
+use crate::{
+    LogicalSize,
+    PhysicalSize,
+};
 
 /// Configures kept waiting for a frame at their size. Acknowledging one
 /// acknowledges every older one too, so the oldest beyond this are dropped
@@ -555,10 +558,21 @@ impl<R> Owed<R> {
 #[cfg(test)]
 mod tests {
     use super::{
-        Batch, Geometry, MAX_OWED_CONFIGURES, Now, Owed, OwedPanel, PanelReply, WindowFacts,
+        Batch,
+        Geometry,
+        MAX_OWED_CONFIGURES,
+        Now,
+        Owed,
+        OwedPanel,
+        PanelReply,
+        WindowFacts,
     };
     use crate::role::KeptPanel;
-    use crate::{LogicalSize, PanelDesc, PhysicalSize};
+    use crate::{
+        LogicalSize,
+        PanelDesc,
+        PhysicalSize,
+    };
 
     const BIG: PhysicalSize = PhysicalSize::new(400, 300);
     const SMALL: PhysicalSize = PhysicalSize::new(400, 120);

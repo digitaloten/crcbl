@@ -27,9 +27,17 @@
 //! `memory.buffer` for every write, because a `memory.grow()` detaches the
 //! old one.
 
-use std::cell::{Cell, RefCell};
+use std::cell::{
+    Cell,
+    RefCell,
+};
 
-use super::{ID_CAPACITY, Report, Source, VALUES};
+use super::{
+    ID_CAPACITY,
+    Report,
+    Source,
+    VALUES,
+};
 
 /// [`__crcbl_web_pad`]'s `flags`: `Gamepad.connected`.
 pub const PAD_CONNECTED: u32 = 1 << 0;

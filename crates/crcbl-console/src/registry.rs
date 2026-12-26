@@ -3,11 +3,23 @@
 use std::cmp::Ordering;
 use std::fmt;
 
-use crate::command::{ConCommand, Context};
-use crate::parse::{Statement, parse_line};
+use crate::command::{
+    ConCommand,
+    Context,
+};
+use crate::parse::{
+    Statement,
+    parse_line,
+};
 use crate::table::Table;
-use crate::value::{Fault, Value};
-use crate::var::{Flags, Var};
+use crate::value::{
+    Fault,
+    Value,
+};
+use crate::var::{
+    Flags,
+    Var,
+};
 
 /// One thing the console knows about.
 #[derive(Clone, Copy, Debug)]

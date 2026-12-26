@@ -1,14 +1,38 @@
 //! Query sets, their results, and the GPU clock.
 
 use crcbl_hal::{
-    BackendKind, BufferDesc, BufferUsage, Device, Features, HalError, MemoryLocation, QuerySetDesc,
+    BackendKind,
+    BufferDesc,
+    BufferUsage,
+    Device,
+    Features,
+    HalError,
+    MemoryLocation,
+    QuerySetDesc,
     QuerySetHandle,
 };
-use windows::Win32::Graphics::Direct3D12::{D3D12_QUERY_HEAP_DESC, D3D12_RANGE, ID3D12QueryHeap};
+use windows::Win32::Graphics::Direct3D12::{
+    D3D12_QUERY_HEAP_DESC,
+    D3D12_RANGE,
+    ID3D12QueryHeap,
+};
 
-use super::{Dx12Device, FIRST_NODE, QuerySetEntry, Retired, creation_error, label_object};
+use super::{
+    Dx12Device,
+    FIRST_NODE,
+    QuerySetEntry,
+    Retired,
+    creation_error,
+    label_object,
+};
 use crate::query::QueryLayout;
-use crate::{conv, debug, grant, handle, query};
+use crate::{
+    conv,
+    debug,
+    grant,
+    handle,
+    query,
+};
 
 impl Dx12Device {
     /// Waits for every submission naming `set`, then copies its resolved

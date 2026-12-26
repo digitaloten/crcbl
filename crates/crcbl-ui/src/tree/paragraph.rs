@@ -63,15 +63,45 @@ use std::hash::Hash;
 use std::panic::Location;
 
 use glam::Vec2;
-use taffy::{AvailableSpace, Size};
+use taffy::{
+    AvailableSpace,
+    Size,
+};
 
-use super::emit::{content_width, underline};
-use super::inline::{InlineLayout, InlineRun, RunFont, Wrap};
-use super::style::{Display, TextDecoration, WhiteSpace};
-use super::{Behavior, Content, FrameNode, KeySource, Response, Ui, hash_of};
+use super::emit::{
+    content_width,
+    underline,
+};
+use super::inline::{
+    InlineLayout,
+    InlineRun,
+    RunFont,
+    Wrap,
+};
+use super::style::{
+    Display,
+    TextDecoration,
+    WhiteSpace,
+};
+use super::{
+    Behavior,
+    Content,
+    FrameNode,
+    KeySource,
+    Response,
+    Ui,
+    hash_of,
+};
 use crate::draw_list::DrawList;
-use crate::style::{Declaration, NodeSelector, PseudoClasses};
-use crate::text::{ASCENDER, FontAtlas};
+use crate::style::{
+    Declaration,
+    NodeSelector,
+    PseudoClasses,
+};
+use crate::text::{
+    ASCENDER,
+    FontAtlas,
+};
 use crate::widget::NATURAL_FONT_SIZE;
 
 /// Builds a paragraph's runs; [`Ui::paragraph`] hands one to its closure.

@@ -55,20 +55,65 @@ pub mod scene;
 pub mod sprite;
 
 pub use build::GREYBOX_ALBEDO;
-pub use heightfield::{HeightfieldTile, heightfield_tiles};
+pub use heightfield::{
+    HeightfieldTile,
+    heightfield_tiles,
+};
 pub use material::{
-    GREYBOX_TILE_CELL_M, GREYBOX_TILE_CELLS, GREYBOX_TILE_EXTENT, GREYBOX_TILE_M, GRID_CELL_M,
-    GRID_CELLS, GRID_EXTENT, GRID_LAYER, GreyboxColor, greybox_color_material,
-    greybox_color_texels, greybox_material, greybox_page, grid_material, grid_page, grid_texels,
+    GREYBOX_TILE_CELL_M,
+    GREYBOX_TILE_CELLS,
+    GREYBOX_TILE_EXTENT,
+    GREYBOX_TILE_M,
+    GRID_CELL_M,
+    GRID_CELLS,
+    GRID_EXTENT,
+    GRID_LAYER,
+    GreyboxColor,
+    greybox_color_material,
+    greybox_color_texels,
+    greybox_material,
+    greybox_page,
+    grid_material,
+    grid_page,
+    grid_texels,
 };
 pub use primitives::{
-    RAMP_ANGLES_DEG, RAMP_WIDTH_M, UNIT_CUBE_M, capsule, column, cube, cylinder, doorway, platform,
-    quad, ramp, sphere, stairs, unit_cube, wall,
+    RAMP_ANGLES_DEG,
+    RAMP_WIDTH_M,
+    UNIT_CUBE_M,
+    capsule,
+    column,
+    cube,
+    cylinder,
+    doorway,
+    platform,
+    quad,
+    ramp,
+    sphere,
+    stairs,
+    unit_cube,
+    wall,
 };
 pub use scene::{
-    GREYBOX_CAPSULE, GREYBOX_COLUMN, GREYBOX_CUBE, GREYBOX_CYLINDER, GREYBOX_DOORWAY, GREYBOX_GREY,
-    GREYBOX_GRID, GREYBOX_MESH_COUNT, GREYBOX_PLATFORM, GREYBOX_QUAD, GREYBOX_RAMP, GREYBOX_SPHERE,
-    GREYBOX_STAIRS, GREYBOX_WALL, scene3d,
+    GREYBOX_CAPSULE,
+    GREYBOX_COLUMN,
+    GREYBOX_CUBE,
+    GREYBOX_CYLINDER,
+    GREYBOX_DOORWAY,
+    GREYBOX_GREY,
+    GREYBOX_GRID,
+    GREYBOX_MESH_COUNT,
+    GREYBOX_PLATFORM,
+    GREYBOX_QUAD,
+    GREYBOX_RAMP,
+    GREYBOX_SPHERE,
+    GREYBOX_STAIRS,
+    GREYBOX_WALL,
+    scene3d,
 };
 #[cfg(feature = "bake")]
-pub use sprite::{GreyboxSprite, TEXELS_PER_UNIT, load};
+pub use sprite::{
+    GreyboxSprite,
+    TEXELS_PER_UNIT,
+    load,
+};

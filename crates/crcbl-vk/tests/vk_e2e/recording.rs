@@ -14,8 +14,21 @@
 
 use crate::harness::Headless;
 use crcbl_hal::{
-    BufferDesc, BufferUsage, ClearValue, ColorAttachment, CommandEncoderDesc, Features, Instance,
-    LoadOp, MemoryLocation, QueryKind, QuerySetDesc, Rect2d, RenderPassDesc, StoreOp, SubmitInfo,
+    BufferDesc,
+    BufferUsage,
+    ClearValue,
+    ColorAttachment,
+    CommandEncoderDesc,
+    Features,
+    Instance,
+    LoadOp,
+    MemoryLocation,
+    QueryKind,
+    QuerySetDesc,
+    Rect2d,
+    RenderPassDesc,
+    StoreOp,
+    SubmitInfo,
 };
 
 /// Query commands with caller-supplied ranges must bounds-check them against

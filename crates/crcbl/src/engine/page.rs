@@ -36,13 +36,23 @@
 
 use crcbl_hal::CommandEncoderDesc;
 use crcbl_render::{
-    ForwardRenderer, MAX_TIMED_PASSES, PassTimers, RenderGraph, TransientPool, UiRenderer,
+    ForwardRenderer,
+    MAX_TIMED_PASSES,
+    PassTimers,
+    RenderGraph,
+    TransientPool,
+    UiRenderer,
 };
 use crcbl_ui::draw_list::DrawList;
 use crcbl_ui::menu::MenuSkin;
 use crcbl_ui::text::FontAtlas;
 
-use super::{FRAMES_IN_FLIGHT, FrameOutcome, GpuContext, GpuError};
+use super::{
+    FRAMES_IN_FLIGHT,
+    FrameOutcome,
+    GpuContext,
+    GpuError,
+};
 
 /// A device, a swapchain and a UI pass — the whole of a sample
 /// whose frame has no scene in it.

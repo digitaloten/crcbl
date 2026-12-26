@@ -43,12 +43,19 @@
 use std::sync::Arc;
 
 use crcbl::audio::AudioStream;
-use crcbl::audio::mixer::{Mixer, SoundBank, VoiceMix};
+use crcbl::audio::mixer::{
+    Mixer,
+    SoundBank,
+    VoiceMix,
+};
 use crcbl::audio::spatial::Listener;
 use crcbl::audio::synth;
 use crcbl::render::Camera;
 
-use crate::cue::{Cue, Sound};
+use crate::cue::{
+    Cue,
+    Sound,
+};
 use crate::tower;
 
 /// How loud a cue is against the volume the grammar asks for. See breakout's.

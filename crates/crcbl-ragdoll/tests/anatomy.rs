@@ -7,20 +7,52 @@ mod common;
 #[path = "anatomy/humanoids.rs"]
 mod humanoids;
 
-use common::{entities, state_hash, world};
+use common::{
+    entities,
+    state_hash,
+    world,
+};
 use crcbl_anim::Pose;
 use crcbl_ecs::Entity;
 use crcbl_phys::{
-    ContactSettings, Joint, MassProperties, PhysicsSystem, RigidBody, Transform,
+    ContactSettings,
+    Joint,
+    MassProperties,
+    PhysicsSystem,
+    RigidBody,
+    Transform,
     rotation_from_scaled_axis,
 };
 use crcbl_ragdoll::{
-    BodyShape, GenerateError, GenerateSettings, Handoff, Ragdoll, RagdollRig, RigJointKind,
+    BodyShape,
+    GenerateError,
+    GenerateSettings,
+    Handoff,
+    Ragdoll,
+    RagdollRig,
+    RigJointKind,
 };
-use glam::{DQuat, DVec3, Quat, Vec3};
+use glam::{
+    DQuat,
+    DVec3,
+    Quat,
+    Vec3,
+};
 use humanoids::{
-    Bone, Naming, body, ew, generate, joint, long_necked, model, names, profiled, skeleton, unreal,
-    without, without_zones,
+    Bone,
+    Naming,
+    body,
+    ew,
+    generate,
+    joint,
+    long_necked,
+    model,
+    names,
+    profiled,
+    skeleton,
+    unreal,
+    without,
+    without_zones,
 };
 
 const DT: f64 = 1.0 / 60.0;

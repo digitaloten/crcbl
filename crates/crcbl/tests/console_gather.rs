@@ -26,7 +26,10 @@
 
 use std::collections::BTreeSet;
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 /// The crate this whole mechanism belongs to, which gathers its own built-ins
 /// through `Registry::gather` and so is never named in the engine's list.

@@ -7,7 +7,11 @@
 //! `settings.toml` and a `--set`, and a key they never changed stays out of
 //! their file.
 
-use crcbl::store::settings::{LaunchLayers, SettingsStack, StorageSettingsFile};
+use crcbl::store::settings::{
+    LaunchLayers,
+    SettingsStack,
+    StorageSettingsFile,
+};
 
 /// The editor's default settings, a TOML document.
 pub const SETTINGS_DEFAULTS: &str = include_str!("defaults.toml");
@@ -55,7 +59,11 @@ pub fn positive(stack: &SettingsStack, key: &str, unit: &str) -> f64 {
 mod tests {
     use super::*;
 
-    use crate::gizmo::{ANGLE_KEY, GRID_KEY, SCALE_KEY};
+    use crate::gizmo::{
+        ANGLE_KEY,
+        GRID_KEY,
+        SCALE_KEY,
+    };
 
     /// **The compiled-in defaults parse, and hold every key the editor reads
     /// through [`positive`]** — the one claim the panics above rest on.

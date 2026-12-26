@@ -50,10 +50,17 @@
 //! as any layout is. The old default migrates to the new default, so a person
 //! who never moved a divider sees the layout a first run does.
 
-use crcbl::serde::{Deserialize, Serialize};
+use crcbl::serde::{
+    Deserialize,
+    Serialize,
+};
 use crcbl::store::StorageError;
 use crcbl::store::settings::SettingsStack;
-use crcbl::ui::tree::{DockLayout, DockSide, SplitAxis};
+use crcbl::ui::tree::{
+    DockLayout,
+    DockSide,
+    SplitAxis,
+};
 
 /// The name this tool keeps its settings under: `settings.toml` in this
 /// platform's config directory for it.

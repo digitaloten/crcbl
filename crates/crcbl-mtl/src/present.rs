@@ -37,7 +37,11 @@
 //! what makes the seam's immediate answer for a ring structural rather than a
 //! branch someone could delete.
 
-use std::sync::{Condvar, Mutex, PoisonError};
+use std::sync::{
+    Condvar,
+    Mutex,
+    PoisonError,
+};
 use std::time::Duration;
 
 use crcbl_hal::SurfaceError;
@@ -187,7 +191,10 @@ impl PresentLedger {
 mod tests {
     use super::*;
     use std::sync::Arc;
-    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::atomic::{
+        AtomicBool,
+        Ordering,
+    };
     use std::time::Instant;
 
     /// Long enough that a wait which ignored the ledger and returned at once

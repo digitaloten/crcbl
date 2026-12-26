@@ -5,17 +5,41 @@ use proptest::sample::Index;
 
 use crcbl::math::DVec3;
 use crcbl::reflect::{
-    Kind, Reflect, Snapshot, Value, ValueKind, get_path, restore_path, set_path, set_variant_path,
+    Kind,
+    Reflect,
+    Snapshot,
+    Value,
+    ValueKind,
+    get_path,
+    restore_path,
+    set_path,
+    set_variant_path,
     snapshot_path,
 };
 use crcbl::registry::Rotation;
-use crcbl::scene::scn::{MAX_NAME_CHARS, SceneEntityId};
+use crcbl::scene::scn::{
+    MAX_NAME_CHARS,
+    SceneEntityId,
+};
 use crcbl::scene_mesh::MESHES;
-use crcbl::ui::tree::{FieldEdit, VariantEdit};
+use crcbl::ui::tree::{
+    FieldEdit,
+    VariantEdit,
+};
 
 use super::super::text_of;
-use super::super::{Document, EditError};
-use super::ops::{Draw, Op, Pair, Switch, TEXTS, Through};
+use super::super::{
+    Document,
+    EditError,
+};
+use super::ops::{
+    Draw,
+    Op,
+    Pair,
+    Switch,
+    TEXTS,
+    Through,
+};
 use crate::command::EditCommand;
 
 /// An id no entity in the test's document holds: a target drawn past the

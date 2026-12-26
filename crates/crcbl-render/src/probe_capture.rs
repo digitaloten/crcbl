@@ -52,26 +52,97 @@
 //! probe.
 
 use crcbl_frame::shader_entry;
-use crcbl_frame::texture::{color_range, padded_row_pitch};
+use crcbl_frame::texture::{
+    color_range,
+    padded_row_pitch,
+};
 use crcbl_hal::{
-    Barriers, BindGroupDesc, BindGroupEntry, BindGroupHandle, BindGroupLayoutDesc,
-    BindGroupLayoutEntry, BindGroupLayoutHandle, BindingFlags, BindingKind, BindingResource,
-    BufferBarrier, BufferDesc, BufferHandle, BufferImageCopy, BufferUsage, ClearValue,
-    ColorAttachment, ColorTargetState, ColorWrites, CommandEncoder, CommandEncoderDesc, CompareOp,
-    ComputePassDesc, ComputePipelineHandle, CullMode, DepthBias, DepthStencilAttachment,
-    DepthStencilState, Device, Extent3d, Format, GraphicsPipelineDesc, GraphicsPipelineHandle,
-    HalError, ImageAspect, ImageBarrier, ImageDesc, ImageHandle, ImageSubresourceLayers,
-    ImageSubresourceRange, ImageType, ImageUsage, ImageViewDesc, ImageViewHandle, ImageViewType,
-    LoadOp, MemoryLocation, MultisampleState, Offset3d, PipelineLayoutDesc, PipelineLayoutHandle,
-    PrimitiveState, QueueHandle, Rect2d, RenderPassDesc, ResourceState, SampleType, ShaderEntry,
-    ShaderModuleDesc, ShaderStages, StoreOp, SubmitInfo, Viewport, check_portable_storage_buffers,
+    Barriers,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutEntry,
+    BindGroupLayoutHandle,
+    BindingFlags,
+    BindingKind,
+    BindingResource,
+    BufferBarrier,
+    BufferDesc,
+    BufferHandle,
+    BufferImageCopy,
+    BufferUsage,
+    ClearValue,
+    ColorAttachment,
+    ColorTargetState,
+    ColorWrites,
+    CommandEncoder,
+    CommandEncoderDesc,
+    CompareOp,
+    ComputePassDesc,
+    ComputePipelineHandle,
+    CullMode,
+    DepthBias,
+    DepthStencilAttachment,
+    DepthStencilState,
+    Device,
+    Extent3d,
+    Format,
+    GraphicsPipelineDesc,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageAspect,
+    ImageBarrier,
+    ImageDesc,
+    ImageHandle,
+    ImageSubresourceLayers,
+    ImageSubresourceRange,
+    ImageType,
+    ImageUsage,
+    ImageViewDesc,
+    ImageViewHandle,
+    ImageViewType,
+    LoadOp,
+    MemoryLocation,
+    MultisampleState,
+    Offset3d,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    PrimitiveState,
+    QueueHandle,
+    Rect2d,
+    RenderPassDesc,
+    ResourceState,
+    SampleType,
+    ShaderEntry,
+    ShaderModuleDesc,
+    ShaderStages,
+    StoreOp,
+    SubmitInfo,
+    Viewport,
+    check_portable_storage_buffers,
 };
 use crcbl_shaders::probe::ProbeVolume;
-use crcbl_shaders::probe_visibility::{EXTENT, TEXEL_BYTES, texel_direction};
-use crcbl_shaders::{PROBE_CAPTURE, PROBE_OCTAHEDRAL, Stage};
-use glam::{Mat4, Vec3};
+use crcbl_shaders::probe_visibility::{
+    EXTENT,
+    TEXEL_BYTES,
+    texel_direction,
+};
+use crcbl_shaders::{
+    PROBE_CAPTURE,
+    PROBE_OCTAHEDRAL,
+    Stage,
+};
+use glam::{
+    Mat4,
+    Vec3,
+};
 
-use crate::probe_visibility::{Occluder, Occluders, world_triangles};
+use crate::probe_visibility::{
+    Occluder,
+    Occluders,
+    world_triangles,
+};
 use crate::texture::UploadedTexture;
 
 /// Faces of a cube, and therefore tiles a probe takes in the atlas.
@@ -1633,8 +1704,17 @@ mod tests {
     /// the count hands the shader as a full one.
     #[test]
     fn a_capture_of_more_probes_than_one_chunk_records_every_chunk() {
-        use crcbl_hal::null::{Command, NullInstance, Recorder};
-        use crcbl_hal::{DeviceDesc, Features, Instance, QueueKind};
+        use crcbl_hal::null::{
+            Command,
+            NullInstance,
+            Recorder,
+        };
+        use crcbl_hal::{
+            DeviceDesc,
+            Features,
+            Instance,
+            QueueKind,
+        };
 
         let recorder = Recorder::new();
         let instance = NullInstance::gpu_driven().with_recorder(recorder.clone());
@@ -1801,8 +1881,17 @@ mod tests {
     /// on every backend allowed to.
     #[test]
     fn a_recapture_writes_only_the_layers_the_step_exposed() {
-        use crcbl_hal::null::{Command, NullInstance, Recorder};
-        use crcbl_hal::{DeviceDesc, Features, Instance, QueueKind};
+        use crcbl_hal::null::{
+            Command,
+            NullInstance,
+            Recorder,
+        };
+        use crcbl_hal::{
+            DeviceDesc,
+            Features,
+            Instance,
+            QueueKind,
+        };
 
         let recorder = Recorder::new();
         let instance = NullInstance::gpu_driven().with_recorder(recorder.clone());

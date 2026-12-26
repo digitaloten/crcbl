@@ -29,7 +29,11 @@
 use core::cell::UnsafeCell;
 use core::fmt;
 use core::mem::MaybeUninit;
-use core::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
+use core::sync::atomic::{
+    AtomicU64,
+    AtomicUsize,
+    Ordering,
+};
 use std::sync::Arc;
 
 struct Shared<T> {

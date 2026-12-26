@@ -85,7 +85,10 @@ fn seed_into(state: &mut Option<ChaCha20Rng>, seed: [u8; 32]) -> bool {
 
 #[cfg(target_arch = "wasm32")]
 mod wasm {
-    use super::{ChaCha20Rng, seed_into};
+    use super::{
+        ChaCha20Rng,
+        seed_into,
+    };
     use core::cell::RefCell;
 
     thread_local! {
@@ -138,13 +141,24 @@ mod wasm {
 #[cfg(target_arch = "wasm32")]
 use wasm::ENTROPY;
 #[cfg(target_arch = "wasm32")]
-pub use wasm::{__crcbl_web_seed_entropy, __crcbl_web_seed_entropy_ptr, seed_entropy};
+pub use wasm::{
+    __crcbl_web_seed_entropy,
+    __crcbl_web_seed_entropy_ptr,
+    seed_entropy,
+};
 
 #[cfg(test)]
 mod tests {
-    use super::{entropy, fill_from, seed_into};
+    use super::{
+        entropy,
+        fill_from,
+        seed_into,
+    };
     use rand_chacha::ChaCha20Rng;
-    use rand_core::{Rng as _, SeedableRng};
+    use rand_core::{
+        Rng as _,
+        SeedableRng,
+    };
 
     // Native OS entropy fills, and two successive draws differ (probabilistic,
     // as any randomness test is — a fixed collision here is astronomically

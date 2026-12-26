@@ -20,11 +20,19 @@ mod event;
 mod state;
 
 pub use command::Command;
-pub use event::{Event, ValidationError};
+pub use event::{
+    Event,
+    ValidationError,
+};
 pub(super) use state::Detail;
 use state::State;
 
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+    PoisonError,
+};
 
 use core::fmt;
 
@@ -33,8 +41,15 @@ use crcbl_core::Pool;
 #[cfg(doc)]
 use crate::MemoryLocation;
 use crate::{
-    AdapterId, BindGroupEntry, BindGroupHandle, BindGroupLayoutEntry, BufferHandle, CompositeAlpha,
-    PushConstantRange, ShaderSources, ShaderStages,
+    AdapterId,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutEntry,
+    BufferHandle,
+    CompositeAlpha,
+    PushConstantRange,
+    ShaderSources,
+    ShaderStages,
 };
 
 /// One pipeline as [`Recorder::pipelines_created`] reports it.
@@ -896,7 +911,10 @@ impl Recorder {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{CommandBufferHandle, Rect2d};
+    use crate::{
+        CommandBufferHandle,
+        Rect2d,
+    };
 
     #[test]
     fn object_kind_table_is_complete_and_ordered() {

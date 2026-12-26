@@ -1,7 +1,11 @@
 //! The aerial-perspective LUT, its direction and slice axes, and the trilinear
 //! read a fragment composes a scene surface with.
 
-use super::sky_view::{azimuth_cosine, sky_view_u_of, sky_view_v_of};
+use super::sky_view::{
+    azimuth_cosine,
+    sky_view_u_of,
+    sky_view_v_of,
+};
 
 /// Texels across [`AerialView`] — the azimuth away from the sun, through the
 /// sky-view LUT's own [`sky_view_cosine_of`](crate::atmosphere::sky_view_cosine_of).

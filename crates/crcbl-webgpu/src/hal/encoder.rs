@@ -22,14 +22,35 @@
 use core::ops::Range;
 
 use crcbl_hal::{
-    BackendKind, Barriers, BindGroupHandle, BufferCopy, BufferHandle, BufferImageCopy,
-    CommandBufferHandle, CommandEncoder, CommandEncoderDesc, ComputePassDesc,
-    ComputePipelineHandle, DrawIndirect, DrawIndirectCount, GraphicsPipelineHandle, HalError,
-    ImageCopy, IndexFormat, PipelineLayoutHandle, QuerySetHandle, Rect2d, RenderPassDesc,
-    ShaderStages, Viewport,
+    BackendKind,
+    Barriers,
+    BindGroupHandle,
+    BufferCopy,
+    BufferHandle,
+    BufferImageCopy,
+    CommandBufferHandle,
+    CommandEncoder,
+    CommandEncoderDesc,
+    ComputePassDesc,
+    ComputePipelineHandle,
+    DrawIndirect,
+    DrawIndirectCount,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageCopy,
+    IndexFormat,
+    PipelineLayoutHandle,
+    QuerySetHandle,
+    Rect2d,
+    RenderPassDesc,
+    ShaderStages,
+    Viewport,
 };
 
-use super::channel::{HandlePool, SharedChannel};
+use super::channel::{
+    HandlePool,
+    SharedChannel,
+};
 
 /// Records commands into the shared stream and produces one command buffer.
 #[derive(Debug)]

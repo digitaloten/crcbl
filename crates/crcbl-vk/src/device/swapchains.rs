@@ -5,17 +5,43 @@ use std::time::Duration;
 
 use ash::vk;
 use crcbl_hal::{
-    AcquiredFrame, BackendKind, DisplayTiming, Format, HalError, ImageHandle, ImageViewHandle,
-    PresentInfo, QueueHandle, SurfaceError, SwapchainDesc, SwapchainHandle,
+    AcquiredFrame,
+    BackendKind,
+    DisplayTiming,
+    Format,
+    HalError,
+    ImageHandle,
+    ImageViewHandle,
+    PresentInfo,
+    QueueHandle,
+    SurfaceError,
+    SwapchainDesc,
+    SwapchainHandle,
 };
 
-use crate::handle::{lookup, lookup_mut, take_owned};
-use crate::swapchain::{FrameSync, SwapchainEntry};
-use crate::{conv, swapchain};
+use crate::handle::{
+    lookup,
+    lookup_mut,
+    take_owned,
+};
+use crate::swapchain::{
+    FrameSync,
+    SwapchainEntry,
+};
+use crate::{
+    conv,
+    swapchain,
+};
 
 use super::reclaim::destroy_trash;
 use super::{
-    DeviceInner, DeviceState, ImageEntry, SemaphoreEntry, Trash, TrashSwapchain, ViewEntry,
+    DeviceInner,
+    DeviceState,
+    ImageEntry,
+    SemaphoreEntry,
+    Trash,
+    TrashSwapchain,
+    ViewEntry,
     VkDevice,
 };
 

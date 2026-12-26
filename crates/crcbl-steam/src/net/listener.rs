@@ -1,14 +1,29 @@
 //! A host's P2P listen socket, admitting only its lobby.
 
 use std::{
-    collections::{BTreeSet, VecDeque},
+    collections::{
+        BTreeSet,
+        VecDeque,
+    },
     rc::Rc,
     sync::Arc,
 };
 
-use super::{EndReason, Incoming, IncomingQueue, SteamTransport, VirtualPort};
+use super::{
+    EndReason,
+    Incoming,
+    IncomingQueue,
+    SteamTransport,
+    VirtualPort,
+};
 use crate::{
-    EResult, Lobby, LobbyId, Steam, SteamId, client::Client, error::SteamError,
+    EResult,
+    Lobby,
+    LobbyId,
+    Steam,
+    SteamId,
+    client::Client,
+    error::SteamError,
     matchmaking::members_of,
 };
 
@@ -187,7 +202,10 @@ mod tests {
     use crate::{
         AppId,
         client::init_on,
-        testing::{self, script},
+        testing::{
+            self,
+            script,
+        },
     };
 
     /// The lobby the host listens for.

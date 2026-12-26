@@ -1,11 +1,37 @@
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{
+    AtomicUsize,
+    Ordering,
+};
 
 use super::*;
 use crate::gltf_fixture::{
-    Assets, BASE_COLOR, BIN_CHUNK_BUFFER, CLIP_ROTATIONS, CLIP_TIMES, EXTERNAL_BUFFER,
-    IMAGE_TEXELS, INDICES, INVERSE_BIND, JOINTS, NORMALS, POSITIONS, TEX_COORDS, WEIGHTS, glb,
-    import_glb, import_glb_bytes, import_glb_bytes_as, import_gltf_text, import_rigged_glb,
-    png_bytes, replacing, rigged_json, textured_glb, textured_parts, triangle_bin, triangle_json,
+    Assets,
+    BASE_COLOR,
+    BIN_CHUNK_BUFFER,
+    CLIP_ROTATIONS,
+    CLIP_TIMES,
+    EXTERNAL_BUFFER,
+    IMAGE_TEXELS,
+    INDICES,
+    INVERSE_BIND,
+    JOINTS,
+    NORMALS,
+    POSITIONS,
+    TEX_COORDS,
+    WEIGHTS,
+    glb,
+    import_glb,
+    import_glb_bytes,
+    import_glb_bytes_as,
+    import_gltf_text,
+    import_rigged_glb,
+    png_bytes,
+    replacing,
+    rigged_json,
+    textured_glb,
+    textured_parts,
+    triangle_bin,
+    triangle_json,
 };
 
 /// The row a glTF material with no `pbrMetallicRoughness` block imports as:

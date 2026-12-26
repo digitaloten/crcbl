@@ -82,11 +82,40 @@
 
 use std::borrow::Cow;
 
-use crcbl::greybox::{GREYBOX_TILE_M, cylinder, grid_material, grid_page, platform, sphere};
-use crcbl::math::{DVec3, Mat4, Quat, Vec3};
-use crcbl::phys::{BoxCollider, Capsule, ColliderId, PhysicsWorld};
-use crcbl::render::scene::{Capacities, Geometry, InstanceDesc, MeshDesc, ProbeGrid, SceneDesc};
-use crcbl::render::{DirectionalLight, ForwardRenderer, InstanceHandle, InstancePoolError};
+use crcbl::greybox::{
+    GREYBOX_TILE_M,
+    cylinder,
+    grid_material,
+    grid_page,
+    platform,
+    sphere,
+};
+use crcbl::math::{
+    DVec3,
+    Mat4,
+    Quat,
+    Vec3,
+};
+use crcbl::phys::{
+    BoxCollider,
+    Capsule,
+    ColliderId,
+    PhysicsWorld,
+};
+use crcbl::render::scene::{
+    Capacities,
+    Geometry,
+    InstanceDesc,
+    MeshDesc,
+    ProbeGrid,
+    SceneDesc,
+};
+use crcbl::render::{
+    DirectionalLight,
+    ForwardRenderer,
+    InstanceHandle,
+    InstancePoolError,
+};
 use crcbl::scene::scn::ScnError;
 use crcbl::shaders::mesh::GpuMaterial;
 

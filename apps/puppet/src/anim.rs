@@ -43,10 +43,23 @@
 //! `docs/backlog/anim-state-machine-gaps.md` records what is left.
 
 use crcbl::anim::{
-    BoolParam, EventId, FloatParam, Machine, MachineState, Palette, Pose, Sampler, Skeleton,
-    StateId, StateMachine, TriggerParam,
+    BoolParam,
+    EventId,
+    FloatParam,
+    Machine,
+    MachineState,
+    Palette,
+    Pose,
+    Sampler,
+    Skeleton,
+    StateId,
+    StateMachine,
+    TriggerParam,
 };
-use crcbl::math::{Mat4, Vec3};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
 
 use crate::rig;
 
@@ -375,9 +388,20 @@ fn probes(palette: &Palette) -> Vec<Vec3> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Animator, FOOTSTEP, Locomotion, RUN_STOP_MPS, STATES, WALK_STOP_MPS, machine};
+    use super::{
+        Animator,
+        FOOTSTEP,
+        Locomotion,
+        RUN_STOP_MPS,
+        STATES,
+        WALK_STOP_MPS,
+        machine,
+    };
     use crate::rig;
-    use crcbl::anim::{Pose, Sampler};
+    use crcbl::anim::{
+        Pose,
+        Sampler,
+    };
 
     /// One tick at the default rate.
     const DT: f32 = 1.0 / crate::game::DEFAULT_TICK_HZ as f32;

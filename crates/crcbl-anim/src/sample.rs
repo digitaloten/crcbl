@@ -35,10 +35,19 @@
 //! every channel of every frame, and a cursor would have to be per-playback
 //! state that a shared clip cannot hold.
 
-use glam::{Quat, Vec3};
+use glam::{
+    Quat,
+    Vec3,
+};
 
 use crate::clip::CUBIC_SPLINE_VALUES_PER_KEYFRAME;
-use crate::{Clip, Interpolation, Skeleton, Track, Trs};
+use crate::{
+    Clip,
+    Interpolation,
+    Skeleton,
+    Track,
+    Trs,
+};
 
 /// One local transform per joint, in palette order.
 ///
@@ -358,7 +367,10 @@ impl Clip {
 
 #[cfg(test)]
 mod tests {
-    use super::{Segment, locate};
+    use super::{
+        Segment,
+        locate,
+    };
 
     const TIMES: [f32; 4] = [0.0, 1.0, 4.0, 5.0];
 

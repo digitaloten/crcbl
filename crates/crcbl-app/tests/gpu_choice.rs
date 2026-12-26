@@ -16,9 +16,19 @@ use std::path::PathBuf;
 
 use crcbl_app::adapter::PowerPreference;
 use crcbl_app::backend::GpuBackend;
-use crcbl_app::gpu_choice::{ChoiceOutcome, GpuChoice, Ignored};
-use crcbl_app::present::{Presenter, PresenterDesc};
-use crcbl_hal::{AdapterInfo, DeviceType};
+use crcbl_app::gpu_choice::{
+    ChoiceOutcome,
+    GpuChoice,
+    Ignored,
+};
+use crcbl_app::present::{
+    Presenter,
+    PresenterDesc,
+};
+use crcbl_hal::{
+    AdapterInfo,
+    DeviceType,
+};
 
 const EXTENT: (u32, u32) = (64, 64);
 

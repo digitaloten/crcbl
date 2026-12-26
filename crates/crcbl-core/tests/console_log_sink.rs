@@ -16,9 +16,15 @@
 //! `a_filter_set_at_runtime_decides_what_the_browser_sink_queues` drives the
 //! real one.
 
-use std::sync::{Mutex, PoisonError};
+use std::sync::{
+    Mutex,
+    PoisonError,
+};
 
-use crcbl_console::{Context, Registry};
+use crcbl_console::{
+    Context,
+    Registry,
+};
 use crcbl_core::log::Filter;
 
 /// A target the fixture's filter names, and one it leaves at the default.

@@ -1,7 +1,13 @@
 //! Copies, barriers, queue submission, and readback encoders on [`StreamWriter`].
 
 use crcbl_hal::{
-    Barriers, BufferCopy, BufferHandle, BufferImageCopy, ImageCopy, ReadbackDesc, ReadbackHandle,
+    Barriers,
+    BufferCopy,
+    BufferHandle,
+    BufferImageCopy,
+    ImageCopy,
+    ReadbackDesc,
+    ReadbackHandle,
     SubmitInfo,
 };
 

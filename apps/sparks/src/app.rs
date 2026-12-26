@@ -26,14 +26,33 @@
 //! one.
 
 use crcbl::core::input::KeyCode;
-use crcbl::engine::{Booted, Clock, FrameInfo, HostedGame, RunSummary, wait_for_configure};
+use crcbl::engine::{
+    Booted,
+    Clock,
+    FrameInfo,
+    HostedGame,
+    RunSummary,
+    wait_for_configure,
+};
 use crcbl::prelude::*;
-use crcbl::shell::{DisplayMode, WindowId};
-use crcbl::ui::{DebugModule, DebugSection};
+use crcbl::shell::{
+    DisplayMode,
+    WindowId,
+};
+use crcbl::ui::{
+    DebugModule,
+    DebugSection,
+};
 
 use crate::gpu::Gpu;
-use crate::menu::{MenuKind, Menus};
-use crate::show::{Reading, Show};
+use crate::menu::{
+    MenuKind,
+    Menus,
+};
+use crate::show::{
+    Reading,
+    Show,
+};
 
 pub use crate::args::Options;
 

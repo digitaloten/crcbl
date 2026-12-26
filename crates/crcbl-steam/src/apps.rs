@@ -8,11 +8,23 @@
 mod content;
 
 pub(crate) use content::grow;
-pub use content::{Beta, BetaCount, BetaFlags, Dlc, FileDetails, MAX_TEXT_BYTES};
+pub use content::{
+    Beta,
+    BetaCount,
+    BetaFlags,
+    Dlc,
+    FileDetails,
+    MAX_TEXT_BYTES,
+};
 
 use core::ffi::c_char;
 
-use crate::{LobbyId, Steam, callbacks::fixed_string, error::SteamError};
+use crate::{
+    LobbyId,
+    Steam,
+    callbacks::fixed_string,
+    error::SteamError,
+};
 
 /// The argument Steam passes a game launched to join a lobby, followed by the
 /// lobby id.
@@ -116,7 +128,11 @@ impl Apps<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{AppId, client::init_on, testing};
+    use crate::{
+        AppId,
+        client::init_on,
+        testing,
+    };
 
     #[test]
     fn connect_lobby_finds_the_id_after_the_flag() {

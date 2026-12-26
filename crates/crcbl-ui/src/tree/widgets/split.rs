@@ -18,11 +18,28 @@ use std::panic::Location;
 
 use glam::Vec2;
 
-use super::{Ui, WidgetKind, WidgetState, typed};
-use crate::style::{Declaration, NodeSelector, PseudoClasses};
+use super::{
+    Ui,
+    WidgetKind,
+    WidgetState,
+    typed,
+};
+use crate::style::{
+    Declaration,
+    NodeSelector,
+    PseudoClasses,
+};
 #[cfg(doc)]
 use crate::tree::DockLayout;
-use crate::tree::{Behavior, Direction, FlexDirection, LengthAuto, NavStep, NodeKey, Response};
+use crate::tree::{
+    Behavior,
+    Direction,
+    FlexDirection,
+    LengthAuto,
+    NavStep,
+    NodeKey,
+    Response,
+};
 
 /// How far one engaged step moves a divider, in pixels.
 pub const SPLIT_NAV_STEP: f32 = 8.0;

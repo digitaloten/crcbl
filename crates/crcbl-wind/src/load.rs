@@ -21,7 +21,11 @@ use crcbl_assets::AssetSource;
 use crcbl_sprite::load::decode_png;
 
 use crate::WindError;
-use crate::layers::{DirectionLayer, IntensityLayer, LayerGrid};
+use crate::layers::{
+    DirectionLayer,
+    IntensityLayer,
+    LayerGrid,
+};
 
 /// Loads the coarse direction layer from `key`.
 ///
@@ -88,7 +92,10 @@ fn read_layer(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl_assets::{MemorySource, StorageError};
+    use crcbl_assets::{
+        MemorySource,
+        StorageError,
+    };
 
     /// The committed pair, as the bytes an asset source would hand over.
     ///

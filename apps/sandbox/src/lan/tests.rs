@@ -9,16 +9,32 @@
 //! bounded by [`MAX_FRAMES`] — reached only when what it waits for never
 //! comes.
 
-use std::net::{Ipv4Addr, SocketAddr};
+use std::net::{
+    Ipv4Addr,
+    SocketAddr,
+};
 use std::thread;
 use std::time::Duration;
 
 use crcbl::core::TickId;
 use crcbl::net::reliable::MAX_UNRELIABLE_PAYLOAD;
-use crcbl::net::udp::discovery::{Browser, BrowserConfig};
-use crcbl::net::{SectorId, SystemClock};
+use crcbl::net::udp::discovery::{
+    Browser,
+    BrowserConfig,
+};
+use crcbl::net::{
+    SectorId,
+    SystemClock,
+};
 
-use super::imp::{COMPATIBILITY, LanClient, LanHost, MAX_PLAYERS, PROTOCOL_ID, SANDBOX};
+use super::imp::{
+    COMPATIBILITY,
+    LanClient,
+    LanHost,
+    MAX_PLAYERS,
+    PROTOCOL_ID,
+    SANDBOX,
+};
 
 const TICK_HZ: u32 = 60;
 
@@ -192,7 +208,10 @@ fn a_browser_finds_the_host_and_joins_the_address_it_announced() {
 /// connect: the browser hears it and stays looking.
 #[test]
 fn a_browser_passes_over_a_host_of_another_build() {
-    use crcbl::net::udp::discovery::{Announcement, Announcer};
+    use crcbl::net::udp::discovery::{
+        Announcement,
+        Announcer,
+    };
     use std::num::NonZeroU16;
 
     let other_build = crcbl::net::ProtocolCompatibility {

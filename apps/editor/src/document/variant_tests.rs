@@ -5,10 +5,25 @@
 
 use super::*;
 
-use crcbl::reflect::{Snapshot, set_variant_path, snapshot_path};
-use crcbl::scene_physics::{BODIES, Body, BodyKind};
+use crcbl::reflect::{
+    Snapshot,
+    set_variant_path,
+    snapshot_path,
+};
+use crcbl::scene_physics::{
+    BODIES,
+    Body,
+    BodyKind,
+};
 
-use super::physics_tests::{DROP_Y, FALLING, falling, play_ticks, position, ticks_in};
+use super::physics_tests::{
+    DROP_Y,
+    FALLING,
+    falling,
+    play_ticks,
+    position,
+    ticks_in,
+};
 
 /// `id`'s body, read out of the world.
 fn body(document: &mut Document, id: SceneEntityId) -> Body {

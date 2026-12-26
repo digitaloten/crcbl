@@ -5,13 +5,53 @@
 //! The table itself is in the parent module's docs.
 
 use super::ffi::{
-    ABS_BRAKE, ABS_CNT, ABS_GAS, ABS_HAT0X, ABS_HAT0Y, ABS_HAT2X, ABS_HAT2Y, ABS_RX, ABS_RY,
-    ABS_RZ, ABS_X, ABS_Y, ABS_Z, AbsBits, AbsInfo, BTN_DPAD_DOWN, BTN_DPAD_LEFT, BTN_DPAD_RIGHT,
-    BTN_DPAD_UP, BTN_EAST, BTN_GAMEPAD, BTN_MODE, BTN_NORTH, BTN_SELECT, BTN_SOUTH, BTN_START,
-    BTN_THUMBL, BTN_THUMBR, BTN_TL, BTN_TL2, BTN_TR, BTN_TR2, BTN_WEST, InputId, KeyBits,
+    ABS_BRAKE,
+    ABS_CNT,
+    ABS_GAS,
+    ABS_HAT0X,
+    ABS_HAT0Y,
+    ABS_HAT2X,
+    ABS_HAT2Y,
+    ABS_RX,
+    ABS_RY,
+    ABS_RZ,
+    ABS_X,
+    ABS_Y,
+    ABS_Z,
+    AbsBits,
+    AbsInfo,
+    BTN_DPAD_DOWN,
+    BTN_DPAD_LEFT,
+    BTN_DPAD_RIGHT,
+    BTN_DPAD_UP,
+    BTN_EAST,
+    BTN_GAMEPAD,
+    BTN_MODE,
+    BTN_NORTH,
+    BTN_SELECT,
+    BTN_SOUTH,
+    BTN_START,
+    BTN_THUMBL,
+    BTN_THUMBR,
+    BTN_TL,
+    BTN_TL2,
+    BTN_TR,
+    BTN_TR2,
+    BTN_WEST,
+    InputId,
+    KeyBits,
 };
-use crate::usb::{self, VENDOR_NINTENDO, VENDOR_SONY};
-use crate::{GamepadSnapshot, PadAxis, PadButton, PadKind};
+use crate::usb::{
+    self,
+    VENDOR_NINTENDO,
+    VENDOR_SONY,
+};
+use crate::{
+    GamepadSnapshot,
+    PadAxis,
+    PadButton,
+    PadKind,
+};
 
 /// A stick axis from its `input_absinfo` range to −1…1, before any Y flip.
 ///
@@ -262,7 +302,11 @@ impl Layout {
 pub(crate) mod tests {
     use super::*;
     use crate::PadButtons;
-    use crate::usb::{PRODUCT_STEAM_DECK, VENDOR_MICROSOFT, VENDOR_VALVE};
+    use crate::usb::{
+        PRODUCT_STEAM_DECK,
+        VENDOR_MICROSOFT,
+        VENDOR_VALVE,
+    };
 
     pub(crate) const XBOX: InputId = InputId {
         bustype: 3,

@@ -6,11 +6,24 @@
 //! the same whatever the deriving module imports, and in a `no_std` crate.
 
 use proc_macro2::TokenStream;
-use quote::{quote, quote_spanned};
+use quote::{
+    quote,
+    quote_spanned,
+};
 use syn::spanned::Spanned;
-use syn::{DeriveInput, Ident};
+use syn::{
+    DeriveInput,
+    Ident,
+};
 
-use crate::attrs::{self, Field, Message, Shape, Style, Variant};
+use crate::attrs::{
+    self,
+    Field,
+    Message,
+    Shape,
+    Style,
+    Variant,
+};
 use crate::fmt;
 
 /// The whole expansion, or the first refusal.

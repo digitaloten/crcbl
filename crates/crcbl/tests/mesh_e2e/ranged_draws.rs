@@ -16,11 +16,30 @@
 
 use crate::SUITE;
 use crate::harness::Headless;
-use crate::mesh_scene::{place, render_mesh};
-use crcbl::hal::{Features, GeometryPath};
-use crcbl::math::{Mat4, Vec3};
-use crcbl::render::scene::{DEMO_CUBE, DEMO_OPEN_BOX, DEMO_PYRAMID, DEMO_UNTINTED};
-use crcbl::render::{Camera, ForwardRenderer, Projection, TransientPool};
+use crate::mesh_scene::{
+    place,
+    render_mesh,
+};
+use crcbl::hal::{
+    Features,
+    GeometryPath,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
+use crcbl::render::scene::{
+    DEMO_CUBE,
+    DEMO_OPEN_BOX,
+    DEMO_PYRAMID,
+    DEMO_UNTINTED,
+};
+use crcbl::render::{
+    Camera,
+    ForwardRenderer,
+    Projection,
+    TransientPool,
+};
 
 /// A run long enough that one call per bucket is far from one call per run.
 const MANY: u32 = 64;

@@ -41,13 +41,28 @@
 //! hears of it (`crcbl::scene_edit`'s reload); this crate cannot apply those,
 //! so it computes the difference once and each side applies it its own way.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{
+    BTreeMap,
+    BTreeSet,
+};
 use std::path::Path;
 
-use crcbl_assets::{AssetSource, StorageError};
+use crcbl_assets::{
+    AssetSource,
+    StorageError,
+};
 use crcbl_ecs::World;
 
-use super::{IdMap, Scene, SceneEntityId, ScnError, SystemChunk, codec_named, join_key, read_text};
+use super::{
+    IdMap,
+    Scene,
+    SceneEntityId,
+    ScnError,
+    SystemChunk,
+    codec_named,
+    join_key,
+    read_text,
+};
 
 /// One row a reload changes — see the [module docs](self).
 #[derive(Clone, Debug, PartialEq, Eq)]

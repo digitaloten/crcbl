@@ -1,17 +1,41 @@
 //! Finalized draw counts across workgroup boundaries, including hidden buckets.
 
-use super::occlusion_cull::{Readable, read_back};
+use super::occlusion_cull::{
+    Readable,
+    read_back,
+};
 use crate::harness::Headless;
 use crate::mesh_scene::render_mesh_lit;
-use crcbl::hal::{GeometryPath, ResourceState};
-use crcbl::math::{Mat4, Vec3};
-use crcbl::render::{DirectionalLight, ForwardRenderer, InstanceDesc, TransientPool};
-use crcbl::screenshot::{OCCLUDERS_CULLING, occluders_camera};
+use crcbl::hal::{
+    GeometryPath,
+    ResourceState,
+};
+use crcbl::math::{
+    Mat4,
+    Vec3,
+};
+use crcbl::render::{
+    DirectionalLight,
+    ForwardRenderer,
+    InstanceDesc,
+    TransientPool,
+};
+use crcbl::screenshot::{
+    OCCLUDERS_CULLING,
+    occluders_camera,
+};
 use crcbl::shaders::cull::{
-    ENTRY_INDEX_MASK, ENTRY_OCCLUDED, ENTRY_RESCUED, INSTANCE_SURVIVOR_WORD,
+    ENTRY_INDEX_MASK,
+    ENTRY_OCCLUDED,
+    ENTRY_RESCUED,
+    INSTANCE_SURVIVOR_WORD,
 };
 use crcbl::shaders::draw_gen::{
-    DRAW_ARGS_WORDS, EARLY_REGION, LATE_REGION, MESH_ARGS_WORDS, WORKGROUP_SIZE,
+    DRAW_ARGS_WORDS,
+    EARLY_REGION,
+    LATE_REGION,
+    MESH_ARGS_WORDS,
+    WORKGROUP_SIZE,
 };
 
 #[test]

@@ -34,9 +34,19 @@
 //! whose alpha said one thing while the picture did another would be worse than
 //! either.
 
-use crcbl::math::{Vec3, Vec4};
+use crcbl::math::{
+    Vec3,
+    Vec4,
+};
 use crcbl::shaders::mesh::GpuMaterial;
-use crcbl::vfx::{Curve, EffectDesc, Gradient, Modifiers, Shape, Spawn};
+use crcbl::vfx::{
+    Curve,
+    EffectDesc,
+    Gradient,
+    Modifiers,
+    Shape,
+    Spawn,
+};
 
 /// The whole pool, in particles.
 ///

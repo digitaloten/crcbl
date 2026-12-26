@@ -65,21 +65,66 @@
 
 use std::cell::Cell;
 use std::hash::Hasher;
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{
+    Arc,
+    Mutex,
+    MutexGuard,
+};
 use std::time::Duration;
 
-use crcbl::ecs::{Access, ClientInputs, DebugCtx, Entity, GameModule, SystemTrait, World};
+use crcbl::ecs::{
+    Access,
+    ClientInputs,
+    DebugCtx,
+    Entity,
+    GameModule,
+    SystemTrait,
+    World,
+};
 use crcbl::math::DVec3;
 use crcbl::net::ProtocolCompatibility;
-use crcbl::phys::{ColliderId, OverlapHit, PhysicsWorld};
-use crcbl::server::{HostModule, PeerId, PeerInputs};
+use crcbl::phys::{
+    ColliderId,
+    OverlapHit,
+    PhysicsWorld,
+};
+use crcbl::server::{
+    HostModule,
+    PeerId,
+    PeerInputs,
+};
 use crcbl::session::Loopback;
 
-use crate::creep::{self, Creep, CreepView};
-use crate::map::{MAX_PLOTS, Map};
-use crate::save::{Checkpoint, SaveError};
-use crate::tower::{self, Bolt, BoltOutcome, BurstView, Tier, Tower, TowerView};
-use crate::wave::{self, MAX_CREEPS, Outcome, STARTING_GOLD, STARTING_LIVES, Waves};
+use crate::creep::{
+    self,
+    Creep,
+    CreepView,
+};
+use crate::map::{
+    MAX_PLOTS,
+    Map,
+};
+use crate::save::{
+    Checkpoint,
+    SaveError,
+};
+use crate::tower::{
+    self,
+    Bolt,
+    BoltOutcome,
+    BurstView,
+    Tier,
+    Tower,
+    TowerView,
+};
+use crate::wave::{
+    self,
+    MAX_CREEPS,
+    Outcome,
+    STARTING_GOLD,
+    STARTING_LIVES,
+    Waves,
+};
 
 /// Distinct from every other sample's, because they are distinct protocols: a
 /// client built for one must not hand-shake with a server running another. The
@@ -1920,8 +1965,15 @@ fn stats_of(stage: &Stage) -> Stats {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::map::{self, CREEP_RADIUS};
-    use crate::tower::Kind::{Bolt as BoltKind, Slow, Splash};
+    use crate::map::{
+        self,
+        CREEP_RADIUS,
+    };
+    use crate::tower::Kind::{
+        Bolt as BoltKind,
+        Slow,
+        Splash,
+    };
     use crate::wave::WAVES;
 
     /// An empty field on the committed map, with the first build phase running.

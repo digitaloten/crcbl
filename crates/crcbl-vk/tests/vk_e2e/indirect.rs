@@ -18,13 +18,37 @@
 //! `DRAW_INDIRECT_COUNT`; both tests assert whichever arm the device offers and
 //! name it in the output, so a Tier B machine cannot pass by checking less.
 
-use crate::harness::{Headless, poisoned};
-use crate::triangle::{TRIANGLE_CLEAR, TRIANGLE_EXTENT};
+use crate::harness::{
+    Headless,
+    poisoned,
+};
+use crate::triangle::{
+    TRIANGLE_CLEAR,
+    TRIANGLE_EXTENT,
+};
 use crcbl_hal::{
-    Barriers, BufferDesc, BufferImageCopy, BufferUsage, ClearValue, ColorAttachment,
-    CommandEncoderDesc, Device, Extent3d, Features, Format, ImageAspect, ImageSubresourceLayers,
-    ImageSubresourceRange, LoadOp, MemoryLocation, PresentInfo, Rect2d, RenderPassDesc,
-    ResourceState, StoreOp, SubmitInfo,
+    Barriers,
+    BufferDesc,
+    BufferImageCopy,
+    BufferUsage,
+    ClearValue,
+    ColorAttachment,
+    CommandEncoderDesc,
+    Device,
+    Extent3d,
+    Features,
+    Format,
+    ImageAspect,
+    ImageSubresourceLayers,
+    ImageSubresourceRange,
+    LoadOp,
+    MemoryLocation,
+    PresentInfo,
+    Rect2d,
+    RenderPassDesc,
+    ResourceState,
+    StoreOp,
+    SubmitInfo,
 };
 
 /// Where each quadrant's triangle sits, in NDC.

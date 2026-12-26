@@ -35,12 +35,22 @@
 
 use glam::Vec2;
 
-use crate::ui::draw_list::{DrawCommand, DrawList};
+use crate::ui::draw_list::{
+    DrawCommand,
+    DrawList,
+};
 use crate::ui::font::Font;
-use crate::ui::font::layout::{PositionedGlyph, TextLayout};
+use crate::ui::font::layout::{
+    PositionedGlyph,
+    TextLayout,
+};
 use crate::ui::font::shape::shape;
 use crate::ui::text::FontAtlas;
-use crate::ui::tree::{AvailableSpace, NodeKey, Ui};
+use crate::ui::tree::{
+    AvailableSpace,
+    NodeKey,
+    Ui,
+};
 use crate::ui::widget::PointerInput;
 
 /// The page's fill, as the stylesheet writes it: sRGB bytes.

@@ -36,12 +36,29 @@
 
 use std::f64::consts::PI;
 
-use crcbl::ecs::quantize::{self, Codec, Field, Fixed, QuantizeError};
+use crcbl::ecs::quantize::{
+    self,
+    Codec,
+    Field,
+    Fixed,
+    QuantizeError,
+};
 use crcbl::math::DVec3;
 
-use crate::creep::{self, CreepView};
-use crate::game::{RenderState, Stats};
-use crate::tower::{self, BurstView, Tier, TowerView};
+use crate::creep::{
+    self,
+    CreepView,
+};
+use crate::game::{
+    RenderState,
+    Stats,
+};
+use crate::tower::{
+    self,
+    BurstView,
+    Tier,
+    TowerView,
+};
 use crate::wave::Outcome;
 
 /// The replicated system's name: what the host registers and a client reads

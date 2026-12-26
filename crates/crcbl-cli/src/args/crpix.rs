@@ -2,7 +2,10 @@
 
 use super::*;
 
-use crcbl_sprite::{NineSlice, SampleMode};
+use crcbl_sprite::{
+    NineSlice,
+    SampleMode,
+};
 
 /// `crcbl crpix --help`.
 pub const CRPIX_USAGE: &str = "\

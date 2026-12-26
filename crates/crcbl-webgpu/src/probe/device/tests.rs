@@ -1,18 +1,36 @@
 use super::shim::{
-    __crcbl_web_gpu_probe_device, __crcbl_web_gpu_probe_device_features_hi,
-    __crcbl_web_gpu_probe_device_features_lo, __crcbl_web_gpu_probe_device_max_image_2d,
-    __crcbl_web_gpu_probe_device_reason_len, __crcbl_web_gpu_probe_device_reason_ptr,
+    __crcbl_web_gpu_probe_device,
+    __crcbl_web_gpu_probe_device_features_hi,
+    __crcbl_web_gpu_probe_device_features_lo,
+    __crcbl_web_gpu_probe_device_max_image_2d,
+    __crcbl_web_gpu_probe_device_reason_len,
+    __crcbl_web_gpu_probe_device_reason_ptr,
     __crcbl_web_gpu_probe_device_state,
 };
 use super::*;
 use crate::probe::shim::{
-    __crcbl_web_gpu_probe_adapter_features_lo, __crcbl_web_gpu_probe_adapter_max_image_2d,
-    __crcbl_web_gpu_probe_adapter_state, __crcbl_web_gpu_probe_adapters,
+    __crcbl_web_gpu_probe_adapter_features_lo,
+    __crcbl_web_gpu_probe_adapter_max_image_2d,
+    __crcbl_web_gpu_probe_adapter_state,
+    __crcbl_web_gpu_probe_adapters,
 };
-use crate::probe::tests::{deliver, device_caps, grant, granted, take_frame, text};
-use crate::probe::{ADAPTER_GRANTED, ADAPTER_WAITING};
+use crate::probe::tests::{
+    deliver,
+    device_caps,
+    grant,
+    granted,
+    take_frame,
+    text,
+};
+use crate::probe::{
+    ADAPTER_GRANTED,
+    ADAPTER_WAITING,
+};
 use crate::web::shim::__crcbl_web_gpu_stream_len;
-use crate::{Command, ReplyWriter};
+use crate::{
+    Command,
+    ReplyWriter,
+};
 
 /// The reason the last `device_state` call left, read the way JS reads it.
 fn device_reason() -> String {

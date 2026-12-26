@@ -72,21 +72,54 @@ use core::ptr;
 use std::sync::OnceLock;
 
 use crcbl_core::KeyCode;
-use crcbl_core::input::{ContactId, DeviceId, Keysym, Modifiers, Scancode, TouchPhase};
-
-use crate::{
-    CursorIcon, PhysicalPoint, PhysicalSize, PointerMode, ShellError, ShellEvent, WindowId,
+use crcbl_core::input::{
+    ContactId,
+    DeviceId,
+    Keysym,
+    Modifiers,
+    Scancode,
+    TouchPhase,
 };
 
-use super::devices::{self, POINTER_DEVICE, TOUCH_DEVICE};
+use crate::{
+    CursorIcon,
+    PhysicalPoint,
+    PhysicalSize,
+    PointerMode,
+    ShellError,
+    ShellEvent,
+    WindowId,
+};
+
+use super::devices::{
+    self,
+    POINTER_DEVICE,
+    TOUCH_DEVICE,
+};
 use super::events::RawEvent;
 use super::ffi::{
-    self, Handle, Lparam, Point, RawInput, RawInputDevice, RawKeyboard, RawMouse, Rect, TrackMouse,
+    self,
+    Handle,
+    Lparam,
+    Point,
+    RawInput,
+    RawInputDevice,
+    RawKeyboard,
+    RawMouse,
+    Rect,
+    TrackMouse,
     value,
 };
 use super::keys;
-use super::pointer::{self, RawMotion, Show};
-use super::proc::{Shape, Shared};
+use super::pointer::{
+    self,
+    RawMotion,
+    Show,
+};
+use super::proc::{
+    Shape,
+    Shared,
+};
 use super::shell::Win32Shell;
 
 /// One raw input report, as far as this backend reads it.

@@ -1,13 +1,29 @@
 //! Sealing and opening one datagram: the wire format in [`super`]'s docs.
 
-use chacha20poly1305::{AeadInOut, Tag, XChaCha20Poly1305, XNonce};
+use chacha20poly1305::{
+    AeadInOut,
+    Tag,
+    XChaCha20Poly1305,
+    XNonce,
+};
 
 use crate::auth::ReplayWindow;
-use crate::reliable::{MAX_DATAGRAM_BYTES, MAX_PACKET_BYTES};
+use crate::reliable::{
+    MAX_DATAGRAM_BYTES,
+    MAX_PACKET_BYTES,
+};
 
-use super::nonce::{Direction, nonce};
+use super::nonce::{
+    Direction,
+    nonce,
+};
 use super::{
-    COUNTER_BYTES, FIRST_COUNTER, SEAL_OVERHEAD, SEAL_PREFIX_BYTES, SEALED_TAG, TAG_BYTES,
+    COUNTER_BYTES,
+    FIRST_COUNTER,
+    SEAL_OVERHEAD,
+    SEAL_PREFIX_BYTES,
+    SEALED_TAG,
+    TAG_BYTES,
 };
 
 /// Why a packet was not sealed.

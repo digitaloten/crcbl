@@ -39,10 +39,20 @@
 //! Exit codes: `0` every scene matched, `1` at least one did not (the table says
 //! which and by how much), `2` bad usage or an unreadable input.
 
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 use std::process::ExitCode;
 
-use crcbl_golden::{ChannelOrder, Comparison, Image, Tolerance, compare, diff_image};
+use crcbl_golden::{
+    ChannelOrder,
+    Comparison,
+    Image,
+    Tolerance,
+    compare,
+    diff_image,
+};
 
 const USAGE: &str = "\
 compare-readback — compare the browser harness's readbacks against the goldens

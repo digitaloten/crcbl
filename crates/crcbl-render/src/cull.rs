@@ -64,15 +64,40 @@
 mod occlusion;
 
 pub use occlusion::{
-    DepthPyramid, EarlyInputs, FacePlanes, PyramidFootprint, Reduction, ScreenBounds,
-    early_entries, face_entries, face_planes, face_tags, footprint, late_entry, occluded,
-    project_box, small_feature, world_box,
+    DepthPyramid,
+    EarlyInputs,
+    FacePlanes,
+    PyramidFootprint,
+    Reduction,
+    ScreenBounds,
+    early_entries,
+    face_entries,
+    face_planes,
+    face_tags,
+    footprint,
+    late_entry,
+    occluded,
+    project_box,
+    small_feature,
+    world_box,
 };
 
-use crcbl_core::bounds::{max_lanes, min_lanes};
-use crcbl_shaders::mesh::{GpuInstance, GpuMaterial, GpuMesh};
+use crcbl_core::bounds::{
+    max_lanes,
+    min_lanes,
+};
+use crcbl_shaders::mesh::{
+    GpuInstance,
+    GpuMaterial,
+    GpuMesh,
+};
 use crcbl_shaders::meshlet::ClusterBounds;
-use glam::{Mat3, Mat4, Vec3, Vec4};
+use glam::{
+    Mat3,
+    Mat4,
+    Vec3,
+    Vec4,
+};
 
 /// An axis-aligned bounding box.
 ///
@@ -565,7 +590,10 @@ pub fn visible_instances(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::camera::{Camera, Projection};
+    use crate::camera::{
+        Camera,
+        Projection,
+    };
     use core::f32::consts::FRAC_PI_2;
 
     /// The camera every test below culls against: two metres back along +Z,

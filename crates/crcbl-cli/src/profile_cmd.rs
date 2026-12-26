@@ -29,11 +29,19 @@
 use std::path::Path;
 
 use crcbl::core::stats::percentile_of;
-use crcbl_profile::{Capture, ClockPair, EventKind, Statistics};
+use crcbl_profile::{
+    Capture,
+    ClockPair,
+    EventKind,
+    Statistics,
+};
 
 use crate::args::ProfileArgs;
 use crate::json::Json;
-use crate::report::{Failure, Outcome};
+use crate::report::{
+    Failure,
+    Outcome,
+};
 
 /// The Chrome trace's process for the CPU's tracks.
 const CPU_PROCESS: u64 = 1;
@@ -379,7 +387,14 @@ fn chrome_trace(capture: &Capture) -> Json {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crcbl_profile::{CpuFrame, Environment, Event, GpuFrame, Pass, Thread};
+    use crcbl_profile::{
+        CpuFrame,
+        Environment,
+        Event,
+        GpuFrame,
+        Pass,
+        Thread,
+    };
 
     fn event(name: &str, kind: EventKind, depth: u16, nanos: u64) -> Event {
         Event {

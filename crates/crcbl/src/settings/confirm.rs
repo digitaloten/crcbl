@@ -39,15 +39,29 @@
 
 use std::time::Duration;
 
-use crcbl_console::{Fault, Value};
+use crcbl_console::{
+    Fault,
+    Value,
+};
 use crcbl_store::settings::SettingsStack;
 
 use super::engine_display::{
-    DISPLAY_MODE_KEY, PRESENT_MODE_KEY, display_mode_from_name, display_mode_name,
+    DISPLAY_MODE_KEY,
+    PRESENT_MODE_KEY,
+    display_mode_from_name,
+    display_mode_name,
 };
 use super::key_catalogue::catalogued;
-use super::stage::{Applied, Stage, Unsupported, apply};
-use crate::engine::{Pacing, SettingsSource};
+use super::stage::{
+    Applied,
+    Stage,
+    Unsupported,
+    apply,
+};
+use crate::engine::{
+    Pacing,
+    SettingsSource,
+};
 
 /// How long a confirm key waits for the player to keep it before it reverts.
 ///
@@ -318,11 +332,17 @@ mod tests {
     use crcbl_store::StorageSource;
     use crcbl_store::settings::SETTINGS_FILE;
 
-    use super::super::engine_display::{display_mode, present_mode};
+    use super::super::engine_display::{
+        display_mode,
+        present_mode,
+    };
     use super::super::engine_video::VIDEO_NAMESPACE;
     use super::super::stage::Landed;
     use crate::settings::AUDIO_NAMESPACE;
-    use crate::settings::tests::{Recorder, stack_from};
+    use crate::settings::tests::{
+        Recorder,
+        stack_from,
+    };
 
     /// A window and a swapchain that do what they are told — or, where a test
     /// says so, land somewhere else: `refuse_borderless` is a tiling window

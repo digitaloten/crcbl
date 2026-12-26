@@ -5,9 +5,23 @@
 //! and Unreal 5's mannequin with its helpers. Any can be A-posed, its arms
 //! dropped from level.
 
-use crcbl_anim::{Joint, Skeleton, Trs};
-use crcbl_ragdoll::{GenerateSettings, Humanoid, RagdollRig, RigJoint, RigJointKind};
-use glam::{Mat4, Quat, Vec3};
+use crcbl_anim::{
+    Joint,
+    Skeleton,
+    Trs,
+};
+use crcbl_ragdoll::{
+    GenerateSettings,
+    Humanoid,
+    RagdollRig,
+    RigJoint,
+    RigJointKind,
+};
+use glam::{
+    Mat4,
+    Quat,
+    Vec3,
+};
 
 /// One bone: its name, parent and offset from its parent at rest.
 pub type Bone = (String, Option<usize>, [f32; 3]);

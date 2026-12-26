@@ -99,7 +99,13 @@
 //! cannot drift.
 
 use crcbl_hal::{
-    BackendKind, BindingKind, DeviceCaps, Features, HalError, Limits, PushConstantRange,
+    BackendKind,
+    BindingKind,
+    DeviceCaps,
+    Features,
+    HalError,
+    Limits,
+    PushConstantRange,
     ShaderStages,
 };
 

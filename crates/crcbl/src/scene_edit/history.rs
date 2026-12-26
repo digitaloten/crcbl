@@ -82,16 +82,32 @@
 use std::collections::BTreeMap;
 use std::fmt;
 use std::io::Read as _;
-use std::path::{Path, PathBuf};
+use std::path::{
+    Path,
+    PathBuf,
+};
 
 use crate::registry::Registry;
 use crate::scene::edit::{
-    EditCommand, EditOp, OpDecodeError, OpEncodeError, UndoLog, decode_op, encode_op,
+    EditCommand,
+    EditOp,
+    OpDecodeError,
+    OpEncodeError,
+    UndoLog,
+    decode_op,
+    encode_op,
 };
 use crate::shaders::sha256::sha256;
-use crate::store::{NativeStorage, StorageError, StorageSource};
+use crate::store::{
+    NativeStorage,
+    StorageError,
+    StorageSource,
+};
 
-use super::{Document, EditError};
+use super::{
+    Document,
+    EditError,
+};
 
 /// The history's file name in the scene directory.
 pub const HISTORY: &str = ".crcbl-history";

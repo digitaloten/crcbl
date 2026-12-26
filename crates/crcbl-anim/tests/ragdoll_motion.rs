@@ -1,6 +1,22 @@
-use crcbl_anim::ragdoll::{BodyJoint, RagdollBinding, RagdollError};
-use crcbl_anim::{Joint, Palette, Pose, Skeleton, Trs};
-use glam::{DQuat, DVec3, Mat4, Quat, Vec3};
+use crcbl_anim::ragdoll::{
+    BodyJoint,
+    RagdollBinding,
+    RagdollError,
+};
+use crcbl_anim::{
+    Joint,
+    Palette,
+    Pose,
+    Skeleton,
+    Trs,
+};
+use glam::{
+    DQuat,
+    DVec3,
+    Mat4,
+    Quat,
+    Vec3,
+};
 
 const TOLERANCE: f64 = 2e-5;
 

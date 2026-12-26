@@ -25,7 +25,10 @@
 //! the question stands would change what the answer means. The pointer still
 //! hovers, so the bar's own buttons light up.
 
-use crcbl::ui::tree::{NodeKey, Ui};
+use crcbl::ui::tree::{
+    NodeKey,
+    Ui,
+};
 
 use crate::keys::Unsaved;
 

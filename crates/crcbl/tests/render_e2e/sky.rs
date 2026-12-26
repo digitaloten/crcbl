@@ -1,14 +1,34 @@
 //! Atmosphere LUT, sun disc, sky ambient, and sky/gradient mirror
 //! scenes.
 
-use crcbl::screenshot::{OffscreenSetup, Scene};
+use crcbl::screenshot::{
+    OffscreenSetup,
+    Scene,
+};
 use crcbl::shaders::tonemap::TonemapCurve;
-use crcbl_golden::{Image, srgb_decode, srgb_encode};
+use crcbl_golden::{
+    Image,
+    srgb_decode,
+    srgb_encode,
+};
 
-use super::probes::{PROBE_BAND, PROBE_BAND_AT, probe_face, probe_pixel};
+use super::probes::{
+    PROBE_BAND,
+    PROBE_BAND_AT,
+    probe_face,
+    probe_pixel,
+};
 use super::{
-    ClaimFrame, EXTENT, Offscreen, SUITE, atmosphere_ray, block_channel, block_pixels,
-    channel_order, draw_scene_and_match_its_golden, draw_scene_and_match_its_golden_measuring,
+    ClaimFrame,
+    EXTENT,
+    Offscreen,
+    SUITE,
+    atmosphere_ray,
+    block_channel,
+    block_pixels,
+    channel_order,
+    draw_scene_and_match_its_golden,
+    draw_scene_and_match_its_golden_measuring,
     scene_referred,
 };
 

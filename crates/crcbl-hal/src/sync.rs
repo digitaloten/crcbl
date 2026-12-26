@@ -185,7 +185,13 @@ mod tests {
     #[test]
     fn only_the_timeline_kind_needs_the_timeline_feature() {
         use crate::null::NullInstance;
-        use crate::{AdapterId, DeviceDesc, Features, HalError, Instance};
+        use crate::{
+            AdapterId,
+            DeviceDesc,
+            Features,
+            HalError,
+            Instance,
+        };
 
         let instance = NullInstance::portable();
         let device = instance

@@ -20,7 +20,10 @@
 
 use crcbl_core::trig::atan2;
 use crcbl_phys::rotation_from_scaled_axis;
-use glam::{DQuat, DVec3};
+use glam::{
+    DQuat,
+    DVec3,
+};
 
 /// The most Newton steps a fit takes; the profile's balls converge in five.
 const ITERATIONS: usize = 32;

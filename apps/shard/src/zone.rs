@@ -75,11 +75,36 @@
 
 use std::borrow::Cow;
 
-use crcbl::greybox::{GREYBOX_TILE_M, column, doorway, grid_material, grid_page, platform};
-use crcbl::math::{DVec3, Mat4, Vec3};
-use crcbl::phys::{BoxCollider, PhysicsWorld};
-use crcbl::render::scene::{Capacities, Geometry, InstanceDesc, MeshDesc, SceneDesc};
-use crcbl::render::{DirectionalLight, ForwardRenderer, InstanceHandle, InstancePoolError};
+use crcbl::greybox::{
+    GREYBOX_TILE_M,
+    column,
+    doorway,
+    grid_material,
+    grid_page,
+    platform,
+};
+use crcbl::math::{
+    DVec3,
+    Mat4,
+    Vec3,
+};
+use crcbl::phys::{
+    BoxCollider,
+    PhysicsWorld,
+};
+use crcbl::render::scene::{
+    Capacities,
+    Geometry,
+    InstanceDesc,
+    MeshDesc,
+    SceneDesc,
+};
+use crcbl::render::{
+    DirectionalLight,
+    ForwardRenderer,
+    InstanceHandle,
+    InstancePoolError,
+};
 use crcbl::shaders::mesh::GpuMaterial;
 
 // ---------------------------------------------------------------------------
@@ -1075,7 +1100,10 @@ mod tests {
     /// indistinguishable standing still.
     #[test]
     fn a_foes_colour_says_its_state_first_and_its_archetype_second() {
-        use crate::foe::{FoeView, Kind};
+        use crate::foe::{
+            FoeView,
+            Kind,
+        };
 
         let standing = |kind: Kind| FoeView {
             kind,
@@ -1126,7 +1154,10 @@ mod tests {
     /// would pass the first half.
     #[test]
     fn a_felled_foe_is_laid_down_on_the_floor() {
-        use crate::foe::{FoeView, Kind};
+        use crate::foe::{
+            FoeView,
+            Kind,
+        };
 
         let feet = DVec3::new(1.0, 0.0, -2.0);
         let up = FoeView {

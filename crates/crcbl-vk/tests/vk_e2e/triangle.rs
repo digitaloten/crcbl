@@ -17,13 +17,39 @@
 //! clear, the extent and `triangle.slang` so that the indirect path varies
 //! nothing but its arguments.
 
-use crate::harness::{Headless, poisoned};
+use crate::harness::{
+    Headless,
+    poisoned,
+};
 use crcbl_hal::{
-    Barriers, BufferDesc, BufferImageCopy, BufferUsage, ClearValue, ColorAttachment,
-    CommandEncoderDesc, Device, Extent3d, Features, Format, ImageAspect, ImageSubresourceLayers,
-    ImageSubresourceRange, LoadOp, MemoryLocation, PassStatisticsWrites, PipelineStatistics,
-    PresentInfo, QueryKind, QuerySetDesc, ReadbackDesc, ReadbackState, Rect2d, RenderPassDesc,
-    ResourceState, StoreOp, SubmitInfo,
+    Barriers,
+    BufferDesc,
+    BufferImageCopy,
+    BufferUsage,
+    ClearValue,
+    ColorAttachment,
+    CommandEncoderDesc,
+    Device,
+    Extent3d,
+    Features,
+    Format,
+    ImageAspect,
+    ImageSubresourceLayers,
+    ImageSubresourceRange,
+    LoadOp,
+    MemoryLocation,
+    PassStatisticsWrites,
+    PipelineStatistics,
+    PresentInfo,
+    QueryKind,
+    QuerySetDesc,
+    ReadbackDesc,
+    ReadbackState,
+    Rect2d,
+    RenderPassDesc,
+    ResourceState,
+    StoreOp,
+    SubmitInfo,
 };
 
 /// The size the triangle suite renders at.

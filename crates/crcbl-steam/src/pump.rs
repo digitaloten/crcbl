@@ -9,9 +9,19 @@
 use std::sync::Arc;
 
 use crate::{
-    LobbyId, Steam, SteamEvent, SteamId, call,
-    callbacks::{self, Decoded},
-    ffi::structs::{CallbackMsg, SteamApiCallCompleted},
+    LobbyId,
+    Steam,
+    SteamEvent,
+    SteamId,
+    call,
+    callbacks::{
+        self,
+        Decoded,
+    },
+    ffi::structs::{
+        CallbackMsg,
+        SteamApiCallCompleted,
+    },
     matchmaking::MAX_LOBBY_CHAT_MESSAGE,
 };
 
@@ -276,9 +286,14 @@ impl Steam {
 #[cfg(test)]
 mod tests {
     use crate::{
-        AppId, SteamEvent,
+        AppId,
+        SteamEvent,
         client::init_on,
-        testing::{self, FakeMsg, script},
+        testing::{
+            self,
+            FakeMsg,
+            script,
+        },
     };
 
     fn overlay(active: u8) -> FakeMsg {

@@ -98,9 +98,18 @@
 //! (`context.rs`). A [`GamepadEvent::Disconnected`]
 //! pad's held state is released on the spot.
 
-use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::atomic::{
+    AtomicU32,
+    Ordering,
+};
 
-use super::{ActionMap, Binding, Device, Pads, TracedInput};
+use super::{
+    ActionMap,
+    Binding,
+    Device,
+    Pads,
+    TracedInput,
+};
 
 /// One physical pad, for as long as it stays connected.
 ///
@@ -635,7 +644,11 @@ pub(crate) fn pad_trigger(pads: &Pads, trigger: Trigger) -> f32 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{ActionDecl, ActionKind, ActionMapError};
+    use crate::{
+        ActionDecl,
+        ActionKind,
+        ActionMapError,
+    };
     use crcbl_core::input::KeyCode;
 
     const TICK: f32 = 1.0 / 60.0;
@@ -854,7 +867,12 @@ mod tests {
     /// directions.
     #[test]
     fn the_dpad_resolves_to_an_axis2_like_wasd() {
-        use PadButton::{DpadDown, DpadLeft, DpadRight, DpadUp};
+        use PadButton::{
+            DpadDown,
+            DpadLeft,
+            DpadRight,
+            DpadUp,
+        };
         let mut map = ActionMap::new();
         map.declare(action("move", ActionKind::Axis2, vec![Binding::PadDpad]));
         map.declare(action(

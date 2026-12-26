@@ -32,9 +32,16 @@
 
 #[cfg(not(target_arch = "wasm32"))]
 use crcbl_hal::BackendKind;
-use crcbl_hal::{ComputePipelineHandle, Device, GraphicsPipelineHandle};
+use crcbl_hal::{
+    ComputePipelineHandle,
+    Device,
+    GraphicsPipelineHandle,
+};
 #[cfg(not(target_arch = "wasm32"))]
-use crcbl_jobs::{Pool, Spawn};
+use crcbl_jobs::{
+    Pool,
+    Spawn,
+};
 
 /// The most jobs one round starts between two `service` calls.
 ///
@@ -248,18 +255,35 @@ where
 // device is opened through `Instance::create_device`, which is native only too.
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod tests {
-    use core::sync::atomic::{AtomicBool, Ordering};
-    use std::time::{Duration, Instant};
+    use core::sync::atomic::{
+        AtomicBool,
+        Ordering,
+    };
+    use std::time::{
+        Duration,
+        Instant,
+    };
 
     use super::*;
     use crate::draw_gen::compute_pipeline;
-    use crcbl_hal::null::{NullInstance, Recorder};
+    use crcbl_hal::null::{
+        NullInstance,
+        Recorder,
+    };
     use crcbl_hal::{
-        AdapterId, ComputePipelineHandle, DeviceDesc, HalError, Instance, PipelineLayoutDesc,
+        AdapterId,
+        ComputePipelineHandle,
+        DeviceDesc,
+        HalError,
+        Instance,
+        PipelineLayoutDesc,
         PipelineLayoutHandle,
     };
     use crcbl_jobs::SpawnError;
-    use crcbl_shaders::{CLEAR_COUNTERS, clear_counters};
+    use crcbl_shaders::{
+        CLEAR_COUNTERS,
+        clear_counters,
+    };
 
     /// How long a job waits for another to be running beside it before the
     /// test calls the batch serial. Generous: a worker that has to be woken

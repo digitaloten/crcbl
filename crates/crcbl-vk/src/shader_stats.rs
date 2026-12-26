@@ -10,7 +10,10 @@
 //! `RADV_DEBUG=shaderstats`; an ordinary device is created exactly as without
 //! it.
 
-use ash::{khr, vk};
+use ash::{
+    khr,
+    vk,
+};
 
 /// The variable that turns the statistics on, with `1`.
 pub(crate) const VAR: &str = "CRCBL_VK_SHADER_STATS";

@@ -19,9 +19,22 @@
 //! dispatches as usual.
 
 use core::ptr;
-use core::sync::atomic::{AtomicBool, Ordering};
+use core::sync::atomic::{
+    AtomicBool,
+    Ordering,
+};
 
-use super::ffi::{self, Id, NSInteger, NSPoint, NSUInteger, ObjcBool, Pool, Sel, value};
+use super::ffi::{
+    self,
+    Id,
+    NSInteger,
+    NSPoint,
+    NSUInteger,
+    ObjcBool,
+    Pool,
+    Sel,
+    value,
+};
 use crate::waker::WakeSignal;
 
 /// `data1` of the event a ring posts: `"crcb"` in ASCII, so it reads as

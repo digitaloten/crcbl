@@ -2,7 +2,10 @@
 //! past the rows shown, the focused row kept, and the rows its offset names.
 
 use super::*;
-use crate::tree::{LIST_OVERSCAN, Response};
+use crate::tree::{
+    LIST_OVERSCAN,
+    Response,
+};
 
 /// A row's height, in pixels.
 const ROW: f32 = 20.0;

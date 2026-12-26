@@ -2,13 +2,38 @@
 //! [`UiRenderer`].
 
 use crcbl_hal::{
-    BindGroupDesc, BindGroupHandle, BindGroupLayoutHandle, BufferDesc, BufferHandle,
-    BufferImageCopy, BufferUsage, ClearValue, CommandEncoder, Device, Extent3d, Format,
-    GraphicsPipelineHandle, HalError, ImageAspect, ImageSubresourceLayers, ImageUsage, IndexFormat,
-    LoadOp, MemoryLocation, Offset3d, PipelineLayoutHandle, ResourceState, StoreOp,
+    BindGroupDesc,
+    BindGroupHandle,
+    BindGroupLayoutHandle,
+    BufferDesc,
+    BufferHandle,
+    BufferImageCopy,
+    BufferUsage,
+    ClearValue,
+    CommandEncoder,
+    Device,
+    Extent3d,
+    Format,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageAspect,
+    ImageSubresourceLayers,
+    ImageUsage,
+    IndexFormat,
+    LoadOp,
+    MemoryLocation,
+    Offset3d,
+    PipelineLayoutHandle,
+    ResourceState,
+    StoreOp,
 };
 
-use crcbl_ui::draw_list::{ColorGlyphs, DrawList, QUAD_INDICES, Vertex2d};
+use crcbl_ui::draw_list::{
+    ColorGlyphs,
+    DrawList,
+    QUAD_INDICES,
+    Vertex2d,
+};
 use crcbl_ui::font::atlas::GLYPH_PAGE_SIZE;
 use crcbl_ui::image::PAGE_SIZE;
 use crcbl_ui::text::FontAtlas;
@@ -18,16 +43,39 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 
 use crate::counters::FrameCounters;
-use crate::graph::{ImageId, ImportedImage, InitialClaim, PassContext, RenderGraph};
+use crate::graph::{
+    ImageId,
+    ImportedImage,
+    InitialClaim,
+    PassContext,
+    RenderGraph,
+};
 use crate::grown;
 use crate::texture::stage_region;
 use crate::transient::TransientImageDesc;
 
-use super::opacity::{self, LAYER_FORMAT, QUAD_VERTEX_COUNT, Source, Target};
-use super::textures::{TextureGroups, UiTexture, image_of};
+use super::opacity::{
+    self,
+    LAYER_FORMAT,
+    QUAD_VERTEX_COUNT,
+    Source,
+    Target,
+};
+use super::textures::{
+    TextureGroups,
+    UiTexture,
+    image_of,
+};
 use super::{
-    FrameTextures, GlyphUpload, IMAGE_FORMAT, INITIAL_RING_BYTES, ImageUpload, TEXTURE_SET,
-    UiConstants, UiRenderer, frame_entries,
+    FrameTextures,
+    GlyphUpload,
+    IMAGE_FORMAT,
+    INITIAL_RING_BYTES,
+    ImageUpload,
+    TEXTURE_SET,
+    UiConstants,
+    UiRenderer,
+    frame_entries,
 };
 
 impl UiRenderer {
