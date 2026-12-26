@@ -59,6 +59,88 @@ use super::{
     unsupported,
 };
 
+impl DeviceInner {
+    /// The `MTLBuffer` a handle names, cloned so the lock can be released
+    /// before the object is used.
+    ///
+    /// The clone is a retain, not a copy of the allocation, and it is what lets
+    /// the command encoder resolve handles under the lock and then encode
+    /// without holding it — which matters because encoding is the slow part and
+    /// `&self` on this trait means the lock is shared with every other thread's
+    /// resource creation.
+    pub(crate) fn buffer_raw(
+        &self,
+        handle: BufferHandle,
+    ) -> Result<Retained<ProtocolObject<dyn MTLBuffer>>, HalError> {
+        Ok(self.buffer_raw_locked(&self.state(), handle)?.0)
+    }
+
+    /// [`buffer_raw`](Self::buffer_raw) for a caller that already holds the
+    /// lock, with the allocation's size beside the object.
+    ///
+    /// The `_locked` pair exists because [`Mutex`] is not reentrant: binding
+    /// resolves a whole bind group's worth of handles under one guard, and
+    /// calling the self-locking form from inside that would deadlock rather
+    /// than block. The size comes back too because every caller of this form is
+    /// bounds-checking a range against it.
+    pub(crate) fn buffer_raw_locked(
+        &self,
+        state: &DeviceState,
+        handle: BufferHandle,
+    ) -> Result<(Retained<ProtocolObject<dyn MTLBuffer>>, u64), HalError> {
+        let entry = lookup(&state.buffers, "buffer", handle, self)?;
+        Ok((entry.raw.clone(), entry.size))
+    }
+
+    /// The `MTLTexture` an image-view handle names. See
+    /// [`buffer_raw_locked`](Self::buffer_raw_locked) for why the `_locked`
+    /// pair exists.
+    pub(crate) fn view_raw_locked(
+        &self,
+        state: &DeviceState,
+        handle: ImageViewHandle,
+    ) -> Result<Retained<ProtocolObject<dyn MTLTexture>>, HalError> {
+        Ok(lookup(&state.views, "image view", handle, self)?
+            .raw
+            .clone())
+    }
+
+    /// The `MTLSamplerState` a handle names. See
+    /// [`buffer_raw_locked`](Self::buffer_raw_locked).
+    pub(crate) fn sampler_raw_locked(
+        &self,
+        state: &DeviceState,
+        handle: SamplerHandle,
+    ) -> Result<Retained<ProtocolObject<dyn MTLSamplerState>>, HalError> {
+        Ok(lookup(&state.samplers, "sampler", handle, self)?
+            .raw
+            .clone())
+    }
+
+    /// The `MTLTexture` a handle names, with the two seam facts the object
+    /// cannot answer. See [`ImageEntry`].
+    pub(crate) fn image_raw(&self, handle: ImageHandle) -> Result<ResolvedImage, HalError> {
+        let state = self.state();
+        let entry = lookup(&state.images, "image", handle, self)?;
+        Ok(ResolvedImage {
+            raw: entry.raw.clone(),
+            format: entry.format,
+            image_type: entry.image_type,
+        })
+    }
+
+    /// The `MTLTexture` an image-view handle names, and the format it
+    /// reinterprets its image as.
+    pub(crate) fn view_raw(
+        &self,
+        handle: ImageViewHandle,
+    ) -> Result<(Retained<ProtocolObject<dyn MTLTexture>>, Format), HalError> {
+        let state = self.state();
+        let entry = lookup(&state.views, "image view", handle, self)?;
+        Ok((entry.raw.clone(), entry.format))
+    }
+}
+
 impl MetalDevice {
     pub(super) fn create_buffer_impl(
         &self,
@@ -490,87 +572,5 @@ impl MetalDevice {
     pub(super) fn destroy_sampler_impl(&self, sampler: SamplerHandle) {
         let mut state = self.state();
         take_owned(&mut state.samplers, sampler, &*self.inner);
-    }
-}
-
-impl DeviceInner {
-    /// The `MTLBuffer` a handle names, cloned so the lock can be released
-    /// before the object is used.
-    ///
-    /// The clone is a retain, not a copy of the allocation, and it is what lets
-    /// the command encoder resolve handles under the lock and then encode
-    /// without holding it — which matters because encoding is the slow part and
-    /// `&self` on this trait means the lock is shared with every other thread's
-    /// resource creation.
-    pub(crate) fn buffer_raw(
-        &self,
-        handle: BufferHandle,
-    ) -> Result<Retained<ProtocolObject<dyn MTLBuffer>>, HalError> {
-        Ok(self.buffer_raw_locked(&self.state(), handle)?.0)
-    }
-
-    /// [`buffer_raw`](Self::buffer_raw) for a caller that already holds the
-    /// lock, with the allocation's size beside the object.
-    ///
-    /// The `_locked` pair exists because [`Mutex`] is not reentrant: binding
-    /// resolves a whole bind group's worth of handles under one guard, and
-    /// calling the self-locking form from inside that would deadlock rather
-    /// than block. The size comes back too because every caller of this form is
-    /// bounds-checking a range against it.
-    pub(crate) fn buffer_raw_locked(
-        &self,
-        state: &DeviceState,
-        handle: BufferHandle,
-    ) -> Result<(Retained<ProtocolObject<dyn MTLBuffer>>, u64), HalError> {
-        let entry = lookup(&state.buffers, "buffer", handle, self)?;
-        Ok((entry.raw.clone(), entry.size))
-    }
-
-    /// The `MTLTexture` an image-view handle names. See
-    /// [`buffer_raw_locked`](Self::buffer_raw_locked) for why the `_locked`
-    /// pair exists.
-    pub(crate) fn view_raw_locked(
-        &self,
-        state: &DeviceState,
-        handle: ImageViewHandle,
-    ) -> Result<Retained<ProtocolObject<dyn MTLTexture>>, HalError> {
-        Ok(lookup(&state.views, "image view", handle, self)?
-            .raw
-            .clone())
-    }
-
-    /// The `MTLSamplerState` a handle names. See
-    /// [`buffer_raw_locked`](Self::buffer_raw_locked).
-    pub(crate) fn sampler_raw_locked(
-        &self,
-        state: &DeviceState,
-        handle: SamplerHandle,
-    ) -> Result<Retained<ProtocolObject<dyn MTLSamplerState>>, HalError> {
-        Ok(lookup(&state.samplers, "sampler", handle, self)?
-            .raw
-            .clone())
-    }
-
-    /// The `MTLTexture` a handle names, with the two seam facts the object
-    /// cannot answer. See [`ImageEntry`].
-    pub(crate) fn image_raw(&self, handle: ImageHandle) -> Result<ResolvedImage, HalError> {
-        let state = self.state();
-        let entry = lookup(&state.images, "image", handle, self)?;
-        Ok(ResolvedImage {
-            raw: entry.raw.clone(),
-            format: entry.format,
-            image_type: entry.image_type,
-        })
-    }
-
-    /// The `MTLTexture` an image-view handle names, and the format it
-    /// reinterprets its image as.
-    pub(crate) fn view_raw(
-        &self,
-        handle: ImageViewHandle,
-    ) -> Result<(Retained<ProtocolObject<dyn MTLTexture>>, Format), HalError> {
-        let state = self.state();
-        let entry = lookup(&state.views, "image view", handle, self)?;
-        Ok((entry.raw.clone(), entry.format))
     }
 }

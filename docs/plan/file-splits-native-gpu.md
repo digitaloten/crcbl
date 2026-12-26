@@ -33,7 +33,7 @@ corrected.
 | `crates/crcbl/tests/hal_seam_e2e.rs`  |          0 | 9,596 | by subject (N20)                  |
 | `crates/crcbl-hal/src/null/tests.rs`  |          0 | 5,748 | pre-split size; by subject (N2)   |
 | `crates/crcbl-vk/src/device.rs`       |      4,632 |   118 | pre-split size; modules (N4, N21) |
-| `crates/crcbl-mtl/src/device.rs`      |      3,400 | 4,453 | pre-split size; a cut (N23)       |
+| `crates/crcbl-mtl/src/device.rs`      |      3,400 | 4,453 | pre-split size; modules (N8, N23) |
 | `crates/crcbl-mtl/src/command.rs`     |      3,517 |   224 | modules (N11)                     |
 | `crates/crcbl-hal/src/null.rs`        |      3,434 |     0 | pre-split size; modules (N1)      |
 | `crates/crcbl-dx12/src/command.rs`    |      3,266 |    37 | modules (N10)                     |

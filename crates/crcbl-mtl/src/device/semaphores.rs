@@ -45,6 +45,67 @@ use super::{
     not_yet,
 };
 
+impl SemaphoreEntry {
+    /// The value a timeline has reached, as the CPU may act on it: the
+    /// event's `signaledValue`, held below any value whose command buffer is
+    /// not yet complete.
+    ///
+    /// `encodeSignalEvent:value:` fires when the GPU reaches it, which can be
+    /// before the command buffer carrying it reports
+    /// `MTLCommandBufferStatusCompleted`. The seam's timeline is "signalled on
+    /// completion", and Apple's paravirtual device holds us to it: touching a
+    /// texture that buffer used in the gap fails
+    /// `commandBuffer.status == MTLCommandBufferStatusCompleted` in
+    /// `-[AppleParavirtTexture uniqueIdentifier]`, which `crcbl::mesh_e2e`
+    /// hit once a presenter retired its frames on a timeline. A failed buffer
+    /// counts as finished: reporting the failure is `DeviceState::in_flight`'s
+    /// job, not this one's.
+    pub(super) fn reached(&mut self, shared: &ProtocolObject<dyn MTLSharedEvent>) -> u64 {
+        while self.signalling.front().is_some_and(|(_, command_buffer)| {
+            matches!(
+                command_buffer.status(),
+                MTLCommandBufferStatus::Completed | MTLCommandBufferStatus::Error
+            )
+        }) {
+            self.signalling.pop_front();
+        }
+        let signalled = shared.signaledValue();
+        match self.signalling.front() {
+            Some(&(pending, _)) => signalled.min(pending.saturating_sub(1)),
+            None => signalled,
+        }
+    }
+}
+
+impl core::fmt::Debug for SemaphoreEntry {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        f.debug_struct("SemaphoreEntry")
+            .field("timeline", &self.shared.is_some())
+            .field("encoded", &self.encoded)
+            .finish_non_exhaustive()
+    }
+}
+
+impl DeviceInner {
+    /// The event a GPU-side wait on `handle` has to encode, and the value.
+    ///
+    /// **The value is the highest one *encoded* onto the semaphore**, whichever
+    /// kind it is, and that is not a shortcut for a timeline: the only caller is
+    /// [`Device::present`], and [`PresentInfo::waits`] carries handles with no
+    /// values beside them, so "everything signalled onto this so far" is the
+    /// only thing the seam can be asking for. [`Device::submit`] takes its
+    /// values from the caller instead and does its own monotonicity check; this
+    /// is deliberately not that path.
+    pub(crate) fn semaphore_wait(
+        &self,
+        state: &DeviceState,
+        handle: SemaphoreHandle,
+    ) -> Result<ResolvedWait, HalError> {
+        let entry = lookup(&state.semaphores, "semaphore", handle, self)?;
+        Ok((entry.raw.clone(), entry.encoded))
+    }
+}
+
 impl MetalDevice {
     pub(super) fn create_semaphore_impl(
         &self,
@@ -111,7 +172,7 @@ impl MetalDevice {
     }
 
     pub(super) fn destroy_semaphore_impl(&self, semaphore: SemaphoreHandle) {
-        // No deletion queue, for the reason the module docs give: an
+        // No deletion queue, for the reason device.rs's docs give: an
         // `MTLCommandBuffer` retains every object it references, so an event a
         // committed submission still has to signal outlives this call by
         // itself.
@@ -232,66 +293,5 @@ impl MetalDevice {
             command_buffer.waitUntilCompleted();
         }
         Ok(true)
-    }
-}
-
-impl DeviceInner {
-    /// The event a GPU-side wait on `handle` has to encode, and the value.
-    ///
-    /// **The value is the highest one *encoded* onto the semaphore**, whichever
-    /// kind it is, and that is not a shortcut for a timeline: the only caller is
-    /// [`Device::present`], and [`PresentInfo::waits`] carries handles with no
-    /// values beside them, so "everything signalled onto this so far" is the
-    /// only thing the seam can be asking for. [`Device::submit`] takes its
-    /// values from the caller instead and does its own monotonicity check; this
-    /// is deliberately not that path.
-    pub(crate) fn semaphore_wait(
-        &self,
-        state: &DeviceState,
-        handle: SemaphoreHandle,
-    ) -> Result<ResolvedWait, HalError> {
-        let entry = lookup(&state.semaphores, "semaphore", handle, self)?;
-        Ok((entry.raw.clone(), entry.encoded))
-    }
-}
-
-impl SemaphoreEntry {
-    /// The value a timeline has reached, as the CPU may act on it: the
-    /// event's `signaledValue`, held below any value whose command buffer is
-    /// not yet complete.
-    ///
-    /// `encodeSignalEvent:value:` fires when the GPU reaches it, which can be
-    /// before the command buffer carrying it reports
-    /// `MTLCommandBufferStatusCompleted`. The seam's timeline is "signalled on
-    /// completion", and Apple's paravirtual device holds us to it: touching a
-    /// texture that buffer used in the gap fails
-    /// `commandBuffer.status == MTLCommandBufferStatusCompleted` in
-    /// `-[AppleParavirtTexture uniqueIdentifier]`, which `crcbl::mesh_e2e`
-    /// hit once a presenter retired its frames on a timeline. A failed buffer
-    /// counts as finished: reporting the failure is `DeviceState::in_flight`'s
-    /// job, not this one's.
-    pub(super) fn reached(&mut self, shared: &ProtocolObject<dyn MTLSharedEvent>) -> u64 {
-        while self.signalling.front().is_some_and(|(_, command_buffer)| {
-            matches!(
-                command_buffer.status(),
-                MTLCommandBufferStatus::Completed | MTLCommandBufferStatus::Error
-            )
-        }) {
-            self.signalling.pop_front();
-        }
-        let signalled = shared.signaledValue();
-        match self.signalling.front() {
-            Some(&(pending, _)) => signalled.min(pending.saturating_sub(1)),
-            None => signalled,
-        }
-    }
-}
-
-impl core::fmt::Debug for SemaphoreEntry {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_struct("SemaphoreEntry")
-            .field("timeline", &self.shared.is_some())
-            .field("encoded", &self.encoded)
-            .finish_non_exhaustive()
     }
 }

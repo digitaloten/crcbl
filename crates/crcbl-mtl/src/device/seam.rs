@@ -721,7 +721,7 @@ impl Device for MetalDevice {
     /// `duration` and `preferredFrameRateRange` between them do express the
     /// dynamics — and `NSScreen`'s `maximumFramesPerSecond` /
     /// `minimumRefreshInterval`. **Both are out of reach by this crate's own
-    /// design, not by omission**: the module docs state that no `NSView`,
+    /// design, not by omission**: `lib.rs` docs state that no `NSView`,
     /// `NSWindow` or `NSScreen` is ever reached from anywhere here, and that
     /// restriction is what discharges the crate's thread-affinity argument.
     /// Answering this properly on Metal is therefore a shell-side change that
