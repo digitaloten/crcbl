@@ -20,6 +20,8 @@ pub(super) const LOCATIONS: &[MemoryLocation] = &[
 /// that no command buffer this device submitted failed. Wiring it here
 /// rather than at the end of each test is the only version that cannot be
 /// forgotten by the seventy-second one.
+///
+/// [`MetalInstance`]: crate::MetalInstance
 pub(crate) fn open_device() -> (crate::fault::Validated, MetalDevice) {
     let instance = open_instance();
     let adapters = instance.adapters();
@@ -278,7 +280,7 @@ pub(super) const INK_TEXEL: [u8; 4] = [0x40, 0x80, 0xC0, 0xFF];
 /// thing: bindings.** The committed shader pulls its vertices from a
 /// `StructuredBuffer`, which Slang lowers to a `[[buffer(0)]]` argument on
 /// *both* stages — and binding a buffer needs bind groups, which this slice
-/// deliberately still refuses. So the draw below uses a shader that reads
+/// deliberately still refuses. So the draw test uses a shader that reads
 /// nothing and builds its geometry from `[[vertex_id]]`, which is the
 /// largest triangle this slice can honestly render end to end.
 ///
@@ -308,6 +310,8 @@ pub(super) fn ink_msl() -> String {
 /// varies. The fragment stage still writes nothing but colour: a shader
 /// that declared `[[depth]]` would change what Metal's clip mode applies
 /// to, and that is a different question from this one.
+///
+/// [`a_device_says_whether_it_clamps_depth_without_a_depth_attachment`]: super::raster::a_device_says_whether_it_clamps_depth_without_a_depth_attachment
 pub(super) fn ink_msl_at(depth: f32) -> String {
     format!(
         "#include <metal_stdlib>\n\
@@ -391,6 +395,8 @@ pub(super) fn draw_canvas(
 /// [`a_device_says_whether_it_clamps_depth_without_a_depth_attachment`]'s
 /// comparison: same canvas, same clear, same submission and same readback,
 /// so a difference in what comes back is a difference the attachment made.
+///
+/// [`a_device_says_whether_it_clamps_depth_without_a_depth_attachment`]: super::raster::a_device_says_whether_it_clamps_depth_without_a_depth_attachment
 #[cfg(feature = "mtl-e2e")]
 pub(super) fn draw_canvas_over(
     device: &MetalDevice,
