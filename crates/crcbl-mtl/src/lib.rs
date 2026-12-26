@@ -407,6 +407,8 @@ mod device;
 mod draw;
 #[cfg(target_os = "macos")]
 mod fault;
+#[cfg(target_os = "macos")]
+mod handle;
 // The sixth, and the reason is the sharpest of the six: what a count-limited
 // draw tells its packing kernel is a set of *word indices* derived from the
 // caller's byte offsets, and Metal reports none of them wrong — an indirect
