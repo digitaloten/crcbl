@@ -54,9 +54,10 @@ pub(super) struct RenderRecording {
     ///
     /// Empty for every pass but one that called
     /// [`draw_indirect_count`](CommandEncoder::draw_indirect_count) or its
-    /// indexed sibling — this is the whole reason the pass is deferred, and the
-    /// module docs above say why. Each entry packs the argument structures one
-    /// count-limited draw will read; `crcbl_mtl::indirect_count` is the design.
+    /// indexed sibling — this is the whole reason the pass is deferred, and
+    /// `command.rs`'s module docs say why. Each entry packs the argument
+    /// structures one count-limited draw will read; `crcbl_mtl::indirect_count`
+    /// is the design.
     pub(super) prologue: Vec<PackDispatch>,
     descriptor: Retained<MTLRenderPassDescriptor>,
     /// `setLabel:`, which the fault reporter reads a faulting encoder back out
