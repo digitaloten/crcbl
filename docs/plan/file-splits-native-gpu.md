@@ -22,7 +22,7 @@ and the seam suite, `crates/crcbl/tests/hal_seam_e2e.rs`.
 The survey counted `crcbl-mtl`'s `device.rs` wrong. A raw string in its test
 module holds a `}` in the first column, so the module looked closed early. The
 file is 3,400 production and 4,453 test lines, past both limits. `mesh_proof.rs`
-is included into that test module, so it is test code. The frame's rows are
+was included into that test module, so it is test code. The frame's rows are
 corrected.
 
 ## Verdicts
