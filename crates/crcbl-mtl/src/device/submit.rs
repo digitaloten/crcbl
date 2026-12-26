@@ -1,4 +1,4 @@
-//! Command buffers from their opening to their release, and submission.
+//! Submission, the wait for idle and a command buffer's end.
 
 use crcbl_hal::{
     CommandBufferHandle,
@@ -33,6 +33,28 @@ use super::{
 };
 
 impl MetalDevice {
+    pub(super) fn wait_idle_impl(&self) -> Result<(), HalError> {
+        let command_buffer = self.new_command_buffer("crcbl wait_idle")?;
+        command_buffer.commit();
+        command_buffer.waitUntilCompleted();
+        if command_buffer.status() == MTLCommandBufferStatus::Error {
+            return Err(HalError::DeviceLost(format!(
+                "the wait_idle command buffer failed: {}",
+                crate::fault::describe(&command_buffer)
+            )));
+        }
+        Ok(())
+    }
+
+    pub(super) fn destroy_command_buffer_impl(&self, buffer: CommandBufferHandle) {
+        // Releasing the last reference is the whole of it, and it is safe even
+        // mid-flight: an `MTLCommandBuffer` is retained by its queue until it
+        // completes, and it retains every resource it references. The seam
+        // requires the caller to have waited anyway.
+        let mut state = self.state();
+        take_owned(&mut state.command_buffers, buffer, &*self.inner);
+    }
+
     pub(super) fn submit_impl(
         &self,
         queue: QueueHandle,
@@ -211,28 +233,6 @@ impl MetalDevice {
         }
         state.last_submission = committed.pop();
         Ok(())
-    }
-
-    pub(super) fn wait_idle_impl(&self) -> Result<(), HalError> {
-        let command_buffer = self.new_command_buffer("crcbl wait_idle")?;
-        command_buffer.commit();
-        command_buffer.waitUntilCompleted();
-        if command_buffer.status() == MTLCommandBufferStatus::Error {
-            return Err(HalError::DeviceLost(format!(
-                "the wait_idle command buffer failed: {}",
-                crate::fault::describe(&command_buffer)
-            )));
-        }
-        Ok(())
-    }
-
-    pub(super) fn destroy_command_buffer_impl(&self, buffer: CommandBufferHandle) {
-        // Releasing the last reference is the whole of it, and it is safe even
-        // mid-flight: an `MTLCommandBuffer` is retained by its queue until it
-        // completes, and it retains every resource it references. The seam
-        // requires the caller to have waited anyway.
-        let mut state = self.state();
-        take_owned(&mut state.command_buffers, buffer, &*self.inner);
     }
 
     /// An empty command buffer: for the waits and signals that have nowhere
