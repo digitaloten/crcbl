@@ -286,12 +286,13 @@ builds a `pNext` chain that borrows local feature structs, so the chain stays in
 one body. `drop` is a destruction order, and a reader checks it in one place.
 
 Not read well enough to cut, so N25 reads each first: dx12 `begin_render_pass`
-178, mtl `binding::apply` 159, mtl `replay` 145, vk `create_rendering_pipeline`
-138, vk `begin_render_pass` 138, vk `write_descriptors` 127, mtl
-`begin_render_pass` 127, vk `create_bind_group_impl` 124, dx12 `mesh` 119, dx12
-`shader_resource` 115, vk `create_mesh_pipeline_impl` 114, vk `pipeline_barrier`
-114, vk `storage_buffers` 110, dx12 `plan_region` 108 and `plan_copy` 107. A
-`match` with one arm per command or resource kind may be left, with that reason.
+178, mtl `binding/apply.rs`'s `apply` 159, mtl `replay` 145, vk
+`create_rendering_pipeline` 138, vk `begin_render_pass` 138, vk
+`write_descriptors` 127, mtl `begin_render_pass` 127, vk
+`create_bind_group_impl` 124, dx12 `mesh` 119, dx12 `shader_resource` 115, vk
+`create_mesh_pipeline_impl` 114, vk `pipeline_barrier` 114, vk `storage_buffers`
+110, dx12 `plan_region` 108 and `plan_copy` 107. A `match` with one arm per
+command or resource kind may be left, with that reason.
 
 Long test functions are not cut.
 
@@ -376,7 +377,7 @@ defect fix, ahead of the Vulkan ones if a fix is waiting.
 24. **N24: vk `open_with` and `describe`.**
 25. **N25: the unread functions,** one file per slice and a commit per function:
     vk `command.rs`, `pipeline.rs` and `spirv.rs`; dx12 `command.rs`,
-    `pipeline.rs` and `view.rs`; mtl `command.rs` and `binding.rs`.
+    `pipeline.rs` and `view.rs`; mtl `command.rs` and `binding/apply.rs`.
 
 **Then.**
 
