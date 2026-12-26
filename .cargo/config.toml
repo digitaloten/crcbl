@@ -24,3 +24,9 @@ rustflags = ["-C", "link-arg=/STACK:8388608"]
 # `gnu`.
 [target.'cfg(all(windows, target_env = "gnu"))']
 rustflags = ["-C", "link-arg=-Wl,--stack,8388608"]
+
+# `cargo fmtv` formats with one imported item per line. The option lives here
+# and not in `rustfmt.toml` because stable rustfmt ignores it there, with a
+# warning, and accepts it from `--config`.
+[alias]
+fmtv = "fmt --all -- --config imports_layout=Vertical"

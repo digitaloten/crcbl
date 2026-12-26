@@ -177,9 +177,10 @@ jobs:
       # code: the checks still run, and that step's failure still fails the job.
       - id: checks
         if: ${{ !cancelled() }}
-        uses: kryptic-sh/actions/rust-checks@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
+        uses: kryptic-sh/actions/rust-checks@b4fe760810d1fc982e8ca6da192e37d725064587 # v0.11.0
         with:
           fmt: 'true'
+          fmt-alias: fmtv
           # `--no-deps`: only our own docs are our problem. Catches broken
           # intra-doc links, which is what a workspace of cross-referencing
           # crates accumulates fastest.
@@ -226,7 +227,8 @@ jobs:
       # here, on the toolchain that does the formatting.
       - name: Check the fuzz target's formatting
         if: ${{ !cancelled() && steps.checks.outputs.setup-ok == 'true' }}
-        run: cargo fmt --manifest-path crates/crcbl-net/fuzz/Cargo.toml --check
+        working-directory: crates/crcbl-net/fuzz
+        run: cargo fmtv --check
       # The fuzz target is its own workspace with its own lockfile, which
       # `rust-checks` does not read. This runs the cargo-audit it installed.
       - name: Audit the fuzz target's lockfile
@@ -495,7 +497,7 @@ jobs:
       # and run in the `mtl e2e` and `dx12 e2e` jobs, plus the DX12 adapter
       # report step below.
       - id: checks
-        uses: kryptic-sh/actions/rust-checks@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
+        uses: kryptic-sh/actions/rust-checks@b4fe760810d1fc982e8ca6da192e37d725064587 # v0.11.0
         with:
           all-features: 'true'
           extra-clippy-args: --all-features
@@ -584,7 +586,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # `windows` says why the ignored suites stay out of this run.
       - id: checks
-        uses: kryptic-sh/actions/rust-checks@501f4ba05ab261fc2d767cca3dc1a9d11c2c7a79 # v0.9.0
+        uses: kryptic-sh/actions/rust-checks@b4fe760810d1fc982e8ca6da192e37d725064587 # v0.11.0
         with:
           all-features: 'true'
           extra-clippy-args: --all-features

@@ -37,7 +37,6 @@ deletes its file and its line.
 - [Speed up CI: Pages sets the push cycle](ci-speed.md)
 - [lyr and pikr: standing requests and what is left](lyr-pikr-open-needs.md)
 - [Runs owed on the Windows machine with the RX 9060 XT](windows-graphics-tools.md)
-- [Format imports one item per line](tooling-vertical-imports.md)
 
 ## Rendering
 

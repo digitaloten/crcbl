@@ -262,7 +262,7 @@ built it.
 
 ```sh
 cargo clippy --all-targets -- -D warnings
-cargo fmt --all
+cargo fmtv
 cargo test --workspace
 ```
 

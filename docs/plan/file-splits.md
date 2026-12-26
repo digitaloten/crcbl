@@ -390,7 +390,7 @@ Counted at `4636a2e4`. Each area fixes its own share, after its moves.
 
 ## Checks
 
-Per slice, the light gate: `cargo fmt`, and clippy and the tests of the crates
+Per slice, the light gate: `cargo fmtv`, and clippy and the tests of the crates
 touched. A move adds the proofs of `AGENTS.md`: the line comparison, shown to
 catch a planted change, and the test names before and after.
 
