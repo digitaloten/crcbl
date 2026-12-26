@@ -299,7 +299,7 @@ Long test functions are not cut.
 
 | Old                                                                 | New       | Kind              | Who sees it |
 | ------------------------------------------------------------------- | --------- | ----------------- | ----------- |
-| `DISPATCH_ARGUMENTS` (mtl `command.rs`)                             | `…_BYTES` | private constant  | nobody      |
+| `DISPATCH_ARGUMENTS` (mtl `command/compute.rs`)                     | `…_BYTES` | private constant  | nobody      |
 | `PSV_RUNTIME_INFO_2`, `BIND_INFO_0`, `BIND_INFO_1` (dx12 `dxil.rs`) | `…_BYTES` | private constants | nobody      |
 | `BITCODE_HEADER` (dx12 `bitcode.rs`)                                | `…_BYTES` | private constant  | nobody      |
 | `SIZE`, `OVERRUN` (vk `provoke_validation`)                         | `…_BYTES` | local constants   | nobody      |
