@@ -156,7 +156,9 @@ fn busy_read(
 }
 
 /// **A query read on a fresh or reused set waits for the submission that wrote
-/// it, and never returns zeros or the previous frame's values early.**
+/// it, and never returns zeros or the previous frame's values early; a read
+/// on a retired set does not wait for a later submission that never named
+/// it.**
 ///
 /// **What turns it red.** Dropping the wait makes the read while the GPU is
 /// still busy return zeros on the fresh set and the previous pass's values on
@@ -253,6 +255,63 @@ fn a_metal_query_read_waits_for_the_submission_that_named_the_set() {
          submission's {early:?}"
     );
     device.destroy_query_set(reused);
+
+    // A retired set must not wait for a later submission that never named it.
+    let retired = set_of_two(&device);
+    job.submit(&device, retired, 1);
+    device.wait_idle().expect("idle");
+    let before = read(&device, retired).expect("the retired frame's values");
+    let gate = device
+        .create_semaphore(&SemaphoreDesc {
+            label: Some("query read gate"),
+            kind: SemaphoreKind::Timeline { initial_value: 0 },
+        })
+        .expect("a timeline semaphore");
+    device
+        .submit(
+            queue,
+            &SubmitInfo {
+                command_buffers: &[],
+                waits: &[SemaphoreWait {
+                    semaphore: gate,
+                    value: 1,
+                }],
+                signals: &[],
+            },
+        )
+        .expect("a gated submission is accepted");
+    let (sent, received) = std::sync::mpsc::channel();
+    let (returned, result) = std::thread::scope(|scope| {
+        let reader = scope.spawn(|| {
+            let mut out = [u64::MAX; 2];
+            let result = device.query_results(retired, 0, &mut out);
+            sent.send(())
+                .expect("the receiver outlives the thread inside the scope");
+            result.map(|()| out)
+        });
+        let returned = received
+            .recv_timeout(std::time::Duration::from_secs(5))
+            .is_ok();
+        device
+            .signal_semaphore(gate, 1)
+            .expect("the CPU side of the gate");
+        (
+            returned,
+            reader.join().expect("the reader thread did not panic"),
+        )
+    });
+    assert!(
+        returned,
+        "query_results on a retired set blocked behind a later submission that never named it"
+    );
+    let after = result.expect("a read of the retired set");
+    assert!(
+        close(after, before),
+        "a retired set read as {before:?} before and {after:?} after a later gated submission"
+    );
+    device.wait_idle().expect("the gate is open");
+    device.destroy_semaphore(gate);
+    device.destroy_query_set(retired);
 
     device.destroy_image_view(view);
     device.destroy_image(image);
