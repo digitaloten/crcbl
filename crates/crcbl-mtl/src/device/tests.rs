@@ -4,6 +4,7 @@ mod caps;
 mod commands;
 mod handles;
 mod harness;
+#[cfg(feature = "mtl-e2e")]
 mod indirect_commands;
 mod pipelines;
 mod raster;
