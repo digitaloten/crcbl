@@ -1,8 +1,8 @@
 # Metal
 
 **Status:** planned 2026-12-26, for a contributor who has a Mac. Only slice N7
-of the file splits is done; the slices below are otherwise open. This is the one
-place for open work on `crcbl-mtl`.
+of the file splits and H1 are done; the slices below are otherwise open. This is
+the one place for open work on `crcbl-mtl`.
 
 The backend is built: it runs the engine's renderer offscreen, mesh and task
 stages included. How it works, what was measured and why it is shaped as it is
@@ -101,18 +101,18 @@ From the repository root. The `run-*-e2e.sh` scripts hand their arguments to
 nextest, so `-E 'test(<name>)'` runs one test; `run-alcove-views.sh` and
 `run-metal-stage-link.sh` ignore theirs.
 
-| Command                                                                                                 | What it runs                                                               |
-| ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `cargo nextest run --workspace --all-features`                                                          | host tests, the backend's pure ones included                               |
-| `crates/crcbl-mtl/tests/run-mtl-e2e.sh`                                                                 | `crcbl-mtl`'s device tests; defaults validation on, logging with `nslog`   |
-| `crates/crcbl-mtl/tests/run-mtl-mesh-e2e.sh`                                                            | native object and mesh proofs; strict; Metal 3                             |
-| `crates/crcbl-shaders/tests/run-metal-stage-link.sh`                                                    | mesh to fragment stage link; Metal 3; fails with the pinned `slangc` (H14) |
-| `crates/crcbl/tests/run-hal-seam-e2e.sh`                                                                | the seam suite; run again with `CRCBL_SEAM_WITHHOLD=all`                   |
-| `crates/crcbl/tests/run-render-e2e.sh`, `run-forward-e2e.sh`, `run-mesh-e2e.sh` (in the same directory) | renderer goldens, the forward pass, the lit mesh                           |
-| `crates/crcbl/tests/run-draw-gen-e2e.sh`, `run-sprite-e2e.sh`, `run-tiling-e2e.sh`, `run-gltf-e2e.sh`   | draw generation, sprites, tiling, an imported glTF                         |
-| `apps/quarry/tests/run-quarry-e2e.sh`, `apps/alcove/tests/run-alcove-views.sh`                          | cluster LOD, ambient occlusion views; no CI job runs them on Metal         |
-| `cargo nextest run -p crcbl-shell --test appkit_session --no-tests fail --success-output immediate`     | the AppKit backend; it takes over the desktop while it runs                |
-| `cargo run --release -p sandbox -- --backend mtl`, and the same for `-p editor`                         | a window; add `--headless` for none                                        |
+| Command                                                                                                 | What it runs                                                                       |
+| ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `cargo nextest run --workspace --all-features`                                                          | host tests, the backend's pure ones included                                       |
+| `crates/crcbl-mtl/tests/run-mtl-e2e.sh`                                                                 | `crcbl-mtl`'s device tests; API errors assert, warnings nslog, shader faults fatal |
+| `crates/crcbl-mtl/tests/run-mtl-mesh-e2e.sh`                                                            | native object and mesh proofs; strict; Metal 3                                     |
+| `crates/crcbl-shaders/tests/run-metal-stage-link.sh`                                                    | mesh to fragment stage link; Metal 3; fails with the pinned `slangc` (H14)         |
+| `crates/crcbl/tests/run-hal-seam-e2e.sh`                                                                | the seam suite; run again with `CRCBL_SEAM_WITHHOLD=all`                           |
+| `crates/crcbl/tests/run-render-e2e.sh`, `run-forward-e2e.sh`, `run-mesh-e2e.sh` (in the same directory) | renderer goldens, the forward pass, the lit mesh                                   |
+| `crates/crcbl/tests/run-draw-gen-e2e.sh`, `run-sprite-e2e.sh`, `run-tiling-e2e.sh`, `run-gltf-e2e.sh`   | draw generation, sprites, tiling, an imported glTF                                 |
+| `apps/quarry/tests/run-quarry-e2e.sh`, `apps/alcove/tests/run-alcove-views.sh`                          | cluster LOD, ambient occlusion views; no CI job runs them on Metal                 |
+| `cargo nextest run -p crcbl-shell --test appkit_session --no-tests fail --success-output immediate`     | the AppKit backend; it takes over the desktop while it runs                        |
+| `cargo run --release -p sandbox -- --backend mtl`, and the same for `-p editor`                         | a window; add `--headless` for none                                                |
 
 The `apps/*/tests/run-*-golden.sh` scripts take `CRCBL_GPU` too, against
 lavapipe's goldens. Of those, only lantern's is recorded on Metal; it and the
@@ -209,13 +209,17 @@ G1), before it lands where possible.
 
 All are proved by CI unless said otherwise.
 
-- **H1: fail every CI step on an API misuse** (Any). Only the render, forward
-  and mesh steps do. The seam, draw-generation, sprite, tiling and glTF steps
-  run the debug layer on `nslog` without shader validation, the withheld-seam
-  step sets no `MTL_*` variable, and `run-mtl-e2e.sh` defaults to `nslog` with
-  shader validation. Move them all to `assert`. Some of `run-mtl-e2e.sh`'s
-  probes end empty encoders on purpose and must change first. It may surface
-  real findings.
+- **H1: fail every CI step on an API misuse** (Any). Done. Every Metal CI step
+  and `run-mtl-e2e.sh` sets API errors to `assert` and shader validation with
+  `ABORT_ON_FAULT=1`; the renderer, mesh, forward, draw-generation, sprite,
+  tiling, glTF and withheld-seam steps also set API warnings to `assert`. The
+  seam suite and `run-mtl-e2e.sh` keep warnings on `nslog` because the layer
+  warns about an encoder without a dispatch, a draw or a use, and those tests
+  make such encoders on purpose or legally. The earlier expectation that some
+  `run-mtl-e2e.sh` probes must change first was not needed: on the M3 Pro at
+  `4d20549c8` all six strict-mode aborts were warnings about empty but legal
+  encoders, not API errors, and no API error appeared in any suite. No test or
+  backend changed; H15 carries the one possible small fix left.
 - **H2: prove the gate can fail** (Any; needs a design, as a violation aborts
   the process). No deliberate violation exists, so the fault half of the
   teardown guard is exercised by nothing. The load and store action validations
@@ -276,6 +280,15 @@ All are proved by CI unless said otherwise.
 - **H14: repair or delete `run-metal-stage-link.sh`** (Any to change, Metal 3 to
   run). It demands `slangc` 2026.14 while the pin has moved on, and nothing runs
   it. Owner's call below.
+- **H15: stop the empty blit encoder after a refused render pass** (Any;
+  unproven). A strict `nslog` run on an M3 Pro at `4d20549c8` (2026-12-27)
+  printed `MTLDebugBlitCommandEncoder: endEncoding without use` in
+  `every_declared_capability_behaves_the_way_it_was_declared`, right after a
+  clear-only render pass and the refusal "begin_render_pass writes both of its
+  timestamps into query 0". Whether the test opens the empty blit encoder or
+  `crcbl-mtl`'s own recording does is not proven; it may be the timestamp
+  exercise. This is the one possible small backend fix H1 leaves; H1 itself
+  changed no test or backend.
 
 ### Phase 3: mesh shading (Metal 3)
 
