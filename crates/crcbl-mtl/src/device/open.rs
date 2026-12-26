@@ -1,6 +1,35 @@
 //! Opening a device: the queue, its caps and its state.
 
-use super::*;
+use std::sync::{
+    Arc,
+    Mutex,
+    Once,
+};
+
+use crcbl_hal::{
+    Device,
+    DeviceCaps,
+    DeviceDesc,
+    HalError,
+};
+use objc2_foundation::NSString;
+use objc2_metal::{
+    MTLCommandQueue,
+    MTLDevice,
+};
+
+use crate::handle::device_tag;
+use crate::instance::{
+    AdapterRecord,
+    InstanceInner,
+    next_owner_id,
+};
+
+use super::{
+    DeviceInner,
+    DeviceState,
+    MetalDevice,
+};
 
 impl MetalDevice {
     /// Opens a device on `record`'s adapter.

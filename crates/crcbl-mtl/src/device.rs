@@ -39,127 +39,63 @@ use std::sync::{
     MutexGuard,
     Once,
 };
-use std::time::{
-    Duration,
-    Instant,
-};
 
 use crcbl_core::{
     Handle,
     Pool,
 };
 use crcbl_hal::{
-    AcquiredFrame,
-    BackendKind,
-    BindGroupDesc,
-    BindGroupEntry,
-    BindGroupHandle,
-    BindGroupLayoutDesc,
-    BindGroupLayoutHandle,
-    BufferDesc,
     BufferHandle,
-    BufferUsage,
-    Capability,
-    CommandBufferHandle,
-    CommandEncoder,
-    CommandEncoderDesc,
-    ComputePipelineDesc,
-    ComputePipelineHandle,
-    Device,
     DeviceCaps,
-    DeviceDesc,
-    DisplayTiming,
-    Features,
     Format,
-    GraphicsPipelineDesc,
-    GraphicsPipelineHandle,
     HalError,
-    ImageDesc,
     ImageHandle,
     ImageType,
-    ImageViewDesc,
     ImageViewHandle,
     MemoryLocation,
-    PipelineLayoutDesc,
-    PipelineLayoutHandle,
-    PresentInfo,
     QueryKind,
-    QuerySetDesc,
-    QuerySetHandle,
-    QueueHandle,
+    SemaphoreHandle,
+};
+#[cfg(doc)]
+use crcbl_hal::{
+    Device,
     QueueKind,
     ReadbackDesc,
-    ReadbackHandle,
-    ReadbackState,
-    SamplerDesc,
-    SamplerHandle,
-    SemaphoreDesc,
-    SemaphoreHandle,
-    SemaphoreKind,
-    SemaphoreWait,
-    ShaderModuleDesc,
-    ShaderModuleHandle,
-    SubmitInfo,
-    Support,
-    SurfaceError,
-    SwapchainDesc,
-    SwapchainHandle,
 };
+
 use objc2::rc::Retained;
 use objc2::runtime::ProtocolObject;
 use objc2_foundation::{
-    NSError,
-    NSRange,
     NSString,
     NSUInteger,
 };
 use objc2_metal::{
-    MTLArgumentBuffersTier,
     MTLBuffer,
     MTLCommandBuffer,
-    MTLCommandBufferStatus,
     MTLCommandQueue,
     // The four `pack_pipeline` needs, and nothing else: this device compiles
     // one internal kernel — `crcbl_mtl::indirect_count`'s — and every other
     // pipeline in this backend is built by `crcbl_mtl::pipeline`.
     MTLComputePipelineDescriptor,
     MTLComputePipelineState,
-    // The counter-sampled query kinds: the descriptor `create_query_set` fills,
-    // the buffer it gets back, the domain and code a refusal carries, and the
-    // storage mode that makes `resolveCounterRange:` legal on the result.
-    MTLCounterErrorDomain,
     MTLCounterSampleBuffer,
-    MTLCounterSampleBufferDescriptor,
-    MTLCounterSampleBufferError,
     MTLDepthStencilState,
     MTLDevice,
     MTLEvent,
     MTLLibrary,
     MTLPipelineOption,
-    MTLResource,
-    MTLSamplerDescriptor,
     MTLSamplerState,
     MTLSharedEvent,
-    MTLStorageMode,
     MTLTexture,
-    MTLTextureDescriptor,
 };
 
-use crate::command::MetalCommandEncoder;
-use crate::conv;
-use crate::instance::{
-    AdapterRecord,
-    InstanceInner,
-    next_owner_id,
-};
+use crate::instance::InstanceInner;
 
 pub(crate) use crate::handle::{
     device_tag,
-    handle_tag,
     local_handle,
     lookup,
     lookup_mut,
-    queue_handle,
     remove_owned,
     stamp,
     take_owned,

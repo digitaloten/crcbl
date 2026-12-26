@@ -1,6 +1,12 @@
 //! What this backend does with each seam behaviour.
 
-use super::*;
+use crcbl_hal::{
+    Capability,
+    Features,
+    Support,
+};
+
+use super::MetalDevice;
 
 impl MetalDevice {
     /// What this backend does with each seam behaviour.

@@ -1,7 +1,73 @@
 //! The HAL's `Device` contract as Metal keeps it, each long body in the
 //! module that owns it.
 
-use super::*;
+use std::sync::Arc;
+use std::time::Duration;
+
+use crcbl_hal::{
+    AcquiredFrame,
+    BackendKind,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupHandle,
+    BindGroupLayoutDesc,
+    BindGroupLayoutHandle,
+    BufferDesc,
+    BufferHandle,
+    Capability,
+    CommandBufferHandle,
+    CommandEncoder,
+    CommandEncoderDesc,
+    ComputePipelineDesc,
+    ComputePipelineHandle,
+    Device,
+    DeviceCaps,
+    DisplayTiming,
+    GraphicsPipelineDesc,
+    GraphicsPipelineHandle,
+    HalError,
+    ImageDesc,
+    ImageHandle,
+    ImageViewDesc,
+    ImageViewHandle,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
+    PresentInfo,
+    QuerySetDesc,
+    QuerySetHandle,
+    QueueHandle,
+    QueueKind,
+    ReadbackDesc,
+    ReadbackHandle,
+    ReadbackState,
+    SamplerDesc,
+    SamplerHandle,
+    SemaphoreDesc,
+    SemaphoreHandle,
+    SemaphoreWait,
+    ShaderModuleDesc,
+    ShaderModuleHandle,
+    SubmitInfo,
+    Support,
+    SurfaceError,
+    SwapchainDesc,
+    SwapchainHandle,
+};
+
+#[cfg(doc)]
+use crcbl_hal::{
+    Features,
+    MemoryLocation,
+    QueryKind,
+    SemaphoreKind,
+};
+#[cfg(doc)]
+use objc2_metal::MTLCommandBufferStatus;
+
+use crate::command::MetalCommandEncoder;
+use crate::handle::queue_handle;
+
+use super::MetalDevice;
 
 impl Device for MetalDevice {
     fn backend(&self) -> BackendKind {
