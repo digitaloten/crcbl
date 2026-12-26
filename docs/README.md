@@ -27,6 +27,8 @@ the Metal investigation reports and format specifications.
   records
 - [Process](process.md): how work proceeds, testing, harnesses and gates
 - [CI](ci.md): CI workflow and gate records
+- [Known issues](known-issues.md): faults in compilers, linkers, drivers and
+  runners that we cannot fix here, and how to avoid them
 
 ## Metal investigation records
 

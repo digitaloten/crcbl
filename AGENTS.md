@@ -349,7 +349,8 @@ it.
 `docs/README.md` indexes the documentation. Read `docs/design.md` before
 changing the architecture, `docs/samples.md` before adding or changing a sample,
 `docs/editor.md` before changing the editor or `crcbl::scene_edit`, and
-`docs/process.md` before writing a test or a harness.
+`docs/process.md` before writing a test or a harness, and `docs/known-issues.md`
+when a build, link or driver fails in a way our code does not explain.
 
 Before a push (CI adds `RUSTFLAGS='-D warnings'` and more steps and jobs):
 
