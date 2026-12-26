@@ -1,4 +1,5 @@
-// Native MSL isolates the HAL mesh command and binding contract from Slang.
+//! Native MSL isolates the HAL mesh command and binding contract from Slang.
+
 use super::*;
 
 // These qualification probes require actual reported/callable stage support.
