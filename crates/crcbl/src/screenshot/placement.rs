@@ -70,14 +70,14 @@ const TEXTURED_PYRAMID_AT: glam::Vec3 = glam::Vec3::new(-PYRAMID_COLUMN, -PYRAMI
 /// Puts one of the demo scene's meshes in the frame at `model`.
 ///
 /// **Insertion order is the caller's and it is load-bearing**, so every scene
-/// places its objects in the order the frame has always held them — the
-/// cube first, then whatever stands on it. The slot an object lands in is the
-/// LOD hysteresis key, and it is what kept the goldens still when the five demo
-/// setters that used to do this were retired.
+/// places its objects in the order the frame has always held them — a cube that
+/// serves as the base goes in first, then whatever stands on it. The slot an
+/// object lands in is the LOD hysteresis key, and it is what kept the goldens
+/// still when the five demo setters that used to do this were retired.
 ///
 /// The insert cannot fail here: the pool is
-/// [`Capacities::instances`](crate::render::Capacities::instances) wide and no
-/// screenshot scene places more than three objects.
+/// [`Capacities::instances`](crate::render::Capacities::instances) wide, far
+/// wider than what any scene places through this helper.
 pub(super) fn place(
     renderer: &mut ForwardRenderer,
     mesh: usize,
@@ -95,12 +95,9 @@ pub(super) fn place(
 
 /// The demo scene's cube, placed **before anything else**.
 ///
-/// Every forward screenshot scene draws it but [`Scene::Probes`], whose room is the
-/// open box alone — as the subject in [`Scene::Cube`], as the floor in
-/// [`Scene::Spot`] and its two shadow siblings, and parked out of frame in
-/// [`Scene::Ao`]. The renderer used to insert it at build and rewrite it from
-/// every `begin_frame`; it is an ordinary instance now, so the caller places it,
-/// and placing it first is what keeps it in the pool slot it has always had.
+/// The renderer used to insert it at build and rewrite it from every
+/// `begin_frame`; it is an ordinary instance now, so the caller places it, and
+/// placing it first is what keeps it in the pool slot it has always had.
 pub(super) fn place_cube(renderer: &mut ForwardRenderer, model: glam::Mat4) {
     place(renderer, DEMO_CUBE, DEMO_UNTINTED, model);
 }

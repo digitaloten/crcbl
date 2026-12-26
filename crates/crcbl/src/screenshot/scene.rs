@@ -40,7 +40,7 @@ pub enum Scene {
     /// geometry in the tree with a hierarchy, so on the two indirect tails every
     /// triangle of it arrives through a level `draw_gen.slang` chose.
     ///
-    /// The camera is `DUNES_CAMERA_AT`: at the patch's near edge, low, looking
+    /// The camera is `dunes_camera`: at the patch's near edge, low, looking
     /// along it as it recedes — which is where the near end and the far end are
     /// tens of times apart in distance and the metric has something to say.
     Dunes,
@@ -121,8 +121,7 @@ pub enum Scene {
     /// any golden here, and neither did the flag that takes a light's specular
     /// lobe away — a rectangle read as a point at its own centre, one whose `v`
     /// axis came out negated, or a fill flag wired to nothing draws a plausible
-    /// picture in each case and leaves every other golden in this file
-    /// untouched.
+    /// picture in each case.
     ///
     /// It is `tests/mesh_e2e/area_light.rs`'s lighting set-up rather than a new
     /// one: the same strip, at the same half-extents and the same hue, over the
@@ -243,9 +242,10 @@ pub enum Scene {
     /// The plate is the same cube scaled flat and wide — see `ALPHA_PLATE_SCALE`
     /// — through a row carrying `crcbl_shaders::mesh::GpuMaterial::ALPHA_MODE_MASK`
     /// and `ALPHA_MASK_LAYER`, whose texels are half transparent and half
-    /// opaque at the same RGB. **The same RGB is the point**: a golden in which
-    /// the hole were a colour difference rather than an absence would pass every
-    /// assertion below while the discard did nothing.
+    /// opaque at the same RGB. **The same RGB is the point**: were the hole a
+    /// colour difference rather than an absence, it could pass the comparison of
+    /// the hole against the solid half of the plate while the discard did
+    /// nothing.
     ///
     /// The camera looks straight down, on `spot_camera`'s terms, so the floor is
     /// a plane at a known scale and a pixel maps to a floor position by a

@@ -155,11 +155,11 @@
 //! the gap between the two was a gate that passed visible changes.
 //!
 //! Not theoretically. Perturbing `SPRITE_TINT`'s blue factor in
-//! `crates/crcbl/src/screenshot.rs` — a plainly visible recolour of a quarter of
-//! one sprite — produced `361 pixel(s) differ at all (0.7345%), max channel
-//! delta 40, 361 over tolerance (0.7345%), mean abs error 0.0734, rmse 1.7140,
-//! ssim 0.999908` and **passed**. 0.73% is under 2%, and a patch that small
-//! barely moves a mean taken over hundreds of blocks.
+//! `crates/crcbl/src/screenshot/sprite_scene.rs` — a plainly visible recolour
+//! of a quarter of one sprite — produced `361 pixel(s) differ at all (0.7345%),
+//! max channel delta 40, 361 over tolerance (0.7345%), mean abs error 0.0734,
+//! rmse 1.7140, ssim 0.999908` and **passed**. 0.73% is under 2%, and a patch
+//! that small barely moves a mean taken over hundreds of blocks.
 //!
 //! Tightening the ratio to refuse it worked and cost too much. Across every
 //! backend and scene measured:

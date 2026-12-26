@@ -4,9 +4,8 @@
 //! `docs/plan/grass.md` rungs G1, G2 and G3's fixture, and the first three
 //! milestones of `docs/plan/sample/meadow.md`.
 //!
-//! A module of its own rather than more of `screenshot.rs`, which is already the
-//! largest file in this crate — `still_pool`'s arrangement, down to the parent
-//! naming only the variant and its build arm.
+//! A module of its own rather than more of `screenshot.rs`, on `still_pool`'s
+//! arrangement: the `Scene` variants and their build arms are elsewhere.
 //!
 //! # The layout, and what each part of it is for
 //!

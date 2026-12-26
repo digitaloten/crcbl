@@ -122,7 +122,7 @@ functions and names are there.
 | `crates/crcbl-shaders/src/meshlet.rs`              |      1,069 |    730 | Render     | leave: small demo part                |
 | `crates/crcbl-shaders/src/ltc.rs`                  |      1,010 |    569 | Render     | `fit` (R24)                           |
 | `crates/crcbl/src/engine.rs`                       |      8,048 |  9,057 | Engine     | tests out, modules (E2, E13)          |
-| `crates/crcbl/src/screenshot.rs`                   |        620 |      0 | Engine     | done (E3, E14, then four modules)     |
+| `crates/crcbl/src/screenshot.rs`                   |        616 |      0 | Engine     | done (E3, E14, then four modules)     |
 | `crates/crcbl-app/src/present/tests.rs`            |          0 |  3,062 | Engine     | by subject (E4)                       |
 | `crates/crcbl-cli/tests/cli.rs`                    |          0 |  3,056 | Engine     | by command (E6)                       |
 | `crates/crcbl-app/src/present.rs`                  |      2,830 |      0 | Engine     | four modules (E4, E15)                |

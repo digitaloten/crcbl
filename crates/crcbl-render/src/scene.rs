@@ -391,7 +391,8 @@ impl<'a> PageDesc<'a> {
     /// constant stays for the callers that want a white layer *deliberately* —
     /// `crcbl/tests/mesh_e2e/base_color_page.rs` is the one that measured, on a
     /// device, that the two routes shade a surface to the same bits, and
-    /// `crcbl/src/screenshot.rs`'s alpha mask keeps this RGB under a cut alpha.
+    /// `crcbl/src/screenshot/materials.rs`'s alpha mask keeps this RGB under a
+    /// cut alpha.
     pub const WHITE: u8 = 0xFF;
 
     /// The neutral tangent-space normal texel: `(0.5, 0.5, 1.0)` in RGBA8,

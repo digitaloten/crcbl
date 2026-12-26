@@ -588,10 +588,6 @@ fn dimmed_sun(key: f32, ambient: f32) -> crcbl_render::DirectionalLight {
     }
 }
 
-// ---------------------------------------------------------------------------
-// OffscreenSetup
-// ---------------------------------------------------------------------------
-
 /// The largest edge, in pixels, an offscreen frame may have.
 ///
 /// 16384 is `maxImageDimension2D` on every implementation the engine targets,

@@ -25,7 +25,7 @@
 #   `device on `.
 # * The five older ones said, in their own headers, "There is no `CRCBL_ADAPTER`
 #   here". **That was false.** A golden run is a `--screenshot` run, and
-#   `crates/crcbl/src/screenshot.rs`'s `start_device` is a caller of
+#   `crates/crcbl/src/screenshot/offscreen.rs`'s `start_device` is a caller of
 #   `crcbl::adapter::pin()` — so an inherited `CRCBL_ADAPTER` steers those runs
 #   exactly as it steers the other four, and they neither said so nor printed
 #   what they had been handed.

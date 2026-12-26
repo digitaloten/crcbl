@@ -1,10 +1,9 @@
 //! [`Scene::StillPool`](super::Scene::StillPool)'s content:
 //! `docs/plan/water.md` rung 1's fixture.
 //!
-//! A module of its own rather than more of `screenshot.rs`, which is already
-//! the largest file in this crate: everything the fixture needs — its layout,
-//! its medium, its camera and the builder — is here, and the parent only names
-//! the variant and its build arm.
+//! A module of its own rather than more of `screenshot.rs`: everything the
+//! fixture needs — its layout, its medium, its camera and the builder — is here;
+//! its `Scene` variant and build arm are elsewhere.
 //!
 //! # The layout, and what each part of it is for
 //!
