@@ -170,7 +170,11 @@ fn native_mesh_direct_and_indirect_pixels() {
 #[ignore = "requires real Metal mesh hardware"]
 fn native_mesh_object_payload_stage_bindings_and_recorded_lifetimes() {
     use crcbl_hal::{
-        BindGroupLayoutEntry, BindingFlags, BindingKind, BindingResource, PushConstantRange,
+        BindGroupLayoutEntry,
+        BindingFlags,
+        BindingKind,
+        BindingResource,
+        PushConstantRange,
         ShaderStages,
     };
     let (_validated, device) = open_mesh_proof_device();
@@ -515,8 +519,14 @@ fn native_mesh_depth_only_and_pass_timestamps() {
 #[ignore = "requires real Metal mesh hardware"]
 fn native_mesh_object_textures_samplers_and_bindless_nonzero_elements() {
     use crcbl_hal::{
-        BindGroupLayoutEntry, BindingFlags, BindingKind, BindingResource, FilterMode, SampleType,
-        SamplerAddressMode, ShaderStages,
+        BindGroupLayoutEntry,
+        BindingFlags,
+        BindingKind,
+        BindingResource,
+        FilterMode,
+        SampleType,
+        SamplerAddressMode,
+        ShaderStages,
     };
     let (_validated, device) = open_mesh_proof_device();
     let source = format!(
@@ -742,7 +752,11 @@ struct Sources {{ device const uint* values[2]; }};
 #[ignore = "requires real Metal mesh hardware"]
 fn native_mesh_same_pass_raster_mesh_argument_replacement() {
     use crcbl_hal::{
-        BindGroupLayoutEntry, BindingFlags, BindingKind, BindingResource, PushConstantRange,
+        BindGroupLayoutEntry,
+        BindingFlags,
+        BindingKind,
+        BindingResource,
+        PushConstantRange,
         ShaderStages,
     };
     let (_validated, device) = open_mesh_proof_device();
@@ -924,7 +938,11 @@ struct RasterVertex {{ float4 position [[position]]; float4 color; }};
 #[ignore = "requires real Metal mesh hardware"]
 fn native_mesh_writable_task_mesh_bindless_readback() {
     use crcbl_hal::{
-        BindGroupLayoutEntry, BindingFlags, BindingKind, BindingResource, ShaderStages,
+        BindGroupLayoutEntry,
+        BindingFlags,
+        BindingKind,
+        BindingResource,
+        ShaderStages,
     };
     let (_validated, device) = open_mesh_proof_device();
     let source = format!(
