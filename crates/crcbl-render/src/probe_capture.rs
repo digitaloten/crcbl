@@ -53,6 +53,7 @@
 
 mod commands;
 mod geometry;
+mod images;
 mod pipelines;
 mod uploads;
 
@@ -93,11 +94,13 @@ use self::geometry::{
     probe_positions,
     scene_far,
 };
-use self::pipelines::{
+use self::images::{
     build_atlas,
+    build_target,
+};
+use self::pipelines::{
     build_raster,
     build_resolve,
-    build_target,
 };
 use self::uploads::upload_inputs;
 use crate::probe_visibility::{

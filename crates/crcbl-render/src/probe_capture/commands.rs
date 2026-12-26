@@ -39,11 +39,13 @@ use super::geometry::{
     FACES,
     tile_rect,
 };
-use super::pipelines::{
+use super::images::{
     Atlas,
+    depth_range,
+};
+use super::pipelines::{
     Bound,
     WORKGROUP,
-    depth_range,
 };
 use super::uploads::Inputs;
 
