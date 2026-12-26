@@ -443,6 +443,8 @@ mod query;
 #[cfg(any(target_os = "macos", test))]
 mod quirk;
 #[cfg(target_os = "macos")]
+mod surface;
+#[cfg(target_os = "macos")]
 mod swapchain;
 
 #[cfg(target_os = "macos")]
