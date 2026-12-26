@@ -95,12 +95,20 @@ Re-run only the failed job; treat a second failure on the same commit as real.
   every remaining resolved timer report after `wait_idle` (or wait for each
   frame's report before moving on), and tie each cull-stats sample to the path
   index that produced it so both rows average the same indices, or assert over
-  matched per-frame pairs. **Grass:** the early timestamp read was suspected and
-  is ruled out as the only cause: on the M3 Pro at `195f57f8d`, with that wait
-  in place, grass failed 3 of 10 full mesh suites (against 1 of 5 on each of N7
-  and N8; too few runs to compare rates). The failing near/far p50 pairs were
-  3.908333 and 14.938667, 7.895625 and 8.068416, and 3.513958 and 5.467791 ms.
-  The cause is open. **HYPOTHESIS, not proven:** other GPU tests in the suite
-  run at the same time (`.config/nextest.toml` lets 8 through), and their work
-  lands inside the timed passes. The Mac can test that later; do not change the
-  test yet.
+  matched per-frame pairs. Its cause is likely the same parallel GPU load as
+  grass: it also passed 24 of 24 alone on `4d20549c` and `f7628a86`, and every
+  serialized full mesh suite passed; it was not rerun alone at `7582beec8`.
+  **Grass:** other GPU tests running at the same time cause it. At `7582beec8`
+  on the M3 Pro it passed 20 of 20 alone and 123 of 123 in five full mesh suites
+  with `--test-threads 1` (p50 near 3.12–3.22 ms, far 1.05–1.07 ms); in parallel
+  full suites near swung 3.3–16.2 ms and far 1.1–14.9. Ten parallel full mesh
+  suites at `195f57f8d` failed 3, and all 48 frames were reported in every row;
+  the message on run 8: "3.908333 ms with every blade near and 14.938667 ms with
+  every blade far" (run 9: 7.895625 / 8.068416; run 10: 3.513958 / 5.467791).
+  Medians swung about 5 to 13 times between runs, passing runs included, and
+  which tests overlapped did not separate pass from fail. Metal pass timings
+  from an offscreen loop cannot be trusted while other GPU work runs at the same
+  time; measurements are in [the Metal baseline](../metal-local-baseline.md).
+  **What a fix would take:** give the price tests
+  `threads-required = "num-test-threads"` in `.config/nextest.toml` so they run
+  alone.

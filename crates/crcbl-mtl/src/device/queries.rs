@@ -18,6 +18,8 @@ use objc2_foundation::{
 };
 use objc2_metal::{
     MTLBuffer,
+    MTLCommandBuffer,
+    MTLCommandBufferStatus,
     // The counter-sampled query kinds: the descriptor `create_query_set` fills,
     // the buffer it gets back, the domain and code a refusal carries, and the
     // storage mode that makes `resolveCounterRange:` legal on the result.
@@ -79,6 +81,7 @@ impl MetalDevice {
             kind: desc.kind,
             raw,
             count: desc.count,
+            last_submission: None,
         });
         Ok(self.stamp(handle))
     }
@@ -88,6 +91,8 @@ impl MetalDevice {
         take_owned(&mut state.query_sets, set, &*self.inner);
     }
 
+    /// Reads a query set after waiting for the last command buffer that named
+    /// it, as [`Device::query_results`] states.
     pub(super) fn query_results_impl(
         &self,
         set: QuerySetHandle,
@@ -107,6 +112,12 @@ impl MetalDevice {
         if out.is_empty() {
             return Ok(());
         }
+        // The blocking wait runs outside the state lock so other threads keep
+        // recording and submitting; the handle is resolved again afterwards
+        // because the set may have been destroyed while this thread waited.
+        self.inner.wait_for_query_set(set)?;
+        let resolved = self.inner.query_set_raw(set)?;
+        crate::query::check_range(resolved.count, first_query, out.len() as u64)?;
         match &resolved.raw {
             QuerySetRaw::Visibility(raw) => {
                 let state = self.state();
@@ -306,6 +317,41 @@ impl MetalDevice {
 }
 
 impl DeviceInner {
+    /// Waits for the last command buffer that named `handle`, if any.
+    ///
+    /// [`Device::query_results`] owns the contract; `None` returns at once.
+    /// The command buffer's `status` and `error` are read under the state lock,
+    /// before and after the blocking wait. Only `waitUntilCompleted` runs
+    /// without the lock, on a clone taken under it, because holding the lock
+    /// across the wait would block the threads that submit and signal.
+    pub(crate) fn wait_for_query_set(&self, handle: QuerySetHandle) -> Result<(), HalError> {
+        let pending = {
+            let state = self.state();
+            let Some(pending) = lookup(&state.query_sets, "query set", handle, self)?
+                .last_submission
+                .clone()
+            else {
+                return Ok(());
+            };
+            match pending.status() {
+                MTLCommandBufferStatus::Completed => return Ok(()),
+                MTLCommandBufferStatus::Error => return Err(query_wait_failure(&pending)),
+                _ => {}
+            }
+            pending
+        };
+        // The lock is released before blocking: holding it across the wait
+        // would deadlock against the submission that finishes this buffer.
+        pending.waitUntilCompleted();
+        let state = self.state();
+        let outcome = match pending.status() {
+            MTLCommandBufferStatus::Completed => Ok(()),
+            _ => Err(query_wait_failure(&pending)),
+        };
+        drop(state);
+        outcome
+    }
+
     /// The Metal object a query-set handle names, with the kind that says how to
     /// use it and the number of queries in it.
     ///
@@ -327,6 +373,18 @@ impl DeviceInner {
             count: entry.count,
         })
     }
+}
+
+/// The error a failed command buffer that named a query set reports through
+/// [`Device::query_results`], with the same description a readback wait uses.
+///
+/// Called with the state lock held, so `fault::describe` reads the command
+/// buffer's `status` and `error` under it too.
+fn query_wait_failure(command_buffer: &ProtocolObject<dyn MTLCommandBuffer>) -> HalError {
+    HalError::DeviceLost(format!(
+        "the command buffer a query read was waiting for failed: {}",
+        crate::fault::describe(command_buffer)
+    ))
 }
 
 /// Whether a failed `newCounterSampleBufferWithDescriptor:error:` ran out of
