@@ -2208,6 +2208,21 @@ effect, test-only and docs-only changes, CI repairs — is deliberately left out
   calibrated on. shard's 57 checks pass locally on a hardware adapter, and that
   was the one job holding the demo site's deploy.
 
+- **Metal: a descriptor the seam calls invalid is now refused by name, instead
+  of reaching `MTLTextureDescriptor` and taking the process down.**
+  `crcbl-mtl`'s `create_image` kept its own copy of the image shape rules rather
+  than calling `ImageDesc::check`, and the copy was missing the mip-chain
+  ceiling, the "only a 2D image is multisampled" rule and the zero-mip refusal —
+  so a chain too long for its extent, a multisampled 1D or volume image, or a
+  zero mip count reached
+  `setMipmapLevelCount:`/`setSampleCount:`/`setTextureType:`. Metal answers
+  those by _raising_, and an Objective-C exception crossing back into Rust
+  aborts the process rather than failing a call. `create_image_view` drops its
+  copy of the subresource rules for `ImageViewDesc::check` the same way. Both
+  now answer exactly as the null, Vulkan and WebGPU backends; `docs/backlog.md`
+  records that `crcbl-dx12` still keeps its own copy, which is the remaining
+  slice and the reason no agnostic image-rules test exists yet.
+
 ### Changed
 
 - The Win32 shell now gives each physical keyboard and mouse its own `DeviceId`

@@ -327,18 +327,24 @@ objc2-quartz-core = { version = "0.3.2", default-features = false, features = [
 workspace = true
 
 [features]
-# The tests that make the GPU execute a shader program, which the `macos-latest`
-# runner cannot do: its `Apple Paravirtual device` hangs the command buffer with
-# both encoders reporting `completed`, so the fault is the device rather than the
-# command stream. Feature-gated *and* `#[ignore]`d, exactly like `crcbl-vk`'s
-# `vk-e2e` and `crcbl-wgpu`'s `wgpu-e2e`: a plain
-# `cargo nextest run --workspace --all-features` on a machine without a real
-# Metal GPU must stay green, and `tests/run-mtl-e2e.sh` is the only thing that
-# turns these on — and it fails when the suite reports zero tests run.
+# The tests that make a real Metal device execute a shader program. Feature-gated
+# *and* `#[ignore]`d, exactly like `crcbl-vk`'s `vk-e2e` and `crcbl-wgpu`'s
+# `wgpu-e2e`: a plain `cargo nextest run --workspace --all-features` on a machine
+# with no Metal device must stay green, and `tests/run-mtl-e2e.sh` is the only
+# thing that turns these on — it fails when the suite reports zero tests run.
+#
+# **The device is no longer the obstacle, and the note that said it was is
+# stale.** It claimed the `macos-latest` runner's `Apple Paravirtual device`
+# hangs the command buffer with both encoders reading `completed`. The hang was
+# `setDepthStencilState:nil`, and macos-15 and macos-26 both execute a compute
+# dispatch and a triangle draw correctly; `tests/run-mtl-e2e.sh` says which image
+# each was measured on and `docs/backlog.md` carries the run. CI's
+# `mtl hardware e2e` job runs this suite on macos-26.
 #
 # Unlike Vulkan there is no software rasteriser to substitute (no lavapipe for
-# Metal), so what this gates is a genuine coverage gap; `docs/backlog.md` says so
-# rather than implying CI covers it.
+# Metal), so what this gates is a genuine coverage gap on a machine that has no
+# Metal device at all; `docs/backlog.md` says so rather than implying CI covers
+# it.
 mtl-e2e = []
 # Native object/mesh execution proofs require a Metal 3 GPU. The general
 # hardware harness also runs on Apple's paravirtual GPU, which lacks it.

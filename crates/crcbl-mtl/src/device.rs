@@ -2081,63 +2081,27 @@ impl Device for MetalDevice {
 
     fn create_image(&self, desc: &ImageDesc<'_>) -> Result<ImageHandle, HalError> {
         let limits = self.inner.caps.limits;
+        // **The shape rules are the seam's, in one place.** `ImageDesc::check`
+        // refuses a zero extent, an empty usage, a sample count that is not a
+        // power of two, a mip count past the chain the extent can hold, a
+        // multisampled image that is not 2D or carries more than one mip, a D1
+        // image whose height is not one, and an extent past the dimension
+        // ceilings — and the null, Vulkan and WebGPU backends all call it.
+        // `docs/backlog.md` records this backend (`device.rs`) and `crcbl-dx12`
+        // (`validate.rs`) as the two still keeping their own copy; this is the
+        // Metal half of that consolidation, and taking the shared rules is what
+        // makes this backend answer exactly as the other three instead of
+        // nearby.
+        //
+        // The order matters for one class of descriptor. `MTLTextureDescriptor`
+        // enforces its own shape rules by *raising*, not by returning nil, and
+        // an Objective-C exception crossing back into Rust aborts the process —
+        // a far worse answer than an `Err` for what is a caller's descriptor
+        // bug either way. Running the seam's rules first refuses a mip chain
+        // too long for its extent and a multsampled 1D or volume image before
+        // they reach that call.
+        desc.check(&limits)?;
         let extent = desc.extent;
-        if extent.width == 0 || extent.height == 0 || extent.depth_or_layers == 0 {
-            return Err(HalError::InvalidDescriptor(format!(
-                "ImageDesc::extent has a zero dimension: {extent:?}"
-            )));
-        }
-        if desc.usage.is_empty() {
-            return Err(HalError::InvalidDescriptor(
-                "ImageDesc::usage is empty, so the image could never be used".to_string(),
-            ));
-        }
-        if !desc.samples.is_power_of_two() || desc.samples > limits.max_sample_count {
-            return Err(HalError::InvalidDescriptor(format!(
-                "ImageDesc::samples is {} but this device supports powers of two up to {}",
-                desc.samples, limits.max_sample_count
-            )));
-        }
-        // Two rules `MTLTextureDescriptor` states in its own headers, checked
-        // here because Metal enforces them by *raising* rather than by
-        // returning nil — and an Objective-C exception crossing back into Rust
-        // aborts the process, which is a far worse answer than an `Err` for
-        // what is a caller's descriptor bug either way.
-        if desc.samples > 1 && desc.mip_levels > 1 {
-            return Err(HalError::InvalidDescriptor(format!(
-                "a multisampled image has one mip level, not {}",
-                desc.mip_levels
-            )));
-        }
-        if matches!(desc.image_type, ImageType::D1) && extent.height != 1 {
-            return Err(HalError::InvalidDescriptor(format!(
-                "ImageType::D1 requires a height of 1, not {}",
-                extent.height
-            )));
-        }
-        let is_3d = matches!(desc.image_type, ImageType::D3);
-        let ceiling = if is_3d {
-            limits.max_image_3d
-        } else {
-            limits.max_image_2d
-        };
-        if extent.width > ceiling || extent.height > ceiling {
-            return Err(HalError::InvalidDescriptor(format!(
-                "ImageDesc::extent {extent:?} exceeds this device's {ceiling}-texel limit"
-            )));
-        }
-        if is_3d && extent.depth_or_layers > limits.max_image_3d {
-            return Err(HalError::InvalidDescriptor(format!(
-                "a volume's depth {} exceeds this device's {} limit",
-                extent.depth_or_layers, limits.max_image_3d
-            )));
-        }
-        if !is_3d && extent.depth_or_layers > limits.max_image_array_layers {
-            return Err(HalError::InvalidDescriptor(format!(
-                "{} array layers exceed this device's {} limit",
-                extent.depth_or_layers, limits.max_image_array_layers
-            )));
-        }
         // Two format questions Metal answers per device rather than per API,
         // and both would otherwise raise rather than return nil.
         if desc.format == Format::D24UnormS8Uint
@@ -2162,7 +2126,8 @@ impl Device for MetalDevice {
             )));
         }
 
-        let mip_levels = desc.mip_levels.max(1);
+        let is_3d = matches!(desc.image_type, ImageType::D3);
+        let mip_levels = desc.mip_levels;
         let layers = if is_3d { 1 } else { extent.depth_or_layers };
         let descriptor = MTLTextureDescriptor::new();
         descriptor.setTextureType(conv::texture_type(desc.image_type, layers, desc.samples));
@@ -2176,11 +2141,11 @@ impl Device for MetalDevice {
         descriptor.setCpuCacheMode(conv::cpu_cache_mode(MemoryLocation::DeviceLocal));
         // SAFETY: `objc2` marks these setters unsafe because Metal does not
         // bounds-check them and raises on an out-of-range value. Every argument
-        // below was checked against this device's `Limits` above — the extent
-        // against the dimension ceilings, the layer count against
-        // `max_image_array_layers`, the sample count against
-        // `max_sample_count` — and `mip_levels` is clamped to at least one, so
-        // none of them can be the value Metal objects to.
+        // below was checked against this device's `Limits` by
+        // `ImageDesc::check` above — the extent against the dimension ceilings,
+        // the layer count against `max_image_array_layers`, the sample count
+        // against `max_sample_count`, and `mip_levels` against the chain the
+        // extent can hold — so none of them can be the value Metal objects to.
         unsafe {
             descriptor.setWidth(extent.width as NSUInteger);
             descriptor.setHeight(extent.height as NSUInteger);
@@ -2250,32 +2215,30 @@ impl Device for MetalDevice {
     fn create_image_view(&self, desc: &ImageViewDesc<'_>) -> Result<ImageViewHandle, HalError> {
         let mut state = self.state();
         let entry = lookup(&state.images, "image", desc.image, &*self.inner)?;
-        // **No reinterpretation at all, not merely none involving depth.** This
-        // guard used to fire only when a depth or stencil format was on one
-        // side, because a colour texture was created with
-        // `MTLTextureUsagePixelFormatView` and Metal really would cut the view
-        // — the seam named the capability, so this backend paid for it. It does
-        // not any more: `ImageViewDesc::format` must equal the image's, so
-        // `conv::texture_usage` stopped asking for the flag and its cost in
-        // lossless compression, and a colour reinterpretation would now do what
-        // a depth one always did — raise, which is not an error a caller can
-        // catch. `ImageViewDesc::format` is where the seam's rule and the cost
-        // of offering the capability for real are written.
-        if desc.format != entry.format {
-            return Err(HalError::InvalidDescriptor(format!(
-                "a view of a {:?} image cannot reinterpret it as {:?}: this backend creates \
-                 textures without MTLTextureUsagePixelFormatView, so Metal would raise rather \
-                 than fail",
-                entry.format, desc.format
-            )));
-        }
-
         let texture = entry.raw.clone();
+        // **The subresource rules are the seam's, in one place.**
+        // `ImageViewDesc::check` refuses a view whose format differs from its
+        // image's — `ImageViewDesc::format` argues why, and `conv::texture_usage`
+        // stopped asking Metal for the pixel-format-view permission when the
+        // seam made that rule, so a reinterpretation here would raise rather
+        // than fail — and a range that starts past the texture, covers no
+        // mips or layers, or runs past its end. This used to be a copy of those
+        // rules kept here; `docs/backlog.md` records the consolidation, and the
+        // other three backends already call the shared one.
+        //
+        // The counts are read back off the texture rather than remembered
+        // because that is what Metal itself checks the view against, and the
+        // sentinel resolution the seam's `check` does is the same one the range
+        // below is cut with.
+        //
         // The texture's own type, not one derived from the descriptor a second
         // time: it is what Metal checks the requested view type against, and
         // `conv::view_texture_type` needs it to tell a multisampled 2D texture
         // from a single-sampled one, which `ImageViewType` cannot say.
         let source_type = texture.textureType();
+        let levels = texture.mipmapLevelCount();
+        let slices = texture.arrayLength();
+        desc.check(entry.format, levels as u32, slices as u32)?;
         let Some(view_type) = conv::view_texture_type(desc.view_type, source_type) else {
             return Err(HalError::InvalidDescriptor(format!(
                 "a {:?} view of a multisampled image is not a view Metal can make: the only \
@@ -2284,24 +2247,11 @@ impl Device for MetalDevice {
                 desc.view_type
             )));
         };
-        let levels = texture.mipmapLevelCount();
-        let slices = texture.arrayLength();
         let range = desc.range;
         let base_mip = range.base_mip as NSUInteger;
         let base_layer = range.base_layer as NSUInteger;
-        if base_mip >= levels || base_layer >= slices {
-            return Err(HalError::InvalidDescriptor(format!(
-                "view starts at mip {base_mip} layer {base_layer}, and the image has {levels} \
-                 mips and {slices} layers"
-            )));
-        }
         let mip_count = resolve_count(range.mip_count, base_mip, levels);
         let layer_count = resolve_count(range.layer_count, base_layer, slices);
-        if mip_count == 0 || layer_count == 0 {
-            return Err(HalError::InvalidDescriptor(
-                "an image view covering no mip levels or no layers is not a view".to_string(),
-            ));
-        }
 
         // **A view that reinterprets nothing is the texture itself**, the same
         // answer `Device::insert_drawable_rows` gives for a drawable and for
@@ -3305,9 +3255,9 @@ impl Device for MetalDevice {
 /// Resolves a seam subresource count against the object's real extent.
 ///
 /// [`ImageSubresourceRange::ALL`](crcbl_hal::ImageSubresourceRange::ALL) means
-/// "every remaining one", and a count that runs past the end is clamped rather
-/// than refused — the request is satisfiable, just wider than the object, and
-/// Metal would raise on the raw number.
+/// "every remaining one". Any other count has already been checked against the
+/// object by [`ImageViewDesc::check`], so the `min` below only keeps the
+/// function total rather than narrowing a request that reached here.
 fn resolve_count(requested: u32, base: NSUInteger, total: NSUInteger) -> NSUInteger {
     let remaining = total.saturating_sub(base);
     if requested == crcbl_hal::ImageSubresourceRange::ALL {
@@ -5792,6 +5742,109 @@ using namespace metal;\n\
             .expect("a depth view of a depth image");
         device.destroy_image_view(view);
         device.destroy_image(image);
+    }
+
+    /// **The seam's image rules are the ones this backend answers with**, and
+    /// the two that no Metal call would catch are refused here rather than
+    /// handed to `MTLTextureDescriptor`.
+    ///
+    /// The rules live in `ImageDesc::check`, which the null, Vulkan and WebGPU
+    /// backends all call — `docs/backlog.md` records this backend (`device.rs`)
+    /// and `crcbl-dx12` (`validate.rs`) as the two that kept a copy, and this
+    /// test is the Metal half's evidence. What the copy lacked was the **mip
+    /// chain ceiling**: a count past what the extent can hold went straight to
+    /// `setMipmapLevelCount:`, where Metal's answer is undefined at best and an
+    /// Objective-C exception at worst, and an exception crossing back into Rust
+    /// aborts the process instead of failing a test.
+    ///
+    /// Red on the copy: a 4x4 image accepts a four-mip request there — three is
+    /// the chain — so the `expect_err` becomes an `Ok` or the raise happens.
+    /// Red too if the shared check is dropped for a narrower one, which is what
+    /// keeps this from passing on a backend that only checks the easy half.
+    #[test]
+    #[ignore = "needs a real Metal device; run tests/run-mtl-e2e.sh"]
+    fn a_mip_chain_the_extent_cannot_hold_is_refused() {
+        let (_instance, device) = open_device();
+        let extent = Extent3d::d2(4, 4);
+        let full_chain = extent.full_mip_levels(ImageType::D2);
+        let error = device
+            .create_image(&ImageDesc {
+                label: Some("too many mips"),
+                image_type: ImageType::D2,
+                extent,
+                format: Format::Rgba8Unorm,
+                mip_levels: full_chain + 1,
+                samples: 1,
+                usage: ImageUsage::SAMPLED,
+            })
+            .expect_err("a mip chain past the extent's own is not a texture");
+        assert!(matches!(error, HalError::InvalidDescriptor(_)), "{error:?}");
+
+        // The chain the extent *can* hold is still made, so the refusal is
+        // about the count and not about this extent or this format.
+        let image = device
+            .create_image(&ImageDesc {
+                label: Some("the full chain"),
+                image_type: ImageType::D2,
+                extent,
+                format: Format::Rgba8Unorm,
+                mip_levels: full_chain,
+                samples: 1,
+                usage: ImageUsage::SAMPLED,
+            })
+            .expect("every mip this extent can hold");
+        device.destroy_image(image);
+    }
+
+    /// **A multisampled image that is not 2D is refused**, and one with no mip
+    /// level is refused too.
+    ///
+    /// Both are `ImageDesc::check`'s rules and neither was this backend's copy:
+    /// it held only that a multisampled image has one mip, so a volume or a 1D
+    /// image reached Metal with a sample count it has no texture type for, and
+    /// it clamped a zero mip count to one rather than refusing it.
+    ///
+    /// Red on the copy for the zero-mip half by construction — it returned the
+    /// image — and for the volume half by the raise it would take instead.
+    #[test]
+    #[ignore = "needs a real Metal device; run tests/run-mtl-e2e.sh"]
+    fn a_multisampled_or_miplevel_less_image_is_refused() {
+        let (_instance, device) = open_device();
+        let multisampled_volume = device
+            .create_image(&ImageDesc {
+                label: Some("multisampled volume"),
+                image_type: ImageType::D3,
+                extent: Extent3d {
+                    width: 8,
+                    height: 8,
+                    depth_or_layers: 8,
+                },
+                format: Format::Rgba8Unorm,
+                mip_levels: 1,
+                samples: 4,
+                usage: ImageUsage::SAMPLED,
+            })
+            .expect_err("only a D2 image is multisampled");
+        assert!(
+            matches!(multisampled_volume, HalError::InvalidDescriptor(_)),
+            "{multisampled_volume:?}"
+        );
+
+        let no_mips = device
+            .create_image(&ImageDesc {
+                label: Some("no mips"),
+                image_type: ImageType::D2,
+                extent: Extent3d::d2(8, 8),
+                format: Format::Rgba8Unorm,
+                mip_levels: 0,
+                samples: 1,
+                usage: ImageUsage::SAMPLED,
+            })
+            .expect_err("an image has at least one mip level");
+        assert!(
+            matches!(no_mips, HalError::InvalidDescriptor(_)),
+            "{no_mips:?}"
+        );
     }
 
     /// Anisotropy is bounded on both sides, and the bound is the one the

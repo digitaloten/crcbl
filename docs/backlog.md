@@ -14749,18 +14749,27 @@ decision pass confirms — are in docs/notes/process.md under the same heading.
 
 ## Two deferred backends keep their own copy of the image rules (2026-08-24)
 
-`crcbl-mtl` (`device.rs`) and `crcbl-dx12` (`validate.rs`) still carry their own
-copy of the image rules instead of calling `ImageDesc::check`; both backends are
-DEFERRED, so consolidating them is one slice per backend when work resumes. The
-audit that found how the copies had drifted is in docs/notes/backends.md under
-the same heading.
+**The Metal half landed 2026-09-22.** `crcbl-mtl`'s `device.rs` calls
+`ImageDesc::check` and `ImageViewDesc::check` now instead of keeping its own
+copy of the shape and subresource rules, and two device tests hold the cases the
+copy missed. The copy was not merely a near-variant: it had no mip-chain
+ceiling, it knew only that a multisampled image has one mip and not that only a
+2D one is multisampled, and it clamped a zero mip count to one. Those
+descriptors went straight to `MTLTextureDescriptor`, which answers by _raising_,
+and the exception crossing back into Rust aborts the process — the sabotage run
+of the new tests died on `SIGABRT` where the shared check returns `Err`.
+
+`crcbl-dx12` (`validate.rs`) still carries its own copy; consolidating it is the
+remaining slice. The audit that found how the copies had drifted is in
+docs/notes/backends.md under the same heading.
 
 **Until then there is no agnostic test for the image rules**, and that is the
-real cost. One asserting the shared wording would redden `crcbl-mtl` and
-`crcbl-dx12`; one asserting only `InvalidDescriptor` would still redden them on
-the mip case, because neither refuses it. So the rules are covered against the
-null backend, `crcbl-webgpu` and `crcbl-vk` separately, and the suite that
-exists to stop exactly this kind of divergence cannot yet be pointed at them.
+real cost. One asserting the shared wording would redden `crcbl-dx12`; one
+asserting only `InvalidDescriptor` would still redden it on the mip case,
+because it does not refuse it. So the rules are covered against the null
+backend, `crcbl-webgpu`, `crcbl-vk` and now `crcbl-mtl` separately, and the
+suite that exists to stop exactly this kind of divergence can be pointed at all
+four only once the D3D12 copy goes.
 
 ## The browser leak check watches occupancy, not just totals (2026-08-24)
 
