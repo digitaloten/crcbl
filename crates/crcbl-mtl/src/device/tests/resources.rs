@@ -2,6 +2,14 @@
 
 use super::*;
 
+/// Every [`MemoryLocation`] the seam has, so the buffer tests cover all
+/// three rather than the one that was convenient.
+const LOCATIONS: &[MemoryLocation] = &[
+    MemoryLocation::DeviceLocal,
+    MemoryLocation::HostUpload,
+    MemoryLocation::HostReadback,
+];
+
 /// **The premise the barrier decision rests on**: every resource this
 /// backend allocates is hazard-tracked by the driver, so Metal inserts the
 /// dependency between encoders itself and
