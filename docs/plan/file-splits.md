@@ -70,6 +70,11 @@ lines are not listed.
 
 The line columns count the files past a limit, not the whole area.
 
+The rows for `screenshot.rs`, `probe_capture.rs` and `puppet`'s `map.rs` were
+counted again on 2026-12-26, after the import reformat (one item per line) took
+each past 1,500 production lines. Every other figure here and in the area files
+predates that reformat.
+
 The verdicts come from the area files, which read the code; their seams, long
 functions and names are there.
 
@@ -105,7 +110,7 @@ functions and names are there.
 | `crates/crcbl-render/src/shadow.rs`                |      1,606 |  1,566 | Render     | `filter`, `selection` (R16)           |
 | `crates/crcbl-frame/src/texture.rs`                |      1,519 |  1,352 | Render     | `batch`, `cleared` (R17)              |
 | `crates/crcbl-render/src/skinning.rs`              |      1,262 |  1,592 | Render     | `cpu` (R20)                           |
-| `crates/crcbl-render/src/probe_capture.rs`         |      1,436 |    460 | Render     | leave: one capture                    |
+| `crates/crcbl-render/src/probe_capture.rs`         |      1,518 |    478 | Render     | leave: one capture; past 1,500        |
 | `crates/crcbl-render/src/sprite_pass.rs`           |      1,433 |  1,381 | Render     | tests out only (R1)                   |
 | `crates/crcbl-shaders/src/probe.rs`                |      1,153 |  1,371 | Render     | `volume` (R22)                        |
 | `crates/crcbl-render/src/ssao.rs`                  |      1,359 |    311 | Render     | `settings` (R18)                      |
@@ -117,7 +122,7 @@ functions and names are there.
 | `crates/crcbl-shaders/src/meshlet.rs`              |      1,069 |    730 | Render     | leave: small demo part                |
 | `crates/crcbl-shaders/src/ltc.rs`                  |      1,010 |    569 | Render     | `fit` (R24)                           |
 | `crates/crcbl/src/engine.rs`                       |      8,048 |  9,057 | Engine     | tests out, modules (E2, E13)          |
-| `crates/crcbl/src/screenshot.rs`                   |      7,862 |  1,033 | Engine     | tests out, modules (E3, E14)          |
+| `crates/crcbl/src/screenshot.rs`                   |      1,723 |      0 | Engine     | E3, E14 done; past 1,500 again        |
 | `crates/crcbl-app/src/present/tests.rs`            |          0 |  3,062 | Engine     | by subject (E4)                       |
 | `crates/crcbl-cli/tests/cli.rs`                    |          0 |  3,056 | Engine     | by command (E6)                       |
 | `crates/crcbl-app/src/present.rs`                  |      2,830 |      0 | Engine     | four modules (E4, E15)                |
@@ -218,7 +223,7 @@ functions and names are there.
 | `apps/towers/src/app.rs`                           |      1,531 |  1,117 | Apps       | `controls`, `boot` (A9)               |
 | `apps/breach/src/game.rs`                          |      1,517 |    753 | Apps       | `intent`, `warmup`, `view` (A10)      |
 | `apps/options/src/app.rs`                          |      1,429 |  1,938 | Apps       | `rows` (A15)                          |
-| `apps/puppet/src/map.rs`                           |      1,485 |  1,000 | Apps       | `draw` (A12)                          |
+| `apps/puppet/src/map.rs`                           |      1,533 |  1,011 | Apps       | `draw` (A12)                          |
 | `apps/viewer/src/gpu.rs`                           |      1,444 |  1,033 | Apps       | `reload` (A14)                        |
 | `apps/lantern/src/room.rs`                         |      1,442 |  1,402 | Apps       | leave: one authored room              |
 | `apps/shard/src/game.rs`                           |      1,328 |    837 | Apps       | leave: one simulation                 |
