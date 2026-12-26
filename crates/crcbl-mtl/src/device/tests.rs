@@ -92,13 +92,6 @@ use objc2_metal::{
 
 #[cfg(feature = "mtl-e2e")]
 use crate::conv;
-#[cfg(any(feature = "mtl-e2e", feature = "mtl-mesh-e2e"))]
-use crcbl_hal::{
-    Capability,
-    GraphicsPipelineHandle,
-    ShaderModuleHandle,
-    Support,
-};
 #[cfg(feature = "mtl-e2e")]
 use objc2_foundation::NSRange;
 #[cfg(feature = "mtl-e2e")]
