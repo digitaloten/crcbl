@@ -1,6 +1,49 @@
 //! Semaphores, and the CPU-side reads and waits on them.
 
-use super::*;
+use std::collections::VecDeque;
+use std::time::Instant;
+
+use crcbl_hal::{
+    BackendKind,
+    Features,
+    HalError,
+    SemaphoreDesc,
+    SemaphoreHandle,
+    SemaphoreKind,
+    SemaphoreWait,
+};
+use objc2::rc::Retained;
+use objc2::runtime::ProtocolObject;
+use objc2_foundation::NSString;
+use objc2_metal::{
+    MTLCommandBuffer,
+    MTLCommandBufferStatus,
+    MTLDevice,
+    MTLEvent,
+    MTLSharedEvent,
+};
+
+#[cfg(doc)]
+use crcbl_hal::{
+    Device,
+    PresentInfo,
+};
+
+use crate::handle::{
+    local_handle,
+    lookup,
+    lookup_mut,
+    take_owned,
+};
+
+use super::{
+    DeviceInner,
+    DeviceState,
+    MetalDevice,
+    ResolvedWait,
+    SemaphoreEntry,
+    not_yet,
+};
 
 impl MetalDevice {
     pub(super) fn create_semaphore_impl(

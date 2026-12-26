@@ -1,6 +1,63 @@
 //! Buffers, images, image views and samplers.
 
-use super::*;
+use crcbl_hal::{
+    BufferDesc,
+    BufferHandle,
+    BufferUsage,
+    Features,
+    Format,
+    HalError,
+    ImageDesc,
+    ImageHandle,
+    ImageType,
+    ImageViewDesc,
+    ImageViewHandle,
+    MemoryLocation,
+    SamplerDesc,
+    SamplerHandle,
+};
+use objc2::rc::Retained;
+use objc2::runtime::ProtocolObject;
+use objc2_foundation::{
+    NSRange,
+    NSString,
+    NSUInteger,
+};
+use objc2_metal::{
+    MTLArgumentBuffersTier,
+    MTLBuffer,
+    MTLDevice,
+    MTLResource,
+    MTLSamplerDescriptor,
+    MTLSamplerState,
+    MTLTexture,
+    MTLTextureDescriptor,
+};
+
+#[cfg(doc)]
+use std::sync::Mutex;
+
+use crate::conv;
+use crate::handle::{
+    local_handle,
+    lookup,
+    take_owned,
+};
+
+use super::{
+    BufferEntry,
+    DeviceInner,
+    DeviceState,
+    ImageEntry,
+    MAX_SAMPLER_ANISOTROPY,
+    MetalDevice,
+    ResolvedImage,
+    SamplerEntry,
+    ViewEntry,
+    resolve_count,
+    to_ns,
+    unsupported,
+};
 
 impl MetalDevice {
     pub(super) fn create_buffer_impl(

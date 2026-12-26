@@ -1,6 +1,6 @@
 //! Dropping a device, in order.
 
-use super::*;
+use super::DeviceInner;
 
 impl Drop for DeviceInner {
     /// **Names what the caller never destroyed.**

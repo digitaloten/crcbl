@@ -1,6 +1,36 @@
 //! Command buffers from their opening to their release, and submission.
 
-use super::*;
+use crcbl_hal::{
+    CommandBufferHandle,
+    HalError,
+    QueueHandle,
+    QueueKind,
+    SubmitInfo,
+};
+use objc2::rc::Retained;
+use objc2::runtime::ProtocolObject;
+use objc2_metal::{
+    MTLCommandBuffer,
+    MTLCommandBufferStatus,
+};
+
+#[cfg(doc)]
+use crcbl_hal::Device;
+
+use crate::handle::{
+    handle_tag,
+    local_handle,
+    lookup,
+    queue_handle,
+    take_owned,
+};
+
+use super::{
+    CommandBufferEntry,
+    DeviceInner,
+    MetalDevice,
+    SemaphoreEntry,
+};
 
 impl MetalDevice {
     pub(super) fn submit_impl(

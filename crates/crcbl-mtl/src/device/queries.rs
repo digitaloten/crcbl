@@ -1,6 +1,56 @@
 //! Query sets, their results and the counter paths.
 
-use super::*;
+use crcbl_hal::{
+    BackendKind,
+    Features,
+    HalError,
+    MemoryLocation,
+    QueryKind,
+    QuerySetDesc,
+    QuerySetHandle,
+};
+use objc2::rc::Retained;
+use objc2::runtime::ProtocolObject;
+use objc2_foundation::{
+    NSError,
+    NSRange,
+    NSString,
+};
+use objc2_metal::{
+    MTLBuffer,
+    // The counter-sampled query kinds: the descriptor `create_query_set` fills,
+    // the buffer it gets back, the domain and code a refusal carries, and the
+    // storage mode that makes `resolveCounterRange:` legal on the result.
+    MTLCounterErrorDomain,
+    MTLCounterSampleBuffer,
+    MTLCounterSampleBufferDescriptor,
+    MTLCounterSampleBufferError,
+    MTLDevice,
+    MTLResource,
+    MTLStorageMode,
+};
+
+#[cfg(doc)]
+use crcbl_hal::Device;
+
+use crate::conv;
+use crate::handle::{
+    lookup,
+    take_owned,
+};
+
+use super::{
+    DeviceInner,
+    MetalDevice,
+    QuerySetEntry,
+    QuerySetRaw,
+    ResolvedQuerySet,
+    STATISTICS_ARE_WIDER_THAN_A_U64,
+    WITHOUT_PIPELINE_STATISTICS_QUERY,
+    WITHOUT_TIMESTAMP_QUERY,
+    to_ns,
+    unsupported,
+};
 
 impl MetalDevice {
     pub(super) fn create_query_set_impl(

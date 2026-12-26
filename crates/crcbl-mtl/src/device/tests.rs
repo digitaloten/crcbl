@@ -16,31 +16,63 @@ mod submission;
 mod native_mesh_proof;
 
 use super::*;
-use std::time::Duration;
+use std::time::{
+    Duration,
+    Instant,
+};
 
 use crcbl_hal::{
+    BackendKind,
+    BindGroupDesc,
+    BindGroupEntry,
+    BindGroupLayoutDesc,
     BufferCopy,
+    BufferDesc,
     BufferImageCopy,
+    BufferUsage,
     ClearValue,
     ColorAttachment,
     ColorTargetState,
+    CommandEncoder,
+    CommandEncoderDesc,
+    ComputePipelineDesc,
     DepthStencilState,
+    Device,
+    DeviceDesc,
     Extent3d,
+    Features,
+    GraphicsPipelineDesc,
     ImageAspect,
+    ImageDesc,
     ImageSubresourceLayers,
     ImageSubresourceRange,
     ImageUsage,
+    ImageViewDesc,
     ImageViewType,
     Instance,
     LoadOp,
     MultisampleState,
     Offset3d,
+    PipelineLayoutDesc,
+    PipelineLayoutHandle,
     PrimitiveState,
+    QuerySetDesc,
+    QueueHandle,
+    QueueKind,
+    ReadbackDesc,
+    ReadbackHandle,
+    ReadbackState,
     Rect2d,
     RenderPassDesc,
+    SamplerDesc,
+    SemaphoreDesc,
+    SemaphoreKind,
     SemaphoreSignal,
+    SemaphoreWait,
     ShaderEntry,
+    ShaderModuleDesc,
     StoreOp,
+    SubmitInfo,
 };
 // Only `draw_canvas_over` transitions an image, and it draws — so these
 // three follow the hardware suite exactly as the four below do. Ungated,
@@ -53,7 +85,29 @@ use crcbl_hal::{
     ImageBarrier,
     ResourceState,
 };
-use objc2_metal::MTLHazardTrackingMode;
+use objc2_metal::{
+    MTLHazardTrackingMode,
+    MTLResource,
+};
+
+#[cfg(feature = "mtl-e2e")]
+use crate::conv;
+#[cfg(any(feature = "mtl-e2e", feature = "mtl-mesh-e2e"))]
+use crcbl_hal::{
+    Capability,
+    GraphicsPipelineHandle,
+    ShaderModuleHandle,
+    Support,
+};
+#[cfg(feature = "mtl-e2e")]
+use objc2_foundation::NSRange;
+#[cfg(feature = "mtl-e2e")]
+use objc2_metal::MTLCommandBufferStatus;
+
+use crate::handle::{
+    handle_tag,
+    queue_handle,
+};
 
 use crate::instance::tests::{
     desc as device_desc,
