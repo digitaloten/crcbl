@@ -25,12 +25,12 @@ use objc2_metal::{
 use crate::conv;
 use crate::device::to_ns;
 
+use super::render::PackDispatch;
 use super::replay::RenderCommand;
 use super::{
     MetalCommandEncoder,
     Open,
     PACK_BUFFER,
-    PackDispatch,
 };
 
 /// The bound index buffer as the three arguments Metal takes at an indexed
