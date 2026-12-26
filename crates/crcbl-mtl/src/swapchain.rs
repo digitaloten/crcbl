@@ -1348,7 +1348,7 @@ mod tests {
     /// write, so a component `c` is stored as `round(c × 255)`. Every channel
     /// differs and none is zero, so a channel swizzle and a buffer nothing ever
     /// wrote are both distinguishable from a pass. The same derivation
-    /// `crcbl_mtl::device`'s clear tests use.
+    /// `CLEAR` in `device/tests/harness.rs` uses.
     const CLEAR: [f32; 4] = [17.0 / 255.0, 34.0 / 255.0, 51.0 / 255.0, 1.0];
 
     /// What [`CLEAR`] must read back as.

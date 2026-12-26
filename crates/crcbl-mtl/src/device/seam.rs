@@ -408,9 +408,9 @@ impl Device for MetalDevice {
 
     /// Releases the set's Metal object, whichever of the two it is.
     ///
-    /// No deletion queue, for the reason `device.rs`'s docs give for every other
-    /// `destroy_*`: an `MTLCommandBuffer` retains the resources its encoders
-    /// name, so releasing the last reference to a buffer a submitted
+    /// No deletion queue, for the reason `device.rs`'s docs give for every
+    /// other `destroy_*`: an `MTLCommandBuffer` retains the resources its
+    /// encoders name, so releasing the last reference to a buffer a submitted
     /// [`reset_query_set`](crcbl_hal::CommandEncoder::reset_query_set) is still
     /// filling frees it after that command buffer completes rather than during.
     /// The same holds of an `MTLCounterSampleBuffer` a pass descriptor named:
