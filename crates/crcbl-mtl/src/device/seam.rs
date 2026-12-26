@@ -29,27 +29,6 @@ impl Device for MetalDevice {
         }
     }
 
-    /// What this backend does with each seam behaviour.
-    ///
-    /// Kinds of refusal live here and the reasons keep them apart, because the
-    /// answer to "should this be fixed?" differs —
-    /// [`crcbl_hal::DivergenceKind`] is the same split as data:
-    ///
-    /// * **Metal has not got it.** The byte-wide buffer fill is the API, not
-    ///   this crate, and no slice will change it.
-    /// * **This crate has not built it.** Mesh pipelines and the indirect
-    ///   command buffer behind a GPU-side draw count both exist in Metal and are
-    ///   owed here; the reason says which.
-    /// * **No device here can do it, and another might.** The counter-sampled
-    ///   queries are built, and whether a given device can run them is its own
-    ///   answer to `counterSets` and `supportsCounterSampling:` and whether the
-    ///   caller asked for the feature — so those two go through `gated` and the
-    ///   only Mac this backend runs on takes [`Support::NotOnThisDevice`], which
-    ///   names the device rather than claiming Metal or this crate cannot.
-    ///
-    /// Exhaustive with no wildcard arm, and `deny`-ed as such: a capability
-    /// added to the enum must be answered here.
-    #[deny(clippy::wildcard_enum_match_arm)]
     fn supports(&self, capability: Capability) -> Support {
         self.supports_impl(capability)
     }
