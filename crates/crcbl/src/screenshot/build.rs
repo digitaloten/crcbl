@@ -166,6 +166,40 @@ fn open_cube(
     })
 }
 
+/// How far past the patch's near edge [`Scene::Dunes`]'s camera stands, and how
+/// far up.
+///
+/// The same arrangement `crcbl-vk`'s `dunes_camera` uses and
+/// `crcbl_shaders::cluster_dag`'s receding-patch test reads its histograms from:
+/// the patch is centred on the origin in `x` and `z` with its height on `y`, so
+/// an eye at negative `z` and a small `y` is a viewer standing at one end of a
+/// ground plane whose far edge is tens of times further away than its near one.
+const DUNES_CAMERA_BACK: f32 = 2.0;
+const DUNES_CAMERA_UP: f32 = 4.0;
+
+/// The camera [`Scene::Dunes`] is drawn with.
+///
+/// **Perspective**, and that is not decoration: the metric divides a projected
+/// error by the distance to a group's sphere, an orthographic projection has no
+/// such falloff, and `ForwardRenderer` answers that honestly by selecting the
+/// base level whole. A scene meant to show a level being *chosen* has to have a
+/// distance term to choose by.
+fn dunes_camera() -> Camera {
+    Camera {
+        eye: glam::Vec3::new(
+            0.0,
+            DUNES_CAMERA_UP,
+            -crcbl_shaders::dunes::DUNES_EXTENT - DUNES_CAMERA_BACK,
+        ),
+        target: glam::Vec3::ZERO,
+        up: glam::Vec3::Y,
+        projection: Projection::Perspective {
+            fov_y: std::f32::consts::FRAC_PI_3,
+            near: 0.01,
+        },
+    }
+}
+
 /// Builds [`Scene::Dunes`]: the dunes patch through the level-selected path.
 fn open_dunes(
     device: &dyn Device,

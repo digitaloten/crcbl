@@ -70,10 +70,10 @@ lines are not listed.
 
 The line columns count the files past a limit, not the whole area.
 
-The rows for `screenshot.rs` and `puppet`'s `map.rs` were counted again on
-2026-12-26, after the import reformat (one item per line) took each past 1,500
-production lines. The `probe_capture.rs` row was measured after its split. Every
-other figure here and in the area files predates that reformat.
+The row for `puppet`'s `map.rs` was counted again on 2026-12-26, after the
+import reformat (one item per line) took it past 1,500 production lines. The
+`probe_capture.rs` and `screenshot.rs` rows were measured after their splits.
+Every other figure here and in the area files predates that reformat.
 
 The verdicts come from the area files, which read the code; their seams, long
 functions and names are there.
@@ -122,7 +122,7 @@ functions and names are there.
 | `crates/crcbl-shaders/src/meshlet.rs`              |      1,069 |    730 | Render     | leave: small demo part                |
 | `crates/crcbl-shaders/src/ltc.rs`                  |      1,010 |    569 | Render     | `fit` (R24)                           |
 | `crates/crcbl/src/engine.rs`                       |      8,048 |  9,057 | Engine     | tests out, modules (E2, E13)          |
-| `crates/crcbl/src/screenshot.rs`                   |      1,723 |      0 | Engine     | E3, E14 done; past 1,500 again        |
+| `crates/crcbl/src/screenshot.rs`                   |        620 |      0 | Engine     | done (E3, E14, then four modules)     |
 | `crates/crcbl-app/src/present/tests.rs`            |          0 |  3,062 | Engine     | by subject (E4)                       |
 | `crates/crcbl-cli/tests/cli.rs`                    |          0 |  3,056 | Engine     | by command (E6)                       |
 | `crates/crcbl-app/src/present.rs`                  |      2,830 |      0 | Engine     | four modules (E4, E15)                |
