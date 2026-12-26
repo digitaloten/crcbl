@@ -3,9 +3,9 @@
 **Status:** planned 2026-12-23, on the owner's request. All non-Metal slices
 (`N1`–`N14`, `N16`–`N22`, `N24`, `N25` non-Metal, `N26` non-Metal — noting
 `dx12 view.rs::shader_resource` was reviewed and left intact as a single
-1-arm-per-dimension `match`) are done; only the Metal slices (`N15`, `N23`,
-`N26` mtl) remain open. The frame, the sizes and the checks every area shares
-are in [file splits](file-splits.md).
+1-arm-per-dimension `match`) are done, as are Metal slices `N15` and `N25` mtl;
+only the Metal slices (`N23`, `N26` mtl) remain open. The frame, the sizes and
+the checks every area shares are in [file splits](file-splits.md).
 
 The area is `crcbl-hal`, `crcbl-vk`, `crcbl-mtl`, `crcbl-dx12`, `crcbl-dcomp`
 and the seam suite, `crates/crcbl/tests/hal_seam_e2e.rs`.
@@ -47,7 +47,7 @@ corrected.
 | `crates/crcbl-mtl/src/binding.rs`     |      1,514 | 1,649 | pre-split size; cuts (N25)        |
 | `crates/crcbl-vk/src/instance.rs`     |      1,457 |   431 | `surface.rs` (N16); a cut (N24)   |
 | `crates/crcbl-hal/src/device.rs`      |      1,452 |   135 | leave                             |
-| `crates/crcbl-mtl/src/swapchain.rs`   |      1,244 | 1,293 | `surface.rs` (N15)                |
+| `crates/crcbl-mtl/src/swapchain.rs`   |      1,244 | 1,293 | pre-split size; modules (N15)     |
 | `crates/crcbl-mtl/src/pipeline.rs`    |      1,291 |     0 | leave                             |
 | `crates/crcbl-hal/src/capability.rs`  |      1,239 |   680 | `parity` (N19)                    |
 | `crates/crcbl-dx12/src/pipeline.rs`   |      1,198 |   172 | leave                             |
@@ -235,17 +235,18 @@ and the `include!` goes. The path of its tests keeps the segment that
 cannot span modules either, so it delegates as above. In `crcbl-dx12`,
 `Transitions` moves to `barriers` with its field still private.
 
-The `mtl` rows are measured after N11 and N13, with the command row's two test
-modules included; the other rows are estimates from item spans.
+The `mtl` rows are measured after N11, N13 and N15, with the command row's two
+test modules included; the other rows are estimates from item spans.
 
-| File under `src/` | New modules, about                                                                                         |
-| ----------------- | ---------------------------------------------------------------------------------------------------------- |
-| vk `command.rs`   | `queries` 350, `draws` 280, `render` 270, `bindings` 220, `barriers` 210, `copies` 180; compute (70) stays |
-| dx12 `command.rs` | `copies` 800, `queries` 500, `render` 450, `draws` 280, `barriers` 270, `bindings` 220, `compute` 180      |
-| mtl `command.rs`  | `draws` 457, `replay` 719, `render` 479, `copies` 450, `queries` 491, `compute` 243, `bindings` 268        |
-| hal `pipeline.rs` | `bindings` 720, `state` 480; the handles and pipeline descriptors stay                                     |
-| vk `pipeline.rs`  | `bindings`, `graphics`; shaders, layouts, compute and the hook stay                                        |
-| mtl `binding.rs`  | `plan` (set and layout planning) 322, `apply` 386                                                          |
+| File under `src/`  | New modules, about                                                                                         |
+| ------------------ | ---------------------------------------------------------------------------------------------------------- |
+| vk `command.rs`    | `queries` 350, `draws` 280, `render` 270, `bindings` 220, `barriers` 210, `copies` 180; compute (70) stays |
+| dx12 `command.rs`  | `copies` 800, `queries` 500, `render` 450, `draws` 280, `barriers` 270, `bindings` 220, `compute` 180      |
+| mtl `command.rs`   | `draws` 457, `replay` 719, `render` 479, `copies` 450, `queries` 491, `compute` 243, `bindings` 268        |
+| hal `pipeline.rs`  | `bindings` 720, `state` 480; the handles and pipeline descriptors stay                                     |
+| vk `pipeline.rs`   | `bindings`, `graphics`; shaders, layouts, compute and the hook stay                                        |
+| mtl `binding.rs`   | `plan` (set and layout planning) 322, `apply` 386                                                          |
+| mtl `swapchain.rs` | `surface` 316, `surface/caps_tests` 104                                                                    |
 
 `crcbl-mtl` has no `barriers`, since Metal tracks hazards itself, and it alone
 has `replay`: `RenderCommand`, `RenderReplay` and their application.
@@ -354,7 +355,7 @@ defect fix, ahead of the Vulkan ones if a fix is waiting.
 12. **N12: vk `pipeline.rs`.** _(done)_
 13. **N13: mtl `binding.rs`.** _(done)_
 14. **N14: dx12 `binding.rs`.** _(done)_
-15. **N15: mtl `swapchain.rs`:** its surfaces. _(open — Metal)_
+15. **N15: mtl `swapchain.rs`:** its surfaces. _(done)_
 16. **N16: vk `instance.rs`:** its surfaces. _(done)_
 17. **N17: dx12 `instance.rs`:** its surfaces. _(done)_
 18. **N18: hal `pipeline.rs`,** after the WebGPU splits' W1. The new files join
