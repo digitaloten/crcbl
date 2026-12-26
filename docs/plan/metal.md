@@ -177,11 +177,11 @@ changed since.
 
 ### Phase 1: the file splits
 
-The [native GPU splits](file-splits-native-gpu.md)' Metal slices: **N7, N8, N11,
-N13, N15**, then **N23**, the Metal files of **N25** and the Metal part of
-**N26**. The owner said on 2026-12-26 to split them now. They need no Mac (CI
-proves them), and they land before new code in those files, so that nothing is
-written twice.
+The [native GPU splits](file-splits-native-gpu.md)' Metal slices: **N7** (done),
+**N8**, **N11**, **N13**, **N15**, then **N23**, the Metal files of **N25** and
+the Metal part of **N26**. The owner said on 2026-12-26 to split them now. They
+need no Mac (CI proves them), and they land before new code in those files, so
+that nothing is written twice.
 
 CI cannot run the mesh paths of N11, N13 and N25, nor the native mesh proof that
 N7 moves. With a Metal 3 Mac, run `run-mtl-mesh-e2e.sh` on each of those (slice
