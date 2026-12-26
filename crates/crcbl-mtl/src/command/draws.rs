@@ -1,5 +1,6 @@
 //! Draw and dispatch declarations: direct, indexed, indirect, count-limited and mesh.
 
+use super::render::PackDispatch;
 use super::*;
 
 /// The bound index buffer as the three arguments Metal takes at an indexed
