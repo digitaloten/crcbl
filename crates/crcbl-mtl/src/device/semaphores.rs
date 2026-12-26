@@ -172,10 +172,10 @@ impl MetalDevice {
     }
 
     pub(super) fn destroy_semaphore_impl(&self, semaphore: SemaphoreHandle) {
-        // No deletion queue, for the reason device.rs's docs give: an
-        // `MTLCommandBuffer` retains every object it references, so an event a
-        // committed submission still has to signal outlives this call by
-        // itself.
+        // No deletion queue, for the reason `device.rs`'s module docs give:
+        // an `MTLCommandBuffer` retains every object it references, so an
+        // event a committed submission still has to signal outlives this call
+        // by itself.
         let mut state = self.state();
         take_owned(&mut state.semaphores, semaphore, &*self.inner);
     }
