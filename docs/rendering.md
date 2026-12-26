@@ -3812,15 +3812,16 @@ the accessor would now have to carry the kind too.
 more, so the pool's slot order is the order a caller places objects in — and the
 eleven goldens stayed byte-identical across the `begin_frame` slice and again
 across the setters' retirement because every caller places the cube **first**:
-`screenshot.rs`'s `place_cube`, `vk_e2e`'s `mesh::place_cube` / `place_cube_at`,
-and `forward`'s own test helper, each of which says so at the call site.
+`screenshot/placement.rs`'s `place_cube`, `vk_e2e`'s `mesh::place_cube` /
+`place_cube_at`, and `forward`'s own test helper, each of which says so at the
+call site.
 
 Retiring the setters made this the whole risk of that slice, and it is why every
 converted call site is a straight `add_instance` in the setters' own order, why
 the toggling ones hold a handle and `remove_instance` before placing again
 rather than inserting twice, and why the three helpers that grew out of it —
-`screenshot.rs`'s `place`, `vk_e2e::mesh::place` and `forward`'s `place_demo` —
-each say the order is load-bearing where a reader will find it.
+`screenshot/placement.rs`'s `place`, `vk_e2e::mesh::place` and `forward`'s
+`place_demo` — each say the order is load-bearing where a reader will find it.
 
 Whether a different order would actually move a frame is **not measured**. The
 visible list is filled by an atomic, so the draw order is not the pool's order
