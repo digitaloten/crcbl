@@ -1,7 +1,7 @@
 # Files into modules
 
 **Status:** planned 2026-12-23, on the owner's request. In progress: the WebGPU,
-render and engine splits are done, and slices N1 to N8, N11 and N13 of the
+render and engine splits are done, and slices N1 to N8, N11, N13 and N15 of the
 [native GPU splits](file-splits-native-gpu.md). The rules are in `AGENTS.md`:
 "File size", "Finding a seam", "Splitting is a move", "Naming" and "Rust".
 
@@ -148,7 +148,7 @@ functions and names are there.
 | `crates/crcbl-vk/src/pipeline.rs`                  |      1,535 |     83 | Native GPU | `bindings`, `graphics` (N12)          |
 | `crates/crcbl-vk/src/instance.rs`                  |      1,457 |    431 | Native GPU | `surface.rs` (N16), a cut (N24)       |
 | `crates/crcbl-hal/src/device.rs`                   |      1,452 |    135 | Native GPU | leave: the seam's traits              |
-| `crates/crcbl-mtl/src/swapchain.rs`                |      1,244 |  1,293 | Native GPU | `surface.rs` (N15)                    |
+| `crates/crcbl-mtl/src/swapchain.rs`                |      1,244 |  1,293 | Native GPU | pre-split size; modules (N15)         |
 | `crates/crcbl-mtl/src/pipeline.rs`                 |      1,291 |      0 | Native GPU | leave: pipelines                      |
 | `crates/crcbl-hal/src/capability.rs`               |      1,239 |    680 | Native GPU | `parity` (N19)                        |
 | `crates/crcbl-dx12/src/pipeline.rs`                |      1,198 |    172 | Native GPU | leave: pipelines                      |
