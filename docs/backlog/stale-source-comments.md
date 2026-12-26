@@ -24,6 +24,10 @@ Comments that no longer hold:
   next artifact rebuild.
 - `upscale.slang`'s header says `GpuInstance` carries no previous transform; it
   has `previous_transform`. Fix with the next artifact rebuild.
+- `probe_capture.slang` names `probe_capture::face_matrix`, and
+  `probe_octahedral.slang` names `probe_capture::face_of` twice and
+  `probe_capture::FACE`; all are in `probe_capture::geometry` now. Fix with the
+  next artifact rebuild.
 - `grass.slang` points at `docs/backlog.md` for its missing specular lobe, which
   is in [grass gaps](grass-gaps.md) now. Fix with the next artifact rebuild.
 - `mesh.slang` points at `docs/backlog.md` five times for text that moved: the

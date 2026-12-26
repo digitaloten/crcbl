@@ -70,10 +70,10 @@ lines are not listed.
 
 The line columns count the files past a limit, not the whole area.
 
-The rows for `screenshot.rs`, `probe_capture.rs` and `puppet`'s `map.rs` were
-counted again on 2026-12-26, after the import reformat (one item per line) took
-each past 1,500 production lines. Every other figure here and in the area files
-predates that reformat.
+The rows for `screenshot.rs` and `puppet`'s `map.rs` were counted again on
+2026-12-26, after the import reformat (one item per line) took each past 1,500
+production lines. The `probe_capture.rs` row was measured after its split. Every
+other figure here and in the area files predates that reformat.
 
 The verdicts come from the area files, which read the code; their seams, long
 functions and names are there.
@@ -110,7 +110,7 @@ functions and names are there.
 | `crates/crcbl-render/src/shadow.rs`                |      1,606 |  1,566 | Render     | `filter`, `selection` (R16)           |
 | `crates/crcbl-frame/src/texture.rs`                |      1,519 |  1,352 | Render     | `batch`, `cleared` (R17)              |
 | `crates/crcbl-render/src/skinning.rs`              |      1,262 |  1,592 | Render     | `cpu` (R20)                           |
-| `crates/crcbl-render/src/probe_capture.rs`         |      1,518 |    478 | Render     | leave: one capture; past 1,500        |
+| `crates/crcbl-render/src/probe_capture.rs`         |        453 |    485 | Render     | split: `probe_capture/`, largest 317  |
 | `crates/crcbl-render/src/sprite_pass.rs`           |      1,433 |  1,381 | Render     | tests out only (R1)                   |
 | `crates/crcbl-shaders/src/probe.rs`                |      1,153 |  1,371 | Render     | `volume` (R22)                        |
 | `crates/crcbl-render/src/ssao.rs`                  |      1,359 |    311 | Render     | `settings` (R18)                      |
