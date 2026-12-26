@@ -32,6 +32,8 @@ the Metal investigation reports and format specifications.
 
 - [Metal hardware baseline and performance](metal-local-baseline.md): offscreen
   Apple M3 Pro baseline, fixes and measured performance (2026-09-10)
+- [Metal baseline run — 2026-12-26](metal-local-baseline-2026-12-26.md): every
+  suite run on `6f162f89` on Apple M3 Pro (2026-12-26)
 - [Metal validation iteration](metal-validation-iteration.md): failing mesh and
   forward suites on Metal API warnings and shader faults (2026-09-10)
 - [Metal geometry preference](metal-geometry-preference.md): mesh-shader vs

@@ -176,9 +176,10 @@ changed since.
   the viewer's grid floor
   ([viewer leftovers](../backlog/viewer-slice-leftovers.md)) and the sparks
   effects' pixels ([sparks](../backlog/sparks-unbuilt-scope.md)) need a look by
-  hand. Every suite but `appkit_session` and `run-metal-stage-link.sh` passed on
-  2026-12-26 on `6f162f89`; the figures are in a comment on pull request 102.
-  The dated record and the two looks by hand are owed.
+  hand. On 2026-12-26, every suite but `appkit_session` and
+  `run-metal-stage-link.sh` passed on `6f162f89`; the figures and versions are
+  in [the dated record](../metal-local-baseline-2026-12-26.md). Still open: the
+  two looks by hand, `appkit_session` and `run-metal-stage-link.sh`.
 - **B2: open the programs** (Display). Sandbox and editor in a window: the first
   recorded run of the exit bar's first half. File what breaks
   ([platform coverage](../backlog/shell-platform-coverage.md)). Depends on B1.
