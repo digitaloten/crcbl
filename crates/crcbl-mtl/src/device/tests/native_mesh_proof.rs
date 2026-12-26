@@ -2,6 +2,13 @@
 
 use super::*;
 
+use crcbl_hal::{
+    Capability,
+    GraphicsPipelineHandle,
+    ShaderModuleHandle,
+    Support,
+};
+
 // These qualification probes require actual reported/callable stage support.
 fn open_mesh_proof_device() -> (crate::fault::Validated, MetalDevice) {
     let (validated, device) = open_device();
