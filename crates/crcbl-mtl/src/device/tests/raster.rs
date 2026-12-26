@@ -2,6 +2,15 @@
 
 use super::*;
 
+/// Bytes one full copy of [`TARGET`] occupies: `Rgba8Unorm` is four bytes a
+/// texel, tightly packed.
+const TARGET_BYTES: usize = 64 * 4 * 4;
+
+/// The same, for the [`TARGET`]-sized image the clear tests use.
+fn whole_image_copy(image: ImageHandle, into: BufferHandle) -> BufferImageCopy {
+    whole_image_copy_of(image, into, TARGET)
+}
+
 /// A second colour, for the load/store pair. Same derivation.
 const OTHER: [f32; 4] = [204.0 / 255.0, 187.0 / 255.0, 170.0 / 255.0, 1.0];
 
