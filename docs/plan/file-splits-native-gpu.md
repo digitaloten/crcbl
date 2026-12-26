@@ -455,6 +455,7 @@ Left alone: the files marked "leave", `crcbl-dcomp` and the other crates' shared
 code.
 
 1. **Split the Metal files now, while Metal is deferred?** Answered 2026-12-26:
-   the owner said split them now. N7, N8, N11, N13, N15, N23, N25's mtl files
-   and N26's Metal part go ahead with the rest of this plan; the
-   [Metal plan](metal.md) holds the other Metal work.
+   the owner said split them now, and gave them to the author of pull
+   request 102. N7, N8, N11, N13, N15, N23, N25's mtl files and N26's Metal part
+   go ahead with the rest of this plan; the [Metal plan](metal.md) holds the
+   other Metal work.

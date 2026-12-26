@@ -11,22 +11,21 @@ are in the [backends notes](../backends.md) and in
 [geometry preference](../metal-geometry-preference.md) and
 [material sampling](../metal-material-sampling.md) records.
 
-## Deferred
+## Who does it
 
-The owner deferred Metal on 2026-08-21 ([backends notes](../backends.md), _Work
-on both was deferred_): the crate and its CI jobs stay, and new implementation
-stops, above all closing capability rows and writing features no runner can
-execute. The reason was that no runner and no machine here could prove them.
-Some Metal work has landed since, mesh and task stages among it. The
-[profiler](profiler.md) plan says the same: Metal waits until the owner works on
-a Mac.
+The owner lifted the deferral of 2026-08-21 on 2026-12-26, for the author of
+[pull request 102](https://github.com/kryptic-sh/crcbl/pull/102), who has an M3
+Pro. They take this plan, file splits included. CI mostly cannot run the
+backend's newer paths, so a change to one needs a hardware run on record in its
+pull request. The slices come as a stacked set of pull requests, one slice each,
+every one on top of the slice before it.
 
-Lifting the deferral is the owner's call (below). In code it means
-`DEFERRED_BACKENDS` in `crates/crcbl-hal/src/capability.rs` stops naming
-`BackendKind::Metal`, which
+In code Metal is still deferred: `DEFERRED_BACKENDS` in
+`crates/crcbl-hal/src/capability.rs` names `BackendKind::Metal`, and
 `every_parity_blocker_is_deferred_by_its_backend_or_by_its_capability` refuses
-while a Metal row is neither closed nor deferred by its capability
-(`PipelineStatisticsQuery` and `GpuClock`, slices C2 and C3).
+to drop it while a Metal row is neither closed nor deferred by its capability
+(`PipelineStatisticsQuery` and `GpuClock`, slices C2 and C3). It goes with the
+last of those.
 
 The rules the backend was built under still hold
 ([backends notes](../backends.md), _Rules the plan set_): the renderer, ECS, UI
@@ -176,7 +175,9 @@ changed since.
   the viewer's grid floor
   ([viewer leftovers](../backlog/viewer-slice-leftovers.md)) and the sparks
   effects' pixels ([sparks](../backlog/sparks-unbuilt-scope.md)) need a look by
-  hand.
+  hand. Every suite but `appkit_session` and `run-metal-stage-link.sh` passed on
+  2026-12-26 on `6f162f89`; the figures are in a comment on pull request 102.
+  The dated record and the two looks by hand are owed.
 - **B2: open the programs** (Display). Sandbox and editor in a window: the first
   recorded run of the exit bar's first half. File what breaks
   ([platform coverage](../backlog/shell-platform-coverage.md)). Depends on B1.
@@ -184,7 +185,8 @@ changed since.
   labelled ([seam coverage](../backlog/gpu-seam-coverage-gaps.md), _No RenderDoc
   capture_), and read a read-only depth pass's store action, which no device has
   been seen to apply (`conv::depth_store_action`).
-- **B4: list the counter sets** (Mac).
+- **B4: list the counter sets** (Mac). An M3 Pro on macOS 26.7.1 lists only
+  `timestamp` (2026-12-26); other Macs are open.
   `a_device_reports_its_counter_sampling_gpu_families_and_timestamp_correlation`,
   in `run-mtl-e2e.sh`, prints them. Whether any Apple Silicon Mac lists
   `MTLCommonCounterSetStatistic` is unconfirmed, and it decides C3.
@@ -227,12 +229,10 @@ All are proved by CI unless said otherwise.
   copy it takes of push-constant bytes is held (by the seam suite's
   `exercise_push_constants_on_graphics`). With or after N11, which gives
   `replay` its own module.
-- **H7: hold the seam's image rules** (Any). Owed once the deferral is lifted,
-  as H12 is: the [backends notes](../backends.md) keep it as a record until
-  then. `create_image` takes `mip_levels == 0` as one, refuses no mip count past
-  the full chain and accepts a multisampled image that is not 2D; its sampler
-  floor lets NaN anisotropy through; view counts are clamped where the seam
-  refuses them. Details in
+- **H7: hold the seam's image rules** (Any). `create_image` takes
+  `mip_levels == 0` as one, refuses no mip count past the full chain and accepts
+  a multisampled image that is not 2D; its sampler floor lets NaN anisotropy
+  through; view counts are clamped where the seam refuses them. Details in
   [seam coverage](../backlog/gpu-seam-coverage-gaps.md). After N8 and N23.
 - **H8: a failed command buffer must not finish a timeline value** (Any: a
   deliberately failed buffer may work on CI's device). `SemaphoreEntry::reached`
@@ -254,9 +254,8 @@ All are proved by CI unless said otherwise.
   - `crates/crcbl-mtl/Cargo.toml`'s `mtl-e2e` comment and `binding.rs`'s on
     bindless writes are listed in
     [stale comments](../backlog/stale-source-comments.md).
-- **H12: refuse a writable storage binding of host memory** (Any). Owed once the
-  deferral is lifted (decision 1); until then the
-  [backends notes](../backends.md) keep it as a record. The seam requires
+- **H12: refuse a writable storage binding of host memory** (Any). The
+  [backends notes](../backends.md) hold the record. The seam requires
   `MemoryLocation::DeviceLocal` for a buffer a shader writes
   (`BufferDesc::memory`), and the null, Vulkan, D3D12 and WebGPU backends
   enforce it. The buffer arm of `binding.rs`'s bind-group builder does not, so
@@ -403,12 +402,8 @@ backend.
 
 ## Decisions for the owner
 
-1. **Lift the deferral?** Options: lift it for a contributor with a Mac, so the
-   counter and presentation work can start; or keep it and take only phases 0 to
-   3, which prove and harden what exists. Lifting means new features on a
-   backend CI mostly cannot run, so each needs a hardware run on record. It also
-   decides whether that contributor's Mac counts as the Mac the
-   [profiler](profiler.md) plan waits for.
+1. **Does the contributor's Mac count** as the Mac the [profiler](profiler.md)
+   plan waits for?
 2. **`run-metal-stage-link.sh`:** move its `slangc` pin to the shaders' pin and
    run it by hand with the mesh proofs, wire it into a job (none has Metal 3),
    or delete it. The mesh proofs already link and draw; it links freshly

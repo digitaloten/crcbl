@@ -21,3 +21,6 @@ no branch is open: the reformat in a commit of its own, listed in
 hooks and `AGENTS.md`. `crates/crcbl-net/fuzz` is its own workspace and needs
 its own run. A crate with an `exclude` list adds `.cargo` and
 `.git-blame-ignore-revs` to it. Check the file size limits again afterwards.
+
+The author of pull request 102 is working on the Metal files and has been told
+to expect one rebase around this. Tell them when it lands.
