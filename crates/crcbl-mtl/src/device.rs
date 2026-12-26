@@ -593,7 +593,7 @@ pub(crate) struct DeviceInner {
 //   one is already under the `Mutex`.
 // * The only use of `contents` outside the tests is `write_buffer`, which copies
 //   into the pointer while holding that same lock and never lets it escape.
-//   (`tests::read_back` and `tests::fill_mapped` are the other callers and take
+//   (`tests::harness::read_back` and `tests::fill_mapped` are the other callers and take
 //   the same lock; the first exists because reading the bytes is the only way to
 //   observe that `write_buffer` wrote anything, and the second because
 //   `write_buffer` will not touch a `HostReadback` buffer at all, so the poison
