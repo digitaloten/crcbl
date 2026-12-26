@@ -1,6 +1,6 @@
 # File splits: Native GPU
 
-**Status:** planned 2026-12-23, on the owner's request. N1 to N7 are done; the
+**Status:** planned 2026-12-23, on the owner's request. N1 to N8 are done; the
 other slices are not. The frame, the sizes and the checks every area shares are
 in [file splits](file-splits.md).
 
@@ -33,7 +33,7 @@ corrected.
 | `crates/crcbl/tests/hal_seam_e2e.rs`  |          0 | 9,596 | by subject (N20)                  |
 | `crates/crcbl-hal/src/null/tests.rs`  |          0 | 5,748 | pre-split size; by subject (N2)   |
 | `crates/crcbl-vk/src/device.rs`       |      4,632 |   118 | pre-split size; modules (N4, N21) |
-| `crates/crcbl-mtl/src/device.rs`      |      3,400 | 4,453 | pre-split size; modules (N8, N23) |
+| `crates/crcbl-mtl/src/device.rs`      |      3,400 | 4,453 | pre-split size; a cut (N23)       |
 | `crates/crcbl-mtl/src/command.rs`     |      3,517 |   224 | modules (N11)                     |
 | `crates/crcbl-hal/src/null.rs`        |      3,434 |     0 | pre-split size; modules (N1)      |
 | `crates/crcbl-dx12/src/command.rs`    |      3,266 |    37 | modules (N10)                     |
@@ -123,27 +123,26 @@ The `impl Device` of each native backend goes to `device/seam`, whole, with the
 trait methods' docs, as `null/device` holds the null backend's. The types and
 their tables are what stays in `device.rs`.
 
-The three share names where they do the same job. The `vk` and `dx12` columns
-are measured, by `wc -l` after N4 and N6; the `mtl` column is estimates from
-item spans.
+The three share names where they do the same job. All three columns are
+measured, by `wc -l` after N4, N6 and N8.
 
 | Module under `device/` | Holds                                                |    vk | dx12 | mtl |
 | ---------------------- | ---------------------------------------------------- | ----: | ---: | --: |
-| `open`                 | the constructor and its helpers                      |   445 |  292 |  80 |
-| `support`              | `supports`                                           |   147 |  161 | 210 |
-| `resources`            | buffers, images, views, samplers                     |   399 |  513 | 440 |
-| `readback`             | `write_buffer`, the readback trio                    |   164 |  256 | 250 |
-| `queries`              | query sets, results, statistics, `gpu_clock`         |   325 |  327 | 500 |
-| `semaphores`           | semaphore verbs and waits                            |   177 |  192 | 320 |
-| `submit`               | `submit`, `wait_idle`, encoder creation and drop     |   216 |  328 | 310 |
+| `open`                 | the constructor and its helpers                      |   445 |  292 |  88 |
+| `support`              | `supports`                                           |   147 |  161 | 180 |
+| `resources`            | buffers, images, views, samplers                     |   399 |  513 | 519 |
+| `readback`             | `write_buffer`, the readback trio                    |   164 |  256 | 178 |
+| `queries`              | query sets, results, statistics, `gpu_clock`         |   325 |  327 | 299 |
+| `semaphores`           | semaphore verbs and waits                            |   177 |  192 | 254 |
+| `submit`               | `submit`, `wait_idle`, encoder creation and drop     |   216 |  328 | 249 |
 | `provoke`              | the validation self-test                             |   154 |      |     |
 | `reclaim`              | what waits for the GPU before it is destroyed        |   329 |  181 |     |
 | `swapchains`           | swapchain verbs, rings and backbuffers               | 1,048 |  615 |     |
-| `teardown`             | `Drop for DeviceInner`, whole and in order           |   276 |   72 |  60 |
+| `teardown`             | `Drop for DeviceInner`, whole and in order           |   276 |   72 |  61 |
 | `bindings`             | bind group layouts and groups                        |       |  270 |     |
 | `pipelines`            | shaders, layouts, pipelines, the compile hook        |       |  270 |     |
 | `refs`                 | what the encoder asks the device for while recording |       |  488 |     |
-| `seam`                 | `impl Device`: the trait methods and their docs      |   394 |  914 | 680 |
+| `seam`                 | `impl Device`: the trait methods and their docs      |   394 |  914 | 689 |
 | `tests`                | the test module                                      | stays |  out | out |
 
 Where the three differ, and why:
@@ -165,9 +164,9 @@ Where the three differ, and why:
   them move to `refs`.
 - **`provoke`,** in `crcbl-vk` only: `provoke_validation_once`, both
   `provoke_validation` arms and `provocation_unavailable`.
-- **`handle.rs`.** `crcbl-dx12` and `crcbl-vk` have the tag, stamp and lookup
-  functions in their own `handle.rs`. `crcbl-mtl` gains one, and `device.rs`
-  re-exports from it, so no caller changes.
+- **`handle.rs`.** `crcbl-dx12`, `crcbl-vk` and `crcbl-mtl` have the tag, stamp
+  and lookup functions in their own `handle.rs`. Each `device.rs` re-exports
+  from it, so no caller changes.
 
 The rest have these homes. In `crcbl-vk` the `DeviceInner` lookups, `queue_slot`
 and `not_yet` stay in the root; `read_statistics` and `wait_for_query_set` go to
@@ -182,8 +181,10 @@ in the root too. Its `reclaim` holds the device fence (`signal`, `wait_for`,
 `wait_fence_until`, `completed` and `poll_retire`), while each destroy that
 parks is with its subject, and its `refs` takes `push_constants` and
 `indirect_signature` with the lookups. In `crcbl-mtl` `to_ns`,
-`MAX_SAMPLER_ANISOTROPY`, `pack_pipeline`, `build_pack_pipeline` and
-`timestamp_noop` stay in the root.
+`MAX_SAMPLER_ANISOTROPY`, `pack_pipeline`, `build_pack_pipeline`,
+`timestamp_noop`, `resolve_count`, `not_yet`, `unsupported`, `PACK_LABEL`,
+`DeviceState`'s sweep and track, and the `Owner` and `Owned` traits and `owned!`
+macro stay in the root.
 
 Test subjects of `crcbl-dx12`, under `device/tests/`: `harness`,
 `compute_probe`, `raster`, `copies`, `mesh`, `cluster`, `commands`, `resources`,

@@ -890,9 +890,9 @@ mod tests {
     ///
     /// It creates nothing, submits nothing and asserts almost nothing. **It
     /// prints**, and the CI log is the artifact. It is here rather than in
-    /// `device.rs` because everything it asks is an adapter-level read, which is
-    /// this module's whole subject — including the paragraph in `features_of`
-    /// that says Metal has no fixed tick period to report.
+    /// `device/tests` because everything it asks is an adapter-level read,
+    /// which is this module's whole subject — including the paragraph in
+    /// `features_of` that says Metal has no fixed tick period to report.
     ///
     /// # What each answer settles
     ///

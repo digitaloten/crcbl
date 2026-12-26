@@ -11,4 +11,4 @@ plan's moves, and adds public items to `crcbl-hal`.
   [the clamp](gpu-seam-coverage-gaps.md)).
 - `next_owner_id`: one each in the Vulkan, D3D12, Metal and null backends.
 - The handle tag, stamp and lookup functions: `crcbl-dx12`'s and `crcbl-vk`'s
-  `handle.rs`, and their twins in `crcbl-mtl`'s `device.rs`.
+  `handle.rs`, and their twins in `crcbl-mtl`'s `handle.rs`.
