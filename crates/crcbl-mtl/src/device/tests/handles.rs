@@ -2,6 +2,8 @@
 
 use super::*;
 
+use crate::handle::POOL_INDEX_MASK;
+
 // --- handle tagging, with no device in it -------------------------------
 //
 // Every other device test goes through a live `MTLDevice`, which
@@ -11,8 +13,8 @@ use super::*;
 // the pool index and proves nothing about the tag. Two fresh `Pool`s here do
 // issue identical bits, and that is asserted before it is relied on.
 
-/// A stand-in owner, so the rules `device.rs`'s handle-tagging comment states
-/// are testable without a device or an instance — the two things that
+/// A stand-in owner, so the rules `handle.rs`'s handle-tagging module docs
+/// state are testable without a device or an instance — the two things that
 /// implement [`Owner`] for real.
 #[derive(Clone, Copy, Debug)]
 struct TestOwner {
@@ -52,8 +54,8 @@ owned!(TestEntry);
 /// A tag is never zero, because zero is what a handle nobody issued carries.
 ///
 /// The wrap is asserted rather than assumed: it is the residual hole
-/// `device.rs`'s handle-tagging comment describes, and a `%` that produced a
-/// zero tag would make the wrapping owner accept every hand-made handle.
+/// `handle.rs`'s handle-tagging module docs describe, and a `%` that produced
+/// a zero tag would make the wrapping owner accept every hand-made handle.
 #[test]
 fn every_metal_owner_id_gets_a_non_zero_tag_and_ids_wrap_rather_than_collide_at_zero() {
     for id in [1u64, 2, 254, 255, 256, 1_000_000] {

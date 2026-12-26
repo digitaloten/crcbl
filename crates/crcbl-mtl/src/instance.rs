@@ -99,8 +99,8 @@ impl core::fmt::Debug for AdapterRecord {
 /// Obligation 3 splits ownership two ways — surfaces are checked against the
 /// *instance*, everything else against the *device* — so the surfaces brought
 /// the instance's own id and tag with them. They are the same pair a device
-/// carries and are compared the same way; see `crcbl_mtl::device`'s
-/// handle-tagging section for why the owner id alone is not enough.
+/// carries and are compared the same way; see [`crate::handle`]'s module docs
+/// for why the owner id alone is not enough.
 pub(crate) struct InstanceInner {
     pub(crate) adapters: Vec<AdapterRecord>,
     pub(crate) id: u64,
