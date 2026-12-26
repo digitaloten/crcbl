@@ -5,7 +5,9 @@ use super::geometry::{
     face_axis,
     face_matrix,
     face_of,
+    tile_rect,
 };
+use super::pipelines::WORKGROUP;
 use super::*;
 use crcbl_shaders::probe_visibility::texel_direction;
 
@@ -173,7 +175,7 @@ fn a_capture_walks_every_level_in_the_order_the_table_is_in() {
 }
 
 /// **A volume of more probes than one chunk holds records every chunk**,
-/// which is the only thing in the tree that takes [`encode`]'s loop round
+/// which is the only thing in the tree that takes [`encode`](super::commands::encode)'s loop round
 /// more than once.
 ///
 /// [`PROBES_PER_CHUNK`] tiles is one atlas full, and every scene the engine
