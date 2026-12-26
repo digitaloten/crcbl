@@ -128,13 +128,13 @@ measured, by `wc -l` after N4, N6 and N8.
 
 | Module under `device/` | Holds                                                |    vk | dx12 | mtl |
 | ---------------------- | ---------------------------------------------------- | ----: | ---: | --: |
-| `open`                 | the constructor and its helpers                      |   445 |  292 |  88 |
-| `support`              | `supports`                                           |   147 |  161 | 180 |
-| `resources`            | buffers, images, views, samplers                     |   399 |  513 | 519 |
-| `readback`             | `write_buffer`, the readback trio                    |   164 |  256 | 178 |
-| `queries`              | query sets, results, statistics, `gpu_clock`         |   325 |  327 | 299 |
-| `semaphores`           | semaphore verbs and waits                            |   177 |  192 | 254 |
-| `submit`               | `submit`, `wait_idle`, encoder creation and drop     |   216 |  328 | 249 |
+| `open`                 | the constructor and its helpers                      |   445 |  292 | 117 |
+| `support`              | `supports`                                           |   147 |  161 | 207 |
+| `resources`            | buffers, images, views, samplers                     |   399 |  513 | 576 |
+| `readback`             | `write_buffer`, the readback trio                    |   164 |  256 | 203 |
+| `queries`              | query sets, results, statistics, `gpu_clock`         |   325 |  327 | 349 |
+| `semaphores`           | semaphore verbs and waits                            |   177 |  192 | 297 |
+| `submit`               | `submit`, `wait_idle`, encoder creation and drop     |   216 |  328 | 279 |
 | `provoke`              | the validation self-test                             |   154 |      |     |
 | `reclaim`              | what waits for the GPU before it is destroyed        |   329 |  181 |     |
 | `swapchains`           | swapchain verbs, rings and backbuffers               | 1,048 |  615 |     |
@@ -142,7 +142,7 @@ measured, by `wc -l` after N4, N6 and N8.
 | `bindings`             | bind group layouts and groups                        |       |  270 |     |
 | `pipelines`            | shaders, layouts, pipelines, the compile hook        |       |  270 |     |
 | `refs`                 | what the encoder asks the device for while recording |       |  488 |     |
-| `seam`                 | `impl Device`: the trait methods and their docs      |   394 |  914 | 689 |
+| `seam`                 | `impl Device`: the trait methods and their docs      |   394 |  914 | 734 |
 | `tests`                | the test module                                      | stays |  out | out |
 
 Where the three differ, and why:
