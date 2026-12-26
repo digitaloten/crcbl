@@ -2,14 +2,6 @@
 
 use super::*;
 
-/// Every [`MemoryLocation`] the seam has, so the buffer tests cover all
-/// three rather than the one that was convenient.
-pub(super) const LOCATIONS: &[MemoryLocation] = &[
-    MemoryLocation::DeviceLocal,
-    MemoryLocation::HostUpload,
-    MemoryLocation::HostReadback,
-];
-
 /// A device, opened through this crate's own type so a test can reach the
 /// pools underneath it.
 ///
@@ -105,10 +97,6 @@ pub(crate) fn fill_mapped(device: &MetalDevice, handle: BufferHandle, byte: u8, 
 /// four rows so the row stride is exercised at all rather than being the
 /// whole copy.
 pub(super) const TARGET: Extent3d = Extent3d::d2(64, 4);
-
-/// Bytes one full copy of [`TARGET`] occupies: `Rgba8Unorm` is four bytes a
-/// texel, tightly packed.
-pub(super) const TARGET_BYTES: usize = 64 * 4 * 4;
 
 /// **The clear colour, and why the expected bytes are what they are.**
 ///
@@ -214,11 +202,6 @@ pub(super) fn whole_image_copy_of(
         image_offset: Offset3d { x: 0, y: 0, z: 0 },
         image_extent: extent,
     }
-}
-
-/// The same, for the [`TARGET`]-sized image the clear tests use.
-pub(super) fn whole_image_copy(image: ImageHandle, into: BufferHandle) -> BufferImageCopy {
-    whole_image_copy_of(image, into, TARGET)
 }
 
 /// Polls a readback to completion, with a deadline rather than a sleep.
