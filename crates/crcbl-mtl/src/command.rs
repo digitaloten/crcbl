@@ -316,9 +316,10 @@ pub(crate) struct MetalCommandEncoder {
     /// the recorded command, because there is no recording: `bind_group`
     /// resolves them, encodes them and would otherwise drop them.
     compute_groups: Vec<(u32, Vec<crate::binding::BoundBinding>, BindingMask)>,
-    // No autorelease pool is stored here: its lifetime would outlive a call
-    // boundary, the type is `Send`, and a pool must pop on the thread that
-    // pushed it. Each encoding call opens its own pool inside that call.
+    // No autorelease pool is stored here: the lifetime rule is on the
+    // `impl Device for MetalDevice` doc in `crate::device::seam`, and this
+    // type follows it. Calls that send a Metal message open one inside that
+    // call; calls that only record state or drop references do not.
 }
 
 impl core::fmt::Debug for MetalCommandEncoder {

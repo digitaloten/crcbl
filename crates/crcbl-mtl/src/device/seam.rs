@@ -71,12 +71,17 @@ use crate::handle::queue_handle;
 
 use super::MetalDevice;
 
-/// Every method here that sends a Metal message runs its body in an
-/// [`autoreleasepool`]: the pool opens and closes inside that one call on the
-/// calling thread, never held in device state or returned to a caller. Pure
-/// lookups, descriptor validation and `destroy_*` (which only drops retained
-/// references) have no pool because they make no Metal message that can
+/// The lifetime rule for the autorelease pools this crate opens: every call
+/// that sends a Metal message opens an [`autoreleasepool`] and closes it inside
+/// that one call on the calling thread. A pool is never stored in device state
+/// or returned to a caller: it would outlive a call boundary,
+/// `MetalCommandEncoder` is `Send`, and a pool must pop on the thread that
+/// pushed it. Calls that only look up, validate, record state or drop retained
+/// references open none, because they make no Metal message that can
 /// autorelease an object.
+///
+/// Every method below that sends a Metal message runs its body in an
+/// autorelease pool under this rule.
 impl Device for MetalDevice {
     fn backend(&self) -> BackendKind {
         BackendKind::Metal
