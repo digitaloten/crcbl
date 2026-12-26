@@ -119,6 +119,7 @@ deletes its file and its line.
 - [The Vulkan suballocator is still owed](gpu-vulkan-suballocator.md)
 - [Vulkan validation: windowed sync hazards and what the gate cannot see](gpu-vulkan-validation-gate-gaps.md)
 - [Windowed present and present feedback: what no run observes](gpu-windowed-present-coverage.md)
+- [Metal keeps query sets alive in an undrained autorelease pool](metal-autorelease-pools.md)
 - [Backend recording and browser glue: unpriced candidates](perf-candidates-backends-browser.md)
 - [Committed DXIL cannot be regenerated or verified on Windows](shader-dxil-windows-verification.md)
 
