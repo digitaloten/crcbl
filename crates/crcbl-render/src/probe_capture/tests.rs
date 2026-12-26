@@ -1,5 +1,9 @@
 //! Host-side and null-backend tests of the probe visibility capture.
 
+use super::geometry::{
+    MIN_FAR,
+    face_axis,
+};
 use super::*;
 
 /// **The pair the resolve rests on**: for every texel of a layer, the face
