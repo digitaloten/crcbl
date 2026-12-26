@@ -453,6 +453,8 @@ fn an_indirect_command_buffer_executes_the_triangle_the_direct_draw_paints() {
 /// and a single 8-byte handle at offset zero has the same layout under the
 /// MSL 2.x `[[id(n)]]` rules and the Metal 3 ones. The `[[id(0)]]` is
 /// written anyway so the member's slot is stated rather than inferred.
+///
+/// [`a_compute_kernel_encodes_the_draw_an_indirect_command_buffer_executes`]: self::a_compute_kernel_encodes_the_draw_an_indirect_command_buffer_executes
 #[cfg(feature = "mtl-e2e")]
 const ENCODE_ICB_MSL: &str = r"
 #include <metal_stdlib>

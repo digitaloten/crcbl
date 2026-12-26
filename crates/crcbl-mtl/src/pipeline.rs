@@ -36,8 +36,7 @@
 //!
 //! The empty layout is still legal and still useful: a pipeline whose shaders
 //! read no resources needs no bindings at all, which is what makes the
-//! hand-written triangle in `device.rs`'s tests a real draw through the real
-//! seam.
+//! hand-written triangle in `device/tests` a real draw through the real seam.
 //!
 //! A **push-constant range is one more buffer argument**, because that is what
 //! Slang lowers it to: [`crate::argument`] decides the index it takes and the
