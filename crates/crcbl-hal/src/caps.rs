@@ -166,7 +166,7 @@ bitflags::bitflags! {
         /// Runtime-sized descriptor arrays with partial binding and
         /// update-after-bind — the bindless model [`BindingModel::Bindless`]
         /// selects. Vulkan `descriptorIndexing`, DX12 SM6.6 dynamic resources,
-        /// Metal argument buffers tier 2. Absent on WebGPU.
+        /// Metal `MTLBuffer::gpuAddress` (macOS 13 and later). Absent on WebGPU.
         const DESCRIPTOR_INDEXING = 1 << 0;
         /// Shaders can dereference raw GPU pointers. Vulkan
         /// `bufferDeviceAddress`, DX12 GPU virtual addresses, Metal 3

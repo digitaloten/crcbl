@@ -1045,9 +1045,9 @@ pub const DIVERGENCES: &[Divergence] = &[
         backend: BackendKind::Metal,
         kind: DivergenceKind::Unwritten,
         why: "MTLDevice's sampleTimestamps:gpuTimestamp: reads the CPU's and the GPU's clocks \
-              together, and crcbl_mtl keeps the trait's refusing Device::gpu_clock: the call is \
-              not bound, and Metal's GPU timestamps are in its counter-sampling units, which \
-              crcbl_mtl converts to nanoseconds nowhere yet. Waits for the Mac work (owner, \
+              together and crcbl_mtl already calls it to correlate query timestamps, whose \
+              counter units crcbl_mtl::query::timestamp_nanos converts to nanoseconds; only \
+              Device::gpu_clock itself is still unbound. Waits for the Mac work (owner, \
               2026-10-28)",
     },
     Divergence {

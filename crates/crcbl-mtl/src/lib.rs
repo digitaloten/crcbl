@@ -110,9 +110,11 @@
 //! the one [`Capability`](crcbl_hal::Capability) draws: this variant means **the
 //! operation is real and this backend cannot perform it**, whether because the
 //! device was not opened with the feature it needs, the seam has no verb that
-//! could reach it, or this backend cannot express the requested form. All send
-//! a caller to the same place — take the fallback — which is why they share a
-//! variant, and `what` names the missing part.
+//! could reach it, this backend has not built it yet (a `VARIABLE_COUNT` array
+//! of textures or samplers, sampling pipeline statistics), or this backend
+//! cannot express the requested form. All send a caller to the same place —
+//! take the fallback — which is why they share a variant, and `what` names the
+//! missing part.
 //!
 //! What is deliberately **not** folded in is anything a caller can correct:
 //! a stale handle is [`InvalidHandle`](crcbl_hal::HalError::InvalidHandle), one
@@ -326,8 +328,10 @@
 //! `DRAW_INDIRECT_COUNT` — the case that argument was made from, and one this
 //! backend no longer fails at all. The
 //! `the_default_device_desc_opens_and_the_rest_degrades` test is what keeps that
-//! from changing quietly, and it asserts all three flags above rather than only
-//! the absent ones.
+//! from changing quietly: it asserts `DRAW_INDIRECT_COUNT` and
+//! `MULTI_DRAW_INDIRECT` rather than only the absent ones, and prints
+//! `DESCRIPTOR_INDEXING` because the device decides which binding model it
+//! gets.
 //!
 //! The one bundled feature that is still purely an adapter question —
 //! [`BUFFER_DEVICE_ADDRESS`](crcbl_hal::Features::BUFFER_DEVICE_ADDRESS) — is

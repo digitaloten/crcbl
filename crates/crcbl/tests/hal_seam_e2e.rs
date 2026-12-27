@@ -1905,6 +1905,10 @@ fn a_compute_dispatch_writes_the_values_it_was_asked_for() {
     );
 
     // The second arm the wgpu and dx12 copies carried and the Metal one did not.
+    // On Metal this ends a compute encoder with no dispatch: the API layer warns
+    // about the empty encoder and reports "unused binding in encoder" for buffers
+    // 0, 1 and 2. That is the second reason the seam suite keeps warnings on
+    // `nslog` (the first is in `run-mtl-e2e.sh`'s header).
     let empty = probe.run(&headless, |_| {});
     assert!(
         empty.iter().all(|value| *value == PROBE_SENTINEL),
@@ -7399,9 +7403,11 @@ fn exercise_update_bind_group(headless: &Headless) -> Exercise {
     // bindless-capable backend supports update-after-bind too. They are separate
     // `BindingFlags` and the heuristic broke the moment one backend had one
     // without the other: `crcbl-mtl` gained bindless, took this branch, and
-    // refused the flag — copying a flat binding's values onto the encoder at
-    // bind time, so a later write reaches nothing. That scored a capability the
-    // backend genuinely supports as "declared supported and refused it".
+    // refused the flag — flat values are copied onto the encoder at bind time,
+    // so a later write reaches nothing there, while a table's shared address
+    // buffer reaches a pending command buffer without its residency following.
+    // That scored a capability the backend genuinely supports as "declared
+    // supported and refused it".
     //
     // So the layout is built with the flag and rebuilt without it if the
     // backend says no, and which form ran is printed rather than left silent.
