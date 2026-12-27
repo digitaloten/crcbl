@@ -12,10 +12,12 @@
 //! code that is not written.** Metal is generous with universal guarantees —
 //! every `MTLDevice` has compute, debug groups, `MTLSharedEvent`, anisotropic
 //! sampling — and it is tempting to advertise them because they are true of the
-//! *API*. `crcbl-dx12` reached the same conclusion for its query features and
-//! states it the same way.
+//! *API*. `crcbl-dx12` reached the same conclusion for its query features —
+//! advertise only what this backend's calls make true — and states it the same
+//! way.
 //!
-//! The prose is the useful half: each flag below says what its answer rests on.
+//! The consequence is a short feature set and a lot of prose. The prose is the
+//! useful half: each flag below says what its answer rests on.
 //!
 //! # macOS floor
 //!

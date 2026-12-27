@@ -141,15 +141,17 @@ fn a_metal_load_action_preserves_what_clear_replaces() {
 /// `macos-latest` resolves to macos-26, so the script has a CI job now.
 /// `docs/backends.md` carries what was found per image.
 ///
-/// **This test still faults there**, with
+/// **This test used to fault there**, with
 /// `kIOGPUCommandBufferCallbackErrorHang`, every encoder reported
-/// `completed` and none faulted — one of four draws that do, which
-/// `.github/workflows/ci.yml` holds out by name so the rest of the suite
-/// stays a gate. The probe's own draw succeeding on that same image is what
-/// makes this a defect in this backend's command stream rather than a
+/// `completed` and none faulted — one of the draws that did, which
+/// `.github/workflows/ci.yml` held out by name. The cause was
+/// `bind_graphics_pipeline` passing nil to `setDepthStencilState:`, fixed in
+/// `8e40f55`; the `macos` job now runs the suite on macOS 26 without a filter
+/// and this test passes. The probe's own draw succeeding on that same image is
+/// what made this a defect in this backend's command stream rather than a
 /// property of the device, and
 /// [`a_triangle_draw_into_a_bgra_target_paints_the_same_image`] is the
-/// controlled experiment that narrows which part of it.
+/// controlled experiment that narrowed which part of it.
 ///
 /// What a person on a real Mac still adds is an unvirtualised GPU: Metal
 /// has no lavapipe to cross-check against, and a paravirtual device is one
@@ -207,13 +209,13 @@ fn a_metal_triangle_draw_paints_the_centre_and_leaves_the_corners_clear() {
 ///
 /// # The experiment, and what it settled
 ///
-/// [`a_metal_triangle_draw_paints_the_centre_and_leaves_the_corners_clear`] faults
-/// on the CI runner (`macos-latest`, an Apple Paravirtual device) with
+/// [`a_metal_triangle_draw_paints_the_centre_and_leaves_the_corners_clear`] used
+/// to fault on the CI runner (`macos-latest`, an Apple Paravirtual device) with
 /// `kIOGPUCommandBufferCallbackErrorHang`, every encoder reported
-/// `completed` and none faulted — one of four draws that do, which
-/// `.github/workflows/ci.yml` holds out by name. A standalone Swift script
+/// `completed` and none faulted — one of the draws that did, which
+/// `.github/workflows/ci.yml` held out by name. A standalone Swift script
 /// drawing a triangle into a `Bgra8Unorm` texture on that same image
-/// produced a correct image, so the fault is in this backend's command
+/// produced a correct image, so the fault was in this backend's command
 /// stream rather than in the device. The two streams differed in more than
 /// one way.
 ///
@@ -224,15 +226,12 @@ fn a_metal_triangle_draw_paints_the_centre_and_leaves_the_corners_clear() {
 /// through [`assert_ink_triangle`] with the channel order the format
 /// implies.
 ///
-/// **It faults too**, byte-identically: run 31080128007 reported
+/// **It faulted too**, byte-identically: run 31080128007 reported
 /// `kIOGPUCommandBufferCallbackErrorHang`, `canvas` and `crcbl copies` both
 /// `completed`, neither faulted. So the render-target format is **ruled
-/// out**, and the remaining candidate is the command buffer itself: every
-/// one in this backend comes from
-/// [`command_buffer`](crate::fault::command_buffer), which sets
-/// `MTLCommandBufferErrorOption::EncoderExecutionStatus`, where the Swift
-/// probe used a plain `makeCommandBuffer()`. That is the next thing to test.
-/// This test is quarantined alongside the other four until it is.
+/// out**. The fault was `bind_graphics_pipeline` passing nil to
+/// `setDepthStencilState:`, fixed in `8e40f55`; the `macos` job now runs this
+/// test without a filter and it passes.
 ///
 /// **What turns it red for ordinary reasons**, as for its twin: a dropped
 /// draw or a failed pipeline leaves the centre at [`CLEAR_TEXEL`], a

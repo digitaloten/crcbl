@@ -188,7 +188,8 @@ pub(crate) fn plan_set(
             return Err(crate::MetalInstance::not_yet(
                 "BindingFlags::UPDATE_AFTER_BIND: this backend copies a flat binding's values \
                  onto the encoder and declares a table's residency there, so a write after the \
-                 bind reaches neither",
+                 bind reaches only a table's shared address buffer: flat values do not reach a \
+                 pending command buffer and a table's new descriptors are not resident",
             ));
         }
         // `PARTIALLY_BOUND` needs no arm of its own, and that is a statement

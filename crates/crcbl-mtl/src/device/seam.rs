@@ -388,13 +388,14 @@ impl Device for MetalDevice {
     /// no more, and [`Device::query_results`] refuses it on the width — see
     /// `device.rs`'s `STATISTICS_ARE_WIDER_THAN_A_U64`.
     ///
-    /// # No device has run any of this
+    /// # Which proofs exist
     ///
-    /// The counter path is written and type-checked and **has never executed**:
-    /// the Mac this backend's CI runs on advertises `counterSets=0` and
-    /// `AtStageBoundary=false`, so `crate::adapter` reports neither feature there
-    /// and every call takes the refusal instead. `crcbl_hal::DIVERGENCES`
-    /// keeps both rows for that reason, and says so in those words.
+    /// Timestamp queries were proved on an M3 Pro on 2026-09-10, including
+    /// render and compute boundaries and GPU-side resolves, so their divergence
+    /// row is gone. Pipeline statistics is still `Unrun`: the Mac this backend's
+    /// CI runs on advertises `counterSets=0` and `AtStageBoundary=false`, so
+    /// `crate::adapter` reports neither feature there and every call takes the
+    /// refusal instead.
     ///
     /// # Errors
     ///

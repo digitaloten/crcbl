@@ -198,8 +198,8 @@ reporting and abort-on-fault enabled
 These extra shader settings matter: default shader fault handling can zero-fill
 an invalid read while the command buffer still completes successfully. The
 renderer gate now makes such findings fatal. The hardware harness now asserts
-API errors and keeps warnings on logging because several probes deliberately end
-unused encoders.
+API errors and keeps warnings on logging; the header of
+`crates/crcbl-mtl/tests/run-mtl-e2e.sh` explains why empty encoders are legal.
 
 The full macOS 15 job also exposed a separate native indirect-command-buffer
 failure: three hardware probes abort inside Apple's `IOGPUMetalResource`
