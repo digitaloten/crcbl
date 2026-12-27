@@ -51,6 +51,7 @@ use super::{
     ImageEntry,
     MAX_SAMPLER_ANISOTROPY,
     MetalDevice,
+    ResolvedBuffer,
     ResolvedImage,
     SamplerEntry,
     ViewEntry,
@@ -72,24 +73,29 @@ impl DeviceInner {
         &self,
         handle: BufferHandle,
     ) -> Result<Retained<ProtocolObject<dyn MTLBuffer>>, HalError> {
-        Ok(self.buffer_raw_locked(&self.state(), handle)?.0)
+        Ok(self.buffer_raw_locked(&self.state(), handle)?.raw)
     }
 
     /// [`buffer_raw`](Self::buffer_raw) for a caller that already holds the
-    /// lock, with the allocation's size beside the object.
+    /// lock, with the allocation's size and memory location beside the object.
     ///
     /// The `_locked` pair exists because [`Mutex`] is not reentrant: binding
     /// resolves a whole bind group's worth of handles under one guard, and
     /// calling the self-locking form from inside that would deadlock rather
-    /// than block. The size comes back too because every caller of this form is
-    /// bounds-checking a range against it.
+    /// than block. The size and location come back too because binding
+    /// bounds-checks a range against the size and refuses a host-visible buffer
+    /// in a writable storage slot.
     pub(crate) fn buffer_raw_locked(
         &self,
         state: &DeviceState,
         handle: BufferHandle,
-    ) -> Result<(Retained<ProtocolObject<dyn MTLBuffer>>, u64), HalError> {
+    ) -> Result<ResolvedBuffer, HalError> {
         let entry = lookup(&state.buffers, "buffer", handle, self)?;
-        Ok((entry.raw.clone(), entry.size))
+        Ok(ResolvedBuffer {
+            raw: entry.raw.clone(),
+            size: entry.size,
+            location: entry.location,
+        })
     }
 
     /// The `MTLTexture` an image-view handle names. See
