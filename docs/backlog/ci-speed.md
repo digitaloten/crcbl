@@ -30,6 +30,10 @@ of 2026-12-27; no grouped run has been timed. Left:
   building pipelines; what is left to cut are the per-path equivalence and grass
   tests, whose scenes are the goldens'. A matched before/after run would say
   what the probe cut saved.
+- **Measure the Metal steps under strict validation:** record each `mtl-e2e`
+  step's time against its cap and the `macos` hardware step's time, now that
+  every step asserts API errors and shader faults are fatal. The 2026-12-27
+  trial before that took 50 of `mtl-e2e`'s 110 minutes.
 - **The driver enforces no bound of its own,** so a hung demo and a slow one are
   the same red, the share's cap in `pages.yml`.
 - A `--groups` run that checks nothing past C's opening prints the shell's

@@ -122,9 +122,9 @@ pub(crate) const DEBUG_LAYER_ENV_VAR: &str = "MTL_DEBUG_LAYER";
 /// have done, rather than leaving it to whatever the platform defaults to.
 pub(crate) const ERROR_MODE_ENV_VAR: &str = "MTL_DEBUG_LAYER_ERROR_MODE";
 
-/// As [`ERROR_MODE_ENV_VAR`], for warnings. `crcbl-vk`'s line is zero errors
-/// *and* zero warnings, so the harness sets this to the same thing it sets the
-/// error mode to.
+/// As [`ERROR_MODE_ENV_VAR`], for warnings. The hardware harness asserts API
+/// errors and keeps warnings on `nslog` because several probes intentionally
+/// end empty encoders; the strict renderer gates set both to `assert`.
 pub(crate) const WARNING_MODE_ENV_VAR: &str = "MTL_DEBUG_LAYER_WARNING_MODE";
 
 /// GPU-side shader validation — bounds and access checking inside a running

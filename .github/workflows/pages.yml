@@ -1384,9 +1384,19 @@ jobs:
       # one driver. It reuses the readbacks the step above produced, so neither
       # the wasm build nor the browser run is repeated — what it adds is a native
       # `crcbl-cli` build and one screenshot per scene.
+      # Metal validation asserts API errors and warnings and aborts on shader
+      # faults, as in `ci.yml`'s `mtl-e2e` job.
       - name: Hold the browser's pixels against Metal's
         if: runner.os == 'macOS'
         shell: bash
+        env:
+          MTL_DEBUG_LAYER: '1'
+          MTL_SHADER_VALIDATION: '1'
+          MTL_SHADER_VALIDATION_ENABLE_ERROR_REPORTING: '1'
+          MTL_SHADER_VALIDATION_REPORT_TO_STDERR: '1'
+          MTL_SHADER_VALIDATION_ABORT_ON_FAULT: '1'
+          MTL_DEBUG_LAYER_ERROR_MODE: assert
+          MTL_DEBUG_LAYER_WARNING_MODE: assert
         run: ./web/run-cross-backend-e2e.sh --reference mtl
 
       # The rendered frame, the golden and the diff, for every scene that did

@@ -2014,8 +2014,9 @@ jobs:
       # macOS 15's hosted driver aborts on native indirect command buffers. Keep
       # all hardware probes on macOS 26, where the full suite passes; the
       # renderer suites (`mtl-e2e`) use macOS 15 for working texture shader
-      # validation. API logging accommodates intentional empty-encoder probes;
-      # shader validation remains enabled by the hardware harness.
+      # validation. The hardware harness asserts API errors and keeps API
+      # warnings on nslog for intentional empty-encoder probes; shader
+      # validation and its fatal reporting remain enabled by the harness.
       #
       # **The drawable test runs here too.** Its `CAMetalLayer` is detached —
       # never in a window, never on a screen — so it needs a live window server
@@ -2039,9 +2040,15 @@ jobs:
     # **Every Metal renderer suite is in this one job**: the wait for a macOS
     # runner is far longer than the suites are, so a second job costs more wall
     # time than it saves. The suites' time is the debug layer's and shader
-    # validation's, not compilation; `docs/plan/metal.md` covers the steps still
-    # on `nslog`, and `docs/backlog/ci-speed.md` the growth. Each long step has
-    # a cap of its own, so a hang in one cannot use up the others' time.
+    # validation's, not compilation; `docs/backlog/ci-speed.md` tracks their
+    # growth. Each long step has a cap of its own, so a hang in one cannot use
+    # up the others' time.
+    #
+    # Every Metal suite step below asserts API errors and runs shader
+    # validation with `ABORT_ON_FAULT=1`; all except the HAL seam suite also
+    # assert API warnings. The seam suite keeps warnings on `nslog` because the
+    # layer warns about an encoder without a dispatch, a draw or a use, and
+    # those tests make such encoders on purpose or legally.
     timeout-minutes: 110
     steps:
       - id: checkout
@@ -2164,16 +2171,29 @@ jobs:
         env:
           CRCBL_GPU: mtl
           CRCBL_SEAM_WITHHOLD: all
+          MTL_DEBUG_LAYER: '1'
+          MTL_SHADER_VALIDATION: '1'
+          MTL_SHADER_VALIDATION_ENABLE_ERROR_REPORTING: '1'
+          MTL_SHADER_VALIDATION_REPORT_TO_STDERR: '1'
+          MTL_SHADER_VALIDATION_ABORT_ON_FAULT: '1'
+          MTL_DEBUG_LAYER_ERROR_MODE: assert
+          MTL_DEBUG_LAYER_WARNING_MODE: assert
         run: >
           crates/crcbl/tests/run-hal-seam-e2e.sh -E
           'test(every_declared_capability_behaves_the_way_it_was_declared)'
+      # API errors assert and shader validation is fatal; warnings stay on
+      # nslog (see the job comment).
       - if: ${{ !cancelled() && steps.nextest.outcome == 'success' }}
         timeout-minutes: 10
         name: Run the HAL seam suite on Metal
         env:
           CRCBL_GPU: mtl
           MTL_DEBUG_LAYER: '1'
-          MTL_DEBUG_LAYER_ERROR_MODE: nslog
+          MTL_SHADER_VALIDATION: '1'
+          MTL_SHADER_VALIDATION_ENABLE_ERROR_REPORTING: '1'
+          MTL_SHADER_VALIDATION_REPORT_TO_STDERR: '1'
+          MTL_SHADER_VALIDATION_ABORT_ON_FAULT: '1'
+          MTL_DEBUG_LAYER_ERROR_MODE: assert
           MTL_DEBUG_LAYER_WARNING_MODE: nslog
         run: crates/crcbl/tests/run-hal-seam-e2e.sh
       # The draw-generation buffers on Metal — the backend with the most to say
@@ -2183,56 +2203,67 @@ jobs:
       # draw-generation number; the ForwardRenderer step above compares pictures,
       # and a wrong `first_index` naming the same range draws the right picture.
       #
-      # Same validation switches as the two renderer steps, for the reason argued
-      # at the ForwardRenderer one — `MTL_SHADER_VALIDATION` deliberately absent.
+      # Same validation switches as the renderer step.
       - if: ${{ !cancelled() && steps.nextest.outcome == 'success' }}
         timeout-minutes: 10
         name: Check the draw generation on Metal
         env:
           CRCBL_GPU: mtl
           MTL_DEBUG_LAYER: '1'
-          MTL_DEBUG_LAYER_ERROR_MODE: nslog
-          MTL_DEBUG_LAYER_WARNING_MODE: nslog
+          MTL_SHADER_VALIDATION: '1'
+          MTL_SHADER_VALIDATION_ENABLE_ERROR_REPORTING: '1'
+          MTL_SHADER_VALIDATION_REPORT_TO_STDERR: '1'
+          MTL_SHADER_VALIDATION_ABORT_ON_FAULT: '1'
+          MTL_DEBUG_LAYER_ERROR_MODE: assert
+          MTL_DEBUG_LAYER_WARNING_MODE: assert
         run: crates/crcbl/tests/run-draw-gen-e2e.sh
       # The sprite pass on Metal. Until this step existed no Metal run had drawn
       # a sprite quad at all: `render_e2e`'s `sprite` scene is the screenshot
       # path's black-box golden and makes none of the placement, frame-selection,
       # filtering or seam claims this suite does.
       #
-      # Same validation switches as the renderer steps, for the reason argued at
-      # the ForwardRenderer one — `MTL_SHADER_VALIDATION` deliberately absent.
+      # Same validation switches as the renderer step.
       - if: ${{ !cancelled() && steps.nextest.outcome == 'success' }}
         timeout-minutes: 10
         name: Draw the sprite pass on Metal
         env:
           CRCBL_GPU: mtl
           MTL_DEBUG_LAYER: '1'
-          MTL_DEBUG_LAYER_ERROR_MODE: nslog
-          MTL_DEBUG_LAYER_WARNING_MODE: nslog
+          MTL_SHADER_VALIDATION: '1'
+          MTL_SHADER_VALIDATION_ENABLE_ERROR_REPORTING: '1'
+          MTL_SHADER_VALIDATION_REPORT_TO_STDERR: '1'
+          MTL_SHADER_VALIDATION_ABORT_ON_FAULT: '1'
+          MTL_DEBUG_LAYER_ERROR_MODE: assert
+          MTL_DEBUG_LAYER_WARNING_MODE: assert
         run: crates/crcbl/tests/run-sprite-e2e.sh
-      # The physical-tiling count on Metal retains its diagnostic API logging
-      # settings without shader validation until separately verified under the
-      # strict settings the mesh suite below uses. This suite draws no UI pass.
+      # Same validation switches as the renderer step; this suite draws no UI
+      # pass.
       - if: ${{ !cancelled() && steps.nextest.outcome == 'success' }}
         timeout-minutes: 10
         name: Count the physical tiling on Metal
         env:
           CRCBL_GPU: mtl
           MTL_DEBUG_LAYER: '1'
-          MTL_DEBUG_LAYER_ERROR_MODE: nslog
-          MTL_DEBUG_LAYER_WARNING_MODE: nslog
+          MTL_SHADER_VALIDATION: '1'
+          MTL_SHADER_VALIDATION_ENABLE_ERROR_REPORTING: '1'
+          MTL_SHADER_VALIDATION_REPORT_TO_STDERR: '1'
+          MTL_SHADER_VALIDATION_ABORT_ON_FAULT: '1'
+          MTL_DEBUG_LAYER_ERROR_MODE: assert
+          MTL_DEBUG_LAYER_WARNING_MODE: assert
         run: crates/crcbl/tests/run-tiling-e2e.sh
-      # See the WARP step of the same name. This arm is the one with no local
-      # measurement behind it — there is no Metal device here — so it is the arm
-      # to read first if the suite goes red.
+      # Same validation switches as the renderer step.
       - if: ${{ !cancelled() && steps.nextest.outcome == 'success' }}
         timeout-minutes: 10
         name: Draw an imported glTF on Metal
         env:
           CRCBL_GPU: mtl
           MTL_DEBUG_LAYER: '1'
-          MTL_DEBUG_LAYER_ERROR_MODE: nslog
-          MTL_DEBUG_LAYER_WARNING_MODE: nslog
+          MTL_SHADER_VALIDATION: '1'
+          MTL_SHADER_VALIDATION_ENABLE_ERROR_REPORTING: '1'
+          MTL_SHADER_VALIDATION_REPORT_TO_STDERR: '1'
+          MTL_SHADER_VALIDATION_ABORT_ON_FAULT: '1'
+          MTL_DEBUG_LAYER_ERROR_MODE: assert
+          MTL_DEBUG_LAYER_WARNING_MODE: assert
         run: crates/crcbl/tests/run-gltf-e2e.sh
       - name: Upload golden-image diffs
         if: failure()
@@ -2252,7 +2283,7 @@ jobs:
       # rendered nothing produces, because every surface is then lit and no
       # artifact appears anywhere.
       #
-      # API assertions and fatal shader validation, matching the renderer gate.
+      # Same validation switches as the renderer step.
       - if: ${{ !cancelled() && steps.nextest.outcome == 'success' }}
         timeout-minutes: 20
         name: Check the forward pass on Metal
@@ -2279,7 +2310,7 @@ jobs:
       # granularity this backend has, and until now nothing had read the level it
       # selected on anything but Vulkan.
       #
-      # API assertions and fatal shader validation, matching the renderer gate.
+      # Same validation switches as the renderer step.
       - if: ${{ !cancelled() && steps.nextest.outcome == 'success' }}
         timeout-minutes: 40
         name: Draw the lit mesh on Metal
