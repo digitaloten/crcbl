@@ -65,6 +65,7 @@ use core::ffi::{
     c_void,
 };
 use core::ptr;
+use std::cell::Cell;
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::ffi::CString;
@@ -279,6 +280,23 @@ thread_local! {
     /// rather than in the shell, so reading it needs nothing of the shell but
     /// its surface target. An entry goes with its window, in [`forget`].
     static CONFIGURES: RefCell<HashMap<usize, PhysicalSize>> = RefCell::new(HashMap::new());
+
+    /// Every `wl_keyboard.key` release dispatched on this thread, counted by
+    /// the backend: what [`key_releases_dispatched`] reads.
+    static KEY_RELEASES: Cell<u64> = const { Cell::new(0) };
+}
+
+/// How many key releases a shell on this thread has heard from the compositor,
+/// counted as each is dispatched and so before any [`Shell::pump`] acts on it.
+/// Reading it reads nothing from the socket, which is what tells a test that a
+/// release had arrived without it waiting for one.
+pub fn key_releases_dispatched() -> u64 {
+    KEY_RELEASES.get()
+}
+
+/// Counts one release; see [`key_releases_dispatched`].
+pub(super) fn record_key_release() {
+    KEY_RELEASES.set(KEY_RELEASES.get() + 1);
 }
 
 /// `window`'s kept hook, taken from the shell the first time.
@@ -712,9 +730,12 @@ unsafe extern "C" fn bind_input(
 /// back to zero and the backend has to tear its `wl_pointer` and `wl_keyboard`
 /// down without leaving a window focused by a device that no longer exists.
 ///
-/// Every method flushes, so the compositor sees the event before the caller
-/// pumps for it. None of them block: the answer comes back through the shell's
-/// own event stream, which is the point.
+/// Every method that sends input flushes, so the compositor sees the event
+/// before the caller pumps for it, and none of them blocks: the answer comes
+/// back through the shell's own event stream, which is the point. Dropping it
+/// does block, until the compositor has read everything sent: a dead one makes
+/// the round trip fail at once, and one that is alive but stuck holds the drop
+/// until the test runner times the test out.
 pub struct VirtualInput {
     lib: &'static ffi::Lib,
     display: *mut WlDisplay,
@@ -948,16 +969,19 @@ impl VirtualInput {
 
     /// Blocks until the compositor has **processed** everything sent so far.
     ///
-    /// The rest of this type only flushes, because the in-process tests pump
-    /// the shell afterwards and would see the answer arrive either way. A
-    /// sender that is about to *exit* has no such second chance: a flush means
-    /// the bytes left this process, not that the compositor acted on them, and
-    /// the client under test may be another program entirely. `tests/bin/`'s
-    /// key sender is the caller that needs it.
+    /// The methods that send input only flush, because the in-process tests
+    /// pump the shell afterwards and would see the answer arrive either way. A
+    /// sender whose input is answered in another program has no such second
+    /// chance: a flush means the bytes left this process, not that the
+    /// compositor acted on them. `tests/bin/`'s key sender is the caller that
+    /// needs it, and dropping this calls it for a client about to exit.
     pub fn sync(&self) {
         // SAFETY: the display is live for as long as the shell that owns it.
-        // A roundtrip dispatches this connection's own queue, which carries
-        // nothing but the `ignore` dispatcher installed on every proxy here.
+        // A roundtrip dispatches the default queue, which carries the shell's
+        // objects beside the ignored ones here, so the shell's dispatcher may
+        // run. No borrow of its state is alive then, even when this is called
+        // from inside `pump`'s callback: each one the shell takes ends with the
+        // statement that takes it.
         unsafe { (self.lib.display_roundtrip)(self.display) };
     }
 
@@ -1072,8 +1096,12 @@ impl Drop for VirtualInput {
                 zwlr_virtual_pointer_manager_v1::destroy(self.globals.pointer_manager);
             }
             (self.lib.proxy_destroy)(self.globals.registry);
-            (self.lib.display_flush)(self.display);
         }
+        // Not a flush. A compositor that finds the client's socket closed
+        // discards what it has not read yet, so a test that exits now can
+        // take its last key release with it, and Hyprland by default keeps a
+        // key it never saw released held for the next client to find.
+        self.sync();
     }
 }
 

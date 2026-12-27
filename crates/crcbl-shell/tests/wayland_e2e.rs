@@ -28,6 +28,7 @@ use crcbl_shell::wayland_test_support::{
     InputMethod,
     MAX_PENDING_CLIPBOARD_WRITES,
     VirtualInput,
+    key_releases_dispatched,
 };
 use crcbl_shell::{
     ButtonState,
@@ -232,8 +233,9 @@ impl Session {
             }
             assert!(
                 Instant::now() < deadline,
-                "timed out after {WAIT:?} waiting for {what}; events so far: {:?}",
-                self.names()
+                "timed out after {WAIT:?} waiting for {what}; events so far: {:?}; keys: {:?}",
+                self.names(),
+                self.keys()
             );
             // Also exercises `ShellCaps::EVENT_WAIT`: a backend that claims it
             // and does not block would spin this loop, and one that blocks
@@ -1982,6 +1984,37 @@ fn a_held_key_repeats_and_the_repeats_are_flagged() {
     );
 
     drop(input);
+    session.shell.destroy_window(window).expect("destroy");
+}
+
+/// **Dropping the devices waits for the compositor to read what they sent.** A
+/// compositor that sees a client hang up discards what it has not read, a
+/// key's release included, so a test that only flushed could leave that key
+/// held for the next one. Asked without a pump, which would read the answer
+/// itself and could be in time for it either way.
+#[test]
+#[ignore = "needs a Wayland compositor; run tests/run-wayland-e2e.sh"]
+fn input_sent_before_the_devices_are_dropped_has_been_answered() {
+    let mut session = Session::open();
+    let (window, input) = session.with_input("crcbl e2e drop");
+    // Keys reach this window before the one that is counted.
+    input.tap(evdev::KEY_A);
+    session.pump_until("the first release", |session| {
+        session
+            .keys()
+            .iter()
+            .any(|key| key.3 == ButtonState::Released)
+    });
+    let before = key_releases_dispatched();
+
+    input.tap(evdev::KEY_A);
+    drop(input);
+
+    assert_eq!(
+        key_releases_dispatched() - before,
+        1,
+        "the release had not come back when the drop returned"
+    );
     session.shell.destroy_window(window).expect("destroy");
 }
 

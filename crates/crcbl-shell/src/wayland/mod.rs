@@ -946,9 +946,10 @@ unsafe extern "C" fn dispatch(
     // which stays live until `WaylandShell::drop`. Deriving a `&mut` from the
     // allocation's root here is what keeps it valid across the shell's own
     // `Conn::sink()` reborrows. No Rust reference to the allocation is alive at
-    // this point: the shell only takes one outside the
-    // `dispatch_pending`/`roundtrip`/`read_events` calls that can reach this
-    // function.
+    // this point: each one the shell takes ends with the statement that takes
+    // it, none of which dispatches. So whoever makes the libwayland call that
+    // reaches this function, the shell or the `wayland-e2e` scaffolding (even
+    // from inside `pump`'s callback), there is no other.
     let sink = unsafe { &mut *user_data.cast::<Sink>().cast_mut() };
     let proxy = target as usize;
     let Some(kind) = sink.kind_of(proxy) else {
@@ -1204,6 +1205,16 @@ unsafe extern "C" fn dispatch(
         ObjectKind::Keyboard => {
             // SAFETY: see the note above the `match`.
             if let Some(event) = unsafe { wl_keyboard::decode_event(opcode, args) } {
+                #[cfg(feature = "wayland-e2e")]
+                if matches!(
+                    event,
+                    wl_keyboard::Event::Key {
+                        state: wl_keyboard::key_state::RELEASED,
+                        ..
+                    }
+                ) {
+                    e2e::record_key_release();
+                }
                 sink.events.extend(decode_keyboard(proxy, event));
             }
         }
@@ -1597,8 +1608,11 @@ impl Conn {
     fn sink(&mut self) -> &mut Sink {
         // SAFETY: `self.sink` came from `Box::into_raw` and is live for the
         // connection's lifetime. The dispatcher is the only other holder of a
-        // reference to it, and it runs strictly inside the libwayland calls in
-        // `Conn::drain`, where this method is not called.
+        // reference to it, and it runs only inside a libwayland call that
+        // dispatches the default queue: `Conn::drain`'s, or a round trip by
+        // the `wayland-e2e` scaffolding. No such call is made while the
+        // reference returned here is alive, since each use of it ends with the
+        // statement that takes it.
         unsafe { &mut *self.sink }
     }
 

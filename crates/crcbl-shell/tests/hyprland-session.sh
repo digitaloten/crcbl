@@ -107,13 +107,16 @@ hyprland_session_start() {
     # surface hears the pointer enter at all.
     # `mouse_move_focuses_monitor = false` keeps the suite's windows on the
     # first output, where it opens them, whatever output the cursor is on.
+    # `release_pressed_on_close` releases what a virtual keyboard still holds
+    # when it goes, as sway does, so a test that panics or is killed with a key
+    # down does not leak it into the next one.
     cat >"$config" <<'LUA'
 hl.monitor({ output = "", mode = "1920x1080", position = "auto", scale = 1 })
 hl.config({
   misc = { disable_hyprland_logo = true, force_default_wallpaper = 0, disable_splash_rendering = true, mouse_move_focuses_monitor = false },
   animations = { enabled = false },
   general = { gaps_in = 0, gaps_out = 0, border_size = 0 },
-  input = { follow_mouse = 2 },
+  input = { follow_mouse = 2, virtualkeyboard = { release_pressed_on_close = true } },
 })
 hl.window_rule({ match = { class = "^(sh\\.kryptic\\.crcbl\\.e2e)$" }, float = true })
 hl.window_rule({ match = { class = "^(sh\\.kryptic\\.crcbl\\.sandbox)$" }, float = true })

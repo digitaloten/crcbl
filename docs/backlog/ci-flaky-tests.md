@@ -4,10 +4,6 @@
 
 Re-run only the failed job; treat a second failure on the same commit as real.
 
-- **Hyprland e2e**, `caps_lock_changes_the_keysym_and_not_the_shortcut_keysym`:
-  timed out waiting for the A with Caps Lock on (runs 49163054124, 52070423411,
-  which passed on a rerun, and 52111424090). The last two log three key events
-  where four were sent, none of them the press of A.
 - **The options demo's save check** (group C of `web/tools/browser-e2e.mjs`,
   "the settings file is on the browser's own file system") failed on Pages run
   52070557361 (SwiftShader, 39 ms a frame). The first beat after the edit read
