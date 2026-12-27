@@ -241,8 +241,6 @@ All are proved by CI unless said otherwise.
 - **H9: test the depth-bias widening** (Any). The seam's `i32` is widened to
   Metal's `f32` with no test (`raster_state` in
   `crates/crcbl-mtl/src/pipeline.rs`).
-- **H10: check the pure and device test split** (Any).
-  [Test hygiene](../backlog/tooling-test-hygiene.md).
 - **H11: stale comments** (Any).
   - `mesh.slang` still says `crcbl-mtl` withdraws `DESCRIPTOR_INDEXING`; wait
     for the next shader rebuild.
