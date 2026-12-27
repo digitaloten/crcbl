@@ -62,3 +62,10 @@
 - **No RenderDoc capture has been looked at, nor a PIX or Xcode one:** every
   object and pass carries a debug label and `Features::DEBUG_MARKERS` is
   requested, and nobody has checked by hand what a capture shows.
+- **No seam case holds the writable-storage host-memory refusal for all native
+  backends:** each backend has only its own test.
+- **`crcbl-webgpu` does not validate an update against that rule:** its
+  `update_bind_group` returns `Unsupported` for every call, because
+  `GPUBindGroup` is immutable, and never reaches `check_buffer_bindings`; the
+  null backend, `crcbl-vk` and `crcbl-dx12` refuse host memory on update as well
+  as on creation.
