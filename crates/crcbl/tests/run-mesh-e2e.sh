@@ -182,3 +182,7 @@ if [ -n "${CRCBL_ADAPTER:-}" ]; then
 fi
 
 echo "crcbl mesh e2e: ${CRCBL_NEXTEST_TESTS_RUN} mesh-frame checks held on $CRCBL_GPU"
+
+if ! crcbl_nextest_teardown_leaks "${LOG}.plain" "crcbl mesh e2e"; then
+    exit 1
+fi

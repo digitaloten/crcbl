@@ -215,3 +215,7 @@ fi
 echo "crcbl windowed e2e: ${ADAPTER#*crcbl windowed e2e: }"
 
 echo "crcbl windowed e2e: $CRCBL_NEXTEST_TESTS_RUN tests presented to a real window on ${WINDOW_SYSTEM}"
+
+if ! crcbl_nextest_teardown_leaks "$PLAIN" "crcbl windowed e2e"; then
+    exit 1
+fi
