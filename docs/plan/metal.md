@@ -206,12 +206,16 @@ G1), before it lands where possible.
 
 All are proved by CI unless said otherwise.
 
-- **H2: prove the gate can fail** (Any; needs a design, as a violation aborts
-  the process). No deliberate violation exists, so the fault half of the
-  teardown guard is exercised by nothing. The load and store action validations
-  are off, and shader validation is asked for and reported, never asserted. Only
-  `run-mtl-e2e.sh` checks that the validation layer is really installed; in the
-  other Metal suites a misspelled variable would leave the step green.
+- **H2: prove the gate can fail** (Any). The API validation layer now has a
+  deliberate copy-overrun test that requires process abort under the suite's
+  asserted error mode. Still unproven: `fault.rs`'s teardown guard — its
+  `faults_seen` counter is raised only by `fault::sweep` for a command buffer
+  that ended in `MTLCommandBufferStatus::Error`, and no test produces one (H8's
+  failed buffer is the way); the load and store action validations are off; and
+  shader validation, which H1 now asks for with reporting and abort-on-fault on
+  every Metal gate, cannot be confirmed as taken and has no deliberate fault
+  test. Only `run-mtl-e2e.sh` checks the layer is installed; in the other Metal
+  suites a misspelled variable would leave the step green.
 - **H5: show a GPU-side wait orders two submissions** (Any; the paravirtual
   device may not be able to). The one test shows that a wait does not wedge the
   queue and that a host signal opens it. After N8.
