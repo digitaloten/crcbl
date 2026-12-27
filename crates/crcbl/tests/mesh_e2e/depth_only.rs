@@ -172,9 +172,9 @@ struct Priced {
 /// percentile floor and the interleaving — the first two are that file's
 /// constants rather than a second copy. **The configurations are drawn
 /// interleaved on one device, a frame each per turn**, for that helper's
-/// reason: the suite runs its tests at once and a software rasteriser's "GPU"
-/// time is CPU time, so a run measured configuration after configuration reads
-/// whatever else was on the machine during that configuration's turn. The
+/// reason: a software rasteriser's "GPU" time is CPU time, so a run measured
+/// configuration after configuration reads whatever else was on the machine
+/// during that configuration's turn. The
 /// comparison between the passes of one frame — the prepass against the forward
 /// pass — needs none of that, because contention that lands on one lands on all
 /// three; the comparison between the loaded row and the floor is between
