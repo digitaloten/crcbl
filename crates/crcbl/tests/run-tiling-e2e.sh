@@ -191,3 +191,7 @@ if [ -n "${CRCBL_ADAPTER:-}" ]; then
 fi
 
 echo "crcbl tiling e2e: a 2 m surface tiled by its size on $CRCBL_GPU"
+
+if ! crcbl_nextest_teardown_leaks "${LOG}.plain" "crcbl tiling e2e"; then
+    exit 1
+fi

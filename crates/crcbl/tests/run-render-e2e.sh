@@ -208,3 +208,7 @@ if [ -n "${CRCBL_ADAPTER:-}" ]; then
 fi
 
 echo "crcbl render e2e: every scene drew and matched its golden on $CRCBL_GPU"
+
+if ! crcbl_nextest_teardown_leaks "${LOG}.plain" "crcbl render e2e"; then
+    exit 1
+fi

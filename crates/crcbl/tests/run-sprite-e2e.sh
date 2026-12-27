@@ -192,3 +192,7 @@ if [ -n "${CRCBL_ADAPTER:-}" ]; then
 fi
 
 echo "crcbl sprite e2e: ${CRCBL_NEXTEST_TESTS_RUN} sprite checks held on $CRCBL_GPU"
+
+if ! crcbl_nextest_teardown_leaks "${LOG}.plain" "crcbl sprite e2e"; then
+    exit 1
+fi
