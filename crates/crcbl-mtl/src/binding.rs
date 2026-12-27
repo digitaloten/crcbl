@@ -125,11 +125,15 @@
 //!   descriptor written" is not a property creation can check. It is the same
 //!   hazard Vulkan has and leaves to its validation layer.
 //! * **An update does not reach a command buffer that already bound the
-//!   group.** A flat binding's values were copied onto the encoder when
-//!   `bind_group` ran, and a bindless table's residency was declared there, so
-//!   a later write lands on the next bind either way. That is exactly what
-//!   refusing [`UPDATE_AFTER_BIND`](crcbl_hal::BindingFlags::UPDATE_AFTER_BIND)
-//!   means, and it is why refusing it is not cosmetic.
+//!   group's flat bindings.** A flat binding's values were copied onto the
+//!   encoder when `bind_group` ran, so a later write lands on the next bind. A
+//!   bindless table is only partly different: a later write to its shared
+//!   address buffer reaches a pending command buffer, but the residency declared
+//!   at bind time does not follow it. The result is a half update — addresses
+//!   reach the pending command buffer, residency does not — which is the sharp
+//!   reason to refuse
+//!   [`UPDATE_AFTER_BIND`](crcbl_hal::BindingFlags::UPDATE_AFTER_BIND), and it
+//!   is why refusing it is not cosmetic.
 
 use crcbl_hal::{
     BindGroupDesc,
@@ -616,9 +620,9 @@ impl MetalDevice {
     /// A [`BindingFlags`] this device has not got is refused there too: the
     /// seam's check reads
     /// [`Features::DESCRIPTOR_INDEXING`](crcbl_hal::Features::DESCRIPTOR_INDEXING),
-    /// which `crcbl_mtl::adapter` reports only for a device whose argument
-    /// buffers reach Tier 2 — so on a lesser device a bindless layout is
-    /// refused before [`plan_set`] ever sees the flags.
+    /// which `crcbl_mtl::adapter` reports from `gpu_address_is_available`, the
+    /// macOS 13 check — so on an older system a bindless layout is refused
+    /// before [`plan_set`] ever sees the flags.
     pub(crate) fn create_bind_group_layout_impl(
         &self,
         desc: &BindGroupLayoutDesc<'_>,

@@ -953,8 +953,7 @@ _What the deleted capabilities plan left behind_ above.
   the seam is fixed as a HAL change and re-verified on Vulkan, never as a
   `#[cfg]` in the renderer.
 - **Compile-verified-only backends are a known trap**, so Metal's API validation
-  and the D3D12 debug layer are to be on and to gate
-  ([where Metal's does not yet](plan/metal.md)).
+  and the D3D12 debug layer are on and gate.
 - **No lesser D3D12 path** for old integrated GPUs (2026-07-27): the backend was
   specced around SM6.6 dynamic resources, which they lack, and its committed
   DXIL is compiled at shader model 6.6. D3D12 is for the Xbox door and Windows
@@ -974,9 +973,9 @@ argument-table `set*` the compiled pipeline's own `isUsed` says it cannot read.
 bindings 1 to 5 in the same change. This is the record of what was measured,
 what was decided, and what is still owed to a device.
 
-**The finding.** CI's `mtl e2e (macos-15)` log, when it ran with
-`MTL_DEBUG_LAYER_WARNING_MODE=nslog`, carries two warning classes from the mesh
-suite, and they are opposite halves of one question:
+**The finding.** The log of the job then called `mtl e2e (macos-latest)`, when
+it ran with `MTL_DEBUG_LAYER_WARNING_MODE=nslog`, carries two warning classes
+from the mesh suite, and they are opposite halves of one question:
 
 - `Fragment Function(fragmentMain): missing Buffer binding at index 3/4/5`.
   Slang's Metal emission materialises every module global into every entry
@@ -1050,13 +1049,13 @@ guards, both shown red by splicing a read and a moved index into a copy of the
 text; and the Vulkan render and forward e2e suites on radv and lavapipe, which
 is what says the widened visibility moved no pixel.
 
-**What is owed to CI.** Everything about Metal itself. Nothing here executed a
-Metal call, `crcbl_mtl::binding`'s masked `apply` has never run, and the
-`crcbl-mtl` host suite does not compile it. The mesh step of
-`mtl e2e (macos-15)` now asserts API warnings, so a green run answers whether
-both classes are gone on a device whose reflection is faithful; it ran with
-`MTL_DEBUG_LAYER_WARNING_MODE=nslog` at this measurement. The `cargo test` in
-the macOS job is the only thing that runs `crcbl-mtl`'s new
+**What was owed to CI.** Everything about Metal itself. When this was written,
+nothing here had executed a Metal call, `crcbl_mtl::binding`'s masked `apply`
+had never run, and the `crcbl-mtl` host suite did not compile it. The mesh step
+of `mtl e2e (macos-15)` now asserts API warnings and passes, so the masked
+`apply` has run and both classes are gone on a device whose reflection is
+faithful; it ran with `MTL_DEBUG_LAYER_WARNING_MODE=nslog` at this measurement.
+The `cargo test` in the macOS job is the only thing that runs `crcbl-mtl`'s new
 `the_forward_mesh_layout_flattens_onto_the_artifacts_argument_tables`, because
 `crate::binding` is `cfg(target_os = "macos")` and its tests are not host tests.
 
@@ -2987,11 +2986,11 @@ moment; this says what stands between each row and zero. `DEFERRED_BACKENDS` and
 `every_parity_blocker_is_deferred_by_its_backend_or_by_its_capability` is what
 stops a third kind of row joining them quietly.
 
-| rows                            | kind        | what closes them                                                                     |
-| ------------------------------- | ----------- | ------------------------------------------------------------------------------------ |
-| Metal `PipelineStatisticsQuery` | `Unrun`     | **code and a Mac**: nothing samples or reads such a set, and CI's device has none    |
-| Metal `GpuClock`                | `Unwritten` | binding `sampleTimestamps:gpuTimestamp:` and converting its units, with the Mac work |
-| `OcclusionQuery` on all four    | `Unwritten` | **a seam verb.** A begin/end pair on `CommandEncoder`, then five backends serving it |
+| rows                            | kind        | what closes them                                                                                           |
+| ------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
+| Metal `PipelineStatisticsQuery` | `Unrun`     | **code and a Mac**: nothing samples or reads such a set, and CI's device has none                          |
+| Metal `GpuClock`                | `Unwritten` | binding `Device::gpu_clock` over `sampleTimestamps:gpuTimestamp:` and `timestamp_nanos`, with the Mac work |
+| `OcclusionQuery` on all four    | `Unwritten` | **a seam verb.** A begin/end pair on `CommandEncoder`, then five backends serving it                       |
 
 **The two kinds are not the same distance from done, which is why `Unrun`
 exists**: such a row's calls are written and wait on a device. The one row filed
@@ -3487,10 +3486,12 @@ all three new tests on a real device:
 PASS (112 tests run, 6 skipped). **Compute is no longer a Vulkan-and-wgpu
 capability.** `indirect_count` is a separate Metal refusal and still stands.
 
-The 6 skipped are the pre-existing draw tests that fault on that runner
-(excluded by name in `.github/workflows/ci.yml`) — unrelated to compute, but
-worth knowing the device is not fully healthy before reading any green macOS
-run.
+The 6 skipped were the pre-existing draw tests that faulted on that runner, then
+excluded by name in `.github/workflows/ci.yml` — unrelated to compute, but worth
+knowing the device was not fully healthy then. The fault was
+`bind_graphics_pipeline` passing nil to `setDepthStencilState:`, fixed in
+`8e40f55`; the `macos` job now runs the suite with no filter, drawable test
+included.
 
 ### Settled: `setDepthStencilState(nil)` hung every Metal draw
 

@@ -22,7 +22,7 @@
   without the hardware, and one that keeps `#[ignore]` without needing a device
   is never noticed. All 207 `crcbl-mtl` tests were read by hand on 2026-12-27 at
   `48d05ee4f`: none is on the wrong side.
-- **The `DESCRIPTOR_INDEXING` pairing test proves less than its name says:**
+- **The `DESCRIPTOR_INDEXING` pairing test proves less than it appears to:**
   `crcbl-mtl`'s `the_default_device_desc_opens_and_the_rest_degrades` derives
   its expected `BindingModel` from the flag it is checking, so a flag that stops
   being reported leaves both sides at `ArrayPages` and still passes; it pins

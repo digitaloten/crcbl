@@ -624,8 +624,9 @@ pub(crate) mod tests {
     /// the macOS 13 check, since CI's Paravirtual device answers `Metal3 =
     /// false` and `Tier1` and still serves the address table. The test prints
     /// the flag and pins only that [`BindingModel`] agrees with
-    /// `caps.supports(DESCRIPTOR_INDEXING)`; a lesser Mac withholding it stays
-    /// green, and a model derived from anything else goes red.
+    /// `caps.supports(DESCRIPTOR_INDEXING)`; a Mac older than macOS 13
+    /// withholding it stays green, and a model derived from anything else goes
+    /// red.
     #[test]
     #[ignore = "needs a real Metal device; run tests/run-mtl-e2e.sh"]
     fn the_default_device_desc_opens_and_the_rest_degrades() {

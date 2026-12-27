@@ -32,9 +32,8 @@ impl VkDevice {
         };
 
         match capability {
-            // `vkCmdFillBuffer` takes a `uint32_t` and writes it whole, which is
-            // the seam's own wording and the reason the three fill capabilities
-            // are separable at all: this is the backend that has all three.
+            // `vkCmdFillBuffer` takes a `uint32_t` and writes it whole, which
+            // backs a zero fill directly.
             Capability::BufferFillZero => Support::Yes,
             Capability::ImageToImageCopy => Support::Yes,
             // `VkBufferImageCopy::imageSubresource` names the aspect, so a depth

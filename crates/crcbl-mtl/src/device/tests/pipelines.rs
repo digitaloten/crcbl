@@ -372,7 +372,7 @@ using namespace metal;\n\
 /// nothing is submitted and no shader runs, so it is `#[ignore]`d — which
 /// is what every test needing a device carries — but stays outside
 /// `mtl-e2e`, the gate for tests that make the GPU execute a shader. It
-/// runs on the paravirtual device that faults on a draw.
+/// runs on the paravirtual device too.
 #[test]
 #[ignore = "needs a real Metal device; run tests/run-mtl-e2e.sh"]
 fn a_pipeline_without_depth_state_binds_the_devices_default_rather_than_nil() {
