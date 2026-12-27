@@ -111,19 +111,11 @@ effect, test-only and docs-only changes, CI repairs — is deliberately left out
 
 ### Fixed
 
-- **`crcbl-mtl` drains its own Objective-C autorelease pools.** Every seam call
-  that makes Metal objects or labels now opens and closes an
-  `objc2::rc::autoreleasepool` around its own work: command buffers, render,
-  compute and blit encoders, `nextDrawable`, labels, submission and present.
-  Recording and submitting no longer retain sample buffers through undrained
-  autoreleased objects, so repeatedly creating, writing and destroying a
-  timestamp query set no longer exhausts device memory at the 33rd set. The
-  corresponding headless frame-loop growth stops (about 10 KB a frame on sandbox
-  and 24 KB on lantern at 19e89b97); windowed runs are not measured. Each pooled
-  call costs one `objc_autoreleasePoolPush`/`Pop` pair, two Objective-C runtime
-  calls (debug builds also push and check objc2's thread-local context). A
-  regression test creates, submits and destroys forty timestamp query sets with
-  no caller-side pool.
+- **`crcbl-mtl` no longer grows in a headless frame loop.** Every seam call now
+  drains the autorelease objects it creates, so the frame loop stops growing
+  (about 10 KB a frame on sandbox and 24 KB on lantern before at `19e89b97`) and
+  repeatedly creating query sets no longer runs out of device memory. Windowed
+  runs were not measured.
 
 ## [0.23.0] - 2026-12-23
 
