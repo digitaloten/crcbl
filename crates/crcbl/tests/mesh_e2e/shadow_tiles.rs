@@ -620,8 +620,8 @@ fn price_lights() -> Vec<Light> {
 /// side of the tile the first light was given at each.
 ///
 /// **One device, one renderer, one scene, and the camera alternating frame by
-/// frame** — `area_light.rs`'s interleaving, for its reason: a suite runs
-/// sixty-odd tests beside this one, and two measurements taken in sequence are
+/// frame** — `area_light.rs`'s interleaving, for its reason: the suite runs
+/// other tests beside this one, and two measurements taken in sequence are
 /// two measurements of two different machine loads. Measured back to back this
 /// pass read 0.037 ms for the whole-cell rig on its own and 0.014 ms for the
 /// same rig inside the suite, which is a spread wider than the effect. Alternate
@@ -834,8 +834,8 @@ fn shadow_pass_prices(
 /// Prints rather than asserts a duration, on `area_light.rs`'s and
 /// `depth_only.rs`'s terms — a millisecond figure is a property of the machine
 /// it was measured on. The two rigs are drawn on alternating frames of one run
-/// — see [`shadow_pass_prices`] — so whatever contention the sixty-odd tests
-/// beside this one produce lands on both.
+/// — see [`shadow_pass_prices`] — so whatever contention the tests beside
+/// this one produce lands on both.
 ///
 /// **And an ordering between the two is not asserted either.** The demoted rig
 /// came out the cheaper on every run of both measurable tiers, but what
