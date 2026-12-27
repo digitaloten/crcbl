@@ -172,10 +172,10 @@ fn final_argument_writes(
 // Group masks cover five independent native stages. Boxing them would add an
 // allocation to every remembered group in this render replay hot path.
 #[allow(clippy::large_enum_variant)]
-enum RenderArgument<'a> {
+enum RenderArgument<'a, G> {
     Group {
         slot: u32,
-        bindings: &'a [crate::binding::BoundBinding],
+        bindings: &'a [G],
         /// Every physical slot permitted by the group's stage visibility.
         slots: BindingMask,
     },
@@ -186,7 +186,7 @@ enum RenderArgument<'a> {
     },
 }
 
-impl RenderArgument<'_> {
+impl<G> RenderArgument<'_, G> {
     /// Physical slots this logical value would write for `pipeline`.
     fn candidates(&self, pipeline: BindingMask) -> BindingMask {
         let mut candidates = BindingMask::none();
@@ -241,7 +241,7 @@ pub(super) struct RenderReplay<'a> {
     /// [`crate::bind_cache`].
     binds: BindCache,
     /// The groups and inline bytes in force, in last-write order.
-    arguments: Vec<RenderArgument<'a>>,
+    arguments: Vec<RenderArgument<'a, crate::binding::BoundBinding>>,
     /// Scratch masks parallel to [`Self::arguments`], retained across draws so
     /// selecting physical winners allocates only when the list first grows.
     selected_arguments: Vec<BindingMask>,
@@ -347,6 +347,15 @@ impl<'a> RenderReplay<'a> {
             slots,
         });
         self.arguments_dirty = true;
+    }
+
+    /// Replaces the pipeline's mask, marking the argument list for rebuild only
+    /// when the mask actually changed.
+    fn set_mask(&mut self, mask: BindingMask) {
+        if self.mask != mask {
+            self.arguments_dirty = true;
+            self.mask = mask;
+        }
     }
 
     /// Replaces one stage's inline block and makes it the last effective write.
@@ -480,10 +489,7 @@ pub(super) fn replay<'a>(
             // What a bind *does* change is which of the groups in force reach
             // the argument tables: `setRenderPipelineState:` changes what those
             // tables are read as. See `RenderReplay`.
-            if replay.mask != bound.mask {
-                replay.arguments_dirty = true;
-                replay.mask = bound.mask;
-            }
+            replay.set_mask(bound.mask);
         }
         RenderCommand::BindGroup { slot, bindings } => {
             replay.remember_group(*slot, bindings);
