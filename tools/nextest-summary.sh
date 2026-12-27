@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Reading nextest's summary line, for every harness that has to prove its suite
-# ran.
+# Reading nextest's summary line and its teardown-leak report, for every
+# harness that has to prove its suite ran and left nothing alive.
 #
 # **Sourced, never run.** It defines functions and sets one variable in the
 # caller's shell, which is what each of the eight e2e harnesses did when they
@@ -125,4 +125,49 @@ crcbl_nextest_summary() {
     # caller does.
     # shellcheck disable=SC2034
     CRCBL_NEXTEST_TESTS_RUN="$counts"
+}
+
+# Refuse a nextest log that reports objects alive at device teardown.
+#
+#   crcbl_nextest_teardown_leaks <plain-log> <label>
+#
+# Returns 0 and prints `<label>: every device was destroyed with nothing left
+# alive` when the log holds no such line. Otherwise prints why to stderr and
+# returns 1.
+#
+# **The expectation is zero lines, not a judgement call.** The backends warn
+# when a device is destroyed with objects still alive, naming their kinds and
+# formats, and a warning fails nothing. Every test in a gated suite destroys
+# what it creates, so a line here names a test that stopped doing so. A test
+# that must leave an object alive has to be given its own expectation
+# deliberately rather than hiding inside a warning nobody reads.
+#
+# **Run it only after nextest passed and its summary was accepted.** Leftovers
+# from a panicking test are a consequence of its failure, and the run is
+# already red without this; checking the summary first also keeps a zero-test
+# or cancelled run from reaching a clean leak report.
+#
+# The grep status is kept rather than masked with `|| true`: 0 is matching
+# lines, 1 is no matches, and anything above 1 is a read failure (a missing or
+# unreadable log) that must end red rather than look like a clean run.
+crcbl_nextest_teardown_leaks() {
+    local plain="$1" label="$2"
+    local leaks status=0
+    leaks="$(grep -F 'object(s) still alive at device teardown' "$plain")" || status=$?
+    if [ "$status" -gt 1 ]; then
+        echo "${label}: could not read ${plain} for teardown leaks (grep exit ${status})" >&2
+        return 1
+    fi
+    if [ -n "$leaks" ]; then
+        echo "${label}: a device was destroyed with objects still alive:" >&2
+        while IFS= read -r line; do
+            echo "                $line" >&2
+        done <<<"$leaks"
+        echo "              The suite's own teardown reporter wrote that. Destroy the" >&2
+        echo "              objects in the test that made them — the kinds above are" >&2
+        echo "              what it saw — rather than leaving the line in the log for" >&2
+        echo "              somebody to notice." >&2
+        return 1
+    fi
+    echo "${label}: every device was destroyed with nothing left alive"
 }

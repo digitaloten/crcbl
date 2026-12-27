@@ -251,3 +251,7 @@ fi
 echo "crcbl mtl e2e: api validation=${VALIDATION#*api validation=}"
 
 echo "crcbl mtl e2e: the hardware suite ran $CRCBL_NEXTEST_TESTS_RUN tests against a Metal device"
+
+if ! crcbl_nextest_teardown_leaks "${LOG}.plain" "crcbl mtl e2e"; then
+    exit 1
+fi

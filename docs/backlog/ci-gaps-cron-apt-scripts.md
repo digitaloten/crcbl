@@ -26,8 +26,8 @@ None reproduced or fixed.
   only `vulkan-icd.sh` reads `CRCBL_VK_ICD`. It holds while the runner has one
   ICD. A small `tools/` wrapper calling `crcbl_pin_vk_icd`, then `exec`, fixes
   it.
-- `run-dx12-e2e.sh` and `run-mtl-e2e.sh` only warn on objects alive at device
-  teardown; `run-vk-e2e.sh` and the browser runner fail. The runners in
+- `run-dx12-e2e.sh` only warns on objects alive at device teardown; the
+  `run-mtl-e2e.sh`, `run-vk-e2e.sh` and browser runners fail. The runners in
   `crates/crcbl/tests/` (render, seam, mesh and the rest) do not look for the
   line on any backend, nor does CI's viewer step.
 - `crcbl-webgpu`'s `js_mirror` is `cfg(test)`, so rustdoc checks none of its
