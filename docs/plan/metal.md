@@ -229,9 +229,6 @@ All are proved by CI unless said otherwise.
   counts it as finished, so `poll_readback` with `after` and `wait_semaphores`
   could answer over unwritten memory
   ([lost devices](../backlog/gpu-lost-device-gaps.md)). After N8.
-- **H9: test the depth-bias widening** (Any). The seam's `i32` is widened to
-  Metal's `f32` with no test (`raster_state` in
-  `crates/crcbl-mtl/src/pipeline.rs`).
 - **H11: stale comments** (Any).
   - `mesh.slang` still says `crcbl-mtl` withdraws `DESCRIPTOR_INDEXING`; wait
     for the next shader rebuild.
