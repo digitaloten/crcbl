@@ -1025,6 +1025,11 @@ mod tests {
         dynamic: false,
         stride: 4,
     };
+    const WRITABLE_STORAGE: BindingKind = BindingKind::StorageBuffer {
+        read_only: false,
+        dynamic: false,
+        stride: 4,
+    };
     const UNIFORM: BindingKind = BindingKind::UniformBuffer { dynamic: false };
     const DYNAMIC_UNIFORM: BindingKind = BindingKind::UniformBuffer { dynamic: true };
 
@@ -1758,6 +1763,148 @@ mod tests {
         device.destroy_bind_group(group);
         device.destroy_buffer(buffer);
         device.destroy_bind_group_layout(handle);
+    }
+
+    /// A host-visible buffer cannot fill a writable storage binding, on creation
+    /// or on a later update, while a read-only binding accepts the same buffer
+    /// and a device-local buffer fills a writable one.
+    ///
+    /// **What turns it red.** Dropping the memory check lets both host
+    /// locations through; checking only creation misses update; refusing every
+    /// storage binding of a host-visible buffer breaks the read-only arm.
+    #[test]
+    #[ignore = "needs a real Metal device; run tests/run-mtl-e2e.sh"]
+    fn a_writable_storage_binding_refuses_host_memory_on_create_and_update() {
+        let (_instance, device) = open_device();
+        let writable = device
+            .create_bind_group_layout(&layout(&[entry(0, WRITABLE_STORAGE, 1)]))
+            .expect("one writable storage buffer");
+        let read_only = device
+            .create_bind_group_layout(&layout(&[entry(0, STORAGE, 1)]))
+            .expect("one read-only storage buffer");
+        let buffer_of = |memory| {
+            device
+                .create_buffer(&BufferDesc {
+                    label: Some("crcbl-mtl storage memory"),
+                    size: 256,
+                    usage: BufferUsage::STORAGE,
+                    memory,
+                })
+                .expect("a storage buffer")
+        };
+        let upload = buffer_of(MemoryLocation::HostUpload);
+        let readback = buffer_of(MemoryLocation::HostReadback);
+        let local = buffer_of(MemoryLocation::DeviceLocal);
+        let group_of = |layout, buffer, offset| {
+            device.create_bind_group(&BindGroupDesc {
+                label: None,
+                layout,
+                entries: &[BindGroupEntry {
+                    binding: 0,
+                    array_index: 0,
+                    resource: BindingResource::Buffer {
+                        buffer,
+                        offset,
+                        size: 64,
+                    },
+                }],
+                variable_count: None,
+            })
+        };
+
+        for (buffer, what) in [(upload, "HostUpload"), (readback, "HostReadback")] {
+            let error =
+                group_of(writable, buffer, 0).expect_err("a shader cannot write host memory");
+            assert!(
+                matches!(error, HalError::InvalidDescriptor(_)),
+                "{what}: {error:?}"
+            );
+            let text = error.to_string();
+            assert!(text.contains("binding 0"), "{what}: {text}");
+            assert!(text.contains(what), "{what}: {text}");
+            assert!(text.contains("DeviceLocal"), "{what}: {text}");
+
+            let read_only_group =
+                group_of(read_only, buffer, 0).expect("a read-only storage binding is fine");
+            let updated = device.update_bind_group(
+                read_only_group,
+                &[BindGroupEntry {
+                    binding: 0,
+                    array_index: 0,
+                    resource: BindingResource::Buffer {
+                        buffer,
+                        offset: 64,
+                        size: 64,
+                    },
+                }],
+            );
+            assert!(
+                updated.is_ok(),
+                "{what}: a read-only storage binding accepts an update: {updated:?}"
+            );
+            assert_eq!(
+                bound_offsets(&device, read_only_group),
+                vec![(0, 64)],
+                "{what}: the read-only update must move the binding"
+            );
+            device.destroy_bind_group(read_only_group);
+        }
+
+        let live = group_of(writable, local, 128).expect("a device-local buffer can be written");
+        let offsets = bound_offsets(&device, live);
+        assert_eq!(offsets, vec![(0, 128)]);
+        for (buffer, what) in [(upload, "HostUpload"), (readback, "HostReadback")] {
+            let error = device
+                .update_bind_group(
+                    live,
+                    &[BindGroupEntry {
+                        binding: 0,
+                        array_index: 0,
+                        resource: BindingResource::Buffer {
+                            buffer,
+                            offset: 0,
+                            size: 64,
+                        },
+                    }],
+                )
+                .expect_err("an update to host memory is refused too");
+            assert!(
+                matches!(error, HalError::InvalidDescriptor(_)),
+                "{what}: {error:?}"
+            );
+            let text = error.to_string();
+            assert!(text.contains("binding 0"), "{what}: {text}");
+            assert!(text.contains(what), "{what}: {text}");
+            assert!(text.contains("DeviceLocal"), "{what}: {text}");
+            assert_eq!(
+                bound_offsets(&device, live),
+                offsets,
+                "{what}: a refused update must leave the old group as it was"
+            );
+        }
+
+        device
+            .update_bind_group(
+                live,
+                &[BindGroupEntry {
+                    binding: 0,
+                    array_index: 0,
+                    resource: BindingResource::Buffer {
+                        buffer: local,
+                        offset: 0,
+                        size: 64,
+                    },
+                }],
+            )
+            .expect("a device-local buffer stays writable on update");
+        assert_eq!(bound_offsets(&device, live), vec![(0, 0)]);
+
+        device.destroy_bind_group(live);
+        device.destroy_buffer(local);
+        device.destroy_buffer(readback);
+        device.destroy_buffer(upload);
+        device.destroy_bind_group_layout(read_only);
+        device.destroy_bind_group_layout(writable);
     }
 
     /// Every buffer binding of `group`, as `(binding, offset)` pairs.
