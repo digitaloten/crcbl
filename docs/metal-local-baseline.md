@@ -208,3 +208,44 @@ The remaining 69 hardware tests pass and all 45 committed MSL artifacts compile.
 Hardware probes therefore retain a separate macOS 26 job, where all 72 offscreen
 tests passed; renderer coverage runs on macOS 15. No hardware probes are removed
 and neither job disables shader validation.
+
+## Metal autorelease pools — 2026-12-27
+
+On an Apple M3 Pro, macOS 26.7.1.
+
+At pull request #109's `46a3ab5a7`, the 40-set regression fails at round 33 with
+out of device memory; at pull request #109's `12f19705f` it passes 3 of 3. A
+process creating, writing and destroying one timestamp query set per round
+failed creating the 33rd with `OutOfDeviceMemory`, at most one set alive at a
+time; wrapping each round in `objc2::rc::autoreleasepool` made 100 of 100 sets
+succeed, and without it the 33rd failed in three identical runs. Sets the GPU
+never wrote were freed at once.
+
+A headless frame loop at 1280x720 with `--fps 0`, release, validation off, one
+run per count, peak footprint in MB at 1000 / 5000 / 10000 frames:
+
+| Build                                | Sandbox         | Lantern         |
+| ------------------------------------ | --------------- | --------------- |
+| Before, pull request #105 `19e89b97` | 491 / 538 / 585 | 573 / 670 / 791 |
+| Fix, pull request #109 `12f19705f`   | 483 / 483 / 493 | 550 / 550 / 550 |
+
+A heap diff of two snapshots of one long run found sandbox -23 objects, -6.6 KB
+and lantern +691 objects, +135 KB, nearly all one 100 KB render context.
+
+Proofs on pull request #109's `12f19705f`:
+
+- Without the `submit` and `acquire_next_frame` pools, the 40-set test passes,
+  and sandbox peaked at 494 MB at 1000 frames and 483 MB at 5000, so no growth.
+- Removing those two and the `close_open` and `end_render_pass` pools fails at
+  round 33.
+- Removing those two and `create_command_encoder` and `fault::command_buffer`,
+  with the `close_open` and `end_render_pass` pools still there, passes.
+
+Something autoreleased while an encoder closed kept the sets alive; the object
+is not identified.
+
+At 5000 frames alternating wall times: sandbox without the fix (pull request
+#105's `cc8fb1426`) 9.23 / 7.22 / 7.43 s, with 7.62 / 7.23 / 7.24 s (medians
+7.43 and 7.24; the first run is cold); lantern without 20.28 / 19.50 / 19.49 s,
+with 19.79 / 19.52 / 19.52 s (medians 19.50 and 19.52). Three runs cannot show a
+cost below a few percent; pools on record-only calls stay.

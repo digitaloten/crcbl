@@ -345,9 +345,8 @@ path otherwise follows [the parked rule](../backlog/perf-review-parked.md).
   [backend candidates](../backlog/perf-candidates-backends-browser.md) are the
   same area. After N11 and N13.
 - **T2: start-up pipelines.** MSL compiles per shader module, at an unrecorded
-  cost, and the parallel build's jobs run without an autorelease pool
-  ([start-up pipelines](../backlog/rendering-startup-pipelines.md)). The pool
-  needs no Mac; the timing does.
+  cost ([start-up pipelines](../backlog/rendering-startup-pipelines.md)). The
+  timing needs a Mac.
 - **T3: the exposure histogram's threadgroup arrays** on Apple GPUs
   ([unmeasured](../backlog/perf-port-unmeasured.md)). Needs the Metal debugger.
 
