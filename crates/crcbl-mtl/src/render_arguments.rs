@@ -211,10 +211,13 @@ mod render_replay_tests {
         replay.remember_bytes(Stage::Vertex, 7, &[3]);
 
         let keys = replay
-            .arguments
+            .entries()
             .iter()
             .map(|argument| match argument {
-                RenderArgument::Group { slot, .. } => Key::Group(*slot),
+                RenderArgument::Group { slot, bindings, .. } => {
+                    assert!(bindings.is_empty());
+                    Key::Group(*slot)
+                }
                 RenderArgument::Bytes { stage, slot, .. } => Key::Bytes(*stage, *slot),
             })
             .collect::<Vec<_>>();
@@ -227,7 +230,7 @@ mod render_replay_tests {
                 Key::Bytes(Stage::Vertex, 7),
             ]
         );
-        let RenderArgument::Bytes { bytes, .. } = replay.arguments.last().unwrap() else {
+        let RenderArgument::Bytes { bytes, .. } = replay.entries().last().unwrap() else {
             panic!("the final argument is the last vertex write");
         };
         assert_eq!(*bytes, [3]);
@@ -251,12 +254,12 @@ mod render_replay_tests {
         });
 
         replay.select_arguments();
-        assert_eq!(replay.selected_arguments, [buffer_zero]);
+        assert_eq!(replay.selected(), [buffer_zero]);
 
         replay.remember_bytes(Stage::Vertex, 0, &[0]);
         replay.select_arguments();
         assert_eq!(
-            replay.selected_arguments,
+            replay.selected(),
             [BindingMask::none(), buffer_zero],
             "B0 is the only write to buffer 0 on its draw"
         );
@@ -264,13 +267,91 @@ mod render_replay_tests {
         replay.remember_bytes(Stage::Vertex, 0, &[1]);
         replay.select_arguments();
         assert_eq!(
-            replay.selected_arguments,
+            replay.selected(),
             [BindingMask::none(), buffer_zero],
             "B1 remains the only write after B0 occupies the native cache"
         );
-        let RenderArgument::Bytes { bytes, .. } = replay.arguments.last().unwrap() else {
+        let RenderArgument::Bytes { bytes, .. } = replay.entries().last().unwrap() else {
             panic!("the final argument is B1");
         };
         assert_eq!(*bytes, [1]);
+    }
+
+    /// Setting the same pipeline mask again must not force the arguments to be
+    /// selected a second time; a changed mask must.
+    #[test]
+    fn a_changed_mask_marks_the_arguments_dirty_but_an_equal_one_does_not() {
+        let mut mask = BindingMask::none();
+        mask.insert(Stage::Vertex, Table::Buffer, 0);
+        let mut replay = RenderArguments::<()>::new();
+        assert!(!replay.is_dirty(), "a fresh list has nothing to select");
+        replay.set_mask(BindingMask::none());
+        assert!(!replay.is_dirty(), "the initial mask changed nothing");
+        replay.set_mask(mask);
+        assert!(replay.is_dirty(), "a new mask must select again");
+        replay.mark_applied();
+        replay.set_mask(mask);
+        assert!(
+            !replay.is_dirty(),
+            "an equal mask must not force another selection"
+        );
+    }
+
+    /// A group can be bound before the pipeline that gives it a mask, and must
+    /// become selected once a pipeline whose mask covers its slots arrives.
+    #[test]
+    fn a_group_bound_before_its_pipeline_is_selected_once_the_mask_arrives() {
+        let mut mask = BindingMask::none();
+        mask.insert(Stage::Vertex, Table::Buffer, 0);
+        let mut replay = RenderArguments::<()>::new();
+        replay.remember_group(0, &[], mask);
+        replay.select_arguments();
+        assert_eq!(
+            replay.selected(),
+            [BindingMask::none()],
+            "a group bound ahead of its pipeline writes nothing yet"
+        );
+        replay.set_mask(mask);
+        replay.select_arguments();
+        assert_eq!(
+            replay.selected(),
+            [mask],
+            "the group's slots are selected once the pipeline mask arrives"
+        );
+    }
+
+    /// Bytes written for a stage an active pipeline does not read stay in the
+    /// list and are selected when a later pipeline does read that stage.
+    #[test]
+    fn bytes_of_an_inactive_stage_stay_in_the_list_until_the_pipeline_reads_it() {
+        let mut vertex_mask = BindingMask::none();
+        vertex_mask.insert(Stage::Vertex, Table::Buffer, 0);
+        let mut fragment_only = BindingMask::none();
+        fragment_only.insert(Stage::Fragment, Table::Buffer, 0);
+        let mut replay = RenderArguments::<()>::new();
+        replay.remember_bytes(Stage::Vertex, 0, &[7]);
+        replay.set_mask(fragment_only);
+        replay.select_arguments();
+        assert_eq!(
+            replay.selected(),
+            [BindingMask::none()],
+            "a vertex write is not selected by a fragment-only pipeline"
+        );
+        assert_eq!(
+            replay.entries().len(),
+            1,
+            "the bytes stay in the logical list"
+        );
+        let RenderArgument::Bytes { bytes, .. } = &replay.entries()[0] else {
+            panic!("the retained argument is the vertex write");
+        };
+        assert_eq!(*bytes, [7]);
+        replay.set_mask(vertex_mask);
+        replay.select_arguments();
+        assert_eq!(
+            replay.selected(),
+            [vertex_mask],
+            "the retained bytes are selected when the pipeline reads the vertex stage"
+        );
     }
 }
