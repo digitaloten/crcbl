@@ -434,8 +434,8 @@ pub(crate) fn price_frame() -> ((u32, u32), usize) {
     };
     // Comfortably past `crcbl_core::stats::MIN_PERCENTILE_SAMPLES`, below which
     // `PassStats::percentiles` returns `None`. Comfortably rather than barely,
-    // because the p50 this compares has to survive a burst of contention from
-    // the sixty-two tests running beside it.
+    // because the p50 this compares has to survive a burst of contention or a
+    // slow timer ring.
     let floor = 48;
     let frames = match std::env::var("CRCBL_PRICE_FRAMES") {
         Ok(count) => count.parse().expect("a frame count"),
@@ -525,12 +525,13 @@ const PRICE_LIGHTS: usize = crcbl_shaders::light::CLUSTER_LIGHT_CAPACITY as usiz
 ///
 /// **The sets are rendered interleaved on one device, a frame each per turn, and
 /// that is the whole reason this takes a slice rather than being called three
-/// times.** The suite runs sixty-three tests at once and a software rasteriser's
-/// "GPU" time is CPU time, so a run measured set after set reads whatever else
-/// was on the machine during that set's turn: measured that way on lavapipe the
-/// sun alone came out at a 2.547 ms p50 with an 8.590 ms p95, dearer than the
-/// sixteen area lights that followed it. Interleaved, a burst of contention
-/// lands on every set alike and the comparison survives it.
+/// times.** `.config/nextest.toml` keeps the suite's other tests off the machine
+/// while a price test runs, but nothing else: a software rasteriser's "GPU" time
+/// is CPU time, so a run measured set after set reads whatever was on the
+/// machine during that set's turn. Measured that way on lavapipe, beside the
+/// rest of the suite, the sun alone came out at a 2.547 ms p50 with an 8.590 ms
+/// p95, dearer than the sixteen area lights that followed it. Interleaved, a
+/// burst of contention lands on every set alike and the comparison survives it.
 ///
 /// [`PRICE_WARMUP`] turns are drawn before the first is recorded.
 ///
