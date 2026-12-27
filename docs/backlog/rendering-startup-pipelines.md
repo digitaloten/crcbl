@@ -21,7 +21,6 @@ Left, from a read-only review (measured only on radv):
   order is untested.
 - The serial-or-parallel choice is a `match` on the backend in
   `pipeline_batch::concurrent`; a capability would be the seam's idiom.
-- Metal's jobs run with no autorelease pool.
 - A lazy build that fails inside `begin_frame` now ends the game where it used
   to fail at start-up.
 - `ForwardRenderer::with_scene_on_path` has no serviced form, so tide's renderer

@@ -114,6 +114,13 @@ effect, test-only and docs-only changes, CI repairs — is deliberately left out
   and `import_gltf` still imports it: a caller that must not calls the new
   `GltfScene::require_supported`.
 
+### Fixed
+
+- **`crcbl-mtl` drains the autorelease objects it creates.** A headless
+  10,000-frame run peaked at 493 MB for sandbox and 550 MB for lantern, against
+  585 and 791 MB before, and repeatedly creating query sets no longer runs out
+  of device memory. Windowed runs were not measured.
+
 ## [0.23.0] - 2026-12-23
 
 ### Added

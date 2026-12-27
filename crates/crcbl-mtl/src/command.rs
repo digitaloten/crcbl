@@ -126,7 +126,10 @@ use crcbl_hal::{
     ShaderStages,
     Viewport,
 };
-use objc2::rc::Retained;
+use objc2::rc::{
+    Retained,
+    autoreleasepool,
+};
 use objc2::runtime::ProtocolObject;
 use objc2_foundation::NSString;
 use objc2_metal::{
@@ -313,6 +316,10 @@ pub(crate) struct MetalCommandEncoder {
     /// the recorded command, because there is no recording: `bind_group`
     /// resolves them, encodes them and would otherwise drop them.
     compute_groups: Vec<(u32, Vec<crate::binding::BoundBinding>, BindingMask)>,
+    // No autorelease pool is stored here: the lifetime rule is on the
+    // `impl Device for MetalDevice` doc in `crate::device::seam`, and this
+    // type follows it. Calls that send a Metal message open one inside that
+    // call; some wrappers also open one for calls that only record state.
 }
 
 impl core::fmt::Debug for MetalCommandEncoder {
@@ -422,6 +429,10 @@ impl MetalCommandEncoder {
     /// encode the pass and sometimes we do not" is a second rule to keep in
     /// step with the first.
     fn close_open(&mut self) {
+        autoreleasepool(|_| self.close_open_inner());
+    }
+
+    fn close_open_inner(&mut self) {
         match core::mem::replace(&mut self.open, Open::None) {
             Open::None => {}
             Open::Blit(encoder) => encoder.endEncoding(),
@@ -460,24 +471,8 @@ impl MetalCommandEncoder {
         self.compute_mask = BindingMask::none();
         self.compute_groups.clear();
     }
-}
 
-impl CommandEncoder for MetalCommandEncoder {
-    // --- debug ---
-
-    /// Opens a named region, on whichever object is currently encoding.
-    ///
-    /// Metal has two debug-group stacks rather than one:
-    /// `MTLCommandBuffer::pushDebugGroup:` for the space between encoders and
-    /// `MTLCommandEncoder::pushDebugGroup:` for the space inside one. A group
-    /// pushed on an encoder ends when that encoder does, whatever this trait's
-    /// caller intended, so [`crate::pass::Labels`] records which stack each push
-    /// went on and `end_debug_label` pops it there — never on the encoder that
-    /// happens to be open by then.
-    ///
-    /// A group opened **inside a render pass** is one of the encoder's, and
-    /// becomes a recorded command like every other call the pass makes.
-    fn begin_debug_label(&mut self, label: &str) {
+    fn begin_debug_label_impl(&mut self, label: &str) {
         if !self.ok() {
             return;
         }
@@ -499,7 +494,7 @@ impl CommandEncoder for MetalCommandEncoder {
         self.labels.push(placement, epoch);
     }
 
-    fn end_debug_label(&mut self) {
+    fn end_debug_label_impl(&mut self) {
         // Popped whether or not recording has failed: `finish` drains this
         // stack, and a push that is never matched leaves the capture tool's
         // tree open around every later command.
@@ -526,13 +521,7 @@ impl CommandEncoder for MetalCommandEncoder {
         }
     }
 
-    /// Inserts a zero-width marker.
-    ///
-    /// Metal puts `insertDebugSignpost:` on the *encoder* and gives the command
-    /// buffer no equivalent, so a marker recorded between encoders has nowhere
-    /// to go and is dropped — which is what the seam permits for debug
-    /// instrumentation ("accepted and dropped … degrades, it does not break").
-    fn insert_debug_marker(&mut self, label: &str) {
+    fn insert_debug_marker_impl(&mut self, label: &str) {
         if !self.ok() {
             return;
         }
@@ -542,6 +531,40 @@ impl CommandEncoder for MetalCommandEncoder {
         } else if let Some(encoder) = self.open.as_encoder() {
             encoder.insertDebugSignpost(&name);
         }
+    }
+}
+
+impl CommandEncoder for MetalCommandEncoder {
+    // --- debug ---
+
+    /// Opens a named region, on whichever object is currently encoding.
+    ///
+    /// Metal has two debug-group stacks rather than one:
+    /// `MTLCommandBuffer::pushDebugGroup:` for the space between encoders and
+    /// `MTLCommandEncoder::pushDebugGroup:` for the space inside one. A group
+    /// pushed on an encoder ends when that encoder does, whatever this trait's
+    /// caller intended, so [`crate::pass::Labels`] records which stack each push
+    /// went on and `end_debug_label` pops it there — never on the encoder that
+    /// happens to be open by then.
+    ///
+    /// A group opened **inside a render pass** is one of the encoder's, and
+    /// becomes a recorded command like every other call the pass makes.
+    fn begin_debug_label(&mut self, label: &str) {
+        autoreleasepool(|_| self.begin_debug_label_impl(label));
+    }
+
+    fn end_debug_label(&mut self) {
+        autoreleasepool(|_| self.end_debug_label_impl());
+    }
+
+    /// Inserts a zero-width marker.
+    ///
+    /// Metal puts `insertDebugSignpost:` on the *encoder* and gives the command
+    /// buffer no equivalent, so a marker recorded between encoders has nowhere
+    /// to go and is dropped — which is what the seam permits for debug
+    /// instrumentation ("accepted and dropped … degrades, it does not break").
+    fn insert_debug_marker(&mut self, label: &str) {
+        autoreleasepool(|_| self.insert_debug_marker_impl(label));
     }
 
     // --- sync ---
@@ -607,19 +630,19 @@ impl CommandEncoder for MetalCommandEncoder {
     // --- copies ---
 
     fn copy_buffer_to_buffer(&mut self, copy: &BufferCopy) {
-        self.copy_buffer_to_buffer_impl(copy)
+        autoreleasepool(|_| self.copy_buffer_to_buffer_impl(copy))
     }
 
     fn copy_buffer_to_image(&mut self, copy: &BufferImageCopy) {
-        self.copy_buffer_to_image_impl(copy)
+        autoreleasepool(|_| self.copy_buffer_to_image_impl(copy))
     }
 
     fn copy_image_to_buffer(&mut self, copy: &BufferImageCopy) {
-        self.copy_image_to_buffer_impl(copy)
+        autoreleasepool(|_| self.copy_image_to_buffer_impl(copy))
     }
 
     fn copy_image_to_image(&mut self, copy: &ImageCopy) {
-        self.copy_image_to_image_impl(copy)
+        autoreleasepool(|_| self.copy_image_to_image_impl(copy))
     }
 
     /// Zeroes a buffer range with `fillBuffer:range:value:`.
@@ -641,7 +664,7 @@ impl CommandEncoder for MetalCommandEncoder {
     /// would help, and the same call with a smaller `size` works. An empty
     /// range is not an error — it encodes nothing and returns.
     fn clear_buffer(&mut self, buffer: BufferHandle, offset: u64, size: u64) {
-        self.clear_buffer_impl(buffer, offset, size)
+        autoreleasepool(|_| self.clear_buffer_impl(buffer, offset, size))
     }
 
     // --- render scope ---
@@ -666,11 +689,11 @@ impl CommandEncoder for MetalCommandEncoder {
     /// depends on the difference today; a caller that wanted a partial clear
     /// would need one this backend cannot give it.
     fn begin_render_pass(&mut self, desc: &RenderPassDesc<'_>) {
-        self.begin_render_pass_impl(desc)
+        autoreleasepool(|_| self.begin_render_pass_impl(desc))
     }
 
     fn end_render_pass(&mut self) {
-        self.end_render_pass_impl()
+        autoreleasepool(|_| self.end_render_pass_impl())
     }
 
     fn set_viewport(&mut self, viewport: &Viewport) {
@@ -706,7 +729,7 @@ impl CommandEncoder for MetalCommandEncoder {
     /// This is legal outside a render pass, and the binding survives a pass
     /// boundary the way Vulkan's does.
     fn bind_index_buffer(&mut self, buffer: BufferHandle, offset: u64, format: IndexFormat) {
-        self.bind_index_buffer_impl(buffer, offset, format)
+        autoreleasepool(|_| self.bind_index_buffer_impl(buffer, offset, format))
     }
 
     /// Sets one bind group's resources on the open encoder, whichever kind of
@@ -728,7 +751,7 @@ impl CommandEncoder for MetalCommandEncoder {
         dynamic_offsets: &[u32],
         layout: PipelineLayoutHandle,
     ) {
-        self.bind_group_impl(slot, group, dynamic_offsets, layout)
+        autoreleasepool(|_| self.bind_group_impl(slot, group, dynamic_offsets, layout))
     }
 
     /// Sends the push-constant block through `setBytes:length:atIndex:`, at the
@@ -756,7 +779,7 @@ impl CommandEncoder for MetalCommandEncoder {
         data: &[u8],
         layout: PipelineLayoutHandle,
     ) {
-        self.push_constants_impl(_stages, offset, data, layout)
+        autoreleasepool(|_| self.push_constants_impl(_stages, offset, data, layout))
     }
 
     // --- draws ---
@@ -788,19 +811,19 @@ impl CommandEncoder for MetalCommandEncoder {
     }
 
     fn draw_indirect(&mut self, draw: &DrawIndirect) {
-        self.draw_indirect_impl(draw)
+        autoreleasepool(|_| self.draw_indirect_impl(draw))
     }
 
     fn draw_indexed_indirect(&mut self, draw: &DrawIndirect) {
-        self.draw_indexed_indirect_impl(draw)
+        autoreleasepool(|_| self.draw_indexed_indirect_impl(draw))
     }
 
     fn draw_indirect_count(&mut self, draw: &DrawIndirectCount) {
-        self.draw_indirect_count_impl(draw)
+        autoreleasepool(|_| self.draw_indirect_count_impl(draw))
     }
 
     fn draw_indexed_indirect_count(&mut self, draw: &DrawIndirectCount) {
-        self.draw_indexed_indirect_count_impl(draw)
+        autoreleasepool(|_| self.draw_indexed_indirect_count_impl(draw))
     }
 
     /// `drawMeshThreadgroups:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:`.
@@ -820,29 +843,29 @@ impl CommandEncoder for MetalCommandEncoder {
     }
 
     fn draw_mesh_tasks_indirect(&mut self, draw: &DrawIndirect) {
-        self.draw_mesh_tasks_indirect_impl(draw)
+        autoreleasepool(|_| self.draw_mesh_tasks_indirect_impl(draw))
     }
 
     // --- compute scope ---
 
     fn begin_compute_pass(&mut self, desc: &ComputePassDesc<'_>) {
-        self.begin_compute_pass_impl(desc)
+        autoreleasepool(|_| self.begin_compute_pass_impl(desc))
     }
 
     fn end_compute_pass(&mut self) {
-        self.end_compute_pass_impl()
+        autoreleasepool(|_| self.end_compute_pass_impl())
     }
 
     fn bind_compute_pipeline(&mut self, pipeline: ComputePipelineHandle) {
-        self.bind_compute_pipeline_impl(pipeline)
+        autoreleasepool(|_| self.bind_compute_pipeline_impl(pipeline))
     }
 
     fn dispatch(&mut self, x: u32, y: u32, z: u32) {
-        self.dispatch_impl(x, y, z)
+        autoreleasepool(|_| self.dispatch_impl(x, y, z))
     }
 
     fn dispatch_indirect(&mut self, args: BufferHandle, offset: u64) {
-        self.dispatch_indirect_impl(args, offset)
+        autoreleasepool(|_| self.dispatch_indirect_impl(args, offset))
     }
 
     // --- queries ---
@@ -865,7 +888,7 @@ impl CommandEncoder for MetalCommandEncoder {
     /// Recorded outside a pass, like every other command, so that is the seam's
     /// rule rather than Metal's.
     fn reset_query_set(&mut self, set: QuerySetHandle, range: Range<u32>) {
-        self.reset_query_set_impl(set, range)
+        autoreleasepool(|_| self.reset_query_set_impl(set, range))
     }
 
     /// Copies the results into a caller's buffer, one `u64` per query for an
@@ -897,7 +920,7 @@ impl CommandEncoder for MetalCommandEncoder {
         dst: BufferHandle,
         dst_offset: u64,
     ) {
-        self.resolve_query_set_impl(set, range, dst, dst_offset)
+        autoreleasepool(|_| self.resolve_query_set_impl(set, range, dst, dst_offset))
     }
 
     // --- finish ---
