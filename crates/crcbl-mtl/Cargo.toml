@@ -27,6 +27,7 @@ crcbl-hal = { workspace = true }
 # dev-dependency.
 [dev-dependencies]
 crcbl-shaders = { path = "../crcbl-shaders" }
+crcbl-spawn = { path = "../crcbl-spawn" }
 
 # The Objective-C bindings, and only on the platform that has the framework
 # behind them. `docs/backends.md` (_What the deleted 15-windowing plan
