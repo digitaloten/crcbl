@@ -109,7 +109,7 @@ deletes its file and its line.
 - [D3D12 on hardware: what is unsettled](gpu-d3d12-hardware-gaps.md)
 - [D3D12 is held against a golden only, never a live render](gpu-dx12-golden-only.md)
 - [Lost devices: what is unchecked](gpu-lost-device-gaps.md)
-- [Metal command buffers: waitUntilCompleted beside the device lock](gpu-metal-command-buffer-thread-safety.md)
+- [Metal objects used across threads: the assumptions behind DeviceInner](gpu-metal-thread-safety-assumptions.md)
 - [Metal timeline waits time out after about five seconds](gpu-metal-semaphore-waits-time-out.md)
 - [Backend parity: the rows `REVIEWED_BLOCKERS` still lists](gpu-parity-blockers.md)
 - [Timestamp reads: what the dx12, vk and mtl fixes left open](gpu-query-readback-gaps.md)

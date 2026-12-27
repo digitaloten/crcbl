@@ -593,103 +593,129 @@ pub(crate) struct DeviceInner {
 // would not need, and the reason it does is narrower than "Objective-C is not
 // thread-safe".
 //
-// `MTLDevice`, `MTLCommandQueue`, `MTLDepthStencilState` and `MTLSamplerState`
-// are all declared `NSObjectProtocol + Send + Sync` in `objc2-metal`, so those
-// fields carry the markers themselves and are not why this impl exists.
-// `MTLBuffer` and `MTLTexture` are not: they inherit from `MTLResource`, which
-// objc2 leaves unmarked because `MTLBuffer::contents` hands out a raw pointer
-// into the allocation and a binding cannot know what a user will do with it.
+// `MTLDevice`, `MTLCommandQueue`, `MTLDepthStencilState`, `MTLSamplerState`,
+// `MTLLibrary`, `MTLFunction`, `MTLRenderPipelineState`,
+// `MTLComputePipelineState`, `MTLEvent` and its subclass `MTLSharedEvent` are
+// all declared `NSObjectProtocol + Send + Sync` in `objc2-metal` 0.3.2, so
+// those values carry the markers themselves and are not why this impl exists.
+// `MTLBuffer`, `MTLTexture`, `MTLCommandBuffer`, `MTLCounterSampleBuffer`,
+// `CAMetalLayer` and `CAMetalDrawable` are not.
 //
-// This backend can answer that, which is what makes the assertion sound rather
-// than optimistic:
+// **`MTLBuffer` and `MTLTexture`** inherit from `MTLResource`, which `objc2`
+// leaves unmarked because `MTLBuffer::contents` hands out a raw pointer into
+// the allocation and a binding cannot know what a user will do with it. This
+// crate keeps that pointer under the state `Mutex`: `write_buffer`, readback
+// polling, the visibility query read, the bindless table refill and the
+// test-only `read_back` and `fill_mapped` all use `contents` with the lock
+// held, and the pointer never escapes. Retained clones taken under the lock
+// then leave it for encoder arguments (`set*Buffer:*`, `set*Texture:*`, pass
+// attachments, `useResource:...`, copy and fill calls), for
+// `MTLBuffer::length`, and for texture dimension, slice and kind getters in
+// command recording and swapchain acquire (`width`, `height`, `depth`,
+// `mipmapLevelCount`, `arrayLength`). `create_image_view` reads its source
+// texture's properties and builds its view under the lock. Apple's `MTLTexture`
+// overview says its size, type and pixel format, among other characteristics,
+// are immutable after creation; neither Apple page promises thread safety for
+// these two objects, and `objc2-metal` 0.3.2 leaves both unmarked. That
+// concurrent getter reads and encoder references on clones are sound beside
+// other threads' reference to the same object is an assumption. Retain and
+// release are atomic in the Objective-C runtime, so moving a `Retained`
+// between threads and dropping it on another is sound on its own.
 //
-// * Every `MTLBuffer` and `MTLTexture` lives inside `state`, so every access to
-//   one is already under the `Mutex`.
-// * The only use of `contents` outside the tests is `write_buffer`, which copies
-//   into the pointer while holding that same lock and never lets it escape.
-//   (`tests::harness::read_back` and `tests::fill_mapped` are the other
-//   callers and take the same lock; the first exists because reading the bytes
-//   is the only way to observe that `write_buffer` wrote anything, and the
-//   second because `write_buffer` will not touch a `HostReadback` buffer at
-//   all, so the poison a readback test needs has no other way in.) There is no
-//   persistent mapping handed across the seam — the seam has no shape for one,
-//   which is the argument `Device::write_buffer` makes for being a copy.
-// * Retain and release are atomic in the Objective-C runtime, so moving a
-//   `Retained` between threads and dropping it on another is sound on its own.
+// **`MTLCommandBuffer`** is held in the command-buffer table, in
+// `DeviceState::last_submission`, in `in_flight`, in
+// `SemaphoreEntry::signalling`, in `ReadbackWait::Submission` and in
+// `QuerySetEntry::last_submission`. For those buffers every access —
+// `commit`, `status`, `error` and `encodeSignalEvent:value:` — happens with
+// the `Mutex` held, so no two threads touch one at once. `waitUntilCompleted`
+// is the exception: `wait_semaphores_impl` and `wait_for_query_set` call it
+// without the lock, on clones taken under it, because holding the lock would
+// block the threads that submit and signal. A command buffer being *recorded*
+// lives in `MetalCommandEncoder` instead and never enters this table until
+// `finish`, and that type carries its own marker impl with its own argument.
+// Fresh local buffers outside the state are a separate case: `wait_idle_impl`
+// in `device/submit.rs` commits and waits on its own command buffer, the
+// present path in `swapchain.rs` commits a local one before `state.track`
+// takes it, and test-only `fault::Validated::drain` does the same. No other
+// thread can reach one until it is tracked, so it needs no lock. Apple's
+// archived Metal Programming Guide says "Only one CPU thread can access a
+// command buffer at time"
+// (<https://developer.apple.com/library/archive/documentation/Miscellaneous/Conceptual/MetalProgrammingGuide/Cmd-Submiss/Cmd-Submiss.html>),
+// which speaks against calling `waitUntilCompleted` beside those calls from
+// another thread; `objc2-metal` 0.3.2 marks `MTLCommandQueue`
+// `NSObjectProtocol + Send + Sync` and `MTLCommandBuffer` only
+// `NSObjectProtocol`. It is an assumption this crate already made in
+// `wait_semaphores_impl`, and `wait_for_query_set` now shares it.
 //
-// Command encoding added two more unmarked kinds to `state`, and each is
-// covered by the same lock argument:
+// **`MTLCounterSampleBuffer`** is unmarked in `objc2-metal` too, like
+// `MTLBuffer` and `MTLTexture`. It lives in the counter-sampled query-set
+// entries. `query_results` calls `resolveCounterRange:` on it with the state
+// `Mutex` held, as the visibility arm's `contents` copy does. Encoder-side
+// uses run outside that lock on clones: a pass keeps one in `PassSamples` and
+// names it in its pass descriptor's sample-buffer attachment, and
+// `resolve_query_set_impl` calls
+// `resolveCounters:inRange:destinationBuffer:destinationOffset:` on it.
+// `&mut self` on `MetalCommandEncoder` keeps one encoder's own recording on
+// one thread, but it does not exclude a `query_results` on another thread
+// resolving the same buffer, or a second encoder's pass or resolve naming it.
+// Apple promises no thread safety for this object and `objc2-metal` leaves it
+// unmarked, so that separation is an assumption. Creation builds the object
+// locally before inserting it into the state. Retain and release are atomic.
 //
-// * **`MTLCommandBuffer`** is held in the command-buffer table, in
-//   `DeviceState::last_submission`, in `in_flight`, in
-//   `SemaphoreEntry::signalling`, in `ReadbackWait::Submission` and in
-//   `QuerySetEntry::last_submission`. For those buffers every access —
-//   `commit`, `status`, `error` and `encodeSignalEvent:value:` — happens with
-//   the `Mutex` held, so no two threads touch one at once. `waitUntilCompleted`
-//   is the exception: `wait_semaphores_impl` and `wait_for_query_set` call it
-//   without the lock, on clones taken under it, because holding the lock would
-//   block the threads that submit and signal. A command buffer being *recorded*
-//   lives in `MetalCommandEncoder` instead and never enters this table until
-//   `finish`, and that type carries its own marker impl with its own argument.
-//   Fresh local buffers outside the state are a separate case: `wait_idle_impl`
-//   in `device/submit.rs` commits and waits on its own command buffer, the
-//   present path in `swapchain.rs` commits a local one before `state.track`
-//   takes it, and test-only `fault::Validated::drain` does the same. No other
-//   thread can reach one until it is tracked, so it needs no lock. Apple's
-//   archived Metal Programming Guide says "Only one CPU thread can access a
-//   command buffer at time"
-//   (<https://developer.apple.com/library/archive/documentation/Miscellaneous/Conceptual/MetalProgrammingGuide/Cmd-Submiss/Cmd-Submiss.html>),
-//   which speaks against calling `waitUntilCompleted` beside those calls from
-//   another thread; `objc2-metal` 0.3.2 marks `MTLCommandQueue`
-//   `NSObjectProtocol + Send + Sync` and `MTLCommandBuffer` only
-//   `NSObjectProtocol`. It is an assumption this crate already made in
-//   `wait_semaphores_impl`, and `wait_for_query_set` now shares it; see
-//   `docs/backlog/gpu-metal-command-buffer-thread-safety.md`.
-// * **`MTLCounterSampleBuffer`** is unmarked in `objc2-metal` too, like
-//   `MTLBuffer` and `MTLTexture`. It lives in the counter-sampled query-set
-//   entries; `resolveCounterRange:` runs with the `Mutex` held, as the
-//   visibility arm's `contents` copy does. A pass recording holds a retained
-//   clone in `PassSamples` and uses it on the encoder thread, which
-//   `MetalCommandEncoder`'s `&mut self` keeps to one thread; creation builds
-//   the object locally before inserting it into the state. Retain and release
-//   are atomic.
-// * **`MTLEvent`**, in the semaphore table. `MTLSharedEvent` inherits from
-//   `MTLEvent`, which `objc2-metal` declares `NSObjectProtocol + Send + Sync`
-//   upstream — so the events are not why this impl exists either; they are
-//   named here only so the next reader does not have to re-derive that.
+// The swapchain's two Core Animation objects, unmarked in
+// `objc2-quartz-core` 0.3.2, are used outside the state `Mutex` on purpose:
 //
-// The swapchain added two more, and they are the ones worth being careful about
-// because they are **Core Animation** objects rather than Metal ones:
+// * **`CAMetalLayer`** lives in `InstanceInner`'s surface table and every
+//   swapchain entry. A clone is taken under the lock and then `nextDrawable`
+//   — which can block — is called on it with the lock released. Configuring
+//   the layer (`setDevice:`, pixel format, framebuffer-only, opacity, drawable
+//   count, display sync, size, name) and reading its `drawableSize` happen
+//   before the swapchain is inserted or rebuilt, also outside the state lock.
+// * **`CAMetalDrawable`** is held between an acquire and its present. After
+//   the lock is dropped, the acquire calls `texture`, then `width` and
+//   `height` on that texture, and the present calls `addPresentedHandler:` and
+//   `presentDrawable:` (and commits the present command buffer) on the
+//   drawable. The presented handler itself runs later on Core Animation's
+//   thread and touches only the Rust `PresentLedger`, as `swapchain.rs`'s
+//   `attach_presented_handler` argues.
 //
-// * **`CAMetalLayer`**, cloned into every swapchain entry, and
-// * **`CAMetalDrawable`**, held between an acquire and its present.
+//   Apple documents `nextDrawable` as waiting when no drawable is free and
+//   the presented handler as running after presentation, but promises no
+//   thread safety for either object; `objc2-quartz-core` leaves both
+//   unmarked. That these calls may overlap another thread's calls to the same
+//   layer or drawable — two acquires from one swapchain, a reconfigure beside
+//   an acquire, or two presents — is an assumption. `crcbl-hal` promises
+//   nothing about two threads acquiring one swapchain: its `Device` is
+//   `Send + Sync` and its methods take `&self`, but `acquire_next_frame`
+//   states no concurrency rule, and the 2026-09-06 decision to say an acquire
+//   is not exclusive is unbuilt.
 //
-//   Both live in `state` and every access is under the `Mutex`, so the
-//   exclusion half is the same argument as above. The half that is *not* about
-//   exclusion is thread affinity, and it is discharged by what this crate does
-//   not do: the only messages it ever sends a layer are the Metal-facing ones —
-//   `setDevice:`, `setPixelFormat:`, `setFramebufferOnly:`, `setOpaque:`,
-//   `setMaximumDrawableCount:`, `setDisplaySyncEnabled:`, `setDrawableSize:`,
-//   `setName:`, `drawableSize` and `nextDrawable` — plus `texture` and
+//   The half that is *not* about exclusion is thread affinity, and it is
+//   discharged by what this crate does not do: the only messages it ever sends
+//   a layer are the Metal-facing ones — `setDevice:`, `setPixelFormat:`,
+//   `setFramebufferOnly:`, `setOpaque:`, `setMaximumDrawableCount:`,
+//   `setDisplaySyncEnabled:`, `setDrawableSize:`, `setName:`, `drawableSize`
+//   and `nextDrawable` — plus `texture`, `addPresentedHandler:` and
 //   `presentDrawable:` on a drawable. **No `NSView`, `NSWindow` or `NSScreen`
 //   is ever reached**, and nothing walks a layer's `superlayer` or `delegate`
-//   to find one; those are the genuinely main-thread-only objects, and touching
-//   one off the main thread is what `crcbl_core::surface`'s thread-safety note
-//   is about. Rendering to a `CAMetalLayer` from a thread other than the main
-//   one is the ordinary Metal arrangement, and `wgpu-hal`'s Metal backend makes
-//   the same assertion about the same object for the same reason.
+//   to find one; those are the genuinely main-thread-only objects, and
+//   touching one off the main thread is what `crcbl_core::surface`'s
+//   thread-safety note is about. Rendering to a `CAMetalLayer` from a thread
+//   other than the main one is the ordinary Metal arrangement, and
+//   `wgpu-hal`'s Metal backend makes the same assertion about the same object
+//   for the same reason.
 //
 //   The claim is deliberately **not** widened past that: the seam still
 //   requires `create_surface` to be called from the window's own thread
-//   (`Instance::create_surface` obligation 3), because retaining the layer is a
-//   message send to an object the shell may still be constructing, and nothing
-//   here can know that it is not.
+//   (`Instance::create_surface` obligation 3), because retaining the layer is
+//   a message send to an object the shell may still be constructing, and
+//   nothing here can know that it is not.
 //
-// `objc2-metal` 0.3.2 declares `MTLDevice`, `MTLCommandQueue`,
-// `MTLDepthStencilState` and `MTLSamplerState` `NSObjectProtocol + Send + Sync`,
-// and leaves `MTLCommandBuffer`, `MTLBuffer`, `MTLTexture` and the Core
-// Animation objects unmarked. The two impls below rest on the `Mutex` above and
-// on the `waitUntilCompleted` assumption named in the command-buffer bullet.
+// The two impls below rest on the state `Mutex` above and on the four
+// assumptions named in the bullets — the `waitUntilCompleted` call, buffer and
+// texture clones outside the lock, counter sample buffer encoder uses, and
+// Core Animation objects outside the lock. The open questions and what would
+// settle each are in `docs/backlog/gpu-metal-thread-safety-assumptions.md`.
 unsafe impl Send for DeviceInner {}
 // SAFETY: as above.
 unsafe impl Sync for DeviceInner {}
