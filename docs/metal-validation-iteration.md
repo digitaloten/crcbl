@@ -52,12 +52,12 @@ export MTL_SHADER_VALIDATION_REPORT_TO_STDERR=1
 export MTL_SHADER_VALIDATION_ABORT_ON_FAULT=1
 ```
 
-The seam suite keeps warnings on `nslog` because the layer warns about an
-encoder without a dispatch, a draw or a use, and those tests make such encoders
-on purpose or legally; its API errors still assert. The hardware harness
-defaults all three shader reporting/termination settings to `1` and prints their
-values; it defaults API errors to `assert` and warnings to `nslog` for the same
-intentional empty-encoder probes. The device report checks validation-layer
+The seam suite keeps warnings on `nslog` for legal empty encoders; its API
+errors still assert. The hardware harness defaults all three shader
+reporting/termination settings to `1` and prints their values; it defaults API
+errors to `assert` and warnings to `nslog` for the same intentional
+empty-encoder probes. The `crates/crcbl-mtl/tests/run-mtl-e2e.sh` header
+explains why empty encoders are legal. The device report checks validation-layer
 interposition and failed submissions; the runner enforces fatal shader findings.
 
 The probe on an M3 Pro (2026-12-27) found all six strict-mode aborts were

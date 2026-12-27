@@ -1905,6 +1905,10 @@ fn a_compute_dispatch_writes_the_values_it_was_asked_for() {
     );
 
     // The second arm the wgpu and dx12 copies carried and the Metal one did not.
+    // On Metal this ends a compute encoder with no dispatch: the API layer warns
+    // about the empty encoder and reports "unused binding in encoder" for buffers
+    // 0, 1 and 2. That is the second reason the seam suite keeps warnings on
+    // `nslog` (the first is in `run-mtl-e2e.sh`'s header).
     let empty = probe.run(&headless, |_| {});
     assert!(
         empty.iter().all(|value| *value == PROBE_SENTINEL),

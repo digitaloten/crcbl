@@ -270,8 +270,7 @@ All are proved by CI unless said otherwise.
   clear-only render pass and the refusal "begin_render_pass writes both of its
   timestamps into query 0". Whether the test opens the empty blit encoder or
   `crcbl-mtl`'s own recording does is not proven; it may be the timestamp
-  exercise. This is the one possible small backend fix left; the validation gate
-  change itself touched no test or backend.
+  exercise. This is the one possible small backend fix left.
 
 ### Phase 3: mesh shading (Metal 3)
 

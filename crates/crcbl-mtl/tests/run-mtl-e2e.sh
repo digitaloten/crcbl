@@ -60,6 +60,17 @@
 # a suite that is both feature-gated and `#[ignore]`d has two ways to run
 # nothing. Parsing the summary is what closes that.
 #
+# # Why warnings stay on `nslog`
+#
+# Metal permits an encoder to end without a dispatch, a draw or a use; the API
+# validation layer still warns about it. Several probes here and in the HAL seam
+# suite end such encoders on purpose or as a legal part of their setup — compute
+# `endEncoding` without a dispatch, a render pass without a draw, a blit encoder
+# without a use — so asserting warnings would turn a correct suite into aborts.
+# Their API errors still assert, and the strict renderer gates assert warnings
+# too; this file is the one place that explains why the hardware and seam suites
+# do not.
+#
 # # ENVIRONMENT
 #
 #   MTL_DEBUG_LAYER      Metal's API-validation layer. Defaulted to `1` here
@@ -74,11 +85,8 @@
 #   MTL_DEBUG_LAYER_WARNING_MODE
 #                        What the layer does about a violation: `ignore`,
 #                        `assert` or `nslog`. Errors default to `assert`;
-#                        warnings default to `nslog` because several probes
-#                        intentionally end empty encoders. The layer warns
-#                        about an encoder without a dispatch, a draw or a use,
-#                        and those tests make such encoders on purpose or
-#                        legally.
+#                        warnings default to `nslog` — see "Why warnings stay
+#                        on `nslog`" above.
 #   MTL_SHADER_VALIDATION
 #                        GPU-side bounds checking inside a running kernel.
 #                        Defaulted to `1`. Whether the device supports it is not
@@ -152,10 +160,8 @@ export MTL_DEBUG_LAYER="${MTL_DEBUG_LAYER:-1}"
 # did, 71 of 71. The accepted values are `ignore`, `assert` and `nslog`.
 #
 # Errors default to `assert`: an API misuse kills the test process, which is the
-# strict gate CI uses everywhere now. Warnings stay on `nslog` because the
-# probes here intentionally end empty encoders; the layer warns about an
-# encoder without a dispatch, a draw or a use, and those tests make such
-# encoders on purpose or legally.
+# strict gate CI uses everywhere now. Warnings stay on `nslog`; see "Why
+# warnings stay on `nslog`" above.
 export MTL_DEBUG_LAYER_ERROR_MODE="${MTL_DEBUG_LAYER_ERROR_MODE:-assert}"
 export MTL_DEBUG_LAYER_WARNING_MODE="${MTL_DEBUG_LAYER_WARNING_MODE:-nslog}"
 export MTL_SHADER_VALIDATION="${MTL_SHADER_VALIDATION:-1}"

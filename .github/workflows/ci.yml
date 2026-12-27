@@ -2046,9 +2046,9 @@ jobs:
     #
     # Every Metal suite step below asserts API errors and runs shader
     # validation with `ABORT_ON_FAULT=1`; all except the HAL seam suite also
-    # assert API warnings. The seam suite keeps warnings on `nslog` because the
-    # layer warns about an encoder without a dispatch, a draw or a use, and
-    # those tests make such encoders on purpose or legally.
+    # assert API warnings. The seam suite keeps warnings on `nslog`; the header
+    # of `crates/crcbl-mtl/tests/run-mtl-e2e.sh` explains why empty encoders are
+    # legal.
     timeout-minutes: 110
     steps:
       - id: checkout

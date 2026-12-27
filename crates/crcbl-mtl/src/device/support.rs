@@ -11,20 +11,23 @@ use super::MetalDevice;
 impl MetalDevice {
     /// What this backend does with each seam behaviour.
     ///
-    /// Kinds of refusal live here and the reasons keep them apart, because the
-    /// answer to "should this be fixed?" differs —
-    /// [`crcbl_hal::DivergenceKind`] is the same split as data:
+    /// A refusal names whose it is, which is what [`Support::NotOnThisDevice`]
+    /// and [`Support::No`] separate. [`crcbl_hal::DivergenceKind`] splits the
+    /// backend's own refusals further, between an API that cannot express it,
+    /// code not written yet, and code written but never run here.
     ///
-    /// * **This device or system did not grant it.** Features are reported from
-    ///   the device, the system the selector arrives in, or a call this backend
-    ///   makes; a device without the feature answers [`Support::NotOnThisDevice`]
-    ///   through `gated`, naming the missing part rather than claiming Metal or
-    ///   this crate cannot.
-    /// * **No call here can do it yet.** `Support::No` carries the seam's shared
+    /// * **This device or system did not grant it, or the caller did not ask
+    ///   for it.** Features are reported from the device, the system the
+    ///   selector arrives in, or a call this backend makes, and only for what
+    ///   the caller requested; a device without the feature answers
+    ///   [`Support::NotOnThisDevice`] through `gated`, naming the missing part
+    ///   rather than claiming Metal or this crate cannot.
+    /// * **The backend itself refuses it.** `Support::No` carries the refusal's
     ///   reason: the seam has no begin/end verb for `OcclusionQuery`, and
     ///   `sampleTimestamps:gpuTimestamp:` is already called by
-    ///   `crate::adapter::sample_correlation`, but `Device::gpu_clock` and the
-    ///   counter-unit conversion are not bound here yet.
+    ///   `crate::adapter::sample_correlation` and converted by
+    ///   `crate::query::timestamp_nanos`, but `Device::gpu_clock` itself is not
+    ///   bound here yet.
     ///
     /// Exhaustive with no wildcard arm, and `deny`-ed as such: a capability
     /// added to the enum must be answered here.
@@ -36,10 +39,8 @@ impl MetalDevice {
         };
 
         match capability {
-            // `MTLBlitCommandEncoder fillBuffer:range:value:` takes a `uint8_t`,
-            // so a word whose bytes agree has an encoding and one whose bytes
-            // differ has none. This is the backend that makes the three fill
-            // capabilities three rather than one.
+            // `MTLBlitCommandEncoder fillBuffer:range:value:` takes a
+            // `uint8_t`, so a zero fill is represented directly.
             Capability::BufferFillZero => Support::Yes,
             Capability::ImageToImageCopy => Support::Yes,
             // A Metal depth texture is a single-plane typed texture, so the blit
@@ -144,13 +145,13 @@ impl MetalDevice {
             // is the device's, and it is two questions rather than one — see
             // `crate::adapter`'s `features_of`.
             //
-            // **No device has executed any of it.** That is what
-            // `crcbl_hal::DIVERGENCES` still carries a row for, and it is not
-            // what this arm answers: `Support` is the *device's* verdict, and a
-            // device reporting the flag has answered both questions the code
-            // depends on. The Mac in CI reports neither flag and takes
-            // `NotOnThisDevice` through `gated`, which is the honest answer
-            // there.
+            // **An M3 Pro executed it on 2026-09-10**, including render and
+            // compute boundaries and GPU-side resolves, so
+            // `crcbl_hal::DIVERGENCES` no longer carries a row for it. `Support`
+            // is the *device's* verdict: a device reporting the flag has
+            // answered both questions the code depends on. The Mac in CI reports
+            // neither flag and takes `NotOnThisDevice` through `gated`, which is
+            // the honest answer there.
             Capability::TimestampQuery => gated(
                 Features::TIMESTAMP_QUERY,
                 "this device reports no TIMESTAMP_QUERY, which takes asking for it on a \
