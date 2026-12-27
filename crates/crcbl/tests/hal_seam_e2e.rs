@@ -2989,6 +2989,7 @@ fn write_buffer_writes_host_visible_memory_and_refuses_what_it_cannot_map() {
 
     device.destroy_buffer(device_local);
     device.destroy_buffer(upload);
+    device.destroy_buffer(readback);
     assert_no_out_of_band_error(device.as_ref());
     drop(device);
 }
