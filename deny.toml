@@ -16,7 +16,8 @@ db-urls = ["https://github.com/RustSec/advisory-db"]
 # gate is green on arrival.
 yanked = "deny"
 # Each entry is one advisory, not a class of them, with why it cannot be fixed
-# here and what retires it.
+# here and what retires it. `cargo audit` reads `.cargo/audit.toml` instead, so a
+# vulnerability ignored here is listed there too.
 ignore = [
     # `zbus_names`, `zvariant` and `zvariant_derive` are unmaintained because
     # zbus 6 absorbed them; informational, not vulnerabilities. They reach us
@@ -26,6 +27,15 @@ ignore = [
     { id = "RUSTSEC-2026-0370", reason = "zvariant folded into zbus 6; accesskit_unix 0.24 is on zbus 5" },
     { id = "RUSTSEC-2026-0371", reason = "zbus_names folded into zbus 6; accesskit_unix 0.24 is on zbus 5" },
     { id = "RUSTSEC-2026-0372", reason = "zvariant_derive folded into zbus 6; accesskit_unix 0.24 is on zbus 5" },
+    # Unlike the three above, this IS a vulnerability: `zbus` before 6.9.0 stops
+    # reading a D-Bus connection at a message header field it does not know, so a
+    # peer on the bus can cut the screen reader link of a program that turned the
+    # `accesskit` feature (off by default) on. It cannot be fixed here:
+    # `accesskit_unix` 0.24.2, the newest, needs `zbus` ^5.19 and no `zbus` 5
+    # release has the fix. The owner accepted it on 2026-12-27; remove it, here
+    # and in `.cargo/audit.toml`, when an `accesskit_unix` on `zbus` 6.9.0 or
+    # later is taken.
+    { id = "RUSTSEC-2026-0724", reason = "fixed only in zbus 6.9.0; accesskit_unix 0.24 is on zbus 5" },
 ]
 
 [licenses]

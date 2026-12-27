@@ -24,3 +24,6 @@ Left (lyr and pikr):
 - `deny.toml` ignores RUSTSEC-2026-0370/0371/0372 (zbus 5's split crates), kept
   by the owner on 2026-10-21 until `accesskit_unix` is on zbus 6; then remove
   all three.
+- `deny.toml` and `.cargo/audit.toml` ignore RUSTSEC-2026-0724, a `zbus`
+  vulnerability the owner accepted on 2026-12-27; `deny.toml` says why. Remove
+  it from both once an `accesskit_unix` on `zbus` 6.9.0 or later is taken.
