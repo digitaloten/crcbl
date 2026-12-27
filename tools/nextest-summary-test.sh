@@ -17,12 +17,14 @@
 #
 # # Two legs, one set of fixtures
 #
-# The Windows harnesses cannot source a bash file, so the guard exists twice.
-# Every case runs through both helpers against the same log and asserts the
-# same outcome from each, which is what stops the two copies drifting: a fix to
-# one that is not made to the other fails here. `pwsh` being absent is a
-# failure, not a skip — a leg that quietly does not run is the silently-skipped
-# gate this file exists to prevent. GitHub's `ubuntu-latest` image ships `pwsh`.
+# The Windows harnesses cannot source a bash file, so the summary guard exists
+# twice. Every summary case runs through both helpers against the same log and
+# asserts the same outcome from each, which is what stops the two copies
+# drifting: a fix to one that is not made to the other fails here. `pwsh` being
+# absent is a failure, not a skip — a leg that quietly does not run is the
+# silently-skipped gate this file exists to prevent. GitHub's `ubuntu-latest`
+# image ships `pwsh`. The teardown-leak helper has no PowerShell caller and no
+# twin there, so its cases run against the bash helper alone.
 
 set -euo pipefail
 
@@ -102,6 +104,15 @@ run_summary() {
             COUNT="${COUNT%$'\r'}"
             ;;
     esac
+    ERR="$(cat "$ERRLOG")"
+}
+
+# Run the bash-only teardown-leak helper, capturing its stdout and stderr.
+run_leaks() {
+    RC=0
+    OUTLOG="${WORK}/leaks-stdout"
+    crcbl_nextest_teardown_leaks "$1" "crcbl test" >"$OUTLOG" 2>"$ERRLOG" || RC=$?
+    OUT="$(cat "$OUTLOG")"
     ERR="$(cat "$ERRLOG")"
 }
 
@@ -198,6 +209,16 @@ cat >"${WORK}/one.log" <<'LOG'
      Summary [   0.014s] 1 test run: 1 passed, 0 skipped
 LOG
 
+# 8. A teardown leak report, in the shape `crcbl-vk` and `crcbl-mtl` write when
+# a device destructor finds objects still alive. Two lines prove every match is
+# printed rather than only whether one exists.
+cat >"${WORK}/leaks.log" <<'LOG'
+    Starting 15 tests across 3 binaries
+     Summary [   0.014s] 15 tests run: 15 passed, 0 skipped
+    [   0.0549s WARN  crcbl_vk::device::teardown] crcbl-vk: 2 object(s) still alive at device teardown (2 buffer)
+    [   0.1234s WARN  crcbl_vk::device::teardown] crcbl-vk: 1 object(s) still alive at device teardown (1 image)
+LOG
+
 # --- the cases, once per leg ------------------------------------------------
 
 run_cases() {
@@ -245,6 +266,30 @@ else
     echo "FAILED: [pwsh] pwsh is not on PATH, so the PowerShell guard went untested" >&2
     FAILURES=$((FAILURES + 1))
 fi
+
+# The leak helper is bash-only, so these cases do not run through `LEG`'s
+# pwsh driver; label their output with the leg that actually ran.
+LEG=bash
+run_leaks "${WORK}/complete.log"
+check "a log with no teardown leak is accepted" 0 "$RC"
+check_contains "the clean leak report names the label and the result" \
+    "crcbl test: every device was destroyed with nothing left alive" "$OUT"
+check "the clean leak report writes nothing to stderr" "" "$ERR"
+
+run_leaks "${WORK}/leaks.log"
+check "a teardown leak is rejected" 1 "$RC"
+check_contains "the leak message names the teardown report" \
+    "a device was destroyed with objects still alive" "$ERR"
+check_contains "every leak line is printed (first)" \
+    "2 object(s) still alive at device teardown (2 buffer)" "$ERR"
+check_contains "every leak line is printed (second)" \
+    "1 object(s) still alive at device teardown (1 image)" "$ERR"
+
+run_leaks "${WORK}/missing.log"
+check "an unreadable leak log is rejected" 1 "$RC"
+check "an unreadable leak log writes no clean report" "" "$OUT"
+check_contains "a read failure says the log could not be read" "could not read" "$ERR"
+check_contains "a read failure records grep's exit status" "grep exit 2" "$ERR"
 
 if [ "$FAILURES" -ne 0 ]; then
     echo "crcbl nextest-summary test: ${FAILURES} assertion(s) failed" >&2

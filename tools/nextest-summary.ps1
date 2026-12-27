@@ -9,13 +9,15 @@
 #       -ZeroReason 'The win32-e2e feature or the ignore attribute stopped matching the tests.'
 #   if ($null -eq $ran) { exit 1 }
 #
-# The PowerShell twin of `tools/nextest-summary.sh`, which every bash harness
-# sources; `run-win32-e2e.ps1` cannot source a bash file.
-# The two are one piece of knowledge in two languages, so they are held together
-# the only way that survives an edit: `tools/nextest-summary-test.sh` feeds the
-# same fixture logs through both and asserts the same outcome from each. A
-# change to one that is not made to the other goes red there. The reasoning for
-# every rule below is in the bash file and is not repeated here.
+# The PowerShell twin of `tools/nextest-summary.sh`'s summary functions, which
+# every bash harness sources; `run-win32-e2e.ps1` cannot source a bash file.
+# The two summary guards are one piece of knowledge in two languages, so they
+# are held together the only way that survives an edit:
+# `tools/nextest-summary-test.sh` feeds the same fixture logs through both and
+# asserts the same outcome from each. A change to one that is not made to the
+# other goes red there. The bash file's teardown-leak helper is bash-only and
+# has no twin here. The reasoning for every rule below is in the bash file and
+# is not repeated here.
 
 # Strip ANSI colour from a nextest log, returning the plain text.
 #
