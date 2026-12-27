@@ -114,6 +114,17 @@ effect, test-only and docs-only changes, CI repairs — is deliberately left out
   and `import_gltf` still imports it: a caller that must not calls the new
   `GltfScene::require_supported`.
 
+### Fixed
+
+- **`crcbl-mtl` refuses a writable storage binding of host memory.** A
+  `BindingKind::StorageBuffer { read_only: false }` slot given a `HostUpload` or
+  `HostReadback` buffer now answers `HalError::InvalidDescriptor` on
+  `create_bind_group` and `update_bind_group`, naming the binding and location,
+  matching the null, Vulkan, D3D12 and WebGPU backends because D3D12's upload
+  and readback heaps admit no unordered access view. Read-only storage bindings
+  of host-visible buffers and writable bindings of `MemoryLocation::DeviceLocal`
+  buffers are unchanged.
+
 ## [0.23.0] - 2026-12-23
 
 ### Added
