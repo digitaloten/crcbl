@@ -188,3 +188,7 @@ if [ -n "${CRCBL_ADAPTER:-}" ]; then
 fi
 
 echo "crcbl gltf e2e: an imported glTF drew its own texture on $CRCBL_GPU"
+
+if ! crcbl_nextest_teardown_leaks "${LOG}.plain" "crcbl gltf e2e"; then
+    exit 1
+fi
