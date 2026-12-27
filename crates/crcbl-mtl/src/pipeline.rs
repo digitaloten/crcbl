@@ -1335,3 +1335,48 @@ fn check_threadgroup_ceiling(
 fn raster_sample_count(multisample: &MultisampleState) -> u32 {
     multisample.samples.max(1)
 }
+
+#[cfg(test)]
+mod tests {
+    use crcbl_hal::{
+        DepthBias,
+        DepthStencilState,
+        PrimitiveState,
+    };
+
+    use super::raster_state;
+
+    /// The seam's `DepthBias::constant` is an `i32`; Metal takes it as `f32`
+    /// (`setDepthBias:slopeScale:clamp:`). The widening is exact through 2^24
+    /// and rounds above it, the divergence `docs/backends.md` records:
+    /// `2^24 + 1` reaches Metal as `2^24` while D3D12 and WebGPU carry the full
+    /// `i32`. The slope and clamp pass unchanged, and no depth state is no bias.
+    #[test]
+    fn the_depth_bias_constant_widens_to_the_f32_metal_takes() {
+        let widened = |constant: i32| {
+            raster_state(
+                PrimitiveState::default(),
+                Some(DepthStencilState {
+                    bias: DepthBias {
+                        constant,
+                        slope_scale: 1.5,
+                        clamp: 0.25,
+                    },
+                    ..DepthStencilState::default()
+                }),
+            )
+            .bias
+        };
+
+        assert_eq!(widened(0), [0.0, 1.5, 0.25]);
+        assert_eq!(widened(-2), [-2.0, 1.5, 0.25]);
+        assert_eq!(widened(1 << 24), [16_777_216.0, 1.5, 0.25]);
+        assert_eq!(widened(-(1 << 24)), [-16_777_216.0, 1.5, 0.25]);
+        assert_eq!(widened((1 << 24) + 1), [16_777_216.0, 1.5, 0.25]);
+        assert_eq!(widened(-((1 << 24) + 1)), [-16_777_216.0, 1.5, 0.25]);
+        assert_eq!(widened(i32::MAX), [2_147_483_648.0, 1.5, 0.25]);
+        assert_eq!(widened(i32::MIN), [-2_147_483_648.0, 1.5, 0.25]);
+
+        assert_eq!(raster_state(PrimitiveState::default(), None).bias, [0.0; 3]);
+    }
+}
