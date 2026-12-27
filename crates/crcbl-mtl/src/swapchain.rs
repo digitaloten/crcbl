@@ -1764,9 +1764,8 @@ mod tests {
     /// image, copied out and read back byte for byte.
     ///
     /// This is the swapchain equivalent of MTL3's clear test, and it needs no
-    /// shader — so unlike the draw tests it runs wherever `crcbl-mtl`'s suite
-    /// runs, including the CI runner whose paravirtual GPU cannot execute a
-    /// shader program.
+    /// shader — so unlike the draw tests it runs on any device the suite opens,
+    /// including one that cannot execute a shader program.
     ///
     /// Red when the acquired view does not name the acquired image (the bytes
     /// stay [`POISON`]), when the ring's images are made without

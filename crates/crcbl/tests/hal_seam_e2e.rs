@@ -7332,27 +7332,15 @@ fn update_bind_group_dispatch(
 ///   shown this pipeline writes.
 /// * anything else — the panic names which buffer disagreed and where.
 ///
-/// # The flag is asked for only where the device can express it
+/// # The flag is asked for directly, not inferred
 ///
-/// [`Capability::UpdateBindGroup`] is explicit that Vulkan refuses the rewrite
-/// unless the layout carries
+/// [`Capability::UpdateBindGroup`] is the rewrite, not the flag: `crcbl-vk`
+/// refuses a rewrite whose layout lacks
 /// [`BindingFlags::UPDATE_AFTER_BIND`](crcbl::hal::BindingFlags::UPDATE_AFTER_BIND),
-/// and `crcbl_hal::pipeline`'s `check_entries` is equally explicit that *any*
-/// [`BindingFlags`](crcbl::hal::BindingFlags) on a device without
-/// [`Features::DESCRIPTOR_INDEXING`] must be refused rather than dropped. Those
-/// two rules meet on Metal, which declares this capability `Support::Yes` and
-/// withdraws `DESCRIPTOR_INDEXING` — its bind groups are flat argument tables,
-/// so it can create no layout carrying the flag at all. Asking for the flag
-/// unconditionally would therefore score Metal `Refused` against its own `Yes`
-/// and fail a backend that performs the operation perfectly well.
-///
-/// So the flag is set when the device reports `DESCRIPTOR_INDEXING` and left off
-/// when it does not, and each side is the strongest layout that device can
-/// build. It is not a way of dodging a refusal: a Vulkan device without
-/// `DESCRIPTOR_INDEXING` gets the flagless layout and `crcbl-vk` refuses the
-/// rewrite against it, which is `Refused` against `Support::Yes` and fails —
-/// correctly, because that device cannot do what the backend declared. No such
-/// device was found here: radv and llvmpipe both report the feature.
+/// while `crcbl-mtl` declares the capability `Support::Yes` and refuses the flag
+/// at layout creation. So the fixture asks for a layout carrying the flag first
+/// and falls back to the flagless layout when the backend refuses the stronger
+/// form; which form ran is printed rather than left silent.
 ///
 /// # The update is issued between submissions, and the seam does not say whether
 /// it could be issued anywhere else

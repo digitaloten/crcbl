@@ -778,10 +778,10 @@ impl ForwardRenderer {
                 // `D2Array` image whose *layers* the material rows index is
                 // `BindingModel::ArrayPages`; an array of `count` descriptors
                 // indexed per fragment would be `Bindless` and would need
-                // `Features::DESCRIPTOR_INDEXING`, which `crcbl-mtl` withdraws.
-                // So this layout is legal on every device, exactly as the six
-                // buffers above are, and no `BindingFlags` appear anywhere in
-                // this file yet.
+                // `Features::DESCRIPTOR_INDEXING`, which not every device
+                // reports. So this layout is legal on every device, exactly as
+                // the six buffers above are, and no `BindingFlags` appear
+                // anywhere in this file yet.
                 count: 1,
                 flags: BindingFlags::empty(),
             },

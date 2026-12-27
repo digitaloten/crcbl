@@ -21,6 +21,12 @@
   test that opens a device and forgets `#[ignore]` fails only on a runner
   without the hardware, and one that keeps `#[ignore]` without needing a device
   is never noticed.
+- **The `DESCRIPTOR_INDEXING` pairing test proves less than its name says:**
+  `crcbl-mtl`'s `the_default_device_desc_opens_and_the_rest_degrades` derives
+  its expected `BindingModel` from the flag it is checking, so a flag that stops
+  being reported leaves both sides at `ArrayPages` and still passes; it pins
+  only that `binding_model()` reads the flag. Assert the flag's own value or
+  pair it with the macOS-13 gate.
 - **`cargo test -p crcbl-vk --lib` deadlocks** (nextest, which CI runs, does
   not): `loader.rs`'s tests share the process-wide `LOADER` lock, and
   `shared_calls_do_not_wait_for_each_other` holds a shared guard while another

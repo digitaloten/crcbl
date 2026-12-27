@@ -103,9 +103,6 @@ comments in `mesh.slang` and `grass.slang` name it.
 - `crcbl-hal/src/query.rs` says a backend without `TIMESTAMP_QUERY` returns
   zeros from `query_results`, which no caller can reach: `create_query_set`
   refuses, so there is no set to ask with.
-- `crcbl-mtl/Cargo.toml` says the `macos-latest` runner cannot execute a shader
-  program; CI runs those tests on `macos-26`, and the comment still names
-  `crcbl-wgpu`.
 - `crcbl-mtl/src/binding.rs` says a later write to a bindless table lands on the
   next bind, and also that it reaches a pending command buffer.
 - `web/tools/probe-groups.mjs` says the timestamp quantisation on CI's runners
@@ -130,8 +127,6 @@ comments in `mesh.slang` and `grass.slang` name it.
   "a texture index" sentence under it, and "Still absent" naming normal,
   metallic-roughness and emissive) and `lib.rs` ("one base-colour texture
   layer").
-- `crcbl-render`'s `forward/bindings.rs` and `scene.rs` say `crcbl-mtl`
-  withdraws `DESCRIPTOR_INDEXING`; it reports it again on macOS 13 and later.
 - `crcbl-render`'s `draw_gen.rs` names `CommandEncoder::fill_buffer` and says
   `crcbl-dx12` refuses one. The method is `clear_buffer`, and `crcbl-dx12`
   implements it. The old name is also in `crcbl-hal` (`capability.rs`, and the
@@ -162,13 +157,10 @@ comments in `mesh.slang` and `grass.slang` name it.
   because nothing can change the document: there is no hot reload and no way to
   open a second file. Both exist, and `Viewer::record` builds a new listing for
   each.
-- `crcbl-mtl` says `DESCRIPTOR_INDEXING` takes Tier 2 argument buffers, and in
-  places a Metal 3 device. `adapter::features_of` asks only
-  `gpu_address_is_available`, a macOS version check. The claim is in the comment
-  on the `BindlessDescriptorArray` arm of `supports` (`device/support.rs`), the
-  doc of `create_bind_group_layout_impl` (`binding.rs`), the
-  `DESCRIPTOR_INDEXING` bullet in `lib.rs` and the doc of
-  `the_default_device_desc_opens_and_the_rest_degrades` (`instance.rs`).
+- `crcbl-mtl/src/binding.rs` still says `DESCRIPTOR_INDEXING` reaches Tier 2
+  argument buffers on a Metal 3 device; `adapter::features_of` asks only
+  `gpu_address_is_available`, a macOS version check. Wait for N13, which moves
+  the file.
 - Not a comment: `crcbl-dx12`'s `BindlessDescriptorArray` reason
   (`device/support.rs`) says "so its resource binding tier is below 3", which is
   false of a device not granted the feature.

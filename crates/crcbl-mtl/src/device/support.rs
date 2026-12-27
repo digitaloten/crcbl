@@ -15,17 +15,16 @@ impl MetalDevice {
     /// answer to "should this be fixed?" differs —
     /// [`crcbl_hal::DivergenceKind`] is the same split as data:
     ///
-    /// * **Metal has not got it.** The byte-wide buffer fill is the API, not
-    ///   this crate, and no slice will change it.
-    /// * **This crate has not built it.** Mesh pipelines and the indirect
-    ///   command buffer behind a GPU-side draw count both exist in Metal and are
-    ///   owed here; the reason says which.
-    /// * **No device here can do it, and another might.** The counter-sampled
-    ///   queries are built, and whether a given device can run them is its own
-    ///   answer to `counterSets` and `supportsCounterSampling:` and whether the
-    ///   caller asked for the feature — so those two go through `gated` and the
-    ///   only Mac this backend runs on takes [`Support::NotOnThisDevice`], which
-    ///   names the device rather than claiming Metal or this crate cannot.
+    /// * **This device or system did not grant it.** Features are reported from
+    ///   the device, the system the selector arrives in, or a call this backend
+    ///   makes; a device without the feature answers [`Support::NotOnThisDevice`]
+    ///   through `gated`, naming the missing part rather than claiming Metal or
+    ///   this crate cannot.
+    /// * **No call here can do it yet.** `Support::No` carries the seam's shared
+    ///   reason: the seam has no begin/end verb for `OcclusionQuery`, and
+    ///   `sampleTimestamps:gpuTimestamp:` is already called by
+    ///   `crate::adapter::sample_correlation`, but `Device::gpu_clock` and the
+    ///   counter-unit conversion are not bound here yet.
     ///
     /// Exhaustive with no wildcard arm, and `deny`-ed as such: a capability
     /// added to the enum must be answered here.
@@ -95,10 +94,10 @@ impl MetalDevice {
             // `create_bind_group_layout` turns a VARIABLE_COUNT slot into one
             // argument buffer of `MTLBuffer::gpuAddress` values, the bind group
             // fills it and keeps its contents resident with `useResource:`, and
-            // `crcbl_mtl::binding` carries the construction. The gate is the
-            // device's: the addresses are a Metal 3 property and a dynamically
-            // indexed argument buffer is Tier 2, which is what `crate::adapter`
-            // reads the flag off.
+            // `crcbl_mtl::binding` carries the construction. The gate is
+            // `crate::adapter`'s `gpu_address_is_available`, the macOS 13
+            // check: CI's `Apple Paravirtual device` answers `Metal3 = false`
+            // and `Tier1` and still serves the address table correctly.
             Capability::BindlessDescriptorArray => gated(
                 Features::DESCRIPTOR_INDEXING,
                 "this device reports no DESCRIPTOR_INDEXING, which takes asking for it on \
