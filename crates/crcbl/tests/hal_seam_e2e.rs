@@ -9437,7 +9437,10 @@ fn exercise_sampler_anisotropy(headless: &Headless) -> Exercise {
 /// it has none. That is what stops the coverage half of this mechanism rotting
 /// the way the capabilities themselves did: a new behaviour cannot arrive here
 /// as a silence.
-#[deny(clippy::wildcard_enum_match_arm)]
+#[deny(
+    clippy::wildcard_enum_match_arm,
+    clippy::match_wildcard_for_single_variants
+)]
 fn exercise(headless: &Headless, capability: crcbl::hal::Capability) -> Exercise {
     use crcbl::hal::Capability as C;
 
