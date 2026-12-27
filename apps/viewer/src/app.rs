@@ -2266,6 +2266,7 @@ mod tests {
             later.target, idle.target,
             "a turntable orbits the document; it does not wander off it"
         );
+        engine.finish(ExitReason::FrameBudget).expect("teardown");
 
         // A drag: the press, and then the frame the hand moves on, which is the
         // one that latches.
@@ -2288,6 +2289,7 @@ mod tests {
             .expect("the window is live");
         engine.frame().expect("a frame");
         assert_still(&mut engine, "a drag");
+        engine.finish(ExitReason::FrameBudget).expect("teardown");
 
         // **And the click that is not a drag leaves it running.** The control
         // for the case above: a build that latched on the press would pass that
@@ -2329,6 +2331,7 @@ mod tests {
                 "{gesture} stopped the turntable — a visitor who clicked the canvas to \
                  type has not taken hold of the camera",
             );
+            engine.finish(ExitReason::FrameBudget).expect("teardown");
         }
 
         // The wheel, which latches at its own call site and nowhere else.
@@ -2341,6 +2344,7 @@ mod tests {
             .expect("the window is live");
         engine.frame().expect("a frame");
         assert_still(&mut engine, "a wheel");
+        engine.finish(ExitReason::FrameBudget).expect("teardown");
     }
 
     /// Fails unless the camera is now still across two further frames.
@@ -2441,6 +2445,7 @@ mod tests {
             Some(CursorIcon::Grab),
             "resuming did not give the turntable its hand back",
         );
+        engine.finish(ExitReason::FrameBudget).expect("teardown");
     }
 
     /// **The panel says whether someone took hold of the camera.**
