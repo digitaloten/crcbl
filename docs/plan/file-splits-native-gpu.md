@@ -239,7 +239,7 @@ other rows are estimates from item spans.
 | ----------------- | ---------------------------------------------------------------------------------------------------------- |
 | vk `command.rs`   | `queries` 350, `draws` 280, `render` 270, `bindings` 220, `barriers` 210, `copies` 180; compute (70) stays |
 | dx12 `command.rs` | `copies` 800, `queries` 500, `render` 450, `draws` 280, `barriers` 270, `bindings` 220, `compute` 180      |
-| mtl `command.rs`  | `draws` 457, `replay` 719, `render` 479, `copies` 450, `queries` 491, `compute` 243, `bindings` 268        |
+| mtl `command.rs`  | `draws` 501, `replay` 719, `render` 479, `copies` 450, `queries` 526, `compute` 269, `bindings` 292        |
 | hal `pipeline.rs` | `bindings` 720, `state` 480; the handles and pipeline descriptors stay                                     |
 | vk `pipeline.rs`  | `bindings`, `graphics`; shaders, layouts, compute and the hook stay                                        |
 | mtl `binding.rs`  | `plan` (set and layout planning) 300, `apply` 350                                                          |
