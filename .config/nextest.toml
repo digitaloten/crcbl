@@ -76,6 +76,28 @@ test-group = 'windows-desktop'
 filter = 'binary_id(crcbl::*_e2e) | binary_id(crcbl-vk::vk_e2e) | binary_id(crcbl-cli::cli_e2e) | binary_id(quarry::device) | binary_id(*::golden)'
 test-group = 'gpu'
 
+# These ten tests assert on measured GPU times or reported frames. On an M3
+# Pro at 7582beec8 (2026-12-27), grass passed 20/20 alone and 123/123 in five
+# serialized full mesh suites (near p50 3.12-3.22 ms against far 1.05-1.07),
+# while parallel suites swung near 3.3-16.2 ms and far 1.1-14.9 and failed 3
+# of 10. `num-test-threads` reserves every slot, above the gpu group's cap;
+# nextest merges matching overrides per field, so the group and slow timeout
+# stay in force.
+[[profile.default.overrides]]
+filter = '''
+test(=area_light::the_price_of_a_froxel_full_of_area_lights)
+| test(=debug_draw::the_price_of_the_debug_draw_layer)
+| test(=depth_only::the_price_of_the_depth_only_passes)
+| test(=grass::the_price_of_the_grass_passes)
+| test(=grass::the_price_of_the_shell_passes)
+| test(=grass::the_price_of_the_blade_passes)
+| test(=occlusion_price::the_price_of_occlusion_culling_behind_walls)
+| test(=occlusion_price::the_price_of_occlusion_culling_in_the_open)
+| test(=rect_bound::the_price_of_rectangles_that_light_nothing)
+| test(=water::the_price_of_the_water_passes)
+'''
+threads-required = 'num-test-threads'
+
 # `crcbl-dx12`'s device tests each open a D3D12 device, and with many opening
 # at once `D3D12CreateDevice` itself fails now and then, with
 # `DXGI_ERROR_DEVICE_REMOVED` or `E_OUTOFMEMORY`, on a test that had nothing
@@ -101,6 +123,23 @@ test-group = 'windows-desktop'
 [[profile.ci.overrides]]
 filter = 'binary_id(crcbl::*_e2e) | binary_id(crcbl-vk::vk_e2e) | binary_id(crcbl-cli::cli_e2e) | binary_id(quarry::device) | binary_id(*::golden)'
 test-group = 'gpu'
+
+# Repeated for the same reason `slow-timeout` is: a profile does not inherit
+# the default profile's overrides, and CI runs `--profile ci`.
+[[profile.ci.overrides]]
+filter = '''
+test(=area_light::the_price_of_a_froxel_full_of_area_lights)
+| test(=debug_draw::the_price_of_the_debug_draw_layer)
+| test(=depth_only::the_price_of_the_depth_only_passes)
+| test(=grass::the_price_of_the_grass_passes)
+| test(=grass::the_price_of_the_shell_passes)
+| test(=grass::the_price_of_the_blade_passes)
+| test(=occlusion_price::the_price_of_occlusion_culling_behind_walls)
+| test(=occlusion_price::the_price_of_occlusion_culling_in_the_open)
+| test(=rect_bound::the_price_of_rectangles_that_light_nothing)
+| test(=water::the_price_of_the_water_passes)
+'''
+threads-required = 'num-test-threads'
 
 [[profile.ci.overrides]]
 platform = 'cfg(windows)'
