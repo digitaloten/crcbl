@@ -749,6 +749,7 @@ impl WindProbe {
             .submit(headless.queue, &SubmitInfo::new(&[commands]))
             .expect("the upload submits");
         device.wait_idle().expect("idle");
+        device.destroy_command_buffer(commands);
     }
 
     /// Dispatches the shader and reads the velocities back.
@@ -789,6 +790,7 @@ impl WindProbe {
             .submit(headless.queue, &SubmitInfo::new(&[commands]))
             .expect("the dispatch submits");
         device.wait_idle().expect("idle");
+        device.destroy_command_buffer(commands);
 
         let mut read = poisoned(bytes as usize);
         headless.readback(self.staging, bytes, &mut read);

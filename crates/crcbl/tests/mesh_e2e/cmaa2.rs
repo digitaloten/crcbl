@@ -257,7 +257,13 @@ fn cube_frame(effects: EffectOverride) -> Image {
     });
     place_cube(&mut renderer);
     let camera = mesh_camera(Projection::default());
-    render_mesh(&headless, &mut renderer, &mut pool, &camera, None)
+    let image = render_mesh(&headless, &mut renderer, &mut pool, &camera, None);
+    let device = headless.device.as_ref();
+    device.wait_idle().expect("idle");
+    renderer.destroy(device);
+    pool.destroy(device);
+    headless.finish();
+    image
 }
 
 /// The override that puts the named tier in the resolve slot, and nothing else
@@ -379,7 +385,13 @@ fn dense_frame(effects: EffectOverride) -> Image {
             far: DENSE_FAR,
         },
     };
-    render_mesh(&headless, &mut renderer, &mut pool, &camera, None)
+    let image = render_mesh(&headless, &mut renderer, &mut pool, &camera, None);
+    let device = headless.device.as_ref();
+    device.wait_idle().expect("idle");
+    renderer.destroy(device);
+    pool.destroy(device);
+    headless.finish();
+    image
 }
 
 /// **A frame whose edges are most of it resolves to the same bytes every
@@ -503,7 +515,13 @@ fn long_edge_frame(run: f32, effects: EffectOverride) -> Image {
             far: DENSE_FAR,
         },
     };
-    render_mesh(&headless, &mut renderer, &mut pool, &camera, None)
+    let image = render_mesh(&headless, &mut renderer, &mut pool, &camera, None);
+    let device = headless.device.as_ref();
+    device.wait_idle().expect("idle");
+    renderer.destroy(device);
+    pool.destroy(device);
+    headless.finish();
+    image
 }
 
 /// One horizontal run of a silhouette's top edge: its first column, how many
