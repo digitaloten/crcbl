@@ -380,8 +380,10 @@ Counted at `4636a2e4`. Each area fixes its own share, after its moves.
   and the drift tests over `shaders/`). `crcbl-sample-test` reads
   `browser-e2e.mjs`. `crcbl-shell`'s web module reads `shell.js`.
 - **Test filters by module path:** `.config/nextest.toml` names
-  `win32::shell::tests::`, and `cron.yml` names `connection::tests::libxcb::`. A
-  moved test leaves its group and nothing reports it.
+  `win32::shell::tests::` and the ten `mesh_e2e` price tests by module and test
+  name, and `cron.yml` names `connection::tests::libxcb::`. A moved test leaves
+  its group and nothing reports it; a move of the price tests' modules updates
+  that filter.
 - **The syntax check and copy lists:** the `node --check` step of `pages.yml`
   checks only the first file named and passes a broken ES module, so it proves
   almost nothing until slice W13; `run-render-harness-e2e.sh` copies engine

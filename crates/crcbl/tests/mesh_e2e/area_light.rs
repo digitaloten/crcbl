@@ -434,8 +434,8 @@ pub(crate) fn price_frame() -> ((u32, u32), usize) {
     };
     // Comfortably past `crcbl_core::stats::MIN_PERCENTILE_SAMPLES`, below which
     // `PassStats::percentiles` returns `None`. Comfortably rather than barely,
-    // because the p50 this compares has to survive a burst of contention from
-    // the sixty-two tests running beside it.
+    // because the p50 this compares has to survive a burst of contention or a
+    // slow timer ring.
     let floor = 48;
     let frames = match std::env::var("CRCBL_PRICE_FRAMES") {
         Ok(count) => count.parse().expect("a frame count"),

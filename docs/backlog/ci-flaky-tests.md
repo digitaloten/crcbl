@@ -111,6 +111,9 @@ Re-run only the failed job; treat a second failure on the same commit as real.
   The cause is open. **HYPOTHESIS, not proven:** other GPU tests in the suite
   run at the same time (`.config/nextest.toml` lets 8 through), and their work
   lands inside the timed passes. Run one test at a time, grass passed 5 of 5
-  full suites on the M3 Pro. Since #110 `.config/nextest.toml` runs these two
-  and the other price tests alone; whether that ends the failures is still to be
-  seen.
+  full suites on the M3 Pro. At pull request #106's `7582beec8`, grass passed 20
+  of 20 alone and 123 of 123 in five serialized full mesh suites (near p50
+  3.12–3.22 ms against far 1.05–1.07 ms); ten parallel full mesh suites at
+  `195f57f8d` failed grass 3 of 10 and swung near 3.3–16.2 ms and far 1.1–14.9
+  ms. Since #110 `.config/nextest.toml` runs these two and the other price tests
+  alone; whether that ends the failures is still to be seen.
