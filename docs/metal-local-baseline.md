@@ -209,3 +209,96 @@ The remaining 69 hardware tests pass and all 45 committed MSL artifacts compile.
 Hardware probes therefore retain a separate macOS 26 job, where all 72 offscreen
 tests passed; renderer coverage runs on macOS 15. No hardware probes are removed
 and neither job disables shader validation.
+
+## Metal autorelease pools — 2026-12-27
+
+On an Apple M3 Pro, macOS 26.7.1.
+
+At pull request #109's `46a3ab5a7`, the 40-set regression fails at round 33 with
+out of device memory; at pull request #109's `12f19705f` it passes 3 of 3. Probe
+runs before `12f19705f` found that a process creating, writing and destroying
+one timestamp query set per round failed creating the 33rd with
+`OutOfDeviceMemory`, at most one set alive at a time; wrapping each round in
+`objc2::rc::autoreleasepool` made 100 of 100 sets succeed, and without it the
+33rd failed in three identical runs. Sets the GPU never wrote were freed at
+once.
+
+A headless frame loop at 1280x720 with `--fps 0`, release, validation off, one
+run per count, peak footprint in MB at 1000 / 5000 / 10000 frames:
+
+| Build                                | Sandbox         | Lantern         |
+| ------------------------------------ | --------------- | --------------- |
+| Before, pull request #104 `19e89b97` | 491 / 538 / 585 | 573 / 670 / 791 |
+| Fix, pull request #109 `12f19705f`   | 483 / 483 / 493 | 550 / 550 / 550 |
+
+A heap diff of two snapshots of one long run found sandbox -23 objects, -6.6 KB
+and lantern +691 objects, +135 KB, nearly all one 100 KB render context.
+
+Proofs on pull request #109's `12f19705f`:
+
+- Without the `submit` and `acquire_next_frame` pools, the 40-set test passes,
+  and sandbox peaked at 494 MB at 1000 frames and 483 MB at 5000, so no growth.
+- Removing those two and the `close_open` and `end_render_pass` pools fails at
+  round 33.
+- Removing those two and `create_command_encoder` and `fault::command_buffer`,
+  with the `close_open` and `end_render_pass` pools still there, passes.
+
+Something autoreleased while an encoder closed kept the sets alive; the object
+is not identified.
+
+At 5000 frames alternating wall times: sandbox without the fix (pull request
+#105's `cc8fb1426`) 9.23 / 7.22 / 7.43 s, with 7.62 / 7.23 / 7.24 s (medians
+7.43 and 7.24; the first run is cold); lantern without 20.28 / 19.50 / 19.49 s,
+with 19.79 / 19.52 / 19.52 s (medians 19.50 and 19.52). Three runs cannot show a
+cost below a few percent; the pools on record-only calls were kept, though the
+render-pass wrapper arm is still open in
+[the backlog](backlog/metal-autorelease-pools.md).
+
+## CI slowdown of the autorelease pools — 2026-12-28
+
+Five heavy render tests (`the_levers_restyle_cards_and_shells_alike`,
+`a_probe_behind_a_wall_reflects_nothing_through_it`,
+`shells_draw_strands_at_the_roots_a_card_field_leaves_open`,
+`every_reduced_march_still_reflects_the_pyramid_and_only_under_it` and
+`fins_fill_the_far_hillside_and_stand_nowhere_else`), one nextest call per
+round, on GitHub macos-15 runners (3 CPUs) with CI's shader validation on. Wall
+seconds per call, medians over 5 to 7 alternating rounds:
+
+- No pools: 124 s in both runs.
+- Pools in `command.rs` only: 112.5 s (run 1).
+- Pools in `seam.rs`, `fault.rs` and `instance.rs`, without `command.rs`: 226.5
+  s in run 1 and 253 s in run 2.
+- That set without `instance.rs`'s opening pools: 230 s (run 2).
+- That set without the four create shader-module and pipeline pools: 110.5 s
+  (run 2).
+- Without both `instance.rs`'s opening pools and the four create pools: 111 s
+  (run 2).
+- The `seam.rs`, `fault.rs` and `instance.rs` set, without `submit`,
+  `wait_idle`, poll, encoder and `fault.rs` pools: 233 s (run 2).
+
+The whole cost is therefore in the four create calls for shader modules,
+graphics pipelines, mesh pipelines and compute pipelines. The cause is unknown:
+creating the same pipeline again on the same device is not slower with a pool
+(0.66 against 0.61 ms compute, 0.25 against 0.17 ms graphics, validation on),
+and the tests open a new device per frame. Which of the four costs, and whether
+it needs validation, waits for a Mac run.
+
+## What stays alive without the four pools — 2026-12-28
+
+Create and destroy pairs on a bare thread, with no pool of its own, 3 repeats
+over 172 processes on a GitHub macos-15 runner (VirtualMac2,1, 3 CPUs). Heap
+bytes kept per pair, median, same source / a new source each time:
+
+| Kind                        | validation off | CI's validation |
+| --------------------------- | -------------- | --------------- |
+| shader module               | 513 / 770      | 854 / 1212      |
+| compute pipeline            | 523 / 1512     | 6390 / 25055    |
+| graphics pipeline           | 471 / 1380     | 4492 / 38489    |
+| graphics with the call pool | 1 / 935        | 280 / 1861      |
+
+Release builds with validation off and the same source kept 508, 523 and 466
+bytes for the module, compute and graphics pipelines. It is freed when the
+thread exits or any outer pool drains. With validation off, the objects kept per
+pair were two strings and two `NSData` for a module, one pipeline reflection for
+graphics, and one reflection and one string for compute. Mesh pipelines are
+unmeasured because the runner has no `MESH_SHADER`.
