@@ -178,3 +178,7 @@ if [ -n "${CRCBL_ADAPTER:-}" ]; then
 fi
 
 echo "crcbl hal seam e2e: every seam obligation held on $CRCBL_GPU"
+
+if ! crcbl_nextest_teardown_leaks "${LOG}.plain" "crcbl hal seam e2e"; then
+    exit 1
+fi
