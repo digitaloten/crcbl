@@ -12,14 +12,13 @@
 //! code that is not written.** Metal is generous with universal guarantees —
 //! every `MTLDevice` has compute, debug groups, `MTLSharedEvent`, anisotropic
 //! sampling — and it is tempting to advertise them because they are true of the
-//! *API*. They are not yet true of this *backend*: nothing here opens a device,
-//! so a caller that keyed off one of those flags would find the entry point
-//! behind it refusing. `crcbl-dx12` reached the same conclusion for its query
-//! features and states it the same way.
+//! *API*. Not every one was true of this *backend* when the rule was written,
+//! and it still holds: each flag reported below names the call that backs it.
+//! `crcbl-dx12` reached the same conclusion for its query features and states
+//! it the same way.
 //!
-//! The consequence is a short feature set and a lot of prose. The prose is the
-//! useful half: each flag below says which Metal call will answer it and which
-//! slice makes that call.
+//! The prose is the useful half: each flag below says which Metal call answers
+//! it, so a reported flag always has a call behind it.
 //!
 //! # macOS floor
 //!
@@ -400,11 +399,11 @@ fn gpu_address_is_available() -> bool {
 ///   [`BindingFlags`](crcbl_hal::BindingFlags) must not report the feature.
 ///   `crcbl_mtl::binding` now honours a `VARIABLE_COUNT` slot as an argument
 ///   buffer of `MTLBuffer::gpuAddress` values, so the flag is earned again —
-///   and the two queries behind it are the two things that construction needs
-///   rather than a proxy for it: the device must respond to `gpuAddress`,
-///   because that is the value the table is filled with.
+///   and the gate behind it is the one system question the construction needs:
+///   [`gpu_address_is_available`], because `gpuAddress` is the value the table
+///   is filled with and the selector arrives on macOS 13.
 ///
-///   **The second gate used to be `MTLGPUFamily::Metal3` and that was wrong.**
+///   **The gate was `MTLGPUFamily::Metal3` first, and that was wrong.**
 ///   It read as reasonable — `gpuAddress` arrived with Metal 3 — but it
 ///   confuses the family *feature set* with the API's *availability*. CI's
 ///   `Apple Paravirtual device` answers `supportsFamily(Metal3) = false` and
@@ -504,10 +503,9 @@ fn features_of(device: &ProtocolObject<dyn MTLDevice>, name: &str) -> Features {
             .operatingSystemVersion()
             .majorVersion as i64,
     );
-    // Both halves are device queries and both are load-bearing: the tier is
-    // what makes a dynamically indexed argument buffer legal, and the selector
-    // check is what says `MTLBuffer::gpuAddress` — the value
-    // `crcbl_mtl::binding` fills the table with — can be sent at all.
+    // One gate is load-bearing: `gpu_address_is_available` says
+    // `MTLBuffer::gpuAddress` — the value `crcbl_mtl::binding` fills the table
+    // with — can be sent at all, by checking for the macOS 13 selector.
     //
     // **Not `supportsFamily(Metal3)`, and that was measured rather than
     // reasoned.** This gate read `metal3` on the theory that `gpuAddress` is a

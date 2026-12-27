@@ -1710,14 +1710,14 @@ mod tests {
         // the way a row is meant to: the backend reports both where the device
         // has a mesh tier. `BufferFillZero` left before them, by a copy out of
         // a zeroed resource.
-        // Metal: the byte-wide fill is the API and is not here. The occlusion
-        // query is, and it arrived from the seam rather than from this backend —
-        // `crcbl-mtl` builds the visibility buffer and nothing can count into
-        // it. `DrawIndirectCount` is not here either, and that one left
-        // the way a row is meant to: `crcbl_mtl::indirect_count` packs the
-        // argument structures with a compute kernel and draws
-        // `max_draw_count` times, so the count is honoured with no indirect
-        // command buffer anywhere.
+        // Metal: `BufferFillZero` is reported like every other backend; the
+        // valued fills it once could not express went with the seam's `value`.
+        // The occlusion query row is a seam gap rather than this backend's, and
+        // `crcbl-mtl` builds the visibility buffer while nothing can count into
+        // it. `DrawIndirectCount` left the way a row is meant to:
+        // `crcbl_mtl::indirect_count` packs the argument structures with a
+        // compute kernel and draws `max_draw_count` times, so the count is
+        // honoured with no indirect command buffer anywhere.
         //
         // The two counter-sampled query rows were `Unclassified` until
         // 2026-08-19, on the grounds that settling them needed a measurement

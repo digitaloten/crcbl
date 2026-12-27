@@ -244,15 +244,11 @@ All are proved by CI unless said otherwise.
 - **H10: check the pure and device test split** (Any).
   [Test hygiene](../backlog/tooling-test-hygiene.md).
 - **H11: stale comments** (Any).
-  - `crates/crcbl-mtl/src/lib.rs`, _What is still refused_, names query sets and
-    indirect-count draws as refused; both are built, and the same file says
-    indirect count is on.
-  - Comments in `crcbl-render`, `crcbl-shaders` and the seam suite say
-    `crcbl-mtl` withdraws `DESCRIPTOR_INDEXING`; it reports it on macOS 13 and
-    later. Grep `withdraws`; `mesh.slang` waits for a shader rebuild.
-  - `crates/crcbl-mtl/Cargo.toml`'s `mtl-e2e` comment and `binding.rs`'s on
-    bindless writes are listed in
-    [stale comments](../backlog/stale-source-comments.md).
+  - `mesh.slang` still says `crcbl-mtl` withdraws `DESCRIPTOR_INDEXING`; wait
+    for the next shader rebuild.
+  - The `binding.rs` entries in
+    [stale comments](../backlog/stale-source-comments.md) wait for N13, which
+    moves the file.
 - **H12: refuse a writable storage binding of host memory** (Any). The
   [backends notes](../backends.md) hold the record. The seam requires
   `MemoryLocation::DeviceLocal` for a buffer a shader writes
