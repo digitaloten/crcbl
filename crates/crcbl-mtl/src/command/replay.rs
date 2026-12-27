@@ -367,7 +367,7 @@ pub(super) fn replay<'a>(
             //
             // What a bind *does* change is which of the groups in force reach
             // the argument tables: `setRenderPipelineState:` changes what those
-            // tables are read as. See `RenderReplay`.
+            // tables are read as. See `RenderArguments`.
             replay.arguments.set_mask(bound.mask);
         }
         RenderCommand::BindGroup { slot, bindings } => {

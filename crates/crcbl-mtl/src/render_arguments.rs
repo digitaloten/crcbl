@@ -5,8 +5,9 @@
 //! writes in last-write order and selects which physical slots each draw needs.
 //! It holds no Objective-C type — only slot numbers, masks and borrowed payloads
 //! — so off macOS it exists in the test build alone and `cargo test` on any host
-//! checks it. A wrong order is silent: no Metal call fails and no layer reports
-//! it.
+//! checks it. A wrong surviving winner is silent: no Metal call fails and no
+//! layer reports the wrong value, although strict validation can report an
+//! overwritten write left unused.
 
 #[cfg(doc)]
 use crcbl_hal::CommandEncoder;
@@ -277,6 +278,29 @@ mod render_replay_tests {
         assert_eq!(*bytes, [1]);
     }
 
+    /// An older broad write overlapping a newer narrow one keeps only the
+    /// slots the newer mask leaves unclaimed, in last-write order.
+    #[test]
+    fn an_older_write_keeps_only_slots_no_newer_write_claims() {
+        let mut older = BindingMask::none();
+        older.insert(Stage::Vertex, Table::Buffer, 0);
+        older.insert(Stage::Vertex, Table::Buffer, 1);
+        let mut newer = BindingMask::none();
+        newer.insert(Stage::Vertex, Table::Buffer, 1);
+        let mut older_only = BindingMask::none();
+        older_only.insert(Stage::Vertex, Table::Buffer, 0);
+        let mut replay = RenderArguments::<()>::new();
+        replay.set_mask(older);
+        replay.remember_group(0, &[], older);
+        replay.remember_group(1, &[], newer);
+        replay.select_arguments();
+        assert_eq!(
+            replay.selected(),
+            [older_only, newer],
+            "the newer writer claims buffer 1 and the older one keeps only buffer 0"
+        );
+    }
+
     /// Setting the same pipeline mask again must not force the arguments to be
     /// selected a second time; a changed mask must.
     #[test]
@@ -294,6 +318,23 @@ mod render_replay_tests {
         assert!(
             !replay.is_dirty(),
             "an equal mask must not force another selection"
+        );
+    }
+
+    /// Remembering a group or inline bytes marks the list dirty so the next
+    /// draw selects again; applying it clears the mark.
+    #[test]
+    fn remembering_a_group_or_bytes_marks_the_arguments_dirty() {
+        let mut replay = RenderArguments::<()>::new();
+        assert!(!replay.is_dirty(), "a fresh list has nothing to select");
+        replay.remember_group(0, &[], BindingMask::none());
+        assert!(replay.is_dirty(), "a remembered group must select again");
+        replay.mark_applied();
+        assert!(!replay.is_dirty(), "applying the selection clears the mark");
+        replay.remember_bytes(Stage::Vertex, 7, &[0]);
+        assert!(
+            replay.is_dirty(),
+            "remembered inline bytes must select again"
         );
     }
 
