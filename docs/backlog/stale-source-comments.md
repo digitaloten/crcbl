@@ -159,8 +159,9 @@ comments in `mesh.slang` and `grass.slang` name it.
   each.
 - `crcbl-mtl/src/binding.rs` still says `DESCRIPTOR_INDEXING` reaches Tier 2
   argument buffers on a Metal 3 device; `adapter::features_of` asks only
-  `gpu_address_is_available`, a macOS version check. Wait for N13, which moves
-  the file.
+  `gpu_address_is_available`, a macOS version check.
+- `mesh.slang` says twice that `crcbl-mtl` withdraws `DESCRIPTOR_INDEXING`; it
+  reports it on macOS 13 and later. Fix with the next artifact rebuild.
 - Not a comment: `crcbl-dx12`'s `BindlessDescriptorArray` reason
   (`device/support.rs`) says "so its resource binding tier is below 3", which is
   false of a device not granted the feature.
