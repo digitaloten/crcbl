@@ -212,9 +212,8 @@ All are proved by CI unless said otherwise.
   are off, and shader validation is asked for and reported, never asserted. Only
   `run-mtl-e2e.sh` checks that the validation layer is really installed; in the
   other Metal suites a misspelled variable would leave the step green.
-- **H3: fail on objects alive at teardown** (Any). `run-mtl-e2e.sh` only warns,
-  and the runners in `crates/crcbl/tests/` do not look for the line on any
-  backend; the `crcbl-vk` and browser runners fail
+- **H3: fail on objects alive at teardown** (Any). The runners in
+  `crates/crcbl/tests/` do not look for the line on any backend
   ([CI gaps](../backlog/ci-gaps-cron-apt-scripts.md)).
 - **H5: show a GPU-side wait orders two submissions** (Any; the paravirtual
   device may not be able to). The one test shows that a wait does not wedge the
