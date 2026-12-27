@@ -26,10 +26,12 @@ None reproduced or fixed.
   only `vulkan-icd.sh` reads `CRCBL_VK_ICD`. It holds while the runner has one
   ICD. A small `tools/` wrapper calling `crcbl_pin_vk_icd`, then `exec`, fixes
   it.
-- `run-dx12-e2e.sh` only warns on objects alive at device teardown; the
-  `run-mtl-e2e.sh`, `run-vk-e2e.sh` and browser runners fail. The runners in
-  `crates/crcbl/tests/` (render, seam, mesh and the rest) do not look for the
-  line on any backend, nor does CI's viewer step, which logs it on Vulkan: in
+- `run-dx12-e2e.sh` only warns on objects alive at device teardown; the mtl, vk,
+  browser and shared runners fail.
+- **`web/run-browser-e2e.sh` reads a grep error as no leaks:** its teardown grep
+  uses `|| true`, so grep exit 2 (an unreadable or missing plain log) looks like
+  zero matches; `crcbl_nextest_teardown_leaks` treats anything above 1 as red.
+- **CI's viewer step does not look for the line, and logs one on Vulkan:** in
   `apps/viewer/src/app.rs`,
   `the_turntable_turns_until_someone_takes_hold_and_then_never_again` and
   `the_cursor_is_an_open_hand_over_the_turntable_and_closes_on_a_drag` never

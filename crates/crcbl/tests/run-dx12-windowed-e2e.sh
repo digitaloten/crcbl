@@ -148,3 +148,7 @@ if [ "$CRCBL_ADAPTER" = cpu ]; then
 fi
 
 echo "crcbl dx12 windowed e2e: $CRCBL_NEXTEST_TESTS_RUN tests presented to a Win32 window on D3D12 and resized it"
+
+if ! crcbl_nextest_teardown_leaks "${LOG}.plain" "crcbl dx12 windowed e2e"; then
+    exit 1
+fi
