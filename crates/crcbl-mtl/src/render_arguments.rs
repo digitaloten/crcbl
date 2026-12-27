@@ -167,13 +167,6 @@ impl<'a, G> RenderArguments<'a, G> {
     }
 
     /// Whether the final values need selecting again for the next draw.
-    #[cfg_attr(
-        not(target_os = "macos"),
-        expect(
-            dead_code,
-            reason = "the macOS replay and the next test commit call these"
-        )
-    )]
     pub(crate) fn is_dirty(&self) -> bool {
         self.arguments_dirty
     }
@@ -189,13 +182,6 @@ impl<'a, G> RenderArguments<'a, G> {
     }
 
     /// Records that the selected values have been applied to the encoder.
-    #[cfg_attr(
-        not(target_os = "macos"),
-        expect(
-            dead_code,
-            reason = "the macOS replay and the next test commit call these"
-        )
-    )]
     pub(crate) fn mark_applied(&mut self) {
         self.arguments_dirty = false;
     }
@@ -290,5 +276,123 @@ mod render_replay_tests {
             panic!("the final argument is B1");
         };
         assert_eq!(*bytes, [1]);
+    }
+
+    /// An older broad write overlapping a newer narrow one keeps only the
+    /// slots the newer mask leaves unclaimed, in last-write order.
+    #[test]
+    fn an_older_write_keeps_only_slots_no_newer_write_claims() {
+        let mut older = BindingMask::none();
+        older.insert(Stage::Vertex, Table::Buffer, 0);
+        older.insert(Stage::Vertex, Table::Buffer, 1);
+        let mut newer = BindingMask::none();
+        newer.insert(Stage::Vertex, Table::Buffer, 1);
+        let mut older_only = BindingMask::none();
+        older_only.insert(Stage::Vertex, Table::Buffer, 0);
+        let mut replay = RenderArguments::<()>::new();
+        replay.set_mask(older);
+        replay.remember_group(0, &[], older);
+        replay.remember_group(1, &[], newer);
+        replay.select_arguments();
+        assert_eq!(
+            replay.selected(),
+            [older_only, newer],
+            "the newer writer claims buffer 1 and the older one keeps only buffer 0"
+        );
+    }
+
+    /// Setting the same pipeline mask again must not force the arguments to be
+    /// selected a second time; a changed mask must.
+    #[test]
+    fn a_changed_mask_marks_the_arguments_dirty_but_an_equal_one_does_not() {
+        let mut mask = BindingMask::none();
+        mask.insert(Stage::Vertex, Table::Buffer, 0);
+        let mut replay = RenderArguments::<()>::new();
+        assert!(!replay.is_dirty(), "a fresh list has nothing to select");
+        replay.set_mask(BindingMask::none());
+        assert!(!replay.is_dirty(), "the initial mask changed nothing");
+        replay.set_mask(mask);
+        assert!(replay.is_dirty(), "a new mask must select again");
+        replay.mark_applied();
+        replay.set_mask(mask);
+        assert!(
+            !replay.is_dirty(),
+            "an equal mask must not force another selection"
+        );
+    }
+
+    /// Remembering a group or inline bytes marks the list dirty so the next
+    /// draw selects again; applying it clears the mark.
+    #[test]
+    fn remembering_a_group_or_bytes_marks_the_arguments_dirty() {
+        let mut replay = RenderArguments::<()>::new();
+        assert!(!replay.is_dirty(), "a fresh list has nothing to select");
+        replay.remember_group(0, &[], BindingMask::none());
+        assert!(replay.is_dirty(), "a remembered group must select again");
+        replay.mark_applied();
+        assert!(!replay.is_dirty(), "applying the selection clears the mark");
+        replay.remember_bytes(Stage::Vertex, 7, &[0]);
+        assert!(
+            replay.is_dirty(),
+            "remembered inline bytes must select again"
+        );
+    }
+
+    /// A group can be bound before the pipeline that gives it a mask, and must
+    /// become selected once a pipeline whose mask covers its slots arrives.
+    #[test]
+    fn a_group_bound_before_its_pipeline_is_selected_once_the_mask_arrives() {
+        let mut mask = BindingMask::none();
+        mask.insert(Stage::Vertex, Table::Buffer, 0);
+        let mut replay = RenderArguments::<()>::new();
+        replay.remember_group(0, &[], mask);
+        replay.select_arguments();
+        assert_eq!(
+            replay.selected(),
+            [BindingMask::none()],
+            "a group bound ahead of its pipeline writes nothing yet"
+        );
+        replay.set_mask(mask);
+        replay.select_arguments();
+        assert_eq!(
+            replay.selected(),
+            [mask],
+            "the group's slots are selected once the pipeline mask arrives"
+        );
+    }
+
+    /// Bytes written for a stage an active pipeline does not read stay in the
+    /// list and are selected when a later pipeline does read that stage.
+    #[test]
+    fn bytes_of_an_inactive_stage_stay_in_the_list_until_the_pipeline_reads_it() {
+        let mut vertex_mask = BindingMask::none();
+        vertex_mask.insert(Stage::Vertex, Table::Buffer, 0);
+        let mut fragment_only = BindingMask::none();
+        fragment_only.insert(Stage::Fragment, Table::Buffer, 0);
+        let mut replay = RenderArguments::<()>::new();
+        replay.remember_bytes(Stage::Vertex, 0, &[7]);
+        replay.set_mask(fragment_only);
+        replay.select_arguments();
+        assert_eq!(
+            replay.selected(),
+            [BindingMask::none()],
+            "a vertex write is not selected by a fragment-only pipeline"
+        );
+        assert_eq!(
+            replay.entries().len(),
+            1,
+            "the bytes stay in the logical list"
+        );
+        let RenderArgument::Bytes { bytes, .. } = &replay.entries()[0] else {
+            panic!("the retained argument is the vertex write");
+        };
+        assert_eq!(*bytes, [7]);
+        replay.set_mask(vertex_mask);
+        replay.select_arguments();
+        assert_eq!(
+            replay.selected(),
+            [vertex_mask],
+            "the retained bytes are selected when the pipeline reads the vertex stage"
+        );
     }
 }

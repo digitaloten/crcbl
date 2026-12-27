@@ -215,10 +215,6 @@ All are proved by CI unless said otherwise.
 - **H5: show a GPU-side wait orders two submissions** (Any; the paravirtual
   device may not be able to). The one test shows that a wait does not wedge the
   queue and that a host signal opens it. After N8.
-- **H6: test the deferred render list's replay order off macOS** (Any). Only the
-  copy it takes of push-constant bytes is held (by the seam suite's
-  `exercise_push_constants_on_graphics`). With or after N11, which gives
-  `replay` its own module.
 - **H7: hold the seam's image rules** (Any). `create_image` takes
   `mip_levels == 0` as one, refuses no mip count past the full chain and accepts
   a multisampled image that is not 2D; its sampler floor lets NaN anisotropy
