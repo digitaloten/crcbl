@@ -230,7 +230,7 @@ impl MetalCommandEncoder {
         // encoder's life begins and ends inside this call, where the compute
         // encoder's spans seam calls. The bind groups in force and the bound
         // pipeline's mask are the encoder's for the same reason; see
-        // `RenderReplay`.
+        // `RenderArguments`.
         let mut state = RenderReplay::new();
         state.scissor = recording.scissor;
         for command in &recording.commands {

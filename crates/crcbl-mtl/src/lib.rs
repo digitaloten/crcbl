@@ -442,6 +442,12 @@ mod query;
 // query for is decided in plain Rust, so `cargo test` on any host runs it.
 #[cfg(any(target_os = "macos", test))]
 mod quirk;
+// Not macOS-only, for `bind_cache`'s reason: the ordered argument writes are
+// slot numbers, masks and borrowed payloads, and a wrong order is silent — no
+// Metal call fails, only a draw reads the previous value. `cargo test` on any
+// host checks it.
+#[cfg(any(target_os = "macos", test))]
+mod render_arguments;
 #[cfg(target_os = "macos")]
 mod surface;
 #[cfg(target_os = "macos")]
