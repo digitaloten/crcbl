@@ -249,6 +249,6 @@ ms, far 1.045–1.069 ms and meadow 1.196–1.228 ms; frame p50 was 4.72–4.82 
 near and 2.61–2.63 ms far, with p95 mostly within a few percent of p50 (worst
 1.425 against 1.214). In parallel full suites near swung 3.3–16.2 ms and far
 1.1–14.9 ms. The occlusion price test was not rerun alone at `7582beec8`; it
-passed 24 of 24 alone on N7 and N8 earlier and passed the five serialized
-suites. Other GPU tests running at the same time therefore caused the grass
-failures and likely the occlusion failure.
+passed 24 of 24 alone on `4d20549c` and `f7628a86` earlier and passed the five
+serialized suites. Other GPU tests running at the same time therefore caused the
+grass failures and likely the occlusion failure.

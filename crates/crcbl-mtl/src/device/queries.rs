@@ -379,7 +379,7 @@ impl DeviceInner {
 /// [`Device::query_results`], with the same description a readback wait uses.
 ///
 /// Called with the state lock held, so `fault::describe` reads the command
-/// buffer's `status` and `error` under it too.
+/// buffer's `error` under it.
 fn query_wait_failure(command_buffer: &ProtocolObject<dyn MTLCommandBuffer>) -> HalError {
     HalError::DeviceLost(format!(
         "the command buffer a query read was waiting for failed: {}",
