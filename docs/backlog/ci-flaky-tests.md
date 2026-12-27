@@ -5,9 +5,9 @@
 Re-run only the failed job; treat a second failure on the same commit as real.
 
 - **Hyprland e2e**, `caps_lock_changes_the_keysym_and_not_the_shortcut_keysym`:
-  timed out waiting for the A with Caps Lock on (runs 49163054124 and
-  52070423411; the second passed on a rerun). Whether the press is late or lost
-  is unknown.
+  timed out waiting for the A with Caps Lock on (runs 49163054124, 52070423411,
+  which passed on a rerun, and 52111424090). The last two log three key events
+  where four were sent, none of them the press of A.
 - **The options demo's save check** (group C of `web/tools/browser-e2e.mjs`,
   "the settings file is on the browser's own file system") failed on Pages run
   52070557361 (SwiftShader, 39 ms a frame). The first beat after the edit read
@@ -110,5 +110,7 @@ Re-run only the failed job; treat a second failure on the same commit as real.
   3.908333 and 14.938667, 7.895625 and 8.068416, and 3.513958 and 5.467791 ms.
   The cause is open. **HYPOTHESIS, not proven:** other GPU tests in the suite
   run at the same time (`.config/nextest.toml` lets 8 through), and their work
-  lands inside the timed passes. The Mac can test that later; do not change the
-  test yet.
+  lands inside the timed passes. Run one test at a time, grass passed 5 of 5
+  full suites on the M3 Pro. Since #110 `.config/nextest.toml` runs these two
+  and the other price tests alone; whether that ends the failures is still to be
+  seen.

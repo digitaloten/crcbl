@@ -72,3 +72,21 @@ Whoever next edits one of these files fixes its points and deletes them here.
   `device/seam.rs` say no device has run the counter path; an M3 Pro has.
 - `docs/backlog/tooling-test-hygiene.md`: the pairing test's name says nothing
   about `DESCRIPTOR_INDEXING`, so "less than its name says" is wrong.
+
+## From #110 (price tests run alone)
+
+- `.config/nextest.toml`: the comment on the price tests' override carries
+  measurements and commit hashes, which belong in `ci-flaky-tests.md`, and says
+  only by implication that the tests are alone within one nextest run, not
+  beside a second one. "Ten parallel full mesh suites" does not say whether they
+  ran at the same time.
+- The same override names ten tests by exact name, so a renamed one drops out
+  silently. Add `binary_id(crcbl::mesh_e2e) &`, and have
+  `docs/plan/file-splits.md` say that a move of these modules updates it. Four
+  of the ten (`debug_draw`, `grass_passes`, `water`, occlusion `in_the_open`)
+  compare no times and may not need it.
+- The older comment on `[profile.ci]` says profiles do not inherit
+  `slow-timeout`; the new one says the settings are inherited. Settle it with
+  the item in `ci-speed.md`.
+- `crates/crcbl/tests/mesh_e2e/area_light.rs` still speaks of "the sixty-two
+  tests running beside it", which no longer run beside it.
