@@ -5,8 +5,16 @@
 Re-run only the failed job; treat a second failure on the same commit as real.
 
 - **Hyprland e2e**, `caps_lock_changes_the_keysym_and_not_the_shortcut_keysym`:
-  timed out waiting for the A with Caps Lock on (run 49163054124). Whether the
-  press is late or lost is unknown.
+  timed out waiting for the A with Caps Lock on (runs 49163054124 and
+  52070423411; the second passed on a rerun). Whether the press is late or lost
+  is unknown.
+- **The options demo's save check** (group C of `web/tools/browser-e2e.mjs`,
+  "the settings file is on the browser's own file system") failed on Pages run
+  52070557361 (SwiftShader, 39 ms a frame). The first beat after the edit read
+  72%, three of its four nudges, where passing runs read 64%. After SAVE the
+  screen stayed at 64%, `edits: 2`, "unsaved edits", and the reloaded page
+  opened on 72%. Suspect, unproven: SAVE ran before the last nudge arrived. The
+  script waits for any gain below unity, not for all of its nudges.
 - **Sway e2e F11**: "F11 did not leave the sandbox borderless" (runs
   45794429002, 45906490550; `x11 e2e` failed beside the first with a reconfigure
   timeout). The sandbox went borderless but its exit summary said 1280x720.
