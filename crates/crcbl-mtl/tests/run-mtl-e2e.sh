@@ -251,3 +251,28 @@ fi
 echo "crcbl mtl e2e: api validation=${VALIDATION#*api validation=}"
 
 echo "crcbl mtl e2e: the hardware suite ran $CRCBL_NEXTEST_TESTS_RUN tests against a Metal device"
+
+# **The teardown leak report, read rather than left in the log.** `crcbl-mtl`
+# warns when a device is destroyed with objects still alive, naming their kinds
+# — and a warning fails nothing. This check runs only after nextest passed:
+# leftovers from a panicking test are a consequence of its failure, and the run
+# is already red without this.
+#
+# The expectation is zero lines, not a judgement call: every test in this suite
+# destroys what it creates, so a line here names a test that stopped doing so. A
+# test that must leave an object alive — one asserting a refusal has nothing to
+# destroy — has to be given its own expectation deliberately rather than hiding
+# inside a warning nobody reads.
+LEAKS="$(grep -F 'object(s) still alive at device teardown' "${LOG}.plain" || true)"
+if [ -n "$LEAKS" ]; then
+    echo "crcbl mtl e2e: a device was destroyed with objects still alive:" >&2
+    while IFS= read -r line; do
+        echo "                $line" >&2
+    done <<<"$LEAKS"
+    echo "              The suite's own teardown reporter wrote that. Destroy the" >&2
+    echo "              objects in the test that made them — the kinds above are" >&2
+    echo "              what it saw — rather than leaving the line in the log for" >&2
+    echo "              somebody to notice." >&2
+    exit 1
+fi
+echo "crcbl mtl e2e: every device was destroyed with nothing left alive"

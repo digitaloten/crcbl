@@ -26,8 +26,13 @@ None reproduced or fixed.
   only `vulkan-icd.sh` reads `CRCBL_VK_ICD`. It holds while the runner has one
   ICD. A small `tools/` wrapper calling `crcbl_pin_vk_icd`, then `exec`, fixes
   it.
-- `run-dx12-e2e.sh` and `run-mtl-e2e.sh` only warn on objects alive at device
-  teardown; the vk and browser runners fail.
+- `run-dx12-e2e.sh` only warns on objects alive at device teardown; the vk,
+  browser and mtl runners fail.
+- **Other macOS Metal e2e steps use runners shared by every backend:** gating
+  `run-render-e2e.sh`, `run-hal-seam-e2e.sh`, `run-mesh-e2e.sh` and the other
+  shared runners on objects alive at device teardown is upstream's decision.
+  After the eight leaking tests were fixed, those suites log no alive-object
+  warning on Vulkan.
 - `crcbl-webgpu`'s `js_mirror` is `cfg(test)`, so rustdoc checks none of its
   links.
 - Doc links across a feature seam are checked for a few crates only (CI's doc
