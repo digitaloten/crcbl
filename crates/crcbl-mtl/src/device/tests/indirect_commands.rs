@@ -554,16 +554,15 @@ struct EncodeTarget {
 /// `support*` flags on `MTLIndirectCommandBufferDescriptor` cover ray
 /// tracing, dynamic attribute strides and colour attachment mapping. The
 /// two answers that *do* bear on it are printed instead:
-/// `argumentBuffersSupport`, which must be
-/// [`MTLArgumentBuffersTier::Tier2`] for an ICB handle to live in an
-/// argument buffer at all, and `supportsFamily:` for the families Apple's
-/// tables gate GPU-side encoding on.
+/// `argumentBuffersSupport`, which CI's `Apple Paravirtual device` answers as
+/// `Tier1` while still serving the argument buffer of raw `gpuResourceID`
+/// values this test builds (this test prints it; `features_of`'s comment in
+/// `crcbl_mtl::adapter` records the same CI answer), and
+/// `supportsFamily:` for the families Apple's tables gate GPU-side encoding on.
 ///
-/// **How far the confirmation goes.** By construction, not by execution:
-/// this was written on Linux, where the crate compiles for
-/// `aarch64-apple-darwin` and runs nothing. The gate that says the code
-/// compiles was watched fail and pass — a deliberate type error, then its
-/// removal. **No path here, red or green, has been observed on hardware.**
+/// **How far the confirmation goes.** CI's `macos` job runs this probe on its
+/// Apple Paravirtual device, and `tests/run-mtl-e2e.sh` runs it on a real Mac;
+/// `docs/backends.md` records the isolated probes' intermittent CI results.
 ///
 /// nextest captures a passing test's stdout, so read the printed answers
 /// with `--success-output immediate`, which is what
