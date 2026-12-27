@@ -104,7 +104,6 @@ deletes its file and its line.
 - [Adapter choice: what is unbuilt or unverified](adapter-choice-gaps.md)
 - [Driver bugs to report upstream](driver-bugs-to-report.md)
 - [Duplicated helpers across the GPU backends](gpu-backend-duplicated-helpers.md)
-- [A `_` arm for one new capability passes the lint](gpu-capability-match-lint.md)
 - [D3D12 backend: limits, store ops and untested paths](gpu-d3d12-backend-gaps.md)
 - [D3D12 on hardware: what is unsettled](gpu-d3d12-hardware-gaps.md)
 - [D3D12 is held against a golden only, never a live render](gpu-dx12-golden-only.md)

@@ -325,7 +325,10 @@ impl WebGpuDevice {
     /// to it.
     ///
     /// Exhaustive with no wildcard arm, and `deny`-ed as such.
-    #[deny(clippy::wildcard_enum_match_arm)]
+    #[deny(
+        clippy::wildcard_enum_match_arm,
+        clippy::match_wildcard_for_single_variants
+    )]
     fn supports_capability(&self, capability: Capability) -> Support {
         let has = self.caps.features;
         let gated = |feature: Features, why: &'static str| -> Support {

@@ -26,7 +26,10 @@ impl Dx12Device {
     /// is now visible instead of being spread across twenty-six refusal sites.
     ///
     /// Exhaustive with no wildcard arm, and `deny`-ed as such.
-    #[deny(clippy::wildcard_enum_match_arm)]
+    #[deny(
+        clippy::wildcard_enum_match_arm,
+        clippy::match_wildcard_for_single_variants
+    )]
     pub(super) fn supports_impl(&self, capability: Capability) -> Support {
         let has = self.inner.caps.features;
         let gated = |feature: Features, why: &'static str| -> Support {
