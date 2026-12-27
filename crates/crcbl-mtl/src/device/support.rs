@@ -145,13 +145,13 @@ impl MetalDevice {
             // is the device's, and it is two questions rather than one — see
             // `crate::adapter`'s `features_of`.
             //
-            // **No device has executed any of it.** That is what
-            // `crcbl_hal::DIVERGENCES` still carries a row for, and it is not
-            // what this arm answers: `Support` is the *device's* verdict, and a
-            // device reporting the flag has answered both questions the code
-            // depends on. The Mac in CI reports neither flag and takes
-            // `NotOnThisDevice` through `gated`, which is the honest answer
-            // there.
+            // **This has run on hardware:** an M3 Pro (macOS 26.7.1)
+            // created timestamp sets, sampled passes and read ordered values,
+            // including gated submissions and fresh and reused sets. `Support`
+            // is still the *device's* verdict: a device reporting the flag has
+            // answered both questions the code depends on. The Mac in CI
+            // reports neither flag and takes `NotOnThisDevice` through `gated`,
+            // which is the honest answer there.
             Capability::TimestampQuery => gated(
                 Features::TIMESTAMP_QUERY,
                 "this device reports no TIMESTAMP_QUERY, which takes asking for it on a \
