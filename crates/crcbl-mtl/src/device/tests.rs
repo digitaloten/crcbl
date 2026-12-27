@@ -1,5 +1,7 @@
 //! The device tests of the Metal backend.
 
+#[cfg(feature = "mtl-e2e")]
+mod autorelease_pools;
 mod caps;
 mod commands;
 mod handles;
