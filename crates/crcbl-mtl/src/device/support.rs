@@ -29,7 +29,10 @@ impl MetalDevice {
     ///
     /// Exhaustive with no wildcard arm, and `deny`-ed as such: a capability
     /// added to the enum must be answered here.
-    #[deny(clippy::wildcard_enum_match_arm)]
+    #[deny(
+        clippy::wildcard_enum_match_arm,
+        clippy::match_wildcard_for_single_variants
+    )]
     pub(super) fn supports_impl(&self, capability: Capability) -> Support {
         let has = self.inner.caps.features;
         let gated = |feature: Features, why: &'static str| -> Support {

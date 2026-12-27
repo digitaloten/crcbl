@@ -21,7 +21,10 @@ impl NullDevice {
     /// added to the enum has to be answered here as well as in the five GPU
     /// backends, because a recorder that silently accepted a command nothing
     /// implements would be the first place the rot could hide.
-    #[deny(clippy::wildcard_enum_match_arm)]
+    #[deny(
+        clippy::wildcard_enum_match_arm,
+        clippy::match_wildcard_for_single_variants
+    )]
     pub(super) fn supports_impl(&self, capability: Capability) -> Support {
         let has = self.caps.features;
         // One place the "the preset did not grant it" sentence is written, so
