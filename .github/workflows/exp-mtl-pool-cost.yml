@@ -1,0 +1,295 @@
+name: Exp Metal pool cost
+
+on:
+  push:
+    branches: [exp/mtl-pool-cost]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+  RUSTFLAGS: '-D warnings'
+
+jobs:
+  pool-cost:
+    runs-on: macos-15
+    timeout-minutes: 110
+    steps:
+      - name: Record job start
+        run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+      - id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: false
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+          shared-key: mtl-e2e
+      - id: nextest
+        uses: ./.github/actions/cargo-tool
+        with:
+          tool: cargo-nextest@0.9.146
+      - name: Build variants and time rounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          START="${JOB_START:-$(date +%s)}"
+          CPUS=$(sysctl -n hw.ncpu 2>/dev/null || getconf _NPROCESSORS_ONLN 2>/dev/null || echo unknown)
+          echo "CPUS=$CPUS"
+          ARCHIVES="$RUNNER_TEMP/exp-archives"
+          LOGS="$RUNNER_TEMP/exp-logs"
+          mkdir -p "$ARCHIVES" "$LOGS"
+          PR109_EXPECTED="a73a47b5f3d9ae4d1721efd32a255f3bc40fc912"
+          git fetch --no-tags --depth=1 origin refs/heads/fix/mtl-autorelease-pools-v7
+          PR109="$(git rev-parse FETCH_HEAD)"
+          if [ "$PR109" != "$PR109_EXPECTED" ]; then
+            echo "PR109 branch moved: $PR109, expected $PR109_EXPECTED" >&2
+            exit 1
+          fi
+          PATCH_FILE="$RUNNER_TEMP/narrow-command.patch"
+          cat > "$PATCH_FILE" <<'NARROW_PATCH'
+          diff --git a/crates/crcbl-mtl/src/command.rs b/crates/crcbl-mtl/src/command.rs
+          index 13b7323a4..f2765c86f 100644
+          --- a/crates/crcbl-mtl/src/command.rs
+          +++ b/crates/crcbl-mtl/src/command.rs
+          @@ -550,11 +550,11 @@ impl CommandEncoder for MetalCommandEncoder {
+               /// A group opened **inside a render pass** is one of the encoder's, and
+               /// becomes a recorded command like every other call the pass makes.
+               fn begin_debug_label(&mut self, label: &str) {
+          -        autoreleasepool(|_| self.begin_debug_label_impl(label));
+          +        self.begin_debug_label_impl(label);
+               }
+           
+               fn end_debug_label(&mut self) {
+          -        autoreleasepool(|_| self.end_debug_label_impl());
+          +        self.end_debug_label_impl();
+               }
+           
+               /// Inserts a zero-width marker.
+          @@ -564,7 +564,7 @@ impl CommandEncoder for MetalCommandEncoder {
+               /// to go and is dropped — which is what the seam permits for debug
+               /// instrumentation ("accepted and dropped … degrades, it does not break").
+               fn insert_debug_marker(&mut self, label: &str) {
+          -        autoreleasepool(|_| self.insert_debug_marker_impl(label));
+          +        self.insert_debug_marker_impl(label);
+               }
+           
+               // --- sync ---
+          @@ -729,7 +729,7 @@ impl CommandEncoder for MetalCommandEncoder {
+               /// This is legal outside a render pass, and the binding survives a pass
+               /// boundary the way Vulkan's does.
+               fn bind_index_buffer(&mut self, buffer: BufferHandle, offset: u64, format: IndexFormat) {
+          -        autoreleasepool(|_| self.bind_index_buffer_impl(buffer, offset, format))
+          +        self.bind_index_buffer_impl(buffer, offset, format)
+               }
+           
+               /// Sets one bind group's resources on the open encoder, whichever kind of
+          @@ -751,7 +751,7 @@ impl CommandEncoder for MetalCommandEncoder {
+                   dynamic_offsets: &[u32],
+                   layout: PipelineLayoutHandle,
+               ) {
+          -        autoreleasepool(|_| self.bind_group_impl(slot, group, dynamic_offsets, layout))
+          +        self.bind_group_impl(slot, group, dynamic_offsets, layout)
+               }
+           
+               /// Sends the push-constant block through `setBytes:length:atIndex:`, at the
+          @@ -779,7 +779,7 @@ impl CommandEncoder for MetalCommandEncoder {
+                   data: &[u8],
+                   layout: PipelineLayoutHandle,
+               ) {
+          -        autoreleasepool(|_| self.push_constants_impl(_stages, offset, data, layout))
+          +        self.push_constants_impl(_stages, offset, data, layout)
+               }
+           
+               // --- draws ---
+          @@ -811,19 +811,19 @@ impl CommandEncoder for MetalCommandEncoder {
+               }
+           
+               fn draw_indirect(&mut self, draw: &DrawIndirect) {
+          -        autoreleasepool(|_| self.draw_indirect_impl(draw))
+          +        self.draw_indirect_impl(draw)
+               }
+           
+               fn draw_indexed_indirect(&mut self, draw: &DrawIndirect) {
+          -        autoreleasepool(|_| self.draw_indexed_indirect_impl(draw))
+          +        self.draw_indexed_indirect_impl(draw)
+               }
+           
+               fn draw_indirect_count(&mut self, draw: &DrawIndirectCount) {
+          -        autoreleasepool(|_| self.draw_indirect_count_impl(draw))
+          +        self.draw_indirect_count_impl(draw)
+               }
+           
+               fn draw_indexed_indirect_count(&mut self, draw: &DrawIndirectCount) {
+          -        autoreleasepool(|_| self.draw_indexed_indirect_count_impl(draw))
+          +        self.draw_indexed_indirect_count_impl(draw)
+               }
+           
+               /// `drawMeshThreadgroups:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:`.
+          @@ -843,7 +843,7 @@ impl CommandEncoder for MetalCommandEncoder {
+               }
+           
+               fn draw_mesh_tasks_indirect(&mut self, draw: &DrawIndirect) {
+          -        autoreleasepool(|_| self.draw_mesh_tasks_indirect_impl(draw))
+          +        self.draw_mesh_tasks_indirect_impl(draw)
+               }
+           
+               // --- compute scope ---
+          @@ -857,15 +857,15 @@ impl CommandEncoder for MetalCommandEncoder {
+               }
+           
+               fn bind_compute_pipeline(&mut self, pipeline: ComputePipelineHandle) {
+          -        autoreleasepool(|_| self.bind_compute_pipeline_impl(pipeline))
+          +        self.bind_compute_pipeline_impl(pipeline)
+               }
+           
+               fn dispatch(&mut self, x: u32, y: u32, z: u32) {
+          -        autoreleasepool(|_| self.dispatch_impl(x, y, z))
+          +        self.dispatch_impl(x, y, z)
+               }
+           
+               fn dispatch_indirect(&mut self, args: BufferHandle, offset: u64) {
+          -        autoreleasepool(|_| self.dispatch_indirect_impl(args, offset))
+          +        self.dispatch_indirect_impl(args, offset)
+               }
+           
+               // --- queries ---
+          NARROW_PATCH
+          reset_src() {
+            git checkout HEAD -- crates/crcbl-mtl/src/command.rs crates/crcbl-mtl/src/device/seam.rs crates/crcbl-mtl/src/fault.rs crates/crcbl-mtl/src/instance.rs
+          }
+          prepare_variant() {
+            reset_src
+            case "$1" in
+              a_base) ;;
+              b_all)
+                git checkout "$PR109" -- crates/crcbl-mtl/src/command.rs crates/crcbl-mtl/src/device/seam.rs crates/crcbl-mtl/src/fault.rs crates/crcbl-mtl/src/instance.rs
+                ;;
+              c_encoder)
+                git checkout "$PR109" -- crates/crcbl-mtl/src/command.rs
+                ;;
+              d_rest)
+                git checkout "$PR109" -- crates/crcbl-mtl/src/device/seam.rs crates/crcbl-mtl/src/fault.rs crates/crcbl-mtl/src/instance.rs
+                ;;
+              e_narrow)
+                git checkout "$PR109" -- crates/crcbl-mtl/src/command.rs crates/crcbl-mtl/src/device/seam.rs crates/crcbl-mtl/src/fault.rs crates/crcbl-mtl/src/instance.rs
+                git apply "$PATCH_FILE"
+                ;;
+            esac
+          }
+          find_binary() {
+            local dir="$1" f
+            for f in $(ls -t "$dir"/debug/deps/render_e2e-* 2>/dev/null); do
+              case "$f" in *.d) continue ;; esac
+              if [ -x "$f" ]; then
+                printf '%s\n' "$f"
+                return 0
+              fi
+            done
+            return 1
+          }
+          build_variant() {
+            local name="$1" start end secs bin sha
+            prepare_variant "$name"
+            cargo clean -q -p crcbl-mtl -p crcbl
+            start=$(date +%s)
+            cargo nextest archive \
+              --locked -p crcbl --features render-e2e --test render_e2e \
+              --archive-file "$ARCHIVES/$name.tar.zst"
+            end=$(date +%s)
+            secs=$((end - start))
+            bin="$(find_binary "$PWD/target")"
+            sha=$(shasum -a 256 "$bin" | awk '{print $1}')
+            printf '%s\n' "$sha" > "$RUNNER_TEMP/exp-hash-$name"
+            printf 'BUILD variant=%s secs=%s bytes=%s sha256=%s\n' "$name" "$secs" "$(wc -c < "$bin" | tr -d ' ')" "$sha"
+          }
+          for v in a_base b_all c_encoder d_rest e_narrow; do
+            build_variant "$v"
+          done
+          reset_src
+          unique=$(for v in a_base b_all c_encoder d_rest e_narrow; do cat "$RUNNER_TEMP/exp-hash-$v"; done | sort -u | wc -l | tr -d ' ')
+          echo "BINARY_HASHES unique=$unique expected=5"
+          if [ "$unique" -ne 5 ]; then
+            echo "variant test binaries are not all different" >&2
+            exit 1
+          fi
+          perl -pi -e 's/terminate-after = 4/terminate-after = 8/g' .config/nextest.toml
+          if ! grep -q 'terminate-after = 8' .config/nextest.toml; then
+            echo "the temporary terminate-after = 8 was not applied" >&2
+            exit 1
+          fi
+          echo "CONFIG terminate-after=8 (job checkout only, measurement)"
+          FILTER='test(=grass_shells::the_levers_restyle_cards_and_shells_alike) | test(=probes::a_probe_behind_a_wall_reflects_nothing_through_it) | test(=grass_shells::shells_draw_strands_at_the_roots_a_card_field_leaves_open) | test(=reflections::every_reduced_march_still_reflects_the_pyramid_and_only_under_it) | test(=grass_shells::fins_fill_the_far_hillside_and_stand_nowhere_else)'
+          run_variant() {
+            local round="$1" variant="$2" log start end status
+            log="$LOGS/r${round}-${variant}.log"
+            start=$(date +%s)
+            export EXP_ROUND="$round"
+            export EXP_VARIANT="$variant"
+            set +e
+            env \
+              CRCBL_GPU=mtl \
+              MTL_DEBUG_LAYER=1 \
+              MTL_SHADER_VALIDATION=1 \
+              MTL_SHADER_VALIDATION_ENABLE_ERROR_REPORTING=1 \
+              MTL_SHADER_VALIDATION_REPORT_TO_STDERR=1 \
+              MTL_SHADER_VALIDATION_ABORT_ON_FAULT=1 \
+              MTL_DEBUG_LAYER_ERROR_MODE=assert \
+              MTL_DEBUG_LAYER_WARNING_MODE=assert \
+              cargo nextest run \
+                --archive-file "$ARCHIVES/$variant.tar.zst" \
+                --run-ignored all \
+                --no-tests fail \
+                --no-fail-fast \
+                --success-output immediate \
+                -E "$FILTER" 2>&1 | tee "$log" | perl -ne '
+                  BEGIN { $r = $ENV{EXP_ROUND}; $v = $ENV{EXP_VARIANT}; }
+                  s/(?:\x1b|\^\[)\[[0-9;]*[a-zA-Z]//g;
+                  print;
+                  if (/\b(PASS|FAIL|TIMEOUT|LEAK|ABORT|SKIP)\s+\[\s*([0-9]+(?:\.[0-9]+)?)s\]\s+\([^)]*\)\s+crcbl::render_e2e\s+(\S+)/) {
+                    my $status = $1 eq "PASS" ? 0 : 1;
+                    printf "RESULT round=%s variant=%s test=%s status=%s nextest_secs=%s\n", $r, $v, $3, $status, $2;
+                  }'
+            status=${PIPESTATUS[0]}
+            set -e
+            end=$(date +%s)
+            printf 'WALL round=%s variant=%s status=%s secs=%s\n' "$round" "$variant" "$status" "$((end - start))"
+            if [ "$status" -ne 0 ]; then
+              echo "---- tail of $log ----"
+              tail -n 40 "$log"
+            fi
+          }
+          round=1
+          STOP=0
+          while [ "$STOP" -eq 0 ]; do
+            elapsed=$(( $(date +%s) - START ))
+            if [ "$elapsed" -ge 6000 ]; then
+              printf 'STOP before round=%s elapsed=%s\n' "$round" "$elapsed"
+              break
+            fi
+            echo "ROUND $round start elapsed=$elapsed"
+            if [ $((round % 2)) -eq 1 ]; then
+              order=(a_base b_all c_encoder d_rest e_narrow)
+            else
+              order=(e_narrow d_rest c_encoder b_all a_base)
+            fi
+            for v in "${order[@]}"; do
+              elapsed=$(( $(date +%s) - START ))
+              if [ "$elapsed" -ge 6000 ]; then
+                printf 'STOP before round=%s variant=%s elapsed=%s\n' "$round" "$v" "$elapsed"
+                STOP=1
+                break
+              fi
+              run_variant "$round" "$v"
+            done
+            if [ "$STOP" -eq 1 ]; then
+              break
+            fi
+            echo "ROUND $round done elapsed=$(( $(date +%s) - START ))"
+            round=$((round + 1))
+          done
+          echo "DONE elapsed=$(( $(date +%s) - START )) rounds=$((round - 1))"
