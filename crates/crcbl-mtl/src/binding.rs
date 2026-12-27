@@ -171,6 +171,7 @@ use crate::device::{
     DeviceState,
     MetalDevice,
     Owned,
+    ResolvedBuffer,
     lookup,
     lookup_mut,
     owned,
@@ -821,7 +822,29 @@ fn resolve(
                 size,
             },
         ) => {
-            let (raw, length) = owner.buffer_raw_locked(state, buffer)?;
+            let ResolvedBuffer {
+                raw,
+                size: length,
+                location,
+            } = owner.buffer_raw_locked(state, buffer)?;
+            if matches!(
+                slot.kind,
+                BindingKind::StorageBuffer {
+                    read_only: false,
+                    ..
+                }
+            ) && !matches!(location, MemoryLocation::DeviceLocal)
+            {
+                return Err(HalError::InvalidDescriptor(format!(
+                    "binding {} is a writable storage buffer and was given a {location:?} buffer; \
+                     a buffer a shader writes must be MemoryLocation::DeviceLocal, because \
+                     D3D12's upload and readback heaps refuse \
+                     D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS at creation and pin the resource \
+                     to a state a shader cannot write from. Read-only storage bindings of a \
+                     host-visible buffer are unaffected",
+                    entry.binding
+                )));
+            }
             let alignment = buffer_offset_alignment(uniform, limits);
             if !offset.is_multiple_of(alignment) {
                 return Err(HalError::InvalidDescriptor(format!(

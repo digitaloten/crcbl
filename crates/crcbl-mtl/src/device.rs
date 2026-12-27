@@ -491,6 +491,13 @@ impl DeviceState {
     }
 }
 
+/// A buffer handle resolved to everything a binding or a copy needs from it.
+pub(crate) struct ResolvedBuffer {
+    pub(crate) raw: Retained<ProtocolObject<dyn MTLBuffer>>,
+    pub(crate) size: u64,
+    pub(crate) location: MemoryLocation,
+}
+
 /// An image handle resolved to everything a copy or a pass needs from it.
 pub(crate) struct ResolvedImage {
     pub(crate) raw: Retained<ProtocolObject<dyn MTLTexture>>,
