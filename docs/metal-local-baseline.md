@@ -152,7 +152,7 @@ CRCBL_GPU=mtl MTL_DEBUG_LAYER=1 MTL_SHADER_VALIDATION=1 \
 Results: 1,147 HAL/Metal/render/UI host tests; 375 engine tests; 72 offscreen
 Metal hardware tests; 28 HAL seam tests; and 59 strict renderer goldens passed.
 The PR branch was rechecked on upstream `bfab434a`; the broader mesh-frame suite
-also passed 93 tests with its current CI-style API logging settings (shader
+also passed 93 tests with its then-current CI-style API logging settings (shader
 validation unset). That is separate from mesh/task-shader hardware proof.
 Formatting, all-target/all-feature clippy, and documentation checks passed with
 warnings denied for the modified crates. All 45 committed MSL artifacts compiled
@@ -197,8 +197,9 @@ reporting and abort-on-fault enabled
 ([run 34463283160](https://github.com/digitaloten/crcbl/actions/runs/34463283160)).
 These extra shader settings matter: default shader fault handling can zero-fill
 an invalid read while the command buffer still completes successfully. The
-renderer gate now makes such findings fatal. The hardware harness retains its
-API logging mode because several probes deliberately end unused encoders.
+renderer gate now makes such findings fatal. The hardware harness now asserts
+API errors and keeps warnings on logging because several probes deliberately end
+unused encoders.
 
 The full macOS 15 job also exposed a separate native indirect-command-buffer
 failure: three hardware probes abort inside Apple's `IOGPUMetalResource`

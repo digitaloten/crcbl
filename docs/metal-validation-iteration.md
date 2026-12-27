@@ -36,7 +36,10 @@ change.
 
 Metal shader validation can recover from an invalid read by substituting zero;
 command-buffer completion alone does not prove a shader ran without findings.
-The strict renderer, mesh and forward gates explicitly set:
+Every Metal CI gate now sets API errors to `assert` and shader validation with
+`ABORT_ON_FAULT=1`; the renderer, mesh, forward, draw-generation, sprite,
+tiling, glTF, withheld-seam and Pages Metal-comparison steps also set warnings
+to `assert`:
 
 ```sh
 export CRCBL_GPU=mtl
@@ -49,12 +52,24 @@ export MTL_SHADER_VALIDATION_REPORT_TO_STDERR=1
 export MTL_SHADER_VALIDATION_ABORT_ON_FAULT=1
 ```
 
-The hardware harness also defaults all three shader reporting/termination
-settings to `1` and prints their values. It retains API `nslog` defaults because
-several device probes intentionally end empty encoders or test load-only passes.
-Those diagnostics are separate from the strict renderer gates. The device report
-checks validation-layer interposition and failed submissions; the runner
-enforces fatal shader findings.
+The seam suite keeps warnings on `nslog` because the layer warns about an
+encoder without a dispatch, a draw or a use, and those tests make such encoders
+on purpose or legally; its API errors still assert. The hardware harness
+defaults all three shader reporting/termination settings to `1` and prints their
+values; it defaults API errors to `assert` and warnings to `nslog` for the same
+intentional empty-encoder probes. The device report checks validation-layer
+interposition and failed submissions; the runner enforces fatal shader findings.
+
+The probe on an M3 Pro (2026-12-27) found all six strict-mode aborts were
+warnings about empty but legal encoders — compute `endEncoding` without a
+dispatch, render without a draw, blit without a use — and no API error appeared
+in any of the ten `ci.yml` Metal steps. The unused-binding warnings in the
+normal `nslog` run were not among the six aborts. `mtl-hw` passed 73 and stopped
+at 3 warnings, and `hal-seam` passed 29 and stopped at 3; with warnings on
+`nslog` all six passed. With warnings on `assert`, draw-gen (20/0), sprite
+(19/0), tiling (2/0), glTF (3/0) and the withheld seam (1/0) passed. The plan's
+earlier expectation that some `run-mtl-e2e.sh` probes must change first was
+therefore not needed, and the 2026-12-27 gate change touched no test or backend.
 
 ## Local verification
 
@@ -79,12 +94,11 @@ crates/crcbl/tests/run-mesh-e2e.sh --test-threads 1
 crates/crcbl/tests/run-forward-e2e.sh --test-threads 1
 ```
 
-For the hardware harness, use its API logging defaults or explicitly set both
-API violation modes to `nslog`, preserving fatal shader validation:
+The hardware harness now defaults API errors to `assert` and warnings to
+`nslog`, preserving fatal shader validation:
 
 ```sh
-MTL_DEBUG_LAYER_ERROR_MODE=nslog MTL_DEBUG_LAYER_WARNING_MODE=nslog \
-  crates/crcbl-mtl/tests/run-mtl-e2e.sh --no-fail-fast \
+crates/crcbl-mtl/tests/run-mtl-e2e.sh --no-fail-fast \
   -E 'not test(a_layer_swapchain_acquires_a_drawable_and_presents_it)'
 ```
 
@@ -95,6 +109,8 @@ not measure a throughput improvement or native window/presentation behavior.
 
 The updated hardware harness also passes 72/72 tests on the macOS 26 Apple
 Paravirtual device, with API logging and all fatal shader reporting defaults
+(that run predates the 2026-12-27 gate change, which made API errors assert;
+warnings stay on logging)
 ([job 102831154895](https://github.com/digitaloten/crcbl/actions/runs/34464924574/job/102831154895)).
 The captured test summary and harness report confirm the test count, validation
 interposition and zero failed submissions; this result is not inferred solely

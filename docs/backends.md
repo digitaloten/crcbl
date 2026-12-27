@@ -974,8 +974,8 @@ argument-table `set*` the compiled pipeline's own `isUsed` says it cannot read.
 bindings 1 to 5 in the same change. This is the record of what was measured,
 what was decided, and what is still owed to a device.
 
-**The finding.** CI's `mtl e2e (macos-latest)` log under
-`MTL_DEBUG_LAYER_WARNING_MODE=nslog` carries two warning classes from the mesh
+**The finding.** CI's `mtl e2e (macos-15)` log, when it ran with
+`MTL_DEBUG_LAYER_WARNING_MODE=nslog`, carries two warning classes from the mesh
 suite, and they are opposite halves of one question:
 
 - `Fragment Function(fragmentMain): missing Buffer binding at index 3/4/5`.
@@ -1052,11 +1052,11 @@ is what says the widened visibility moved no pixel.
 
 **What is owed to CI.** Everything about Metal itself. Nothing here executed a
 Metal call, `crcbl_mtl::binding`'s masked `apply` has never run, and the
-`crcbl-mtl` host suite does not compile it. The measurement that says whether
-this worked is the `mtl e2e (macos-latest)` job's warning counts under
-`MTL_DEBUG_LAYER_WARNING_MODE=nslog` — both classes should go to zero on a
-device whose reflection is faithful — and the `cargo test` in the macOS job is
-the only thing that runs `crcbl-mtl`'s new
+`crcbl-mtl` host suite does not compile it. The mesh step of
+`mtl e2e (macos-15)` now asserts API warnings, so a green run answers whether
+both classes are gone on a device whose reflection is faithful; it ran with
+`MTL_DEBUG_LAYER_WARNING_MODE=nslog` at this measurement. The `cargo test` in
+the macOS job is the only thing that runs `crcbl-mtl`'s new
 `the_forward_mesh_layout_flattens_onto_the_artifacts_argument_tables`, because
 `crate::binding` is `cfg(target_os = "macos")` and its tests are not host tests.
 
