@@ -29,11 +29,7 @@ None reproduced or fixed.
 - `run-dx12-e2e.sh` and `run-mtl-e2e.sh` only warn on objects alive at device
   teardown; `run-vk-e2e.sh` and the browser runner fail. The runners in
   `crates/crcbl/tests/` (render, seam, mesh and the rest) do not look for the
-  line on any backend, nor does CI's viewer step, which logs it on Vulkan: in
-  `apps/viewer/src/app.rs`,
-  `the_turntable_turns_until_someone_takes_hold_and_then_never_again` and
-  `the_cursor_is_an_open_hand_over_the_turntable_and_closes_on_a_drag` never
-  call `engine.finish`.
+  line on any backend.
 - `crcbl-webgpu`'s `js_mirror` is `cfg(test)`, so rustdoc checks none of its
   links.
 - Doc links across a feature seam are checked for a few crates only (CI's doc
