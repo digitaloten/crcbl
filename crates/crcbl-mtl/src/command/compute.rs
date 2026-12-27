@@ -152,7 +152,7 @@ impl MetalCommandEncoder {
         // `setComputePipelineState:` changes what the argument tables are read
         // as, so every group in force has to be reconsidered under the new
         // pipeline's mask — including one bound before any pipeline was, which
-        // the seam permits. See `RenderReplay`, whose argument this is.
+        // the seam permits. See `RenderArguments`, whose argument this is.
         self.compute_mask = mask;
         for (_, bindings, applied) in &mut self.compute_groups {
             if *applied == mask {
