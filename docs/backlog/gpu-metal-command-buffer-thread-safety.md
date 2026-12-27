@@ -7,9 +7,10 @@
 whose `status` and `error` are read under that lock and which other threads may
 call `status`, `error` or `encodeSignalEvent:value:` on. The lock is released
 because holding it across the wait would block the threads that submit and
-signal. (`wait_idle_impl`, the swapchain present path's local buffer before it
-is tracked, and test-only `fault::Validated::drain` also call it without the
-lock, on command buffers no other thread can reach.)
+signal. (`wait_idle_impl` and test-only `fault::Validated::drain` also call
+`waitUntilCompleted` without the lock, on command buffers no other thread can
+reach. The swapchain present path commits a fresh local buffer without the lock
+before `state.track` takes it, under the same local-buffer rule.)
 
 **Assumption:** neither Apple's documentation nor `objc2-metal` 0.3.2 states
 that `waitUntilCompleted` may run beside those calls from another thread.
