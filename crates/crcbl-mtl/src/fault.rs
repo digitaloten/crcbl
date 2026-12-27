@@ -227,7 +227,7 @@ pub(crate) const VALIDATION_ENV_VAR: &str = "CRCBL_MTL_VALIDATION";
 
 /// Whether a run that did not get the layer should fail.
 #[cfg(test)]
-fn validation_required() -> bool {
+pub(crate) fn validation_required() -> bool {
     validation_policy(env_flag(VALIDATION_ENV_VAR))
 }
 

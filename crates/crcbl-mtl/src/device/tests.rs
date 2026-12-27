@@ -11,6 +11,7 @@ mod raster;
 mod refusals;
 mod resources;
 mod submission;
+mod validation_gate;
 
 #[cfg(feature = "mtl-mesh-e2e")]
 mod native_mesh_proof;
