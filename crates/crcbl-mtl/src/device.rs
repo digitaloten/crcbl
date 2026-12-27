@@ -291,6 +291,12 @@ pub(crate) struct CommandBufferEntry {
     /// raise aborts the process, so a handle submitted twice has to be refused
     /// before it reaches the driver rather than after.
     pub(crate) committed: bool,
+    /// The query sets this recording named, retained so that submission can
+    /// move each live set's [`QuerySetEntry::last_submission`] to the last
+    /// naming command buffer of the submission. Matched by Metal object
+    /// address, as `crcbl-dx12` matches its heaps and `crcbl-vk` its query
+    /// pools.
+    pub(crate) query_sets: Vec<QuerySetRaw>,
 }
 
 /// A semaphore: an `MTLSharedEvent` for a timeline, a plain `MTLEvent` for a
@@ -363,6 +369,21 @@ pub(crate) enum QuerySetRaw {
     Counters(Retained<ProtocolObject<dyn MTLCounterSampleBuffer>>),
 }
 
+impl QuerySetRaw {
+    /// Whether two handles name the same Metal query-set object.
+    ///
+    /// Address equality is stable while either side retains the object, and
+    /// `crcbl-dx12` and `crcbl-vk` use the same identity for their heaps and
+    /// pools.
+    pub(crate) fn same_object(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Self::Visibility(left), Self::Visibility(right)) => core::ptr::eq(&**left, &**right),
+            (Self::Counters(left), Self::Counters(right)) => core::ptr::eq(&**left, &**right),
+            _ => false,
+        }
+    }
+}
+
 /// A query set: its Metal object, what it measures, and how many queries it
 /// holds.
 ///
@@ -380,6 +401,13 @@ struct QuerySetEntry {
     kind: QueryKind,
     raw: QuerySetRaw,
     count: u32,
+    /// The last command buffer that named this set, in commit order, or `None`
+    /// if none has.
+    ///
+    /// [`Device::query_results`] waits for this completion point; `crcbl-vk`
+    /// and `crcbl-dx12` keep a submission completion value under the same
+    /// field name.
+    last_submission: Option<Retained<ProtocolObject<dyn MTLCommandBuffer>>>,
 }
 
 /// A query set resolved to what an encoder needs: the object, the kind that
@@ -431,11 +459,12 @@ pub(crate) struct DeviceState {
     pub(crate) swapchains: Pool<crate::swapchain::SwapchainEntry>,
     /// The last command buffer of the most recent submission, retained.
     ///
-    /// This is the whole of this backend's completion tracking, and it is one
-    /// object rather than a queue because Metal's own ordering does the rest: a
-    /// command buffer completing implies every buffer committed before it has.
-    /// A readback clones it, so a later submission replacing it here does not
-    /// take the completion point out from under a request already in flight.
+    /// It is one object rather than a queue because Metal's own ordering does
+    /// the rest: a command buffer completing implies every buffer committed
+    /// before it has. A readback clones it, so a later submission replacing it
+    /// here does not take the completion point out from under a request already
+    /// in flight. Query sets and timeline semaphores track their own
+    /// completion points instead of sharing this field.
     last_submission: Option<Retained<ProtocolObject<dyn MTLCommandBuffer>>>,
     /// Every command buffer this device has committed and not yet seen finish.
     ///
@@ -591,12 +620,39 @@ pub(crate) struct DeviceInner {
 // Command encoding added two more unmarked kinds to `state`, and each is
 // covered by the same lock argument:
 //
-// * **`MTLCommandBuffer`**, in the command-buffer table and in
-//   `last_submission`. Every access — `commit`, `status`, `error`,
-//   `encodeSignalEvent:value:` — happens with the `Mutex` held, so no two
-//   threads touch one at once. A command buffer being *recorded* lives in
-//   `MetalCommandEncoder` instead and never enters this table until `finish`,
-//   and that type carries its own marker impl with its own argument.
+// * **`MTLCommandBuffer`** is held in the command-buffer table, in
+//   `DeviceState::last_submission`, in `in_flight`, in
+//   `SemaphoreEntry::signalling`, in `ReadbackWait::Submission` and in
+//   `QuerySetEntry::last_submission`. For those buffers every access —
+//   `commit`, `status`, `error` and `encodeSignalEvent:value:` — happens with
+//   the `Mutex` held, so no two threads touch one at once. `waitUntilCompleted`
+//   is the exception: `wait_semaphores_impl` and `wait_for_query_set` call it
+//   without the lock, on clones taken under it, because holding the lock would
+//   block the threads that submit and signal. A command buffer being *recorded*
+//   lives in `MetalCommandEncoder` instead and never enters this table until
+//   `finish`, and that type carries its own marker impl with its own argument.
+//   Fresh local buffers outside the state are a separate case: `wait_idle_impl`
+//   in `device/submit.rs` commits and waits on its own command buffer, the
+//   present path in `swapchain.rs` commits a local one before `state.track`
+//   takes it, and test-only `fault::Validated::drain` does the same. No other
+//   thread can reach one until it is tracked, so it needs no lock. Apple's
+//   archived Metal Programming Guide says "Only one CPU thread can access a
+//   command buffer at time"
+//   (<https://developer.apple.com/library/archive/documentation/Miscellaneous/Conceptual/MetalProgrammingGuide/Cmd-Submiss/Cmd-Submiss.html>),
+//   which speaks against calling `waitUntilCompleted` beside those calls from
+//   another thread; `objc2-metal` 0.3.2 marks `MTLCommandQueue`
+//   `NSObjectProtocol + Send + Sync` and `MTLCommandBuffer` only
+//   `NSObjectProtocol`. It is an assumption this crate already made in
+//   `wait_semaphores_impl`, and `wait_for_query_set` now shares it; see
+//   `docs/backlog/gpu-metal-command-buffer-thread-safety.md`.
+// * **`MTLCounterSampleBuffer`** is unmarked in `objc2-metal` too, like
+//   `MTLBuffer` and `MTLTexture`. It lives in the counter-sampled query-set
+//   entries; `resolveCounterRange:` runs with the `Mutex` held, as the
+//   visibility arm's `contents` copy does. A pass recording holds a retained
+//   clone in `PassSamples` and uses it on the encoder thread, which
+//   `MetalCommandEncoder`'s `&mut self` keeps to one thread; creation builds
+//   the object locally before inserting it into the state. Retain and release
+//   are atomic.
 // * **`MTLEvent`**, in the semaphore table. `MTLSharedEvent` inherits from
 //   `MTLEvent`, which `objc2-metal` declares `NSObjectProtocol + Send + Sync`
 //   upstream — so the events are not why this impl exists either; they are
@@ -629,9 +685,11 @@ pub(crate) struct DeviceInner {
 //   message send to an object the shell may still be constructing, and nothing
 //   here can know that it is not.
 //
-// Apple documents `MTLDevice` and the objects created from it as safe to use
-// from multiple threads; the two impls below narrow that to the accesses this
-// crate actually performs.
+// `objc2-metal` 0.3.2 declares `MTLDevice`, `MTLCommandQueue`,
+// `MTLDepthStencilState` and `MTLSamplerState` `NSObjectProtocol + Send + Sync`,
+// and leaves `MTLCommandBuffer`, `MTLBuffer`, `MTLTexture` and the Core
+// Animation objects unmarked. The two impls below rest on the `Mutex` above and
+// on the `waitUntilCompleted` assumption named in the command-buffer bullet.
 unsafe impl Send for DeviceInner {}
 // SAFETY: as above.
 unsafe impl Sync for DeviceInner {}
