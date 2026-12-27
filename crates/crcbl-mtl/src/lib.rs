@@ -99,39 +99,30 @@
 //! encoder keeps a shadow of the block because that selector replaces the whole
 //! argument rather than a range of it.
 //!
-//! What is still refused, with `what` naming what is missing: **query sets**,
-//! **indirect-count draws**, a **word-wide buffer fill**, a
-//! **variable-count bind group** and a **wait for a timeline value nothing has
-//! signalled**. The indirect count is not simply unwritten: it needs an
-//! `MTLIndirectCommandBuffer` filled by a compute pass that would have to run
-//! before the render encoder the call happens inside. See
-//! `crcbl_mtl::command`'s `indirect_count`.
-//!
 //! Nothing in this crate is a stub that reports success — a refused command
 //! recorded into an encoder *fails the encoder*, so `finish` hands back the
 //! refusal rather than a command buffer that submits and does nothing.
 //!
 //! # Which refusal a caller gets, and why the split is worth having
 //!
-//! Every one of the refusals above is
+//! Every refusal of an operation this backend cannot perform is
 //! [`HalError::Unsupported`](crcbl_hal::HalError::Unsupported), and the rule is
 //! the one [`Capability`](crcbl_hal::Capability) draws: this variant means **the
-//! operation is real and this backend cannot perform it**, whether because Metal
-//! has not got it (the byte-wide fill) or because a slice here has not built it
-//! (a counter-sampled query set). Both send a caller to the same place — take
-//! the fallback —
-//! which is why they share a variant, and
-//! `crcbl_mtl::instance::MetalInstance::unsupported` and `…::not_yet` are the
-//! two sentences that say which.
+//! operation is real and this backend cannot perform it**, whether because the
+//! device was not opened with the feature it needs, the seam has no verb that
+//! could reach it, or this backend cannot express the requested form. All send
+//! a caller to the same place — take the fallback — which is why they share a
+//! variant, and `what` names the missing part.
 //!
 //! What is deliberately **not** folded in is anything a caller can correct:
 //! a stale handle is [`InvalidHandle`](crcbl_hal::HalError::InvalidHandle), one
 //! from another device is [`ForeignObject`](crcbl_hal::HalError::ForeignObject),
 //! and a descriptor field that is out of range or self-inconsistent is
 //! [`InvalidDescriptor`](crcbl_hal::HalError::InvalidDescriptor) naming the
-//! field. A fill whose range runs past the buffer is the caller's arithmetic; a
-//! fill whose *value* has no Metal encoding is Metal's limit. Same call, two
-//! variants, and that is the distinction rather than an inconsistency.
+//! field. A read whose range runs past a set is the caller's arithmetic; a
+//! pipeline-statistics read is wider than the seam's one `u64` per query and is
+//! `Unsupported`. Same call, two variants, and that is the distinction rather
+//! than an inconsistency.
 //!
 //! # Barriers are encoder boundaries, not calls
 //!
@@ -316,8 +307,10 @@
 //!   came back when `crcbl-shaders` grew MSL declaring an argument buffer and
 //!   `crcbl_mtl::binding` grew the path that fills one — a table of
 //!   `MTLBuffer::gpuAddress` values, kept resident with `useResource:`. The
-//!   flag is now a device query rather than a constant: Tier 2 argument buffers
-//!   on a Metal 3 device, which is what those addresses need.
+//!   flag is now the system query `gpu_address_is_available` checks — macOS 13
+//!   is where `MTLBuffer::gpuAddress` arrives — because neither the `Metal3`
+//!   family nor argument-buffer Tier 2 is the question: CI's `Apple
+//!   Paravirtual device` answers false and `Tier1` and still serves the table.
 //!
 //! [`COMPUTE`](crcbl_hal::Features::COMPUTE) stays on and now means the whole
 //! of it: pipelines build, a pass opens an encoder, and both dispatches are

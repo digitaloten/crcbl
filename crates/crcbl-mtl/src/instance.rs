@@ -243,8 +243,8 @@ impl MetalInstance {
         })
     }
 
-    /// The refusal this backend hands back for a slice that has not arrived,
-    /// with `what` naming that slice.
+    /// The refusal this backend hands back for work it does not serve, with
+    /// `what` naming what it would need.
     ///
     /// One constructor rather than a literal per call site so every entry point
     /// refuses in the same voice, and so the reader can see at a glance which
@@ -253,16 +253,15 @@ impl MetalInstance {
         Self::unsupported(what)
     }
 
-    /// The refusal for something **Metal itself** has not got, with `what`
-    /// naming the API that is missing.
+    /// The refusal for a request this backend cannot serve, with `what` naming
+    /// the missing part.
     ///
-    /// The same variant as [`not_yet`](Self::not_yet) and a different sentence,
-    /// which is the split `Device::supports` already draws for this crate: "the
-    /// byte-wide fill is the API, and no slice will change it" is not "the mesh
-    /// slice is owed". Both are [`HalError::Unsupported`] because a caller does
-    /// the same thing with either — take the fallback — and neither is
+    /// The same variant and body as [`not_yet`](Self::not_yet): both return
+    /// [`HalError::Unsupported`] because a caller does the same thing with
+    /// either — take the fallback — and neither is
     /// [`HalError::InvalidDescriptor`], which is reserved for a descriptor field
-    /// the caller can correct.
+    /// the caller can correct. The two names only let each call site say which
+    /// kind of missing part it names.
     pub(crate) fn unsupported(what: &'static str) -> HalError {
         HalError::Unsupported {
             backend: BackendKind::Metal,
@@ -620,13 +619,13 @@ pub(crate) mod tests {
     /// state this slice was written to avoid.
     ///
     /// [`Features::DESCRIPTOR_INDEXING`] is asserted differently, because it is
-    /// the one flag here whose answer is the *device's*: `crcbl_mtl::adapter`
-    /// reports it for argument buffers at `MTLArgumentBuffersTier::Tier2` on an
-    /// `MTLGPUFamily::Metal3` device, and a lesser Mac is entitled to withhold
-    /// it. So what is pinned is the pairing — the flag and the
-    /// [`BindingModel`] derived from it must agree — which fails if the flag
-    /// stops being reported *or* if it is reported while the selector says
-    /// otherwise.
+    /// the one flag here whose answer comes from the system rather than the
+    /// device: `crcbl_mtl::adapter` reports it from `gpu_address_is_available`,
+    /// the macOS 13 check, since CI's Paravirtual device answers `Metal3 =
+    /// false` and `Tier1` and still serves the address table. The test prints
+    /// the flag and pins only that [`BindingModel`] agrees with
+    /// `caps.supports(DESCRIPTOR_INDEXING)`; a lesser Mac withholding it stays
+    /// green, and a model derived from anything else goes red.
     #[test]
     #[ignore = "needs a real Metal device; run tests/run-mtl-e2e.sh"]
     fn the_default_device_desc_opens_and_the_rest_degrades() {

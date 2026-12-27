@@ -340,7 +340,7 @@ struct Page<'a> {
 /// [`Bindless`](crcbl_hal::BindingModel::Bindless) — because a layer index
 /// needs nothing of a device where a descriptor array needs
 /// [`DESCRIPTOR_INDEXING`](crcbl_hal::Features::DESCRIPTOR_INDEXING), which
-/// `crcbl-mtl` withdraws.
+/// not every device reports.
 ///
 /// # A table over the kinds, each with an extent of its own
 ///

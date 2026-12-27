@@ -810,14 +810,13 @@ impl DeviceInner {
     }
 }
 
-/// The "not built yet" answer, in one place so the voice is
-/// uniform across the whole trait.
+/// The refusal for work this backend does not serve, in one place so the voice
+/// is uniform across the whole trait.
 fn not_yet(what: &'static str) -> HalError {
     crate::MetalInstance::not_yet(what)
 }
 
-/// The "Metal itself has not got this" answer — same variant as
-/// [`not_yet`], different sentence. See
+/// The other spelling of that [`HalError::Unsupported`] refusal; see
 /// [`MetalInstance::unsupported`](crate::MetalInstance::unsupported).
 fn unsupported(what: &'static str) -> HalError {
     crate::MetalInstance::unsupported(what)
