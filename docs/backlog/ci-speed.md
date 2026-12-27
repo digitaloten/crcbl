@@ -46,6 +46,15 @@ of 2026-12-27; no grouped run has been timed. Left:
   stays old until the next deploy. `deploy` should refuse a commit older than
   the live one; comparing with `main`'s tip would be wrong, since docs-only
   pushes move `main` without deploying.
+- **The repeated `[profile.ci]` overrides and `slow-timeout` may be unneeded.**
+  nextest's
+  [per-test-overrides page](https://nexte.st/docs/configuration/per-test-overrides/#override-precedence),
+  "Override precedence", says each setting is checked in the selected profile's
+  overrides, then those of the profiles it inherits from, and last in
+  `profile.default.overrides`, and every custom profile inherits from `default`.
+  `.config/nextest.toml` repeats the ci overrides and `slow-timeout` because its
+  comments say profiles do not inherit them; check each setting under
+  `--profile ci` before removing a copy.
 
 [Two calls](ci-speed-calls.md) wait on the owner. Ideas not taken:
 [CI notes](../ci.md).
