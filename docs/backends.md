@@ -1113,9 +1113,11 @@ side is a check in `web/tools/gpu-replay.mjs` that the decoded constant reaches
 D3D12's `the_depth_bias_constant_reaches_d3d12_whole` in
 `crates/crcbl-dx12/src/pipeline.rs` pins that nothing truncates any more — it
 runs in the sweep of CI's `windows` job, not on this machine, so it has been
-type-checked here and never executed. Metal's widening has no test at all;
-`crates/crcbl-mtl/src/pipeline.rs`'s `raster_state` is only type-checked, by the
-cross-target clippy pass.
+type-checked here and never executed. Metal's
+`the_depth_bias_constant_widens_to_the_f32_metal_takes` in
+`crates/crcbl-mtl/src/pipeline.rs` pins the widening, including exactness
+through 2^24, the rounding of `2^24 + 1`, and both `i32` endpoints. It is an
+ungated host test in the `macos` job's workspace nextest sweep.
 
 ### SHIPPED — `crcbl-mtl` stops re-binding what the encoder already holds
 
