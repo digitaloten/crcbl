@@ -623,20 +623,24 @@ pub(crate) struct DeviceInner {
 // * **`MTLCommandBuffer`** is held in the command-buffer table, in
 //   `DeviceState::last_submission`, in `in_flight`, in
 //   `SemaphoreEntry::signalling`, in `ReadbackWait::Submission` and in
-//   `QuerySetEntry::last_submission`. Every access to one of those —
+//   `QuerySetEntry::last_submission`. For those buffers every access —
 //   `commit`, `status`, `error` and `encodeSignalEvent:value:` — happens with
 //   the `Mutex` held, so no two threads touch one at once. `waitUntilCompleted`
-//   is the one exception: it is called without the lock in
-//   `wait_semaphores_impl` and in `wait_for_query_set`, on a clone taken under
-//   the lock, because holding the lock would block the threads that submit and
-//   signal. A command buffer being *recorded* lives in `MetalCommandEncoder`
-//   instead and never enters this table until `finish`, and that type carries
-//   its own marker impl with its own argument. Neither Apple's documentation
-//   nor `objc2-metal` 0.3.2 states that `waitUntilCompleted` may run beside
-//   those calls from another thread: `MTLCommandQueue` is marked
-//   `NSObjectProtocol + Send + Sync` there, `MTLCommandBuffer` is not. It is an
-//   assumption this crate already made in `wait_semaphores_impl`, and
-//   `wait_for_query_set` now shares it; see
+//   is the exception: `wait_semaphores_impl` and `wait_for_query_set` call it
+//   without the lock, on clones taken under it, because holding the lock would
+//   block the threads that submit and signal. A command buffer being *recorded*
+//   lives in `MetalCommandEncoder` instead and never enters this table until
+//   `finish`, and that type carries its own marker impl with its own argument.
+//   Fresh local buffers outside the state are a separate case: `wait_idle_impl`
+//   in `device/submit.rs` commits and waits on its own command buffer, the
+//   present path in `swapchain.rs` commits a local one before `state.track`
+//   takes it, and test-only `fault::Validated::drain` does the same. No other
+//   thread can reach one until it is tracked, so it needs no lock. Neither
+//   Apple's documentation nor `objc2-metal` 0.3.2 states that
+//   `waitUntilCompleted` may run beside those calls from another thread:
+//   `MTLCommandQueue` is marked `NSObjectProtocol + Send + Sync` there,
+//   `MTLCommandBuffer` is not. It is an assumption this crate already made in
+//   `wait_semaphores_impl`, and `wait_for_query_set` now shares it; see
 //   `docs/backlog/gpu-metal-command-buffer-thread-safety.md`.
 // * **`MTLEvent`**, in the semaphore table. `MTLSharedEvent` inherits from
 //   `MTLEvent`, which `objc2-metal` declares `NSObjectProtocol + Send + Sync`
