@@ -112,7 +112,7 @@ deletes its file and its line.
 - [Metal objects used across threads: the assumptions behind DeviceInner](gpu-metal-thread-safety-assumptions.md)
 - [Metal timeline waits time out after about five seconds](gpu-metal-semaphore-waits-time-out.md)
 - [Backend parity: the rows `REVIEWED_BLOCKERS` still lists](gpu-parity-blockers.md)
-- [Timestamp reads: what the dx12 and vk fixes left open](gpu-query-readback-gaps.md)
+- [Timestamp reads: what the dx12, vk and mtl fixes left open](gpu-query-readback-gaps.md)
 - [HAL seam: contracts that are unstated or that no test observes](gpu-seam-coverage-gaps.md)
 - [Seam decisions not built: usage, formats, clears, access and acquire](gpu-seam-decided-checks.md)
 - [A failed presenter open leaks its surface](gpu-shared-open-leaks-surface.md)

@@ -247,15 +247,15 @@ ms across the ten runs. Medians swung about 5 to 13 times between runs, passing
 runs included, and the top four tests overlapping did not separate pass from
 fail.
 
-At pull request #106's `7582beec8`, grass passed 20 of 20 alone and all five
-full mesh suites run one test at a time (`--test-threads 1`). Across those 25 runs, p50 was
-near 3.115–3.216 ms, far 1.045–1.069 ms and meadow 1.196–1.228 ms; frame p50 was
-4.72–4.82 ms near and 2.61–2.63 ms far, with p95 mostly within a few percent of
-p50 (worst 1.425 against 1.214). The occlusion price test was not rerun alone at
-pull request #106's `7582beec8`; it passed 24 of 24 alone on `4d20549c` and
-`f7628a86` earlier and passed the five serialized suites. Other GPU tests
-running at the same time therefore caused the grass failures and likely the
-occlusion failure.
+At pull request #106's `7582beec8`, grass passed 20 of 20 alone and passed all
+five full mesh suites run one test at a time (`--test-threads 1`). Across those
+25 runs, p50 was near 3.115–3.216 ms, far 1.045–1.069 ms and meadow 1.196–1.228
+ms; frame p50 was 4.72–4.82 ms near and 2.61–2.63 ms far, with p95 mostly within
+a few percent of p50 (worst 1.425 against 1.214). The occlusion price test was
+not rerun alone at pull request #106's `7582beec8`; it passed 24 of 24 alone on
+`4d20549c` and `f7628a86` earlier and passed the five serialized suites. Other
+GPU tests running at the same time therefore caused the grass failures and
+likely the occlusion failure.
 
 ## Metal autorelease pools — 2026-12-27
 

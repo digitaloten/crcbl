@@ -114,11 +114,11 @@ impl Device for MetalDevice {
             // buckets, so ordinary indirect draws avoid that extra GPU work.
             crcbl_hal::GeometryPath::IndirectCount => crcbl_hal::GeometryPath::IndirectPerBatch,
             // The mesh tail is reported and provable, but measured no faster
-            // than per-batch at 720p and 1080p on an M3 Pro, so the preference
-            // stays on the cheaper tail. The capability is not withheld — a
-            // caller can still select it exactly (the samples' `--force-geometry
-            // mesh-shader`), and `docs/metal-geometry-preference.md`
-            // carries the paired figures.
+            // than per-batch at 720p and 1080p, so the preference stays on the
+            // cheaper tail. The capability is not withheld — a caller can still
+            // select it exactly (the samples' `--force-geometry mesh-shader`),
+            // and `docs/metal-geometry-preference.md` carries the paired
+            // figures.
             crcbl_hal::GeometryPath::MeshShader => crcbl_hal::GeometryPath::IndirectPerBatch,
             path => path,
         }

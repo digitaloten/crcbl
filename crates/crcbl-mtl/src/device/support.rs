@@ -151,11 +151,12 @@ impl MetalDevice {
             // boundaries, GPU-side resolves, gated submissions and fresh and
             // reused sets; `docs/metal-local-baseline.md` records the evidence.
             // `query_results` waits for the last command buffer that named the
-            // set. `Support` is still the *device's* verdict: a device
-            // reporting the flag has answered both questions the code depends
-            // on. The Mac in CI reports neither flag and takes
-            // `NotOnThisDevice` through `gated`, which is the honest answer
-            // there.
+            // set, and `crcbl_hal::DIVERGENCES` keeps only the
+            // pipeline-statistics row for Metal. `Support` is still the
+            // *device's* verdict: a device reporting the flag has answered
+            // both questions the code depends on. The Mac in CI reports neither
+            // flag and takes `NotOnThisDevice` through `gated`, which is the
+            // honest answer there.
             Capability::TimestampQuery => gated(
                 Features::TIMESTAMP_QUERY,
                 "this device reports no TIMESTAMP_QUERY, which takes asking for it on a \
