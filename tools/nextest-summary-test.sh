@@ -228,12 +228,23 @@ LOG
     cat "${WORK}/leaks.log"
 } >"${WORK}/leaks-nul.log"
 
+# 10. A complete summary behind a NUL byte. GNU grep without `-a` reports no
+# test count for the whole log, hiding the summary; the gate must still read it.
+{
+    printf 'a test printed \000 this\n'
+    cat "${WORK}/complete.log"
+} >"${WORK}/complete-nul.log"
+
 # --- the cases, once per leg ------------------------------------------------
 
 run_cases() {
     run_summary "${WORK}/complete.log" "crcbl test"
     check "a complete run is accepted" 0 "$RC"
     check "a complete run reports its count" 15 "$COUNT"
+
+    run_summary "${WORK}/complete-nul.log" "crcbl test"
+    check "a complete run behind a NUL byte is accepted" 0 "$RC"
+    check "a complete run behind a NUL byte reports its count" 15 "$COUNT"
 
     run_summary "${WORK}/cancelled.log" "crcbl test"
     check "a cancelled run is rejected" 1 "$RC"
