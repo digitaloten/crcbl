@@ -197,8 +197,8 @@ The harness rules:
   and every bash harness that drives nextest sources it; the PowerShell
   harnesses dot-source `tools/nextest-summary.ps1`.
   `tools/nextest-summary-test.sh` feeds the guard each shape (complete,
-  cancelled, zero, absent, colour-wrapped, repeated), which an inline copy per
-  harness could not have had.
+  cancelled, zero, absent, colour-wrapped, repeated, behind a NUL byte), which
+  an inline copy per harness could not have had.
 - **A harness fails on objects left alive at device teardown.** The backends
   only log a warning for them, and a warning fails no test.
   `crcbl_nextest_teardown_leaks` in `tools/nextest-summary.sh` reads the log for
