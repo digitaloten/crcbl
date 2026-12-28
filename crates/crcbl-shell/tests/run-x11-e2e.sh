@@ -302,9 +302,16 @@ SANDBOX_BORDERLESS="${SCREEN%x*}"
 # The null backend has no such reporter, so this is a `vk` question and the grep
 # simply finds nothing on the other one.
 assert_nothing_left_alive() {
-    local log="$1" what="$2" leaks
-    leaks="$(grep -F 'object(s) still alive at device teardown' "$log" || true)"
-    [ -z "$leaks" ] && return 0
+    local log="$1" what="$2" leaks status=0
+    leaks="$(grep -aF 'object(s) still alive at device teardown' "$log")" || status=$?
+    if [ "$status" -gt 1 ]; then
+        echo "crcbl e2e: could not read ${log} for teardown leaks (grep exit ${status})" >&2
+        log_tail
+        exit 1
+    fi
+    if [ "$status" -eq 1 ]; then
+        return 0
+    fi
     echo "crcbl e2e: ${what} destroyed its device with objects still alive:" >&2
     while IFS= read -r line; do
         echo "               $line" >&2
