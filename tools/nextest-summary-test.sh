@@ -209,15 +209,24 @@ cat >"${WORK}/one.log" <<'LOG'
      Summary [   0.014s] 1 test run: 1 passed, 0 skipped
 LOG
 
-# 8. A teardown leak report, in the shape `crcbl-vk` and `crcbl-mtl` write when
-# a device destructor finds objects still alive. Two lines prove every match is
+# 8. A teardown leak report, in the shape `crcbl-vk` writes when a device
+# destructor finds objects still alive: the kinds, then the formats of any
+# images and views, then the deletion queue. Two lines prove every match is
 # printed rather than only whether one exists.
 cat >"${WORK}/leaks.log" <<'LOG'
     Starting 15 tests across 3 binaries
      Summary [   0.014s] 15 tests run: 15 passed, 0 skipped
-    [   0.0549s WARN  crcbl_vk::device::teardown] crcbl-vk: 2 object(s) still alive at device teardown (2 buffer)
-    [   0.1234s WARN  crcbl_vk::device::teardown] crcbl-vk: 1 object(s) still alive at device teardown (1 image)
+    [   0.0549s WARN  crcbl_vk::device::teardown] crcbl-vk: 2 object(s) still alive at device teardown (2 buffer), and 0 still parked in the deletion queue
+    [   0.1234s WARN  crcbl_vk::device::teardown] crcbl-vk: 1 object(s) still alive at device teardown (1 image, 1 image view; 1 image D32Float, 1 image view D32Float), and 3 still parked in the deletion queue
 LOG
+
+# 9. The same report behind a NUL byte, which a test can print. GNU grep then
+# takes the log for binary: without `-a` it matches, exits 0 and prints no
+# line, so a check that looks for text reads a leak as a clean run.
+{
+    printf 'a test printed \000 this\n'
+    cat "${WORK}/leaks.log"
+} >"${WORK}/leaks-nul.log"
 
 # --- the cases, once per leg ------------------------------------------------
 
@@ -283,7 +292,17 @@ check_contains "the leak message names the teardown report" \
 check_contains "every leak line is printed (first)" \
     "2 object(s) still alive at device teardown (2 buffer)" "$ERR"
 check_contains "every leak line is printed (second)" \
-    "1 object(s) still alive at device teardown (1 image)" "$ERR"
+    "1 object(s) still alive at device teardown (1 image, 1 image view; 1 image D32Float" "$ERR"
+
+run_leaks "${WORK}/leaks-nul.log"
+check "a teardown leak behind a NUL byte is rejected" 1 "$RC"
+check "a teardown leak behind a NUL byte writes no clean report" "" "$OUT"
+check_contains "a leak line behind a NUL byte is still printed" \
+    "2 object(s) still alive at device teardown (2 buffer)" "$ERR"
+
+line="the caller's own"
+run_leaks "${WORK}/leaks.log"
+check "the leak helper leaves the caller's variables alone" "the caller's own" "$line"
 
 run_leaks "${WORK}/missing.log"
 check "an unreadable leak log is rejected" 1 "$RC"
