@@ -147,18 +147,25 @@ crcbl_nextest_summary() {
 # already red without this; checking the summary first also keeps a zero-test
 # or cancelled run from reaching a clean leak report.
 #
-# The grep status is kept rather than masked with `|| true`: 0 is matching
-# lines, 1 is no matches, and anything above 1 is a read failure (a missing or
-# unreadable log) that must end red rather than look like a clean run.
+# **It can only see a line that was logged.** The line is a `warn!`, so a
+# `CRCBL_LOG` that drops warnings (`off` or `error`, whether for everything or
+# for the backend's own module) makes a leaking run look clean. The default,
+# `info`, lets it through.
+#
+# The verdict is grep's exit status: 0 is matching lines, 1 is no matches, and
+# anything above 1 is a read failure (a missing or unreadable log) that must
+# end red rather than look like a clean run. Whether text came out does not
+# decide it, because GNU grep takes a log with a NUL byte in it for binary and
+# can match without printing the line. `-a` is what keeps the lines printed.
 crcbl_nextest_teardown_leaks() {
     local plain="$1" label="$2"
-    local leaks status=0
-    leaks="$(grep -F 'object(s) still alive at device teardown' "$plain")" || status=$?
+    local leaks line status=0
+    leaks="$(grep -aF 'object(s) still alive at device teardown' "$plain")" || status=$?
     if [ "$status" -gt 1 ]; then
         echo "${label}: could not read ${plain} for teardown leaks (grep exit ${status})" >&2
         return 1
     fi
-    if [ -n "$leaks" ]; then
+    if [ "$status" -eq 0 ]; then
         echo "${label}: a device was destroyed with objects still alive:" >&2
         while IFS= read -r line; do
             echo "                $line" >&2
