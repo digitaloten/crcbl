@@ -258,7 +258,7 @@ deletes its file and its line.
 - [Coverage gates one workspace floor, not per-crate floors](ci-per-crate-coverage-floors.md)
 - [Scope PR CI runs to the jobs a change needs](ci-scope-pr-runs.md)
 - [Shared release actions: what is left to switch](ci-shared-release-actions.md)
-- [Teardown leaks: runs that do not look, and nits of the check](ci-teardown-leak-checks.md)
+- [Teardown leaks: runs that do not look](ci-teardown-leak-checks.md)
 - [CI's Vulkan layer no longer sees hazards between submissions](ci-vulkan-cross-submission-reach.md)
 - [Windows lavapipe compares no crcbl golden](ci-windows-lavapipe-goldens.md)
 - [Published crates: `crcbl new`'s dependency and missing READMEs](crates-io-follow-ups.md)
