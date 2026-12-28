@@ -19,3 +19,7 @@ checks and the package channels.
 - The Miri steps of the `nightly` job stay as they are: the shared `miri` action
   cannot save its cache on `main` only, which the 10 GB cache limit needs (the
   [web and CI splits](../plan/file-splits-web-and-ci.md) plan, C8, leaves them).
+- **Take `kryptic-sh/actions` v0.11.1**
+  (`f47631c2e0f019f28d65c517100402fb1df71e82`) in the change that prepares the
+  next release: its `crates-publish` waits out crates.io's rate limit (HTTP 429)
+  for up to 90 minutes. That helps only once the first item is done.

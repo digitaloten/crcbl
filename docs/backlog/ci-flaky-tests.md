@@ -113,3 +113,14 @@ Re-run only the failed job; treat a second failure on the same commit as real.
   #106's `195f57f8d`, it failed 3 and swung near 3.3–16.2 ms and far 1.1–14.9
   ms. Since #110 `.config/nextest.toml` runs these two and the other price tests
   alone; whether that ends the failures is still to be seen.
+- **Three price tests still run beside others:**
+  `shadow_tiles::a_demoted_rig_costs_no_more_in_the_shadow_pass_than_a_whole_cell_one`,
+  `shadow_tiles::a_budgeted_frame_costs_less_in_the_shadow_pass_than_an_unbudgeted_one`
+  and `shadow_cache::a_moving_camera_prices_the_shadow_pass` are not in the
+  price filter of `.config/nextest.toml`. They panic when fewer than 20 frames
+  are recorded, the reason #116 gives for keeping other tests in it. None has
+  failed that way as far as we know. Add them, or say in the filter's comment
+  why not. Two comments go with it: `area_light.rs`, on `forward_pass_prices`,
+  says other tests stay away while "a price test" runs, which holds only for
+  those the filter names, and `shadow_tiles.rs`, on `shadow_pass_prices`, gives
+  `area_light.rs`'s reason, which is now a different one.

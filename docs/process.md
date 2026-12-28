@@ -205,7 +205,7 @@ The harness rules:
   that line; call it once nextest has passed and its summary was accepted. It
   sees only what was logged, so a `CRCBL_LOG` that drops warnings blinds it. The
   runs that do not look yet are listed in
-  [CI gaps](backlog/ci-gaps-cron-apt-scripts.md).
+  [a backlog item](backlog/ci-teardown-leak-checks.md).
 - **A harness that drives no nextest guards on its own count.**
   `web/run-cross-backend-e2e.sh` refuses an empty scene list and fails when a
   scene produced no comparison: a run that silently did less work than it
