@@ -15,8 +15,8 @@
 # `crates/crcbl-shell/tests/run-wayland-e2e.sh` and `run-x11-e2e.sh`.
 #
 # Exits non-zero if there is no Vulkan loader, if no ICD is visible, if no tests
-# ran, if any test fails, or if the suite destroyed a device with objects still
-# alive.
+# ran, if any test fails, or if the suite or its headless sandbox destroyed a
+# device with objects still alive.
 #
 # WHAT A GREEN RUN HERE IS AND IS NOT EVIDENCE OF
 #   This script is what a developer runs to see what CI sees, so it has to say
@@ -394,7 +394,12 @@ if ! grep -q "30 frames" "$SANDBOX_LOG"; then
     rm -f "$SANDBOX_LOG"
     exit 1
 fi
-rm -f "$SANDBOX_LOG"
+crcbl_nextest_plain "$SANDBOX_LOG" "${SANDBOX_LOG}.plain"
+if ! crcbl_nextest_teardown_leaks "${SANDBOX_LOG}.plain" "crcbl vk e2e sandbox"; then
+    rm -f "$SANDBOX_LOG" "${SANDBOX_LOG}.plain"
+    exit 1
+fi
+rm -f "$SANDBOX_LOG" "${SANDBOX_LOG}.plain"
 echo "crcbl vk e2e: the sandbox presented 30 frames through the Vulkan backend"
 
 # And the null backend still works, on the same binary, selected at runtime.
