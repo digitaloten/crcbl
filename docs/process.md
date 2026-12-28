@@ -199,6 +199,13 @@ The harness rules:
   `tools/nextest-summary-test.sh` feeds the guard each shape (complete,
   cancelled, zero, absent, colour-wrapped, repeated), which an inline copy per
   harness could not have had.
+- **A harness fails on objects left alive at device teardown.** The backends
+  only log a warning for them, and a warning fails no test.
+  `crcbl_nextest_teardown_leaks` in `tools/nextest-summary.sh` reads the log for
+  that line; call it once nextest has passed and its summary was accepted. It
+  sees only what was logged, so a `CRCBL_LOG` that drops warnings blinds it. The
+  runs that do not look yet are listed in
+  [CI gaps](backlog/ci-gaps-cron-apt-scripts.md).
 - **A harness that drives no nextest guards on its own count.**
   `web/run-cross-backend-e2e.sh` refuses an empty scene list and fails when a
   scene produced no comparison: a run that silently did less work than it
