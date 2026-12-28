@@ -1,0 +1,207 @@
+name: Exp Metal pool memory
+
+# A measurement, not a gate: what the four calls that create shader modules and
+# pipelines leave alive on a thread without an autorelease pool.
+# `crates/crcbl-mtl/src/device/tests/pool_memory.rs` measures one cell a
+# process; this runs the matrix and prints one `MEM` line per reading.
+on:
+  push:
+    branches: [exp/mtl-pool-memory]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+  RUSTFLAGS: '-D warnings'
+
+jobs:
+  pool-memory:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - name: Record job start
+        run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+      - id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: false
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+          shared-key: mtl-e2e
+      - name: Build and measure every cell
+        shell: bash
+        run: |
+          set -euo pipefail
+          START="${JOB_START:-$(date +%s)}"
+          BUDGET_SECS=2700
+          REPEATS=3
+          # A cell stops its loop after this long and says CUT; a process that
+          # hangs is killed after CELL_KILL_SECS and counts as failed.
+          CELL_LOOP_SECS=40
+          CELL_KILL_SECS=180
+          LOGS="$RUNNER_TEMP/pool-memory-logs"
+          mkdir -p "$LOGS"
+          elapsed() { echo $(($(date +%s) - START)); }
+
+          echo "ENV commit=$(git rev-parse HEAD)" \
+            "macos=$(sw_vers -productVersion) build=$(sw_vers -buildVersion)" \
+            "model=$(sysctl -n hw.model) cpus=$(sysctl -n hw.ncpu)"
+
+          # The test binary's path, off cargo's own record of what it built.
+          build() {
+            cargo test --locked -p crcbl-mtl --features mtl-e2e --lib --no-run \
+              --message-format=json-render-diagnostics "$@" |
+              jq -r 'select(.reason == "compiler-artifact" and .profile.test
+                and .target.name == "crcbl_mtl") | .executable'
+          }
+          BIN_dev="$(build)"
+          BIN_release="$(build --release)"
+          for bin in "$BIN_dev" "$BIN_release"; do
+            if [ ! -x "$bin" ]; then
+              echo "no test binary at '$bin'" >&2
+              exit 1
+            fi
+          done
+          echo "BUILT elapsed=$(elapsed)"
+
+          FAILED=0
+          RAN=0
+          SKIPPED=0
+          # run_cell TEST LOG PROFILE KIND MODE VALIDATION DISTINCT REPEAT
+          run_cell() {
+            local test="$1" log="$2" profile="$3" kind="$4" mode="$5"
+            local validation="$6" distinct="$7" repeat="$8"
+            local bin="$BIN_dev" pools=off status
+            local cell="kind=$kind mode=$mode validation=$validation distinct=$distinct repeat=$repeat profile=$profile"
+            if [ "$profile" = release ]; then bin="$BIN_release"; fi
+            if [ "$mode" = call ]; then pools=on; fi
+            # What the `mtl-e2e` job in ci.yml sets for its renderer step.
+            local metal=(
+              MTL_DEBUG_LAYER=1
+              MTL_SHADER_VALIDATION=1
+              MTL_SHADER_VALIDATION_ENABLE_ERROR_REPORTING=1
+              MTL_SHADER_VALIDATION_REPORT_TO_STDERR=1
+              MTL_SHADER_VALIDATION_ABORT_ON_FAULT=1
+              MTL_DEBUG_LAYER_ERROR_MODE=assert
+              MTL_DEBUG_LAYER_WARNING_MODE=assert
+              CRCBL_MTL_VALIDATION=1
+              CRCBL_POOL_MEMORY_VALIDATION=on
+            )
+            if [ "$validation" = 0 ]; then
+              metal=(
+                MTL_DEBUG_LAYER=0
+                MTL_SHADER_VALIDATION=0
+                CRCBL_MTL_VALIDATION=0
+                CRCBL_POOL_MEMORY_VALIDATION=off
+              )
+            fi
+            local distinct_flag=off
+            if [ "$distinct" = 1 ]; then distinct_flag=on; fi
+            RAN=$((RAN + 1))
+            status=0
+            env "${metal[@]}" \
+              CRCBL_MTL_PIPELINE_POOLS="$pools" \
+              CRCBL_POOL_MEMORY_KIND="$kind" \
+              CRCBL_POOL_MEMORY_MODE="$mode" \
+              CRCBL_POOL_MEMORY_DISTINCT="$distinct_flag" \
+              CRCBL_POOL_MEMORY_REPEAT="$repeat" \
+              CRCBL_POOL_MEMORY_MAX_SECS="$CELL_LOOP_SECS" \
+              perl -e 'alarm shift; exec @ARGV or die "exec: $!"' "$CELL_KILL_SECS" \
+              "$bin" --ignored --exact --nocapture --test-threads=1 \
+              "device::tests::pool_memory::$test" > "$log" 2>&1 || status=$?
+            grep -E '^(CHECK|MEM|PATH|SKIP|CUT|CENSUS) ' "$log" || true
+            # A name that matches no test exits 0, so the cell has to have said
+            # that it ran, or why it could not.
+            if [ "$status" -eq 0 ] && ! grep -qE '^(PATH|SKIP) ' "$log"; then
+              status=no-result
+            fi
+            if [ "$status" != 0 ]; then
+              FAILED=$((FAILED + 1))
+              echo "FAILED $cell test=$test status=$status"
+              echo "---- tail of the cell's output ----"
+              tail -n 40 "$log"
+              echo "---- end ----"
+            fi
+          }
+
+          # Object classes left in the pool, counted from the runtime's lines
+          # `objc[pid]: [slot]  0xobject  Class` with an optional
+          # `autorelease count N`.
+          census() {
+            local profile="$1" kind="$2" mode="$3" validation="$4"
+            local log="$LOGS/census-$*.log"
+            log="${log// /-}"
+            run_cell pool_memory_census_of_autoreleased_objects_is_printed \
+              "$log" "$profile" "$kind" "$mode" "$validation" 0 0
+            grep -E 'releases pending' "$log" || true
+            awk -v cell="kind=$kind mode=$mode validation=$validation profile=$profile" '
+              /^CENSUS / { on = 1; next }
+              on && $1 ~ /^objc\[/ && $2 ~ /^\[0x/ && $3 ~ /^0x/ {
+                count = 1
+                for (i = 5; i < NF; i++) if ($i == "count") count = $(i + 1) + 0
+                classes[$4] += count
+                total += count
+              }
+              END {
+                for (class in classes)
+                  printf "OBJ %s class=%s count=%d\n", cell, class, classes[class]
+                printf "OBJ_TOTAL %s count=%d\n", cell, total
+              }' "$log" | sort
+            # The runtime's format is not a contract: show it as it is once.
+            if [ "$profile $kind $mode $validation" = "dev graphics none 0" ]; then
+              echo "---- the runtime's own lines, first 40 ----"
+              awk '/^CENSUS / { on = 1 } on' "$log" | head -n 40 || true
+              echo "---- end ----"
+            fi
+          }
+
+          KINDS="module graphics compute mesh"
+          for kind in $KINDS; do
+            census dev "$kind" none 0
+            census dev "$kind" none 1
+            census dev "$kind" call 0
+            census release "$kind" none 0
+          done
+          echo "CENSUS_DONE elapsed=$(elapsed)"
+
+          CELLS=()
+          for distinct in 0 1; do
+            for validation in 0 1; do
+              for kind in $KINDS; do
+                for mode in call none outer; do
+                  CELLS+=("dev $kind $mode $validation $distinct")
+                done
+              done
+            done
+          done
+          for kind in $KINDS; do
+            CELLS+=("release $kind none 0 0")
+          done
+          COUNT=${#CELLS[@]}
+          echo "PLAN cells_per_repeat=$COUNT repeats=$REPEATS"
+
+          for ((repeat = 1; repeat <= REPEATS; repeat++)); do
+            for ((i = 0; i < COUNT; i++)); do
+              # Every second repeat runs backwards.
+              at=$i
+              if ((repeat % 2 == 0)); then at=$((COUNT - 1 - i)); fi
+              read -r profile kind mode validation distinct <<< "${CELLS[at]}"
+              if [ "$(elapsed)" -ge "$BUDGET_SECS" ]; then
+                SKIPPED=$((SKIPPED + 1))
+                echo "NOT_RUN kind=$kind mode=$mode validation=$validation distinct=$distinct repeat=$repeat profile=$profile reason=budget"
+                continue
+              fi
+              run_cell pool_memory_of_repeated_creation_is_measured \
+                "$LOGS/r$repeat-$at.log" \
+                "$profile" "$kind" "$mode" "$validation" "$distinct" "$repeat"
+            done
+            echo "REPEAT_DONE repeat=$repeat elapsed=$(elapsed)"
+          done
+
+          echo "DONE elapsed=$(elapsed) processes=$RAN failed=$FAILED not_run=$SKIPPED"
+          if [ "$FAILED" -ne 0 ]; then exit 1; fi

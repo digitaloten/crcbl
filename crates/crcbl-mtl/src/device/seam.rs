@@ -1,7 +1,15 @@
 //! The HAL's `Device` contract as Metal keeps it, each long body in the
 //! module that owns it.
 
-use std::sync::Arc;
+#[cfg(test)]
+use std::sync::atomic::{
+    AtomicU64,
+    Ordering,
+};
+use std::sync::{
+    Arc,
+    LazyLock,
+};
 use std::time::Duration;
 
 use crcbl_hal::{
@@ -70,6 +78,39 @@ use crate::command::MetalCommandEncoder;
 use crate::handle::queue_handle;
 
 use super::MetalDevice;
+
+/// Measurement only: whether the four calls that create shader modules and
+/// pipelines open their pool. `CRCBL_MTL_PIPELINE_POOLS=off` takes it away;
+/// unset or `on` leaves the calls as they were.
+static PIPELINE_POOLS: LazyLock<bool> =
+    LazyLock::new(|| match std::env::var("CRCBL_MTL_PIPELINE_POOLS") {
+        Err(std::env::VarError::NotPresent) => true,
+        Ok(value) if value == "on" => true,
+        Ok(value) if value == "off" => false,
+        other => panic!("CRCBL_MTL_PIPELINE_POOLS must be `on` or `off`, not {other:?}"),
+    });
+
+/// How many of the four calls ran in their pool, so that a measurement can
+/// prove which path it took.
+#[cfg(test)]
+pub(super) static POOLED_CALLS: AtomicU64 = AtomicU64::new(0);
+/// How many of the four calls ran without it.
+#[cfg(test)]
+pub(super) static UNPOOLED_CALLS: AtomicU64 = AtomicU64::new(0);
+
+/// Runs one of the four creation calls in a pool of its own, unless
+/// [`PIPELINE_POOLS`] is off.
+fn pipeline_pool<R>(body: impl FnOnce() -> R) -> R {
+    if *PIPELINE_POOLS {
+        #[cfg(test)]
+        POOLED_CALLS.fetch_add(1, Ordering::Relaxed);
+        autoreleasepool(|_| body())
+    } else {
+        #[cfg(test)]
+        UNPOOLED_CALLS.fetch_add(1, Ordering::Relaxed);
+        body()
+    }
+}
 
 /// The lifetime rule for the autorelease pools this crate opens: every call
 /// that sends a Metal message runs in an [`autoreleasepool`] opened and closed
@@ -281,7 +322,7 @@ impl Device for MetalDevice {
         &self,
         desc: &ShaderModuleDesc<'_>,
     ) -> Result<ShaderModuleHandle, HalError> {
-        autoreleasepool(|_| self.create_shader_module_impl(desc))
+        pipeline_pool(|| self.create_shader_module_impl(desc))
     }
 
     fn destroy_shader_module(&self, module: ShaderModuleHandle) {
@@ -334,7 +375,7 @@ impl Device for MetalDevice {
         &self,
         desc: &GraphicsPipelineDesc<'_>,
     ) -> Result<GraphicsPipelineHandle, HalError> {
-        autoreleasepool(|_| self.create_graphics_pipeline_impl(desc))
+        pipeline_pool(|| self.create_graphics_pipeline_impl(desc))
     }
 
     /// Builds an `MTLMeshRenderPipelineDescriptor`; see `crcbl_mtl::pipeline`.
@@ -346,7 +387,7 @@ impl Device for MetalDevice {
         &self,
         desc: &crcbl_hal::MeshPipelineDesc<'_>,
     ) -> Result<GraphicsPipelineHandle, HalError> {
-        autoreleasepool(|_| self.create_mesh_pipeline_impl(desc))
+        pipeline_pool(|| self.create_mesh_pipeline_impl(desc))
     }
 
     fn destroy_graphics_pipeline(&self, pipeline: GraphicsPipelineHandle) {
@@ -357,7 +398,7 @@ impl Device for MetalDevice {
         &self,
         desc: &ComputePipelineDesc<'_>,
     ) -> Result<ComputePipelineHandle, HalError> {
-        autoreleasepool(|_| self.create_compute_pipeline_impl(desc))
+        pipeline_pool(|| self.create_compute_pipeline_impl(desc))
     }
 
     fn destroy_compute_pipeline(&self, pipeline: ComputePipelineHandle) {
