@@ -227,9 +227,14 @@ run_sample() {
     #
     # Zero lines, not a judgement call: a sample that must leave something alive
     # has to say so here deliberately rather than inside a warning nobody reads.
-    local leaks
-    leaks="$(grep -F 'object(s) still alive at device teardown' "$log" || true)"
-    if [ -n "$leaks" ]; then
+    local leaks status=0
+    leaks="$(grep -aF 'object(s) still alive at device teardown' "$log")" || status=$?
+    if [ "$status" -gt 1 ]; then
+        echo "crcbl e2e: could not read ${log} for teardown leaks (grep exit ${status})" >&2
+        log_tail
+        exit 1
+    fi
+    if [ "$status" -eq 0 ]; then
         echo "crcbl e2e: ${sample} destroyed its device with objects still alive:" >&2
         while IFS= read -r line; do
             echo "               $line" >&2

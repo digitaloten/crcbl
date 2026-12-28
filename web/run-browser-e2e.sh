@@ -1343,8 +1343,13 @@ fi
 # The expectation is zero lines, not a judgement call: a demo that stops through
 # its own button has torn down everything it built, so a line here names an
 # object the engine or the game stopped destroying.
-LEAKS="$(grep -F 'object(s) still alive at device teardown' "${OUTPUT}.plain" || true)"
-if [ -n "$LEAKS" ]; then
+LEAK_STATUS=0
+LEAKS="$(grep -aF 'object(s) still alive at device teardown' "${OUTPUT}.plain")" || LEAK_STATUS=$?
+if [ "$LEAK_STATUS" -gt 1 ]; then
+    echo "crcbl web e2e: could not read ${OUTPUT}.plain for teardown leaks (grep exit ${LEAK_STATUS})" >&2
+    exit 1
+fi
+if [ "$LEAK_STATUS" -eq 0 ]; then
     echo "crcbl web e2e: the command stream ended with objects still alive:" >&2
     while IFS= read -r line; do
         echo "                $line" >&2
