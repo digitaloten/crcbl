@@ -120,7 +120,4 @@ Re-run only the failed job; treat a second failure on the same commit as real.
   price filter of `.config/nextest.toml`. They panic when fewer than 20 frames
   are recorded, the reason #116 gives for keeping other tests in it. None has
   failed that way as far as we know. Add them, or say in the filter's comment
-  why not. Two comments go with it: `area_light.rs`, on `forward_pass_prices`,
-  says other tests stay away while "a price test" runs, which holds only for
-  those the filter names, and `shadow_tiles.rs`, on `shadow_pass_prices`, gives
-  `area_light.rs`'s reason, which is now a different one.
+  why not.

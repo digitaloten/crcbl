@@ -523,15 +523,16 @@ const PRICE_LIGHTS: usize = crcbl_shaders::light::CLUSTER_LIGHT_CAPACITY as usiz
 /// Each light set's forward-pass p50 and p95 in nanoseconds, in nanoseconds and
 /// in the order given.
 ///
-/// **The sets are rendered interleaved on one device, a frame each per turn, and
-/// that is the whole reason this takes a slice rather than being called three
-/// times.** `.config/nextest.toml` keeps the suite's other tests off the machine
-/// while a price test runs, but nothing else: a software rasteriser's "GPU" time
-/// is CPU time, so a run measured set after set reads whatever was on the
-/// machine during that set's turn. Measured that way on lavapipe, beside the
-/// rest of the suite, the sun alone came out at a 2.547 ms p50 with an 8.590 ms
-/// p95, dearer than the sixteen area lights that followed it. Interleaved, a
-/// burst of contention lands on every set alike and the comparison survives it.
+/// **The sets are rendered interleaved on one device, a frame each per turn,
+/// and that is the whole reason this takes a slice rather than being called
+/// three times.** `.config/nextest.toml` keeps the suite's other tests off the
+/// machine only while the price tests it names run, but nothing else: a
+/// software rasteriser's "GPU" time is CPU time, so a run measured set after
+/// set reads whatever was on the machine during that set's turn. Measured that
+/// way on lavapipe, beside the rest of the suite, the sun alone came out at a
+/// 2.547 ms p50 with an 8.590 ms p95, dearer than the sixteen area lights that
+/// followed it. Interleaved, a burst of contention lands on every set alike and
+/// the comparison survives it.
 ///
 /// [`PRICE_WARMUP`] turns are drawn before the first is recorded.
 ///

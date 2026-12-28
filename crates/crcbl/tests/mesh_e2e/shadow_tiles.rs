@@ -620,11 +620,12 @@ fn price_lights() -> Vec<Light> {
 /// side of the tile the first light was given at each.
 ///
 /// **One device, one renderer, one scene, and the camera alternating frame by
-/// frame** — `area_light.rs`'s interleaving, for its reason: the suite runs
-/// other tests beside this one, and two measurements taken in sequence are
-/// two measurements of two different machine loads. Measured back to back this
-/// pass read 0.037 ms for the whole-cell rig on its own and 0.014 ms for the
-/// same rig inside the suite, which is a spread wider than the effect. Alternate
+/// frame** — `area_light.rs`'s interleaving, for the reason that applies here:
+/// neither test that calls this helper is in the price filter, so the suite
+/// runs other tests beside them, and two measurements taken in sequence are two
+/// measurements of two different machine loads. Measured back to back this pass
+/// read 0.037 ms for the whole-cell rig on its own and 0.014 ms for the same
+/// rig inside the suite, which is a spread wider than the effect. Alternate
 /// them and whatever contention lands on one lands on the other.
 ///
 /// The two prices are [`None`] where the device reports no way to time a pass,
