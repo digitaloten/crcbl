@@ -1327,14 +1327,14 @@ if selected I; then
     fi
 fi
 
-# **The teardown leak report, read rather than left in the log**, spelled the
-# way `crates/crcbl-vk/tests/run-vk-e2e.sh` spells it and matching the same
-# literal. `crcbl-vk`, `crcbl-dx12` and `crcbl-mtl` each warn from their device's
-# destructor for every object a caller never destroyed; `crcbl-webgpu` has no
-# device teardown on the Rust side, so `Replayer#replay` warns from the browser
-# when the command stream ends — and a warning fails nothing, which is how the
-# four leaks the vk line found the afternoon it landed were found by a person
-# reading a job log.
+# **The teardown leak report, read rather than left in the log**, matching the
+# same literal as `crcbl_nextest_teardown_leaks` in `tools/nextest-summary.sh`,
+# which most native suites call. `crcbl-vk`, `crcbl-dx12` and `crcbl-mtl` each
+# warn from their device's destructor for every object a caller never
+# destroyed; `crcbl-webgpu` has no device teardown on the Rust side, so
+# `Replayer#replay` warns from the browser when the command stream ends — and a
+# warning fails nothing, which is how the four leaks the vk line found the
+# afternoon it landed were found by a person reading a job log.
 #
 # The lines come from the page's own console, which `web/tools/browser-e2e.mjs`
 # records and echoes onto its output above the page log it writes; they are not

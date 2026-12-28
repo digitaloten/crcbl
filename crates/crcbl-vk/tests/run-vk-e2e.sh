@@ -15,7 +15,8 @@
 # `crates/crcbl-shell/tests/run-wayland-e2e.sh` and `run-x11-e2e.sh`.
 #
 # Exits non-zero if there is no Vulkan loader, if no ICD is visible, if no tests
-# ran, or if any test fails.
+# ran, if any test fails, or if the suite destroyed a device with objects still
+# alive.
 #
 # WHAT A GREEN RUN HERE IS AND IS NOT EVIDENCE OF
 #   This script is what a developer runs to see what CI sees, so it has to say

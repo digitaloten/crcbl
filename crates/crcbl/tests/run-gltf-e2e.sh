@@ -16,8 +16,8 @@
 # # Its own script rather than a second `--test` in another runner
 #
 # The same shape `run-hal-seam-e2e.sh` and `run-tiling-e2e.sh` have: one runner
-# per test binary. Both of the checks below — nextest's own summary, and the
-# adapter line grepped out of the suite's output — are written against a single
+# per test binary. The checks below — nextest's own summary, and the adapter and
+# teardown lines grepped out of the suite's output — are written against a single
 # run's single summary, and folding a second `--test` into one of them would
 # leave one parse covering two runs.
 #
