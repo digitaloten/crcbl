@@ -120,4 +120,6 @@ Re-run only the failed job; treat a second failure on the same commit as real.
   price filter of `.config/nextest.toml`. They panic when fewer than 20 frames
   are recorded, the reason #116 gives for keeping other tests in it. None has
   failed that way as far as we know. Add them, or say in the filter's comment
-  why not.
+  why not. The comment on `shadow_pass_prices` in `shadow_tiles.rs` says that
+  its two tests are not in "the price filter": adding them makes it untrue, and
+  until then it should name the file.
