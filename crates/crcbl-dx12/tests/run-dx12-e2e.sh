@@ -50,8 +50,9 @@
 #     silently-skipped e2e job a known trap.
 #
 # Exits non-zero if this is not Windows, if the suite fails, if it ran no tests,
-# if it was cancelled part-way, if it never named the adapter it opened, or if
-# the adapter it named is not the one that was pinned.
+# if it was cancelled part-way, if it never named the adapter it opened, if the
+# adapter it named is not the one that was pinned, or if a device was destroyed
+# with objects still alive.
 #
 # # ENVIRONMENT
 #
@@ -326,3 +327,7 @@ case "$VALIDATION" in
 esac
 
 echo "crcbl dx12 e2e: $COUNTS tests ran against WARP"
+
+if ! crcbl_nextest_teardown_leaks "${LOG}.plain" "crcbl dx12 e2e"; then
+    exit 1
+fi
