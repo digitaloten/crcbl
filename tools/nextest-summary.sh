@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Reading nextest's summary line and its teardown-leak report, for every
-# harness that has to prove its suite ran and left nothing alive.
+# Reading nextest's summary line and the backends' teardown-leak report, for
+# every harness that has to prove its suite ran and left nothing alive.
 #
 # **Sourced, never run.** It defines functions and sets one variable in the
 # caller's shell, which is what each of the eight e2e harnesses did when they
