@@ -329,9 +329,9 @@
 //! backend no longer fails at all. The
 //! `the_default_device_desc_opens_and_the_rest_degrades` test is what keeps that
 //! from changing quietly: it asserts `DRAW_INDIRECT_COUNT` and
-//! `MULTI_DRAW_INDIRECT` rather than only the absent ones, and prints
-//! `DESCRIPTOR_INDEXING` because the device decides which binding model it
-//! gets.
+//! `MULTI_DRAW_INDIRECT` rather than only the absent ones, prints
+//! `DESCRIPTOR_INDEXING` — which the macOS version decides — and asserts that
+//! `BindingModel` agrees with it.
 //!
 //! The one bundled feature that is still purely an adapter question —
 //! [`BUFFER_DEVICE_ADDRESS`](crcbl_hal::Features::BUFFER_DEVICE_ADDRESS) — is

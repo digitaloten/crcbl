@@ -150,13 +150,13 @@ const WITHOUT_TIMESTAMP_QUERY: &str = "timestamp queries on a device without TIM
 /// one.
 ///
 /// The sibling of [`WITHOUT_TIMESTAMP_QUERY`], and **one term shorter on
-/// purpose**: this kind is gated on the counter set alone. Nothing in
-/// [`crcbl_hal::CommandEncoder`] can cause a statistics query to be *sampled* —
-/// [`PassTimestampWrites`](crcbl_hal::PassTimestampWrites) names timestamps and
-/// there is no other query verb — so no line of this crate asks
-/// `supportsCounterSampling:` on this kind's behalf, and gating it on an answer
-/// nothing reads would be a check that decides nothing. [`Device::supports`]
-/// says what the capability does and does not claim.
+/// purpose**: this kind is gated on the counter set alone. The seam's
+/// [`PassStatisticsWrites`](crcbl_hal::PassStatisticsWrites) exists, but
+/// `crcbl_mtl::command` refuses it with `crcbl_hal::NO_PIPELINE_STATISTICS`
+/// because this backend does not count a pass's work, so no line of this crate
+/// asks `supportsCounterSampling:` on this kind's behalf, and gating it on an
+/// answer nothing reads would be a check that decides nothing.
+/// [`Device::supports`] says what the capability does and does not claim.
 const WITHOUT_PIPELINE_STATISTICS_QUERY: &str =
     "pipeline-statistics queries on a device without PIPELINE_STATISTICS_QUERY";
 

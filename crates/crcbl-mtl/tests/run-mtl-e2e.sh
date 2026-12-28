@@ -68,8 +68,8 @@
 # `endEncoding` without a dispatch, a render pass without a draw, a blit encoder
 # without a use — so asserting warnings would turn a correct suite into aborts.
 # Their API errors still assert, and the strict renderer gates assert warnings
-# too; this file is the one place that explains why the hardware and seam suites
-# do not.
+# too; this file explains the empty-encoder cases, and the seam suite's
+# unused-binding case is named in `crates/crcbl/tests/hal_seam_e2e.rs`.
 #
 # # ENVIRONMENT
 #

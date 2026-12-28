@@ -379,14 +379,14 @@ impl Device for MetalDevice {
     /// `crate::adapter`'s `TIMESTAMP_SAMPLING_POINT` is the device question it
     /// rests on.
     ///
-    /// **Pipeline statistics: the pool exists and nothing can write it**, for
-    /// precisely the reason the occlusion kind cannot. `PassTimestampWrites`
-    /// names timestamps and the seam has no other query verb, so there is no
-    /// call a caller could record that would sample
-    /// `MTLCommonCounterSetStatistic`. What this kind can do is be created,
-    /// resolved into a buffer and destroyed; [`Device::supports`] claims that and
-    /// no more, and [`Device::query_results`] refuses it on the width — see
-    /// `device.rs`'s `STATISTICS_ARE_WIDER_THAN_A_U64`.
+    /// **Pipeline statistics: the pool exists and nothing can write it.** The
+    /// seam's [`PassStatisticsWrites`](crcbl_hal::PassStatisticsWrites) is
+    /// refused by `crcbl_mtl::command` with `crcbl_hal::NO_PIPELINE_STATISTICS`,
+    /// so nothing a caller records samples `MTLCommonCounterSetStatistic`. What
+    /// this kind can do is be created, resolved into a buffer and destroyed;
+    /// [`Device::supports`] claims that and no more, and
+    /// [`Device::query_results`] refuses it on the width — see `device.rs`'s
+    /// `STATISTICS_ARE_WIDER_THAN_A_U64`.
     ///
     /// # Which proofs exist
     ///

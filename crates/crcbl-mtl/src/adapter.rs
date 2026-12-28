@@ -16,7 +16,7 @@
 //! advertise only what this backend's calls make true — and states it the same
 //! way.
 //!
-//! The consequence is a short feature set and a lot of prose. The prose is the
+//! The consequence is a wide feature set and a lot of prose. The prose is the
 //! useful half: each flag below says what its answer rests on.
 //!
 //! # macOS floor

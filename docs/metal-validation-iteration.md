@@ -52,13 +52,14 @@ export MTL_SHADER_VALIDATION_REPORT_TO_STDERR=1
 export MTL_SHADER_VALIDATION_ABORT_ON_FAULT=1
 ```
 
-The seam suite keeps warnings on `nslog` for legal empty encoders; its API
-errors still assert. The hardware harness defaults all three shader
-reporting/termination settings to `1` and prints their values; it defaults API
-errors to `assert` and warnings to `nslog` for the same intentional
-empty-encoder probes. The `crates/crcbl-mtl/tests/run-mtl-e2e.sh` header
-explains why empty encoders are legal. The device report checks validation-layer
-interposition and failed submissions; the runner enforces fatal shader findings.
+The seam suite keeps warnings on `nslog` for legal empty encoders and unused
+bindings; its API errors still assert. The hardware harness defaults all three
+shader reporting/termination settings to `1` and prints their values; it
+defaults API errors to `assert` and warnings to `nslog`. The
+`crates/crcbl-mtl/tests/run-mtl-e2e.sh` header explains the empty-encoder cases,
+and `crates/crcbl/tests/hal_seam_e2e.rs` names the seam suite's unused-binding
+case. The device report checks validation-layer interposition and failed
+submissions; the runner enforces fatal shader findings.
 
 The probe on an M3 Pro (2026-12-27) found all six strict-mode aborts were
 warnings about empty but legal encoders — compute `endEncoding` without a
@@ -81,7 +82,7 @@ offscreen; the live drawable test was excluded.
 | Renderer goldens, strict API and shader validation      | 59 passed                             |
 | Mesh suite, strict API and shader validation            | 93 passed                             |
 | Forward suite, strict API and shader validation         | 37 passed                             |
-| Hardware suite, API logging and fatal shader validation | 72 passed                             |
+| Hardware suite, API `nslog` and fatal shader validation | 72 passed                             |
 | Metal host tests                                        | 115 passed, 62 hardware tests ignored |
 | Renderer host tests                                     | 595 passed                            |
 | Metal and renderer clippy, warnings denied              | Passed                                |
@@ -108,9 +109,9 @@ not measure a throughput improvement or native window/presentation behavior.
 ## Hosted verification
 
 The updated hardware harness also passes 72/72 tests on the macOS 26 Apple
-Paravirtual device, with API logging and all fatal shader reporting defaults
+Paravirtual device, with API `nslog` and all fatal shader reporting defaults
 (that run predates the 2026-12-27 gate change, which made API errors assert;
-warnings stay on logging)
+warnings stay on `nslog`)
 ([job 102831154895](https://github.com/digitaloten/crcbl/actions/runs/34464924574/job/102831154895)).
 The captured test summary and harness report confirm the test count, validation
 interposition and zero failed submissions; this result is not inferred solely

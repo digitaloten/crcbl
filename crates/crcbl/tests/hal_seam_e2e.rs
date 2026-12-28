@@ -1907,8 +1907,9 @@ fn a_compute_dispatch_writes_the_values_it_was_asked_for() {
     // The second arm the wgpu and dx12 copies carried and the Metal one did not.
     // On Metal this ends a compute encoder with no dispatch: the API layer warns
     // about the empty encoder and reports "unused binding in encoder" for buffers
-    // 0, 1 and 2. That is the second reason the seam suite keeps warnings on
-    // `nslog` (the first is in `run-mtl-e2e.sh`'s header).
+    // 0, 1 and 2. Those empty-encoder and unused-binding cases are why the seam
+    // suite keeps warnings on `nslog`; the header of `run-mtl-e2e.sh` explains
+    // the empty encoders shared with the hardware harness.
     let empty = probe.run(&headless, |_| {});
     assert!(
         empty.iter().all(|value| *value == PROBE_SENTINEL),
@@ -7352,11 +7353,13 @@ fn update_bind_group_dispatch(
 ///
 /// Both dispatches are separate command buffers, each submitted and waited on,
 /// with the rewrite in the gap. That is the only timing every backend agrees on,
-/// and it is agreement rather than caution: `crcbl-mtl`'s `binding` module states
-/// that "an update does not reach a command buffer that already bound the group"
-/// — the values are copied onto the encoder when `bind_group` runs — so on Metal
-/// a rewrite only ever shows up at the *next* bind, which is what the second
-/// submission is.
+/// and it is agreement rather than caution: `crcbl-mtl`'s `binding` module
+/// states that an update does not reach a command buffer that already bound
+/// the group's flat bindings — the values are copied onto the encoder when
+/// `bind_group` runs — while a bindless table's shared address buffer reaches
+/// a pending command buffer without its residency following. So on Metal a flat
+/// binding's rewrite only ever shows up at the *next* bind, which is what the
+/// second submission is.
 ///
 /// What the seam says is narrower than what a caller needs, and the gap is worth
 /// naming rather than working around silently.

@@ -2015,8 +2015,8 @@ jobs:
       # all hardware probes on macOS 26, where the full suite passes; the
       # renderer suites (`mtl-e2e`) use macOS 15 for working texture shader
       # validation. The hardware harness asserts API errors and keeps API
-      # warnings on nslog for intentional empty-encoder probes; shader
-      # validation and its fatal reporting remain enabled by the harness.
+      # warnings on nslog, as its header explains; shader validation and its
+      # fatal reporting remain enabled by the harness.
       #
       # **The drawable test runs here too.** Its `CAMetalLayer` is detached —
       # never in a window, never on a screen — so it needs a live window server
@@ -2046,9 +2046,9 @@ jobs:
     #
     # Every Metal suite step below asserts API errors and runs shader
     # validation with `ABORT_ON_FAULT=1`; all except the HAL seam suite also
-    # assert API warnings. The seam suite keeps warnings on `nslog`; the header
-    # of `crates/crcbl-mtl/tests/run-mtl-e2e.sh` explains why empty encoders are
-    # legal.
+    # assert API warnings. The seam suite keeps warnings on `nslog`: the header
+    # of `crates/crcbl-mtl/tests/run-mtl-e2e.sh` explains the empty-encoder cases
+    # and `crates/crcbl/tests/hal_seam_e2e.rs` the unused-binding case.
     timeout-minutes: 110
     steps:
       - id: checkout
