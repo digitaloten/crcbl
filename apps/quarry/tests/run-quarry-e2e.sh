@@ -140,3 +140,7 @@ if ! grep -qF 'crcbl quarry e2e: cut drew ' "${LOG}.plain"; then
     echo "  above while proving nothing about this backend." >&2
     exit 1
 fi
+
+if ! crcbl_nextest_teardown_leaks "${LOG}.plain" "crcbl quarry e2e"; then
+    exit 1
+fi

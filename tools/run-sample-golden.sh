@@ -89,7 +89,8 @@ crcbl_sample_golden_cleanup() {
 # Runs `<package>`'s `golden` suite and makes every check the nine harnesses
 # made: the backend was named, the validation layer was loaded and said
 # nothing, nextest ran a complete suite of at least one test, and the suite
-# printed which adapter it drew on.
+# printed which adapter it drew on. It also refuses a log that says a device was
+# destroyed with objects still alive.
 #
 # The label every message carries is `<package> golden`, which is what all nine
 # already used and what their goldens' own `eprintln!`s are prefixed with.
@@ -195,4 +196,8 @@ NOBACKEND
         exit 1
     fi
     echo "${label}: ${adapter#*"${label}": }"
+
+    if ! crcbl_nextest_teardown_leaks "$CRCBL_SAMPLE_GOLDEN_LOG" "$label"; then
+        exit 1
+    fi
 }
