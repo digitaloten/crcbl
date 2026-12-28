@@ -2,7 +2,7 @@ name: Exp Metal pool cost
 
 on:
   push:
-    branches: [exp/mtl-pool-cost]
+    branches: [exp/mtl-pool-cost-2]
 
 permissions:
   contents: read
@@ -50,134 +50,55 @@ jobs:
             echo "PR109 branch moved: $PR109, expected $PR109_EXPECTED" >&2
             exit 1
           fi
-          PATCH_FILE="$RUNNER_TEMP/narrow-command.patch"
-          cat > "$PATCH_FILE" <<'NARROW_PATCH'
-          diff --git a/crates/crcbl-mtl/src/command.rs b/crates/crcbl-mtl/src/command.rs
-          index 13b7323a4..f2765c86f 100644
-          --- a/crates/crcbl-mtl/src/command.rs
-          +++ b/crates/crcbl-mtl/src/command.rs
-          @@ -550,11 +550,11 @@ impl CommandEncoder for MetalCommandEncoder {
-               /// A group opened **inside a render pass** is one of the encoder's, and
-               /// becomes a recorded command like every other call the pass makes.
-               fn begin_debug_label(&mut self, label: &str) {
-          -        autoreleasepool(|_| self.begin_debug_label_impl(label));
-          +        self.begin_debug_label_impl(label);
-               }
-           
-               fn end_debug_label(&mut self) {
-          -        autoreleasepool(|_| self.end_debug_label_impl());
-          +        self.end_debug_label_impl();
-               }
-           
-               /// Inserts a zero-width marker.
-          @@ -564,7 +564,7 @@ impl CommandEncoder for MetalCommandEncoder {
-               /// to go and is dropped — which is what the seam permits for debug
-               /// instrumentation ("accepted and dropped … degrades, it does not break").
-               fn insert_debug_marker(&mut self, label: &str) {
-          -        autoreleasepool(|_| self.insert_debug_marker_impl(label));
-          +        self.insert_debug_marker_impl(label);
-               }
-           
-               // --- sync ---
-          @@ -729,7 +729,7 @@ impl CommandEncoder for MetalCommandEncoder {
-               /// This is legal outside a render pass, and the binding survives a pass
-               /// boundary the way Vulkan's does.
-               fn bind_index_buffer(&mut self, buffer: BufferHandle, offset: u64, format: IndexFormat) {
-          -        autoreleasepool(|_| self.bind_index_buffer_impl(buffer, offset, format))
-          +        self.bind_index_buffer_impl(buffer, offset, format)
-               }
-           
-               /// Sets one bind group's resources on the open encoder, whichever kind of
-          @@ -751,7 +751,7 @@ impl CommandEncoder for MetalCommandEncoder {
-                   dynamic_offsets: &[u32],
-                   layout: PipelineLayoutHandle,
-               ) {
-          -        autoreleasepool(|_| self.bind_group_impl(slot, group, dynamic_offsets, layout))
-          +        self.bind_group_impl(slot, group, dynamic_offsets, layout)
-               }
-           
-               /// Sends the push-constant block through `setBytes:length:atIndex:`, at the
-          @@ -779,7 +779,7 @@ impl CommandEncoder for MetalCommandEncoder {
-                   data: &[u8],
-                   layout: PipelineLayoutHandle,
-               ) {
-          -        autoreleasepool(|_| self.push_constants_impl(_stages, offset, data, layout))
-          +        self.push_constants_impl(_stages, offset, data, layout)
-               }
-           
-               // --- draws ---
-          @@ -811,19 +811,19 @@ impl CommandEncoder for MetalCommandEncoder {
-               }
-           
-               fn draw_indirect(&mut self, draw: &DrawIndirect) {
-          -        autoreleasepool(|_| self.draw_indirect_impl(draw))
-          +        self.draw_indirect_impl(draw)
-               }
-           
-               fn draw_indexed_indirect(&mut self, draw: &DrawIndirect) {
-          -        autoreleasepool(|_| self.draw_indexed_indirect_impl(draw))
-          +        self.draw_indexed_indirect_impl(draw)
-               }
-           
-               fn draw_indirect_count(&mut self, draw: &DrawIndirectCount) {
-          -        autoreleasepool(|_| self.draw_indirect_count_impl(draw))
-          +        self.draw_indirect_count_impl(draw)
-               }
-           
-               fn draw_indexed_indirect_count(&mut self, draw: &DrawIndirectCount) {
-          -        autoreleasepool(|_| self.draw_indexed_indirect_count_impl(draw))
-          +        self.draw_indexed_indirect_count_impl(draw)
-               }
-           
-               /// `drawMeshThreadgroups:threadsPerObjectThreadgroup:threadsPerMeshThreadgroup:`.
-          @@ -843,7 +843,7 @@ impl CommandEncoder for MetalCommandEncoder {
-               }
-           
-               fn draw_mesh_tasks_indirect(&mut self, draw: &DrawIndirect) {
-          -        autoreleasepool(|_| self.draw_mesh_tasks_indirect_impl(draw))
-          +        self.draw_mesh_tasks_indirect_impl(draw)
-               }
-           
-               // --- compute scope ---
-          @@ -857,15 +857,15 @@ impl CommandEncoder for MetalCommandEncoder {
-               }
-           
-               fn bind_compute_pipeline(&mut self, pipeline: ComputePipelineHandle) {
-          -        autoreleasepool(|_| self.bind_compute_pipeline_impl(pipeline))
-          +        self.bind_compute_pipeline_impl(pipeline)
-               }
-           
-               fn dispatch(&mut self, x: u32, y: u32, z: u32) {
-          -        autoreleasepool(|_| self.dispatch_impl(x, y, z))
-          +        self.dispatch_impl(x, y, z)
-               }
-           
-               fn dispatch_indirect(&mut self, args: BufferHandle, offset: u64) {
-          -        autoreleasepool(|_| self.dispatch_indirect_impl(args, offset))
-          +        self.dispatch_indirect_impl(args, offset)
-               }
-           
-               // --- queries ---
-          NARROW_PATCH
+          UNPOOL="$RUNNER_TEMP/unpool.py"
+          cat > "$UNPOOL" <<'UNPOOL_PY'
+          import re, sys
+          path = "crates/crcbl-mtl/src/device/seam.rs"
+          text = open(path).read()
+          for name in sys.argv[1:]:
+              if name == "create_command_encoder":
+                  old = "autoreleasepool(|_| Box::new(MetalCommandEncoder::new(Arc::clone(&self.inner), desc)))"
+                  new = "Box::new(MetalCommandEncoder::new(Arc::clone(&self.inner), desc))"
+                  assert text.count(old) == 1, name
+                  text = text.replace(old, new)
+                  continue
+              text, count = re.subn(
+                  r"autoreleasepool\(\|_\| (self\." + name + r"_impl\([^()]*\))\)", r"\1", text)
+              assert count == 1, (name, count)
+          open(path, "w").write(text)
+          UNPOOL_PY
           reset_src() {
             git checkout HEAD -- crates/crcbl-mtl/src/command.rs crates/crcbl-mtl/src/device/seam.rs crates/crcbl-mtl/src/fault.rs crates/crcbl-mtl/src/instance.rs
+          }
+          PIPELINES="create_shader_module create_graphics_pipeline create_mesh_pipeline create_compute_pipeline"
+          SUBMITS="submit wait_idle wait_semaphores poll_readback create_command_encoder"
+          take() {
+            local f
+            for f in "$@"; do
+              git checkout "$PR109" -- "crates/crcbl-mtl/src/$f"
+            done
           }
           prepare_variant() {
             reset_src
             case "$1" in
               a_base) ;;
-              b_all)
-                git checkout "$PR109" -- crates/crcbl-mtl/src/command.rs crates/crcbl-mtl/src/device/seam.rs crates/crcbl-mtl/src/fault.rs crates/crcbl-mtl/src/instance.rs
-                ;;
-              c_encoder)
-                git checkout "$PR109" -- crates/crcbl-mtl/src/command.rs
-                ;;
               d_rest)
-                git checkout "$PR109" -- crates/crcbl-mtl/src/device/seam.rs crates/crcbl-mtl/src/fault.rs crates/crcbl-mtl/src/instance.rs
+                take device/seam.rs fault.rs instance.rs
                 ;;
-              e_narrow)
-                git checkout "$PR109" -- crates/crcbl-mtl/src/command.rs crates/crcbl-mtl/src/device/seam.rs crates/crcbl-mtl/src/fault.rs crates/crcbl-mtl/src/instance.rs
-                git apply "$PATCH_FILE"
+              f_no_open)
+                take device/seam.rs fault.rs
+                ;;
+              g_no_pipelines)
+                take device/seam.rs fault.rs instance.rs
+                python3 "$UNPOOL" $PIPELINES
+                ;;
+              h_no_open_no_pipelines)
+                take device/seam.rs fault.rs
+                python3 "$UNPOOL" $PIPELINES
+                ;;
+              i_no_submit)
+                take device/seam.rs instance.rs
+                python3 "$UNPOOL" $SUBMITS
                 ;;
             esac
           }
@@ -207,13 +128,13 @@ jobs:
             printf '%s\n' "$sha" > "$RUNNER_TEMP/exp-hash-$name"
             printf 'BUILD variant=%s secs=%s bytes=%s sha256=%s\n' "$name" "$secs" "$(wc -c < "$bin" | tr -d ' ')" "$sha"
           }
-          for v in a_base b_all c_encoder d_rest e_narrow; do
+          for v in a_base d_rest f_no_open g_no_pipelines h_no_open_no_pipelines i_no_submit; do
             build_variant "$v"
           done
           reset_src
-          unique=$(for v in a_base b_all c_encoder d_rest e_narrow; do cat "$RUNNER_TEMP/exp-hash-$v"; done | sort -u | wc -l | tr -d ' ')
-          echo "BINARY_HASHES unique=$unique expected=5"
-          if [ "$unique" -ne 5 ]; then
+          unique=$(for v in a_base d_rest f_no_open g_no_pipelines h_no_open_no_pipelines i_no_submit; do cat "$RUNNER_TEMP/exp-hash-$v"; done | sort -u | wc -l | tr -d ' ')
+          echo "BINARY_HASHES unique=$unique expected=6"
+          if [ "$unique" -ne 6 ]; then
             echo "variant test binaries are not all different" >&2
             exit 1
           fi
@@ -273,9 +194,9 @@ jobs:
             fi
             echo "ROUND $round start elapsed=$elapsed"
             if [ $((round % 2)) -eq 1 ]; then
-              order=(a_base b_all c_encoder d_rest e_narrow)
+              order=(a_base d_rest f_no_open g_no_pipelines h_no_open_no_pipelines i_no_submit)
             else
-              order=(e_narrow d_rest c_encoder b_all a_base)
+              order=(i_no_submit h_no_open_no_pipelines g_no_pipelines f_no_open d_rest a_base)
             fi
             for v in "${order[@]}"; do
               elapsed=$(( $(date +%s) - START ))
