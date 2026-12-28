@@ -14,8 +14,9 @@
 # the suite on; the file's module docs say what it asserts and with what.
 #
 # Exits non-zero if this is not Windows, if the suite fails, if it ran no tests
-# or was cancelled part-way, if it never named the adapter it presented on, or
-# if that adapter is not the one that was pinned.
+# or was cancelled part-way, if it never named the adapter it presented on, if
+# that adapter is not the one that was pinned, or if a device was destroyed with
+# objects still alive.
 #
 # # ENVIRONMENT
 #

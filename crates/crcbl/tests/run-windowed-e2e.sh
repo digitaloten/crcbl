@@ -24,8 +24,8 @@
 #
 # Exits non-zero if Xvfb will not start, if the display does not answer before
 # the deadline, if no tests ran, if the suite never named the adapter it
-# presented on, or if any test fails. On Linux the server log tail goes out on
-# every failure path.
+# presented on, if any test fails, or if a device was destroyed with objects
+# still alive. On Linux the server log tail goes out on every failure path.
 #
 # # Why X11, and why a window manager changes nothing here
 #
@@ -134,6 +134,7 @@ else
     echo "crcbl windowed e2e: no Vulkan loader; skipping the windowed swapchain pass" >&2
     if [ -n "${CI:-}" ]; then
         echo "crcbl windowed e2e: ...and this is CI, where the loader is installed on purpose" >&2
+        log_tail
         exit 1
     fi
     exit 0
@@ -217,5 +218,6 @@ echo "crcbl windowed e2e: ${ADAPTER#*crcbl windowed e2e: }"
 echo "crcbl windowed e2e: $CRCBL_NEXTEST_TESTS_RUN tests presented to a real window on ${WINDOW_SYSTEM}"
 
 if ! crcbl_nextest_teardown_leaks "$PLAIN" "crcbl windowed e2e"; then
+    log_tail
     exit 1
 fi
