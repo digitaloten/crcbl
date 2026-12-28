@@ -219,11 +219,12 @@ run_sample() {
 
     # **What the sample was still holding when its device went away.**
     # `crcbl-vk` warns at teardown for every object nobody destroyed, naming the
-    # kinds and formats, and a warning fails nothing — `run-vk-e2e.sh` reads the
-    # same line for the same reason. That gate covers the *suite*; this is the
-    # only place a **sample** is asked the question, because a sample's teardown
-    # runs only when a real run ends, which is what this script is. The browser
-    # gate's group I asks it of the same games on the WebGPU side.
+    # kinds and formats, and a warning fails nothing — `run-vk-e2e.sh` checks
+    # the same line through `crcbl_nextest_teardown_leaks` for the same reason.
+    # That gate covers the *suite*; this is the only place a **windowed sample**
+    # is asked the question, because a sample's teardown runs only when a real
+    # run ends, which is what this script is. The browser gate's group I asks it
+    # of the same games on the WebGPU side.
     #
     # Zero lines, not a judgement call: a sample that must leave something alive
     # has to say so here deliberately rather than inside a warning nobody reads.

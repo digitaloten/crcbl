@@ -25,7 +25,7 @@
 # Exits non-zero if Xvfb will not start, if the display does not answer before
 # the deadline, if no tests ran, if the suite never named the adapter it
 # presented on, if any test fails, or if a device was destroyed with objects
-# still alive. On Linux each of these prints the server log tail.
+# still alive. On Linux a failed check of the run prints the server log tail.
 #
 # # Why X11, and why a window manager changes nothing here
 #
