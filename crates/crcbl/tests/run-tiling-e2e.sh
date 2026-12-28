@@ -19,11 +19,11 @@
 #
 # # Its own script rather than a second `--test` in `run-render-e2e.sh`
 #
-# The same shape `run-hal-seam-e2e.sh` has: one runner per test binary. Both of
-# the checks below — nextest's own summary, and the adapter line grepped out of
-# the suite's output — are written against a single run's single summary, and
-# folding a second `--test` into one of those scripts would leave one parse
-# covering two runs. The two also answer different questions: `render_e2e`
+# The same shape `run-hal-seam-e2e.sh` has: one runner per test binary. The
+# checks below — nextest's own summary, and the adapter and teardown lines
+# grepped out of the suite's output — are written against a single run's single
+# summary, and folding a second `--test` into one of those scripts would leave
+# one parse covering two runs. The two also answer different questions: `render_e2e`
 # compares frames against checked-in goldens, this counts a property off a frame
 # and commits no image.
 #
