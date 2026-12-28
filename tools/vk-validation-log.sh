@@ -69,12 +69,13 @@
 # what else belongs on the way out — a compositor's log, an X server's — and
 # this does not. It prints the diagnosis and returns 1.
 #
-# Every grep below passes `-a`: these functions read a raw log, which a test
-# can put a NUL byte into, and GNU grep treats such a log as binary. Without
-# `-a` a pattern past the NUL is not matched, so a missing layer line would be
-# reported as the wrong reason and a complaint would be read as a clean run.
-# The plain-copy helpers drop NUL bytes for the greps that read their output;
-# a raw log has had nothing dropped.
+# Every grep below passes `-a`: this helper is called with a raw log by some
+# harnesses and with a stripped copy by others, and a raw log can hold a NUL
+# byte. GNU grep treats such a log as binary, and without `-a` a pattern past
+# the NUL is not matched: a missing layer line would be reported as the wrong
+# reason and a complaint would be read as a clean run. The plain-copy helpers
+# drop NUL bytes for the greps that read their output; `-a` costs nothing on a
+# copy that already has none.
 
 # `crcbl_validation_saw_nothing <log> <what>` — vk runs only.
 #

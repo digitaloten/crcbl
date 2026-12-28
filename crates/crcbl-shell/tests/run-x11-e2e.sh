@@ -353,8 +353,8 @@ run_sandbox() {
         log_tail
         exit "$status"
     fi
-    if ! grep -q "$SANDBOX_FRAMES frames" "$SANDBOX_LOG" \
-        || ! grep -q "x11 shell" "$SANDBOX_LOG"; then
+    if ! grep -a -q "$SANDBOX_FRAMES frames" "$SANDBOX_LOG" \
+        || ! grep -a -q "x11 shell" "$SANDBOX_LOG"; then
         echo "crcbl e2e: the sandbox did not report $SANDBOX_FRAMES frames on the x11 shell" >&2
         cat "$SANDBOX_LOG" >&2
         log_tail
@@ -381,7 +381,7 @@ run_sandbox() {
         fi
     fi
 
-    if ! grep -q "at ${want_extent}, ${want_mode} " "$SANDBOX_LOG"; then
+    if ! grep -a -q "at ${want_extent}, ${want_mode} " "$SANDBOX_LOG"; then
         echo "crcbl e2e: asked for $mode and did not get '${want_extent}, ${want_mode}'" >&2
         cat "$SANDBOX_LOG" >&2
         log_tail
@@ -447,7 +447,7 @@ self_test_validation() {
 
     # Did the message arrive at all? Asked first, because a self-test that was
     # never injected explains every other failure below it.
-    if ! grep -qE "$line" "$SANDBOX_LOG"; then
+    if ! grep -a -qE "$line" "$SANDBOX_LOG"; then
         echo "crcbl e2e: the sandbox ran with CRCBL_VK_VALIDATION_SELF_TEST=1 and no ${id}" >&2
         echo "           line reached its log, so the validation check the other runs are" >&2
         echo "           graded by has never been seen to fail. Either the debug messenger" >&2
@@ -466,8 +466,8 @@ self_test_validation() {
     fi
     # ...and it failed *there* rather than somewhere else on the way. Both
     # halves: the check's own headline, and this message inside what it printed.
-    if ! grep -qF "the validation layer complained about the sandbox" "$refusal" \
-        || ! grep -qE "$line" "$refusal"; then
+    if ! grep -a -qF "the validation layer complained about the sandbox" "$refusal" \
+        || ! grep -a -qE "$line" "$refusal"; then
         echo "crcbl e2e: the sandbox failed with the self-test injected, but not on the" >&2
         echo "           validation check — so that check still has not been shown to fail." >&2
         echo "           What it did fail on:" >&2
@@ -509,7 +509,7 @@ TOGGLE_POLL_S=0.1
 wait_for_line() {
     local what="$1" file="$2" pattern="$3"
     local deadline=$(( $(date +%s) + DISPLAY_TIMEOUT_S ))
-    while ! grep -q "$pattern" "$file" 2>/dev/null; do
+    while ! grep -a -q "$pattern" "$file" 2>/dev/null; do
         if [ "$(date +%s)" -ge "$deadline" ]; then
             echo "crcbl e2e: timed out after ${DISPLAY_TIMEOUT_S}s waiting for $what" >&2
             cat "$file" >&2 || true
@@ -705,7 +705,7 @@ run_sandbox_resize() {
         log_tail
         exit "$status"
     fi
-    if ! grep -qE "at 640x360, windowed \([^)]*CloseRequested\)" "$log"; then
+    if ! grep -a -qE "at 640x360, windowed \([^)]*CloseRequested\)" "$log"; then
         echo "crcbl e2e: the resized sandbox did not end windowed at 640x360" >&2
         tail -n 40 "$log" >&2
         log_tail
