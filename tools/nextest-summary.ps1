@@ -19,16 +19,18 @@
 # has no twin here. The reasoning for every rule below is in the bash file and
 # is not repeated here.
 
-# Strip ANSI colour from a nextest log, returning the plain text.
+# Strip ANSI colour and NUL bytes from a nextest log, returning the plain text.
 #
 # CI sets `CARGO_TERM_COLOR: always`, so nextest emits the count as
 # `\e[1m15\e[0m tests run` and a plain-text match sees no digits next to "tests
 # run" at all. It returns the text rather than writing a file, unlike the bash
 # helper, because both callers hold the log in a variable and match their
-# adapter and validation lines against the same plain copy afterwards.
+# adapter and validation lines against the same plain copy afterwards. The NUL
+# bytes go with the colour, as in the bash helper, so the two copies hold the
+# same bytes.
 function ConvertTo-CrcblNextestPlain {
     param([Parameter(Mandatory)][AllowEmptyString()][string]$Text)
-    $Text -replace "$([char]27)\[[0-9;]*[a-zA-Z]", ''
+    $Text -replace "$([char]27)\[[0-9;]*[a-zA-Z]", '' -replace '\x00', ''
 }
 
 # Read the test count out of a colour-stripped nextest log, and refuse anything
