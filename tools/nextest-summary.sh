@@ -88,7 +88,7 @@ crcbl_nextest_summary() {
     # `run-render-e2e.sh` have anchored this way through every green CI run they
     # have had, so the anchor is known to match what nextest actually emits.
     local summary counts line
-    summary="$(grep -Eo 'Summary \[[^]]*\] +([0-9]+/)?[0-9]+ tests? run' "$plain" \
+    summary="$(grep -aEo 'Summary \[[^]]*\] +([0-9]+/)?[0-9]+ tests? run' "$plain" \
         | tail -1 || true)"
     if [ -z "$summary" ]; then
         echo "${label}: nextest printed no test count at all — the gate is not gating" >&2
