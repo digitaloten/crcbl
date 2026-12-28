@@ -2,7 +2,7 @@ name: Exp Metal pool cost
 
 on:
   push:
-    branches: [exp/mtl-pool-cost-2]
+    branches: [exp/mtl-pool-cost-3]
 
 permissions:
   contents: read
@@ -82,24 +82,26 @@ jobs:
             reset_src
             case "$1" in
               a_base) ;;
-              d_rest)
-                take device/seam.rs fault.rs instance.rs
+              b_all)
+                take command.rs device/seam.rs fault.rs instance.rs
                 ;;
-              f_no_open)
-                take device/seam.rs fault.rs
-                ;;
-              g_no_pipelines)
-                take device/seam.rs fault.rs instance.rs
+              j_no_create)
+                take command.rs device/seam.rs fault.rs instance.rs
                 python3 "$UNPOOL" $PIPELINES
                 ;;
-              h_no_open_no_pipelines)
-                take device/seam.rs fault.rs
-                python3 "$UNPOOL" $PIPELINES
+              k_no_module)
+                take command.rs device/seam.rs fault.rs instance.rs
+                python3 "$UNPOOL" create_shader_module
                 ;;
-              i_no_submit)
-                take device/seam.rs instance.rs
-                python3 "$UNPOOL" $SUBMITS
+              l_no_raster)
+                take command.rs device/seam.rs fault.rs instance.rs
+                python3 "$UNPOOL" create_graphics_pipeline create_mesh_pipeline
                 ;;
+              m_no_compute)
+                take command.rs device/seam.rs fault.rs instance.rs
+                python3 "$UNPOOL" create_compute_pipeline
+                ;;
+              *) echo "unknown variant $1" >&2; exit 1 ;;
             esac
           }
           find_binary() {
@@ -128,11 +130,11 @@ jobs:
             printf '%s\n' "$sha" > "$RUNNER_TEMP/exp-hash-$name"
             printf 'BUILD variant=%s secs=%s bytes=%s sha256=%s\n' "$name" "$secs" "$(wc -c < "$bin" | tr -d ' ')" "$sha"
           }
-          for v in a_base d_rest f_no_open g_no_pipelines h_no_open_no_pipelines i_no_submit; do
+          for v in a_base b_all j_no_create k_no_module l_no_raster m_no_compute; do
             build_variant "$v"
           done
           reset_src
-          unique=$(for v in a_base d_rest f_no_open g_no_pipelines h_no_open_no_pipelines i_no_submit; do cat "$RUNNER_TEMP/exp-hash-$v"; done | sort -u | wc -l | tr -d ' ')
+          unique=$(for v in a_base b_all j_no_create k_no_module l_no_raster m_no_compute; do cat "$RUNNER_TEMP/exp-hash-$v"; done | sort -u | wc -l | tr -d ' ')
           echo "BINARY_HASHES unique=$unique expected=6"
           if [ "$unique" -ne 6 ]; then
             echo "variant test binaries are not all different" >&2
@@ -151,18 +153,22 @@ jobs:
             start=$(date +%s)
             export EXP_ROUND="$round"
             export EXP_VARIANT="$variant"
+            local validation=(
+              MTL_DEBUG_LAYER=1
+              MTL_SHADER_VALIDATION=1
+              MTL_SHADER_VALIDATION_ENABLE_ERROR_REPORTING=1
+              MTL_SHADER_VALIDATION_REPORT_TO_STDERR=1
+              MTL_SHADER_VALIDATION_ABORT_ON_FAULT=1
+              MTL_DEBUG_LAYER_ERROR_MODE=assert
+              MTL_DEBUG_LAYER_WARNING_MODE=assert
+            )
+            case "$variant" in *_noval) validation=(MTL_DEBUG_LAYER=0 MTL_SHADER_VALIDATION=0) ;; esac
             set +e
             env \
               CRCBL_GPU=mtl \
-              MTL_DEBUG_LAYER=1 \
-              MTL_SHADER_VALIDATION=1 \
-              MTL_SHADER_VALIDATION_ENABLE_ERROR_REPORTING=1 \
-              MTL_SHADER_VALIDATION_REPORT_TO_STDERR=1 \
-              MTL_SHADER_VALIDATION_ABORT_ON_FAULT=1 \
-              MTL_DEBUG_LAYER_ERROR_MODE=assert \
-              MTL_DEBUG_LAYER_WARNING_MODE=assert \
+              "${validation[@]}" \
               cargo nextest run \
-                --archive-file "$ARCHIVES/$variant.tar.zst" \
+                --archive-file "$ARCHIVES/${variant%_noval}.tar.zst" \
                 --run-ignored all \
                 --no-tests fail \
                 --no-fail-fast \
@@ -194,9 +200,9 @@ jobs:
             fi
             echo "ROUND $round start elapsed=$elapsed"
             if [ $((round % 2)) -eq 1 ]; then
-              order=(a_base d_rest f_no_open g_no_pipelines h_no_open_no_pipelines i_no_submit)
+              order=(a_base b_all j_no_create k_no_module l_no_raster m_no_compute a_base_noval b_all_noval)
             else
-              order=(i_no_submit h_no_open_no_pipelines g_no_pipelines f_no_open d_rest a_base)
+              order=(b_all_noval a_base_noval m_no_compute l_no_raster k_no_module j_no_create b_all a_base)
             fi
             for v in "${order[@]}"; do
               elapsed=$(( $(date +%s) - START ))
