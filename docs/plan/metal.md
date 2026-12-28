@@ -350,9 +350,11 @@ path otherwise follows [the parked rule](../backlog/perf-review-parked.md).
 - **C1: the "implemented but unproven here" row state** (Any). Decided
   2026-09-25 and not built
   ([parity blockers](../backlog/gpu-parity-blockers.md)).
-- **C2: the GPU clock** (Mac). Bind `sampleTimestamps:gpuTimestamp:` for
-  `Device::gpu_clock` and convert the GPU's counter units to nanoseconds;
-  `adapter::sample_correlation` already makes the call. Closes `GpuClock`.
+- **C2: the GPU clock** (Mac). Bind `Device::gpu_clock` over
+  `sampleTimestamps:gpuTimestamp:` and `query::timestamp_nanos`;
+  `adapter::sample_correlation` already makes the call and
+  `query::timestamp_nanos` already converts the counter units. Closes
+  `GpuClock`.
 - **C3: pipeline statistics** (Mac listing the statistic set, B4). The sample
   buffer and resolve exist; nothing samples one (`PassStatisticsWrites` is
   refused) or reads one (`Device::pipeline_statistics` refuses, and

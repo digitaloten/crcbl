@@ -12,9 +12,8 @@ impl MetalDevice {
     /// What this backend does with each seam behaviour.
     ///
     /// A refusal names whose it is, which is what [`Support::NotOnThisDevice`]
-    /// and [`Support::No`] separate. [`crcbl_hal::DivergenceKind`] splits the
-    /// backend's own refusals further, between an API that cannot express it,
-    /// code not written yet, and code written but never run here.
+    /// and [`Support::No`] separate. [`crcbl_hal::DivergenceKind`] sorts the
+    /// `DIVERGENCES` rows, not these answers.
     ///
     /// * **This device or system did not grant it, or the caller did not ask
     ///   for it.** Features are reported from the device, the system the
@@ -165,10 +164,10 @@ impl MetalDevice {
             // **This claims what the capability defines and no more**, exactly
             // as `OcclusionQuery` above does and for the same reason.
             // `Capability::PipelineStatisticsQuery` is "a
-            // QueryKind::PipelineStatistics query set" and nothing else —
-            // `crcbl_hal::CommandEncoder` has no verb that could sample one, so
-            // nothing a caller records through this seam will ever write into
-            // it, and the same is true of `crcbl-vk`'s and `crcbl-dx12`'s `Yes`.
+            // QueryKind::PipelineStatistics query set" and nothing else. The
+            // seam's `PassStatisticsWrites` exists, but `crcbl_mtl::command`
+            // refuses it with `crcbl_hal::NO_PIPELINE_STATISTICS`, so nothing a
+            // caller records through this seam writes into the set.
             // What is claimed is that `create_query_set` builds an
             // `MTLCounterSampleBuffer` over `MTLCommonCounterSetStatistic` of
             // the size asked for, that `resolve_query_set` reaches it at the

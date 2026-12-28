@@ -55,15 +55,10 @@
 //!   [`plan_set`] now honours the bindless flags, so the feature is reportable
 //!   again; `crcbl_mtl::adapter` carries the full argument and the device query
 //!   it is gated on.
-//! * **[`BindingFlags::UPDATE_AFTER_BIND`] is still refused, and now for a
-//!   sharper reason than "the values were copied onto the encoder".** They
-//!   still are, for a flat binding. For a table, the *addresses* live in a
-//!   buffer the encoder holds, so a later write does reach a pending command
-//!   buffer — but the `useResource` calls do not: residency is declared from
-//!   the membership the table had when [`bind_group`](crcbl_hal::CommandEncoder::bind_group)
-//!   ran, so a descriptor swapped in afterwards is a buffer the encoder never
-//!   declared and the dispatch faults on. That is a stronger reason to refuse
-//!   it, not a weaker one.
+//! * **[`BindingFlags::UPDATE_AFTER_BIND`] is still refused.** A flat binding's
+//!   values are copied onto the encoder and a table's residency is declared
+//!   there; the bind-group hazards below say why a later update cannot honour
+//!   the flag.
 //!
 //! # The index a binding lands on, and the rule that decides it
 //!

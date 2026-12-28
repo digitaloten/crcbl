@@ -1734,8 +1734,9 @@ mod tests {
             BackendKind::Metal,
             DivergenceKind::Unrun,
         ),
-        // Arrived with the capability on 2026-10-29, parked with the rest of
-        // Metal: the call exists, nothing here binds it.
+        // Parked with the rest of Metal: crcbl_mtl already calls
+        // sampleTimestamps in sample_correlation and converts its units with
+        // timestamp_nanos; Device::gpu_clock itself is still unbound.
         (
             Capability::GpuClock,
             BackendKind::Metal,

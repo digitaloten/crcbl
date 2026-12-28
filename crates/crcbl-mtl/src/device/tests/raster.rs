@@ -133,25 +133,11 @@ fn a_metal_load_action_preserves_what_clear_replaces() {
 /// and that script fails when the suite reports zero tests run, because
 /// `docs/process.md` calls a silently-skipped e2e job a known trap.
 ///
-/// **That gate used to say CI could never satisfy it, and that was wrong.**
-/// A paravirtual device was long assumed to execute nothing at all, which
-/// was generalised from macos-14 — the one hosted image whose
-/// `MTLCreateSystemDefaultDevice()` returns nil. macos-15 and macos-26 both
-/// run a standalone Swift compute dispatch and triangle draw correctly, and
-/// `macos-latest` resolves to macos-26, so the script has a CI job now.
-/// `docs/backends.md` carries what was found per image.
-///
-/// **This test used to fault there**, with
-/// `kIOGPUCommandBufferCallbackErrorHang`, every encoder reported
-/// `completed` and none faulted — one of the draws that did, which
-/// `.github/workflows/ci.yml` held out by name. The cause was
-/// `bind_graphics_pipeline` passing nil to `setDepthStencilState:`, fixed in
-/// `8e40f55`; the `macos` job now runs the suite on macOS 26 without a filter
-/// and this test passes. The probe's own draw succeeding on that same image is
-/// what made this a defect in this backend's command stream rather than a
-/// property of the device, and
-/// [`a_triangle_draw_into_a_bgra_target_paints_the_same_image`] is the
-/// controlled experiment that narrowed which part of it.
+/// The hosted macOS runner's paravirtual device now executes this suite;
+/// `docs/backends.md`'s "Settled: `setDepthStencilState(nil)` hung every Metal
+/// draw" records what faulted here and what fixed it. The BGRA twin below,
+/// [`a_triangle_draw_into_a_bgra_target_paints_the_same_image`], is the
+/// controlled experiment that ruled out the render-target format as the cause.
 ///
 /// What a person on a real Mac still adds is an unvirtualised GPU: Metal
 /// has no lavapipe to cross-check against, and a paravirtual device is one
@@ -207,31 +193,13 @@ fn a_metal_triangle_draw_paints_the_centre_and_leaves_the_corners_clear() {
 /// Metal application actually renders to — and it began as a controlled
 /// experiment whose answer is recorded below.
 ///
-/// # The experiment, and what it settled
-///
-/// [`a_metal_triangle_draw_paints_the_centre_and_leaves_the_corners_clear`] used
-/// to fault on the CI runner (`macos-latest`, an Apple Paravirtual device) with
-/// `kIOGPUCommandBufferCallbackErrorHang`, every encoder reported
-/// `completed` and none faulted — one of the draws that did, which
-/// `.github/workflows/ci.yml` held out by name. A standalone Swift script
-/// drawing a triangle into a `Bgra8Unorm` texture on that same image
-/// produced a correct image, so the fault was in this backend's command
-/// stream rather than in the device. The two streams differed in more than
-/// one way.
-///
-/// This test isolated one of them. **The render-target format is the only
-/// difference between it and its twin above** — same MSL from [`ink_msl`],
-/// same [`CANVAS`], same [`CLEAR`], same [`draw_canvas`] helper and so the
-/// same command-buffer construction, same `drawPrimitives:`, same assertions
-/// through [`assert_ink_triangle`] with the channel order the format
-/// implies.
-///
-/// **It faulted too**, byte-identically: run 31080128007 reported
-/// `kIOGPUCommandBufferCallbackErrorHang`, `canvas` and `crcbl copies` both
-/// `completed`, neither faulted. So the render-target format is **ruled
-/// out**. The fault was `bind_graphics_pipeline` passing nil to
-/// `setDepthStencilState:`, fixed in `8e40f55`; the `macos` job now runs this
-/// test without a filter and it passes.
+/// **The render-target format is the only difference between it and its twin
+/// above** — same MSL from [`ink_msl`], same [`CANVAS`], same [`CLEAR`], same
+/// [`draw_canvas`] helper and so the same command-buffer construction, same
+/// `drawPrimitives:`, same assertions through [`assert_ink_triangle`] with the
+/// channel order the format implies. `docs/backends.md`'s "Settled:
+/// `setDepthStencilState(nil)` hung every Metal draw" records the fault this
+/// experiment helped narrow.
 ///
 /// **What turns it red for ordinary reasons**, as for its twin: a dropped
 /// draw or a failed pipeline leaves the centre at [`CLEAR_TEXEL`], a
