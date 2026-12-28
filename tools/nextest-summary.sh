@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Reading nextest's summary line and its teardown-leak report, for every
-# harness that has to prove its suite ran and left nothing alive.
+# Reading nextest's summary line and the backends' teardown-leak report, for
+# every harness that has to prove its suite ran and left nothing alive.
 #
 # **Sourced, never run.** It defines functions and sets one variable in the
 # caller's shell, which is what each of the eight e2e harnesses did when they
@@ -170,7 +170,7 @@ crcbl_nextest_teardown_leaks() {
         while IFS= read -r line; do
             echo "                $line" >&2
         done <<<"$leaks"
-        echo "              The suite's own teardown reporter wrote that. Destroy the" >&2
+        echo "              The run's own teardown reporter wrote that. Destroy the" >&2
         echo "              objects in the test that made them — the kinds above are" >&2
         echo "              what it saw — rather than leaving the line in the log for" >&2
         echo "              somebody to notice." >&2

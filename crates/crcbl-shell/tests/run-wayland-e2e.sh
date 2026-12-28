@@ -235,12 +235,12 @@ SANDBOX_FRAMES=120
 #
 # **What the sandbox was still holding when its device went away.** `crcbl-vk`
 # warns at teardown for every object nobody destroyed, naming the kinds, and a
-# warning fails nothing. `run-vk-e2e.sh` reads that line for its own suite and
-# `tools/run-samples-windowed.sh` reads it for every sample — and that runner
-# leaves the sandbox to the two shell harnesses, so without this half of the
-# sandbox's runs are unasked. It matters here in particular: these are the runs
-# that change display mode and present mode, which is where a swapchain rebuild
-# leaks if it leaks at all.
+# warning fails nothing. `run-vk-e2e.sh` checks its own suite through
+# `crcbl_nextest_teardown_leaks`, and `tools/run-samples-windowed.sh` reads it
+# for every sample — and that runner leaves the sandbox to the two shell
+# harnesses, so without this half of the sandbox's runs are unasked. It matters
+# here in particular: these are the runs that change display mode and present
+# mode, which is where a swapchain rebuild leaks if it leaks at all.
 #
 # The null backend has no such reporter, so this is a `vk` question and the grep
 # simply finds nothing on the other one.
