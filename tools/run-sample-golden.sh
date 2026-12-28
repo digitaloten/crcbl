@@ -10,7 +10,7 @@
 #   echo "asteroids golden: the field drew, made its claims and matched on $CRCBL_GPU"
 #
 # It lives at the top level for the reason `tools/nextest-summary.sh` gives:
-# the callers span nine app crates and none of them owns the others.
+# the callers span the sample crates and none of them owns the others.
 #
 # # Why this is a function and not the forty lines it replaces
 #
@@ -31,8 +31,8 @@
 #   what they had been handed.
 #
 # So every run echoes the variable now, and the grep is the one spelling that
-# matches both of the log lines the suites emit: five print
-# `<sample> golden: device on <adapter>` and four print
+# matches both of the log lines the suites emit: some print
+# `<sample> golden: device on <adapter>` and the others print
 # `<sample> golden: device on adapter <id> …`.
 #
 # # Why the backend must be named
@@ -86,12 +86,13 @@ crcbl_sample_golden_cleanup() {
 
 # `crcbl_sample_golden <package> [extra nextest args…]`
 #
-# Runs `<package>`'s `golden` suite and makes every check the nine harnesses
+# Runs `<package>`'s `golden` suite and makes every check the inline copies
 # made: the backend was named, the validation layer was loaded and said
 # nothing, nextest ran a complete suite of at least one test, and the suite
-# printed which adapter it drew on.
+# printed which adapter it drew on. It also refuses a log that says a device was
+# destroyed with objects still alive.
 #
-# The label every message carries is `<package> golden`, which is what all nine
+# The label every message carries is `<package> golden`, which is what they
 # already used and what their goldens' own `eprintln!`s are prefixed with.
 #
 # **The success line stays with the caller.** It is the one sentence in these
@@ -195,4 +196,8 @@ NOBACKEND
         exit 1
     fi
     echo "${label}: ${adapter#*"${label}": }"
+
+    if ! crcbl_nextest_teardown_leaks "$CRCBL_SAMPLE_GOLDEN_LOG" "$label"; then
+        exit 1
+    fi
 }

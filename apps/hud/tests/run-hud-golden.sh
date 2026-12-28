@@ -21,7 +21,7 @@
 #
 # `tools/run-sample-golden.sh`: why the backend must be named, how a driver and
 # an adapter are pinned, the `CRCBL_GPU` / `CRCBL_ADAPTER` / `CRCBL_VK_ICD` /
-# `CRCBL_BLESS` those are read from, and the three checks made after the run.
+# `CRCBL_BLESS` those are read from, and the checks made after the run.
 
 set -euo pipefail
 
