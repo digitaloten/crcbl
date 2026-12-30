@@ -5,6 +5,7 @@ use core::ptr::NonNull;
 
 use crcbl_hal::{
     CommandEncoder,
+    DepthStencilAttachment,
     HalError,
     Rect2d,
     RenderPassDesc,
@@ -256,6 +257,106 @@ impl MetalCommandEncoder {
         }
     }
 
+    /// Populates `descriptor`'s colour attachments and returns the first
+    /// attachment's extent.
+    fn populate_color_attachments(
+        &self,
+        desc: &RenderPassDesc<'_>,
+        descriptor: &MTLRenderPassDescriptor,
+    ) -> Result<Option<(NSUInteger, NSUInteger)>, HalError> {
+        // The attachment extent every scissor is clamped against, taken from
+        // the first attachment. Metal derives the render target size from the
+        // attachments the same way.
+        let mut target: Option<(NSUInteger, NSUInteger)> = None;
+        for (index, attachment) in desc.color_attachments.iter().enumerate() {
+            let view = match self.device.view_raw(attachment.view) {
+                Ok((view, _)) => view,
+                Err(error) => return Err(error),
+            };
+            target.get_or_insert((view.width(), view.height()));
+            // `MTLRenderPassDescriptor`'s colour array has a fixed number of
+            // slots and subscripting past them raises, so the index is bounded
+            // first. This backend leaves `max_color_attachments` at the seam's
+            // floor, which is below Metal's array length — a ceiling lower than
+            // the truth is always safe, and `crcbl_mtl::adapter` says why every
+            // unqueried limit stays at the floor.
+            let ceiling = self.device.caps.limits.max_color_attachments as usize;
+            if index >= ceiling {
+                return Err(HalError::InvalidDescriptor(format!(
+                    "{} colour attachments exceed this device's limit of {ceiling}",
+                    desc.color_attachments.len()
+                )));
+            }
+            // SAFETY: `objc2` marks the subscript unsafe because Metal does not
+            // bounds-check the attachment index. It was just checked against
+            // `ceiling`, which is at or below the array's own length.
+            let slot = unsafe {
+                descriptor
+                    .colorAttachments()
+                    .objectAtIndexedSubscript(index)
+            };
+            slot.setTexture(Some(&view));
+            slot.setLoadAction(conv::load_action(attachment.load));
+            slot.setClearColor(conv::clear_color(attachment.clear.color));
+            match attachment.resolve {
+                Some(handle) => {
+                    let resolve = match self.device.view_raw(handle) {
+                        Ok((resolve, _)) => resolve,
+                        Err(error) => return Err(error),
+                    };
+                    slot.setResolveTexture(Some(&resolve));
+                    slot.setStoreAction(conv::resolve_store_action(attachment.store));
+                }
+                None => slot.setStoreAction(conv::store_action(attachment.store)),
+            }
+        }
+        Ok(target)
+    }
+
+    /// Populates `descriptor`'s depth/stencil attachment and returns its extent.
+    fn populate_depth_stencil_attachment(
+        &self,
+        attachment: &DepthStencilAttachment,
+        descriptor: &MTLRenderPassDescriptor,
+    ) -> Result<(NSUInteger, NSUInteger), HalError> {
+        let (view, format) = self.device.view_raw(attachment.view)?;
+        let target = (view.width(), view.height());
+        let depth = descriptor.depthAttachment();
+        depth.setTexture(Some(&view));
+        depth.setLoadAction(conv::load_action(attachment.depth_load));
+        depth.setStoreAction(conv::depth_store_action(
+            attachment.read_only,
+            attachment.depth_store,
+        ));
+        // Reversed-Z: the seam's default is `depth::CLEAR`, which is 0.0,
+        // and this backend widens it and passes it on. Clearing to 1.0 with
+        // the engine's `Greater` depth test renders nothing at all.
+        depth.setClearDepth(f64::from(attachment.clear.depth));
+        // Keyed off the **format**, not the ops: a `D32Float` attachment has
+        // no stencil plane to load or store however the caller filled
+        // `stencil_load`/`stencil_store`, and giving Metal a stencil
+        // attachment whose texture has no stencil raises.
+        if format.has_stencil() {
+            let stencil = descriptor.stencilAttachment();
+            stencil.setTexture(Some(&view));
+            stencil.setLoadAction(conv::load_action(attachment.stencil_load));
+            stencil.setStoreAction(conv::depth_store_action(
+                attachment.read_only,
+                attachment.stencil_store,
+            ));
+            stencil.setClearStencil(attachment.clear.stencil);
+        }
+        // `DepthStencilAttachment::read_only` selects an image *layout* on
+        // Vulkan and DX12 and has no Metal counterpart — Metal has no
+        // layouts. What it does decide here is the store action:
+        // `conv::depth_store_action` keeps the contents of an attachment
+        // the pass only tested, however the caller filled `depth_store`,
+        // because Metal's `DontCare` would discard an image nothing wrote.
+        // Whether the pass writes depth is otherwise carried by the
+        // pipeline's own depth-write flag.
+        Ok(target)
+    }
+
     pub(super) fn begin_render_pass_impl(&mut self, desc: &RenderPassDesc<'_>) {
         if !self.ok() {
             return;
@@ -289,102 +390,23 @@ impl MetalCommandEncoder {
         if let Some(samples) = &samples {
             samples.attach_render(&descriptor);
         }
-        // The attachment extent every scissor is clamped against, taken from
-        // the first attachment. Metal derives the render target size from the
-        // attachments the same way.
-        let mut target: Option<(NSUInteger, NSUInteger)> = None;
-        for (index, attachment) in desc.color_attachments.iter().enumerate() {
-            let view = match self.device.view_raw(attachment.view) {
-                Ok((view, _)) => view,
-                Err(error) => {
-                    self.fail(error);
-                    return;
-                }
-            };
-            target.get_or_insert((view.width(), view.height()));
-            // `MTLRenderPassDescriptor`'s colour array has a fixed number of
-            // slots and subscripting past them raises, so the index is bounded
-            // first. This backend leaves `max_color_attachments` at the seam's
-            // floor, which is below Metal's array length — a ceiling lower than
-            // the truth is always safe, and `crcbl_mtl::adapter` says why every
-            // unqueried limit stays at the floor.
-            let ceiling = self.device.caps.limits.max_color_attachments as usize;
-            if index >= ceiling {
-                self.fail(HalError::InvalidDescriptor(format!(
-                    "{} colour attachments exceed this device's limit of {ceiling}",
-                    desc.color_attachments.len()
-                )));
+        let mut target = match self.populate_color_attachments(desc, &descriptor) {
+            Ok(target) => target,
+            Err(error) => {
+                self.fail(error);
                 return;
             }
-            // SAFETY: `objc2` marks the subscript unsafe because Metal does not
-            // bounds-check the attachment index. It was just checked against
-            // `ceiling`, which is at or below the array's own length.
-            let slot = unsafe {
-                descriptor
-                    .colorAttachments()
-                    .objectAtIndexedSubscript(index)
-            };
-            slot.setTexture(Some(&view));
-            slot.setLoadAction(conv::load_action(attachment.load));
-            slot.setClearColor(conv::clear_color(attachment.clear.color));
-            match attachment.resolve {
-                Some(handle) => {
-                    let resolve = match self.device.view_raw(handle) {
-                        Ok((resolve, _)) => resolve,
-                        Err(error) => {
-                            self.fail(error);
-                            return;
-                        }
-                    };
-                    slot.setResolveTexture(Some(&resolve));
-                    slot.setStoreAction(conv::resolve_store_action(attachment.store));
-                }
-                None => slot.setStoreAction(conv::store_action(attachment.store)),
-            }
-        }
-
+        };
         if let Some(attachment) = desc.depth_stencil_attachment {
-            let (view, format) = match self.device.view_raw(attachment.view) {
-                Ok(resolved) => resolved,
+            match self.populate_depth_stencil_attachment(&attachment, &descriptor) {
+                Ok((width, height)) => {
+                    target.get_or_insert((width, height));
+                }
                 Err(error) => {
                     self.fail(error);
                     return;
                 }
-            };
-            target.get_or_insert((view.width(), view.height()));
-            let depth = descriptor.depthAttachment();
-            depth.setTexture(Some(&view));
-            depth.setLoadAction(conv::load_action(attachment.depth_load));
-            depth.setStoreAction(conv::depth_store_action(
-                attachment.read_only,
-                attachment.depth_store,
-            ));
-            // Reversed-Z: the seam's default is `depth::CLEAR`, which is 0.0,
-            // and this backend widens it and passes it on. Clearing to 1.0 with
-            // the engine's `Greater` depth test renders nothing at all.
-            depth.setClearDepth(f64::from(attachment.clear.depth));
-            // Keyed off the **format**, not the ops: a `D32Float` attachment has
-            // no stencil plane to load or store however the caller filled
-            // `stencil_load`/`stencil_store`, and giving Metal a stencil
-            // attachment whose texture has no stencil raises.
-            if format.has_stencil() {
-                let stencil = descriptor.stencilAttachment();
-                stencil.setTexture(Some(&view));
-                stencil.setLoadAction(conv::load_action(attachment.stencil_load));
-                stencil.setStoreAction(conv::depth_store_action(
-                    attachment.read_only,
-                    attachment.stencil_store,
-                ));
-                stencil.setClearStencil(attachment.clear.stencil);
             }
-            // `DepthStencilAttachment::read_only` selects an image *layout* on
-            // Vulkan and DX12 and has no Metal counterpart — Metal has no
-            // layouts. What it does decide here is the store action:
-            // `conv::depth_store_action` keeps the contents of an attachment
-            // the pass only tested, however the caller filled `depth_store`,
-            // because Metal's `DontCare` would discard an image nothing wrote.
-            // Whether the pass writes depth is otherwise carried by the
-            // pipeline's own depth-write flag.
         }
 
         // The blit encoder a preceding upload left open, which Metal will not
