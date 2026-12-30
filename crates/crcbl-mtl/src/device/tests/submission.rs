@@ -2,6 +2,13 @@
 
 use super::*;
 
+use objc2_foundation::NSRange;
+use objc2_metal::{
+    MTLBlitCommandEncoder,
+    MTLCommandBufferStatus,
+    MTLCommandEncoder as _,
+};
+
 /// A timeline semaphore carries its initial value, is signalled by a
 /// submission, and is observable and waitable from the CPU.
 ///
@@ -458,4 +465,219 @@ fn wait_idle_waits_for_the_work_committed_before_it() {
     device.destroy_semaphore(semaphore);
     device.destroy_buffer(source);
     device.destroy_buffer(destination);
+}
+
+/// **A GPU-side wait orders two submissions on two command queues.**
+///
+/// The signaller is a raw `MTLCommandBuffer` on a second `MTLCommandQueue`: it
+/// waits for a host-held `gate=1`, blit-fills the source to zeroes and signals
+/// `ready=1`. The waiter is a HAL submission on the Graphics queue: it waits
+/// for `ready=1`, copies source to the result buffer and signals `done=1`. The
+/// source starts filled with `0x5A`.
+///
+/// **What the second would read if the wait did nothing.** The signaller would
+/// still be held at the closed gate, so the waiter would run, copy the `0x5A`
+/// source and let `done=1` arrive before the host opens the gate. The pre-gate
+/// `done` timeout and Pending readback catch that directly.
+///
+/// **Two queues are load-bearing.** One queue already runs its submissions in
+/// commit order, so a same-queue test passes with the wait deleted and proves
+/// only FIFO ordering. The second queue plus the host-closed gate makes the
+/// ordering deterministic rather than a race.
+///
+/// **What turns it red.** Deleting the `leading.encodeWaitForEvent_value` call
+/// (or skipping the leading wait buffer) at
+/// `crates/crcbl-mtl/src/device/submit.rs:177` lets the waiter run while the
+/// gate is shut: the pre-gate wait returns `Ok(true)` and the result keeps its
+/// poison.
+///
+/// **Paravirtual caveat.** CI's Apple Paravirtual device may not create a
+/// second queue or carry a shared-event wait between queues. A nil second
+/// queue fails above; a device that creates the queue but cannot carry the
+/// wait fails the pre-gate assertion if it runs early, or, after Metal's
+/// roughly 5 s timeout kills the wait buffer while the work behind it runs,
+/// the teardown's failed-submission assertion. Either way an unsupported
+/// paravirtual host turns the `macos` job red rather than passing silently;
+/// H5 then waits for a Mac.
+#[test]
+#[ignore = "needs a real Metal device; run tests/run-mtl-e2e.sh"]
+fn a_gpu_side_wait_orders_two_submissions_on_two_queues() {
+    const LEN_BYTES: u64 = 4;
+    const DEADLINE_NS: u64 = 20_000_000_000;
+
+    let (_instance, device) = open_device();
+    let queue = device
+        .queue(QueueKind::Graphics)
+        .expect("the graphics queue exists");
+    let timeline = |label| {
+        device
+            .create_semaphore(&SemaphoreDesc {
+                label: Some(label),
+                kind: SemaphoreKind::Timeline { initial_value: 0 },
+            })
+            .expect("this device reports TIMELINE_SEMAPHORE")
+    };
+    let gate = timeline("crcbl-mtl gpu wait gate");
+    let ready = timeline("crcbl-mtl gpu wait ready");
+    let done = timeline("crcbl-mtl gpu wait done");
+
+    let source = device
+        .create_buffer(&BufferDesc {
+            label: Some("crcbl-mtl gpu wait source"),
+            size: LEN_BYTES,
+            usage: BufferUsage::TRANSFER_SRC | BufferUsage::TRANSFER_DST,
+            memory: MemoryLocation::HostUpload,
+        })
+        .expect("a host-upload source buffer");
+    device
+        .write_buffer(source, 0, &[0x5Au8; LEN_BYTES as usize])
+        .expect("HostUpload is writable");
+    let result = readback_buffer(&device, LEN_BYTES);
+
+    let mut encoder = device.create_command_encoder(&CommandEncoderDesc {
+        label: Some("crcbl-mtl gpu wait waiter"),
+        queue,
+    });
+    encoder.copy_buffer_to_buffer(&BufferCopy {
+        src: source,
+        src_offset: 0,
+        dst: result,
+        dst_offset: 0,
+        size: LEN_BYTES,
+    });
+    let commands = encoder.finish().expect("the recording is complete");
+
+    let (gate_event, _) = {
+        let state = device.state();
+        device
+            .inner
+            .semaphore_wait(&state, gate)
+            .expect("the gate timeline resolves to an event")
+    };
+    let (ready_event, _) = {
+        let state = device.state();
+        device
+            .inner
+            .semaphore_wait(&state, ready)
+            .expect("the ready timeline resolves to an event")
+    };
+    let second_queue = device
+        .inner
+        .raw
+        .newCommandQueue()
+        .expect("MTLDevice::newCommandQueue returned nil for a second queue");
+    let signaller = crate::fault::command_buffer(&second_queue, "crcbl-mtl gpu wait signaller")
+        .expect("MTLCommandQueue::commandBufferWithDescriptor: returned nil");
+    let source_raw = device
+        .inner
+        .buffer_raw(source)
+        .expect("the source buffer is live and this device's");
+    signaller.encodeWaitForEvent_value(&gate_event, 1);
+    let blit = signaller
+        .blitCommandEncoder()
+        .expect("MTLCommandBuffer::blitCommandEncoder returned nil");
+    blit.fillBuffer_range_value(
+        &source_raw,
+        NSRange::new(0, crate::device::to_ns(LEN_BYTES)),
+        0,
+    );
+    blit.endEncoding();
+    drop(blit);
+    signaller.encodeSignalEvent_value(&ready_event, 1);
+    signaller.commit();
+
+    device
+        .submit(
+            queue,
+            &SubmitInfo {
+                command_buffers: &[commands],
+                waits: &[SemaphoreWait {
+                    semaphore: ready,
+                    value: 1,
+                }],
+                signals: &[SemaphoreSignal {
+                    semaphore: done,
+                    value: 1,
+                }],
+            },
+        )
+        .expect("the waiter submission is legal");
+    let request = device
+        .request_readback(&ReadbackDesc {
+            label: Some("crcbl-mtl gpu wait result"),
+            buffer: result,
+            offset: 0,
+            size: LEN_BYTES,
+            after: Some(SemaphoreWait {
+                semaphore: done,
+                value: 1,
+            }),
+        })
+        .expect("a HostReadback buffer and a timeline semaphore");
+
+    let mut before = vec![0u8; LEN_BYTES as usize];
+    assert_eq!(
+        device
+            .poll_readback(request, &mut before)
+            .expect("the readback resolves"),
+        ReadbackState::Pending,
+        "the readback must stay pending until the host opens the gate"
+    );
+    // 250 ms is well under Metal's roughly 5 s timeline-wait timeout.
+    assert!(
+        !device
+            .wait_semaphores(
+                &[SemaphoreWait {
+                    semaphore: done,
+                    value: 1
+                }],
+                250_000_000
+            )
+            .expect("a timeout is not a failure"),
+        "the waiter's done signal arrived while the host-held gate was still shut, \
+         so its GPU wait did nothing — or this device cannot carry a shared-event \
+         wait between queues"
+    );
+
+    device
+        .signal_semaphore(gate, 1)
+        .expect("the host opens the gate");
+    assert!(
+        device
+            .wait_semaphores(
+                &[SemaphoreWait {
+                    semaphore: done,
+                    value: 1
+                }],
+                DEADLINE_NS
+            )
+            .expect("the done wait resolves"),
+        "the waiter's done signal never arrived after the host opened the gate"
+    );
+    let bytes = drain(&device, request, LEN_BYTES as usize);
+    assert_eq!(
+        bytes, [0u8; LEN_BYTES as usize],
+        "the waiter copied the source before the signaller filled it: it read the \
+         0x5A poison because the GPU wait did nothing"
+    );
+
+    signaller.waitUntilCompleted();
+    assert_eq!(
+        signaller.status(),
+        MTLCommandBufferStatus::Completed,
+        "the raw signaller command buffer did not complete"
+    );
+    drop(source_raw);
+    drop(signaller);
+    drop(second_queue);
+    drop(gate_event);
+    drop(ready_event);
+
+    device.destroy_readback(request);
+    device.destroy_command_buffer(commands);
+    device.destroy_semaphore(gate);
+    device.destroy_semaphore(ready);
+    device.destroy_semaphore(done);
+    device.destroy_buffer(source);
+    device.destroy_buffer(result);
 }
