@@ -10,10 +10,10 @@
 # known trap, so the script fails when the suite reports zero tests run.
 #
 # Exits non-zero if sway will not start, if the socket does not appear before
-# the deadline, if no tests ran, if any test fails, or if the suite or the
-# sandbox destroyed a device with objects still alive. The compositor log tail
-# is printed on every failure path, because "sway exited" with no reason
-# attached costs a whole debugging session.
+# the deadline, if no tests ran, if any test fails, or if the suite, the
+# sandbox or a game sample destroyed a device with objects still alive. The
+# compositor log tail is printed on every failure path, because "sway exited"
+# with no reason attached costs a whole debugging session.
 
 set -euo pipefail
 
@@ -304,8 +304,8 @@ run_sandbox() {
         sway_log_tail
         exit "$status"
     fi
-    if ! grep -q "$SANDBOX_FRAMES frames" "$SANDBOX_LOG" \
-        || ! grep -q "wayland shell" "$SANDBOX_LOG"; then
+    if ! grep -a -q "$SANDBOX_FRAMES frames" "$SANDBOX_LOG" \
+        || ! grep -a -q "wayland shell" "$SANDBOX_LOG"; then
         echo "crcbl e2e: the sandbox did not report $SANDBOX_FRAMES frames on the wayland shell" >&2
         cat "$SANDBOX_LOG" >&2
         sway_log_tail
@@ -341,20 +341,20 @@ run_sandbox() {
     # The third check is the `--wait-unpresented` probe's: a wait for a
     # present id the swapchain was never given can only answer at once
     # through the id guard, so its success line is the guard's half.
-    if grep -q "crcbl-vk: present feedback enabled" "$SANDBOX_LOG"; then
-        if ! grep -q "hal: pacing on presents" "$SANDBOX_LOG"; then
+    if grep -a -q "crcbl-vk: present feedback enabled" "$SANDBOX_LOG"; then
+        if ! grep -a -q "hal: pacing on presents" "$SANDBOX_LOG"; then
             echo "crcbl e2e: the device enabled present feedback and the loop did not pace on it" >&2
             cat "$SANDBOX_LOG" >&2
             sway_log_tail
             exit 1
         fi
-        if ! grep -q "crcbl-vk: vkWaitForPresentKHR on present" "$SANDBOX_LOG"; then
+        if ! grep -a -q "crcbl-vk: vkWaitForPresentKHR on present" "$SANDBOX_LOG"; then
             echo "crcbl e2e: the loop reported pacing on presents and never waited on one" >&2
             cat "$SANDBOX_LOG" >&2
             sway_log_tail
             exit 1
         fi
-        if ! grep -q "sandbox: an unpresented present id was answered at once" "$SANDBOX_LOG"; then
+        if ! grep -a -q "sandbox: an unpresented present id was answered at once" "$SANDBOX_LOG"; then
             echo "crcbl e2e: the loop waited on presents and never probed an unpresented id" >&2
             cat "$SANDBOX_LOG" >&2
             sway_log_tail
@@ -386,13 +386,13 @@ path was NOT exercised, only the absent-capability path" >&2
     # compositor that does report a refresh says so out loud rather than
     # quietly passing the same check.
     local timing
-    if grep -q "crcbl-vk: present timing enabled" "$SANDBOX_LOG"; then
+    if grep -a -q "crcbl-vk: present timing enabled" "$SANDBOX_LOG"; then
         # `|| true` because the empty case is the one being *tested for*: this
         # runs under `set -o pipefail`, so a `grep` that matches nothing would
         # otherwise abort the script here and the message below — the whole
         # point of the check — would never be printed. Found by breaking the
         # engine's log line and watching this exit non-zero silently.
-        timing="$(grep -Eo 'hal: display timing [A-Za-z]+' "$SANDBOX_LOG" | tail -1 \
+        timing="$(grep -a -Eo 'hal: display timing [A-Za-z]+' "$SANDBOX_LOG" | tail -1 \
             | sed -E 's/.* //' || true)"
         if [ -z "$timing" ]; then
             echo "crcbl e2e: the device enabled present timing and the engine never read it" >&2
@@ -414,7 +414,7 @@ path was NOT exercised, only the absent-capability path" >&2
     # The mode the compositor settled on, and the extent that goes with it. Both
     # come off one line, so a run that reported borderless at the windowed size
     # — a swapchain that never caught up with the configure — fails here.
-    if ! grep -q "at ${want_extent}, ${want_mode} " "$SANDBOX_LOG"; then
+    if ! grep -a -q "at ${want_extent}, ${want_mode} " "$SANDBOX_LOG"; then
         echo "crcbl e2e: asked for $mode and did not get '${want_extent}, ${want_mode}'" >&2
         cat "$SANDBOX_LOG" >&2
         sway_log_tail
@@ -493,7 +493,7 @@ run_sandbox_paced() {
         exit "$status"
     fi
 
-    if ! grep -q "engine: the frame limit is ${PACED_FPS} fps" "$log"; then
+    if ! grep -a -q "engine: the frame limit is ${PACED_FPS} fps" "$log"; then
         echo "crcbl e2e: --fps $PACED_FPS never reached the loop's clock" >&2
         cat "$log" >&2
         sway_log_tail
@@ -505,7 +505,7 @@ run_sandbox_paced() {
     # for, and a `grep` that matches nothing under `set -o pipefail` would
     # otherwise abort the script before the message below could print.
     local mean_ms
-    mean_ms="$(grep -Eo 'frame cpu \(real clock[^)]*\): mean [0-9]+' "$log" | tail -1 \
+    mean_ms="$(grep -a -Eo 'frame cpu \(real clock[^)]*\): mean [0-9]+' "$log" | tail -1 \
         | sed -E 's/.* //' || true)"
     if [ -z "$mean_ms" ] || [ "$mean_ms" -lt "$PACED_MIN_FRAME_MS" ]; then
         echo "crcbl e2e: asked for $PACED_FPS fps and the run measured \
@@ -515,14 +515,14 @@ logged and not obeyed" >&2
         sway_log_tail
         exit 1
     fi
-    if ! grep -qE "hal: display timing [A-Za-z]+; asked for ${log_pacing}, pacing ${log_pacing}" "$log"; then
+    if ! grep -a -qE "hal: display timing [A-Za-z]+; asked for ${log_pacing}, pacing ${log_pacing}" "$log"; then
         echo "crcbl e2e: --pacing $pacing never reached the swapchain; the engine reported \
 something other than 'asked for $log_pacing, pacing $log_pacing'" >&2
         cat "$log" >&2
         sway_log_tail
         exit 1
     fi
-    if ! grep -qE "hal: swapchain [0-9]+x[0-9]+ [A-Za-z0-9]+ ${mode_pattern} " "$log"; then
+    if ! grep -a -qE "hal: swapchain [0-9]+x[0-9]+ [A-Za-z0-9]+ ${mode_pattern} " "$log"; then
         echo "crcbl e2e: the run asked for ${pacing} pacing and still opened its \
 swapchain on a different present mode" >&2
         cat "$log" >&2
@@ -582,7 +582,7 @@ self_test_validation() {
 
     # Did the message arrive at all? Asked first, because a self-test that was
     # never injected explains every other failure below it.
-    if ! grep -qE "$line" "$SANDBOX_LOG"; then
+    if ! grep -a -qE "$line" "$SANDBOX_LOG"; then
         echo "crcbl e2e: the sandbox ran with CRCBL_VK_VALIDATION_SELF_TEST=1 and no ${id}" >&2
         echo "           line reached its log, so the validation check the other runs are" >&2
         echo "           graded by has never been seen to fail. Either the debug messenger" >&2
@@ -601,8 +601,8 @@ self_test_validation() {
     fi
     # ...and it failed *there* rather than somewhere else on the way. Both
     # halves: the check's own headline, and this message inside what it printed.
-    if ! grep -qF "the validation layer complained about the sandbox" "$refusal" \
-        || ! grep -qE "$line" "$refusal"; then
+    if ! grep -a -qF "the validation layer complained about the sandbox" "$refusal" \
+        || ! grep -a -qE "$line" "$refusal"; then
         echo "crcbl e2e: the sandbox failed with the self-test injected, but not on the" >&2
         echo "           validation check — so that check still has not been shown to fail." >&2
         echo "           What it did fail on:" >&2
@@ -656,7 +656,7 @@ BIN_DIR="${CARGO_TARGET_DIR:-${REPO_ROOT}/target}/debug"
 wait_for_line() {
     local what="$1" file="$2" pattern="$3"
     local deadline=$(( $(date +%s) + SWAY_SESSION_TIMEOUT_S ))
-    while ! grep -q "$pattern" "$file" 2>/dev/null; do
+    while ! grep -a -q "$pattern" "$file" 2>/dev/null; do
         if [ "$(date +%s)" -ge "$deadline" ]; then
             echo "crcbl e2e: timed out after ${SWAY_SESSION_TIMEOUT_S}s waiting for $what" >&2
             cat "$file" >&2 || true
@@ -697,10 +697,10 @@ wait_for_sandbox_window() {
 wait_for_frame_at() {
     local log="$1" size="$2" nth="$3"
     local reconfigured deadline
-    reconfigured="$(grep -n "hal: reconfiguring the swapchain to $size" "$log" | sed -n "${nth}p" | cut -d: -f1)"
+    reconfigured="$(grep -a -n "hal: reconfiguring the swapchain to $size" "$log" | sed -n "${nth}p" | cut -d: -f1)"
     deadline=$(( $(date +%s) + SWAY_SESSION_TIMEOUT_S ))
     while [ -z "$reconfigured" ] \
-        || [ "$(tail -n "+${reconfigured}" "$log" | grep -c "shell event: FrameReady" || true)" -lt 2 ]; do
+        || [ "$(tail -n "+${reconfigured}" "$log" | grep -a -c "shell event: FrameReady" || true)" -lt 2 ]; do
         if [ "$(date +%s)" -ge "$deadline" ]; then
             echo "crcbl e2e: no frame was presented at $size after reconfigure $nth" >&2
             tail -n 40 "$log" >&2 || true
@@ -793,7 +793,7 @@ run_sandbox_toggle() {
     # regex demanded `(CloseRequested)` immediately after the mode, so adding a
     # field to the line reddened this harness and nothing else, which is a
     # harness reading a sample's prose rather than a fact about the window.
-    if ! grep -qE "at ${SANDBOX_BORDERLESS}, borderless( on monitor [0-9]+)? \([^)]*CloseRequested\)" \
+    if ! grep -a -qE "at ${SANDBOX_BORDERLESS}, borderless( on monitor [0-9]+)? \([^)]*CloseRequested\)" \
         "$SANDBOX_LOG"; then
         echo "crcbl e2e: F11 did not leave the sandbox borderless at ${SANDBOX_BORDERLESS}" >&2
         cat "$SANDBOX_LOG" >&2
@@ -847,7 +847,7 @@ run_sandbox_resize() {
         sway_log_tail
         exit "$status"
     fi
-    if ! grep -qE "at 640x360, windowed \([^)]*CloseRequested\)" "$log"; then
+    if ! grep -a -qE "at 640x360, windowed \([^)]*CloseRequested\)" "$log"; then
         echo "crcbl e2e: the resized sandbox did not end windowed at 640x360" >&2
         tail -n 40 "$log" >&2
         sway_log_tail
@@ -864,7 +864,7 @@ reconfigured at each size, nothing left alive, validation silent"
 wait_for_count() {
     local what="$1" file="$2" pattern="$3" count="$4"
     local deadline=$(( $(date +%s) + SWAY_SESSION_TIMEOUT_S ))
-    while [ "$(grep -c "$pattern" "$file" 2>/dev/null || true)" -lt "$count" ]; do
+    while [ "$(grep -a -c "$pattern" "$file" 2>/dev/null || true)" -lt "$count" ]; do
         if [ "$(date +%s)" -ge "$deadline" ]; then
             echo "crcbl e2e: timed out after ${SWAY_SESSION_TIMEOUT_S}s waiting for $what" >&2
             tail -n 40 "$file" >&2 || true
@@ -938,13 +938,13 @@ run_sandbox_soak() {
 
     # The window is 640x360 logical now; at scale 2 its buffer is twice that.
     local at_two before
-    at_two="$(grep -c "$reconfigure 1280x720" "$log" || true)"
+    at_two="$(grep -a -c "$reconfigure 1280x720" "$log" || true)"
     swaymsg output HEADLESS-1 scale 2 >/dev/null
     wait_for_count "the swapchain at scale 2" "$log" "$reconfigure 1280x720" $((at_two + 1))
     # A frame at each scale before the next change, as every step above waits
     # for one: the scale back races this one's commit otherwise.
     wait_for_frame_at "$log" 1280x720 $((at_two + 1))
-    before="$(grep -c "$reconfigure 640x360" "$log" || true)"
+    before="$(grep -a -c "$reconfigure 640x360" "$log" || true)"
     swaymsg output HEADLESS-1 scale 1 >/dev/null
     wait_for_count "the swapchain back at scale 1" "$log" "$reconfigure 640x360" $((before + 1))
     # And before the close: the summary reports the extent last presented, and
@@ -964,7 +964,7 @@ run_sandbox_soak() {
         sway_log_tail
         exit "$status"
     fi
-    if ! grep -qE "at 640x360, windowed \([^)]*CloseRequested\)" "$log"; then
+    if ! grep -a -qE "at 640x360, windowed \([^)]*CloseRequested\)" "$log"; then
         echo "crcbl e2e: the soaked sandbox did not end windowed at 640x360" >&2
         tail -n 40 "$log" >&2
         sway_log_tail
@@ -1005,9 +1005,9 @@ run_sandbox_dark() {
 
     swaymsg output HEADLESS-1 power off >/dev/null
     local before after
-    before="$(grep -c "$ready" "$log" || true)"
+    before="$(grep -a -c "$ready" "$log" || true)"
     sleep "$DARK_S"
-    after="$(grep -c "$ready" "$log" || true)"
+    after="$(grep -a -c "$ready" "$log" || true)"
     swaymsg output HEADLESS-1 power on >/dev/null
     if [ "$after" -gt $((before + 1)) ]; then
         echo "crcbl e2e: the output was off and the sandbox still got $((after - before)) \
@@ -1017,7 +1017,7 @@ frame answers in ${DARK_S}s" >&2
         exit 1
     fi
     local deadline=$(( $(date +%s) + SWAY_SESSION_TIMEOUT_S ))
-    while [ "$(grep -c "$ready" "$log" || true)" -le "$after" ]; do
+    while [ "$(grep -a -c "$ready" "$log" || true)" -le "$after" ]; do
         if [ "$(date +%s)" -ge "$deadline" ]; then
             echo "crcbl e2e: the output came back and the sandbox's frames did not" >&2
             kill "$sandbox_pid" 2>/dev/null || true
@@ -1030,7 +1030,7 @@ frame answers in ${DARK_S}s" >&2
     swaymsg "[app_id=\"${SANDBOX_APP_ID}\"]" kill >/dev/null
     local status=0
     wait "$sandbox_pid" || status=$?
-    if [ "$status" -ne 0 ] || ! grep -qE "windowed \([^)]*CloseRequested\)" "$log"; then
+    if [ "$status" -ne 0 ] || ! grep -a -qE "windowed \([^)]*CloseRequested\)" "$log"; then
         echo "crcbl e2e: the sandbox did not close cleanly after its output came back \
 (exit $status)" >&2
         tail -n 40 "$log" >&2
@@ -1072,15 +1072,15 @@ run_game() {
         sway_log_tail
         exit "$status"
     fi
-    if ! grep -qE "${GAME_FRAMES} frames.* on the wayland shell at [0-9]+x[0-9]+, windowed " "$log"; then
+    if ! grep -a -qE "${GAME_FRAMES} frames.* on the wayland shell at [0-9]+x[0-9]+, windowed " "$log"; then
         echo "crcbl e2e: ${sample} did not report ${GAME_FRAMES} frames windowed on the wayland shell" >&2
         tail -n 20 "$log" >&2
         sway_log_tail
         exit 1
     fi
-    if grep -q "crcbl-vk: present feedback enabled" "$log"; then
-        if ! grep -q "hal: pacing on presents" "$log" \
-            || ! grep -q "crcbl-vk: vkWaitForPresentKHR on present" "$log"; then
+    if grep -a -q "crcbl-vk: present feedback enabled" "$log"; then
+        if ! grep -a -q "hal: pacing on presents" "$log" \
+            || ! grep -a -q "crcbl-vk: vkWaitForPresentKHR on present" "$log"; then
             echo "crcbl e2e: ${sample} enabled present feedback and did not wait on a present" >&2
             tail -n 40 "$log" >&2
             sway_log_tail
