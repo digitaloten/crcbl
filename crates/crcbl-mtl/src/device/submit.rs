@@ -5,6 +5,7 @@ use crcbl_hal::{
     HalError,
     QueueHandle,
     QueueKind,
+    SemaphoreHandle,
     SubmitInfo,
 };
 use objc2::rc::Retained;
@@ -12,6 +13,7 @@ use objc2::runtime::ProtocolObject;
 use objc2_metal::{
     MTLCommandBuffer,
     MTLCommandBufferStatus,
+    MTLEvent,
 };
 
 #[cfg(doc)]
@@ -28,9 +30,15 @@ use crate::handle::{
 use super::{
     CommandBufferEntry,
     DeviceInner,
+    DeviceState,
     MetalDevice,
+    ResolvedWait,
     SemaphoreEntry,
 };
+
+/// A submission's signal resolved for encoding: the semaphore handle whose
+/// floor moves once committed, the event, and the value to encode.
+type ResolvedSignal = (SemaphoreHandle, Retained<ProtocolObject<dyn MTLEvent>>, u64);
 
 impl MetalDevice {
     pub(super) fn wait_idle_impl(&self) -> Result<(), HalError> {
@@ -101,67 +109,8 @@ impl MetalDevice {
             }
             commands.push(entry.raw.clone());
         }
-        let mut waits = Vec::with_capacity(submit.waits.len());
-        for wait in submit.waits {
-            let entry = lookup(&state.semaphores, "semaphore", wait.semaphore, &*self.inner)?;
-            // A binary semaphore's value is the one most recently encoded onto
-            // it; the seam says its `value` field is ignored.
-            let value = if entry.shared.is_some() {
-                // Taken as given, **including a value nothing has encoded a
-                // signal past**. This used to be refused, because with one queue
-                // and no host-side signal the only thing that could move a
-                // timeline was a submission on this queue, and a queue cannot
-                // reach a later submission's signal while an earlier one waits
-                // for it. [`Device::signal_semaphore`] is the way out of that:
-                // the value can now arrive from outside the queue, which is what
-                // `encodeWaitForEvent:value:` is for and what
-                // `Capability::TimelineWaitBeforeSignal` claims.
-                //
-                // A caller that submits such a wait and then never signals it
-                // stops this queue, silently — Metal reports nothing for that.
-                // So does Vulkan, for the same reason, and the seam does not
-                // pretend otherwise on either: ordering is the caller's, and
-                // that is what `SemaphoreWait` has always meant.
-                wait.value
-            } else {
-                entry.encoded
-            };
-            waits.push((entry.raw.clone(), value));
-        }
-        let mut signals = Vec::with_capacity(submit.signals.len());
-        for signal in submit.signals {
-            let entry = lookup(
-                &state.semaphores,
-                "semaphore",
-                signal.semaphore,
-                &*self.inner,
-            )?;
-            // The floor is the highest value encoded onto this semaphore so
-            // far, *including* by an earlier signal in this same submission —
-            // otherwise two signals on one semaphore in one `SubmitInfo` would
-            // both be checked against the stale value and could encode the same
-            // number twice, which is the silent version of the hang below.
-            let floor = signals
-                .iter()
-                .filter(|(handle, _, _)| *handle == signal.semaphore)
-                .map(|(_, _, value)| *value)
-                .max()
-                .unwrap_or(entry.encoded);
-            let value = if entry.shared.is_some() {
-                if signal.value <= floor {
-                    return Err(HalError::InvalidDescriptor(format!(
-                        "a timeline semaphore signalled with {} has already been signalled with \
-                         {floor}; MTLSharedEvent values are monotonic and a waiter on the higher \
-                         value would never wake",
-                        signal.value
-                    )));
-                }
-                signal.value
-            } else {
-                floor + 1
-            };
-            signals.push((signal.semaphore, entry.raw.clone(), value));
-        }
+        let waits = self.resolve_waits(&state, submit)?;
+        let signals = self.resolve_signals(&state, submit)?;
         if signals.is_empty() && commands.is_empty() && waits.is_empty() {
             // Nothing to do, and nothing to record as the completion point.
             return Ok(());
@@ -233,6 +182,102 @@ impl MetalDevice {
         }
         state.last_submission = committed.pop();
         Ok(())
+    }
+
+    /// The event and value each of a submission's waits becomes.
+    ///
+    /// Resolved before any of them reaches the queue, for the reason
+    /// [`Device::submit`] resolves its command buffers first: a submission that
+    /// failed halfway would leave the queue holding some of the ordering the
+    /// caller asked for and not the rest.
+    ///
+    /// # Errors
+    ///
+    /// [`HalError::InvalidHandle`] or [`HalError::ForeignObject`].
+    fn resolve_waits(
+        &self,
+        state: &DeviceState,
+        submit: &SubmitInfo<'_>,
+    ) -> Result<Vec<ResolvedWait>, HalError> {
+        let mut out = Vec::with_capacity(submit.waits.len());
+        for wait in submit.waits {
+            let entry = lookup(&state.semaphores, "semaphore", wait.semaphore, &*self.inner)?;
+            // A binary semaphore's value is the one most recently encoded onto
+            // it; the seam says its `value` field is ignored.
+            let value = if entry.shared.is_some() {
+                // Taken as given, **including a value nothing has encoded a
+                // signal past**. This used to be refused, because with one queue
+                // and no host-side signal the only thing that could move a
+                // timeline was a submission on this queue, and a queue cannot
+                // reach a later submission's signal while an earlier one waits
+                // for it. [`Device::signal_semaphore`] is the way out of that:
+                // the value can now arrive from outside the queue, which is what
+                // `encodeWaitForEvent:value:` is for and what
+                // `Capability::TimelineWaitBeforeSignal` claims.
+                //
+                // A caller that submits such a wait and then never signals it
+                // stops this queue, silently — Metal reports nothing for that.
+                // So does Vulkan, for the same reason, and the seam does not
+                // pretend otherwise on either: ordering is the caller's, and
+                // that is what `SemaphoreWait` has always meant.
+                wait.value
+            } else {
+                entry.encoded
+            };
+            out.push((entry.raw.clone(), value));
+        }
+        Ok(out)
+    }
+
+    /// The semaphore handle, event and value each of a submission's signals
+    /// becomes, with the handle so the entry's floor can be moved once the queue
+    /// has taken it.
+    ///
+    /// # Errors
+    ///
+    /// [`HalError::InvalidHandle`] or [`HalError::ForeignObject`], and
+    /// [`HalError::InvalidDescriptor`] for a timeline signal that does not
+    /// exceed everything already encoded onto that semaphore.
+    fn resolve_signals(
+        &self,
+        state: &DeviceState,
+        submit: &SubmitInfo<'_>,
+    ) -> Result<Vec<ResolvedSignal>, HalError> {
+        let mut out: Vec<ResolvedSignal> = Vec::with_capacity(submit.signals.len());
+        for signal in submit.signals {
+            let entry = lookup(
+                &state.semaphores,
+                "semaphore",
+                signal.semaphore,
+                &*self.inner,
+            )?;
+            // The floor is the highest value encoded onto this semaphore so
+            // far, *including* by an earlier signal in this same submission —
+            // otherwise two signals on one semaphore in one `SubmitInfo` would
+            // both be checked against the stale value and could encode the same
+            // number twice, which is the silent version of the hang below.
+            let floor = out
+                .iter()
+                .filter(|(handle, _, _)| *handle == signal.semaphore)
+                .map(|(_, _, value)| *value)
+                .max()
+                .unwrap_or(entry.encoded);
+            let value = if entry.shared.is_some() {
+                if signal.value <= floor {
+                    return Err(HalError::InvalidDescriptor(format!(
+                        "a timeline semaphore signalled with {} has already been signalled with \
+                         {floor}; MTLSharedEvent values are monotonic and a waiter on the higher \
+                         value would never wake",
+                        signal.value
+                    )));
+                }
+                signal.value
+            } else {
+                floor + 1
+            };
+            out.push((signal.semaphore, entry.raw.clone(), value));
+        }
+        Ok(out)
     }
 
     /// An empty command buffer: for the waits and signals that have nowhere
