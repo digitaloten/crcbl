@@ -5,8 +5,8 @@
 On Metal a query read behind a timeline gate nobody opens returns after about
 5.01 s with `Ok` and real ordered timestamps, not forever. Measured at pull
 request #106 at `7582beec8` on an M3 Pro (macOS 26.7.1), three runs with API
-validation on and three with it off: 5.01 s each, the same on a second read;
-`crcbl-mtl`'s `fault.rs` logged
+validation on and three with it off: 5.01 s each; `crcbl-mtl`'s `fault.rs`
+logged
 `Caused GPU Timeout Error (00000002:kIOGPUCommandBufferCallbackErrorTimeout)`.
 Other macOS versions and GPUs were not measured. The gated pass ran although its
 gate was never signalled.

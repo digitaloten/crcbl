@@ -151,9 +151,10 @@ impl MetalDevice {
             // boundaries, GPU-side resolves, gated submissions and fresh and
             // reused sets; `docs/metal-local-baseline.md` records the evidence.
             // `query_results` waits for the last command buffer that named the
-            // set, and `crcbl_hal::DIVERGENCES` keeps only the
-            // pipeline-statistics row for Metal. `Support` is still the
-            // *device's* verdict: a device reporting the flag has answered
+            // set. Of the two counter-sampled query kinds,
+            // `crcbl_hal::DIVERGENCES` has no timestamp row and keeps the
+            // pipeline-statistics row. `Support` is still the *device's*
+            // verdict: a device reporting the flag has answered
             // both questions the code depends on. The Mac in CI reports neither
             // flag and takes `NotOnThisDevice` through `gated`, which is the
             // honest answer there.
