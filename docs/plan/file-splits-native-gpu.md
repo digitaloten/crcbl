@@ -4,8 +4,8 @@
 (`N1`–`N14`, `N16`–`N22`, `N24`, `N25` non-Metal, `N26` non-Metal — noting
 `dx12 view.rs::shader_resource` was reviewed and left intact as a single
 1-arm-per-dimension `match`) are done; only the Metal slices (`N15`, `N23`,
-`N25` mtl, `N26` mtl) remain open. The frame, the sizes and the checks every
-area shares are in [file splits](file-splits.md).
+`N26` mtl) remain open. The frame, the sizes and the checks every area shares
+are in [file splits](file-splits.md).
 
 The area is `crcbl-hal`, `crcbl-vk`, `crcbl-mtl`, `crcbl-dx12`, `crcbl-dcomp`
 and the seam suite, `crates/crcbl/tests/hal_seam_e2e.rs`.
@@ -384,7 +384,11 @@ defect fix, ahead of the Vulkan ones if a fix is waiting.
     vk `command.rs`, `pipeline.rs` and `spirv.rs` _(done)_; dx12 `command.rs`,
     `pipeline.rs` and `view.rs` (`dx12 view.rs::shader_resource` was reviewed
     and left intact as a single 1-arm-per-dimension `match`) _(done)_; mtl
-    `command.rs` and `binding/apply.rs` _(open — Metal)_.
+    `command.rs` and `binding/apply.rs` _(done)_. `begin_render_pass` is cut
+    into colour- and depth/stencil-attachment helpers; `replay` is a single
+    exhaustive 1-arm-per-`RenderCommand` `match` and `binding/apply.rs::apply` a
+    single exhaustive 4-arm `match` over `BoundResource`, both left intact like
+    `dx12 view.rs::shader_resource`.
 
 **Then.**
 
