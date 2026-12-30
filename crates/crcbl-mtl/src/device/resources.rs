@@ -204,7 +204,13 @@ impl MetalDevice {
         take_owned(&mut state.buffers, buffer, &*self.inner);
     }
 
-    pub(super) fn create_image_impl(&self, desc: &ImageDesc<'_>) -> Result<ImageHandle, HalError> {
+    /// Checks an [`ImageDesc`] against this device's limits and Metal's own
+    /// rules, before anything is created.
+    ///
+    /// Split out of [`Device::create_image`](crcbl_hal::Device::create_image)
+    /// so the descriptor rules read as one list rather than as a preamble to a
+    /// resource descriptor.
+    fn check_image(&self, desc: &ImageDesc<'_>) -> Result<(), HalError> {
         let limits = self.inner.caps.limits;
         let extent = desc.extent;
         if extent.width == 0 || extent.height == 0 || extent.depth_or_layers == 0 {
@@ -287,6 +293,13 @@ impl MetalDevice {
             )));
         }
 
+        Ok(())
+    }
+
+    pub(super) fn create_image_impl(&self, desc: &ImageDesc<'_>) -> Result<ImageHandle, HalError> {
+        self.check_image(desc)?;
+        let extent = desc.extent;
+        let is_3d = matches!(desc.image_type, ImageType::D3);
         let mip_levels = desc.mip_levels.max(1);
         let layers = if is_3d { 1 } else { extent.depth_or_layers };
         let descriptor = MTLTextureDescriptor::new();
