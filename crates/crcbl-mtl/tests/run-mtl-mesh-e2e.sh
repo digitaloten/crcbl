@@ -37,6 +37,11 @@ if [ "$STATUS" -ne 0 ]; then
     echo "crcbl mtl mesh e2e: the suite failed (exit $STATUS)" >&2
     exit "$STATUS"
 fi
+if ! crcbl_nextest_summary "${LOG}.plain" "crcbl mtl mesh e2e" \
+    "The mtl-mesh-e2e feature or the ignore attribute stopped matching the tests."; then
+    exit 1
+fi
+echo "crcbl mtl mesh e2e: $CRCBL_NEXTEST_TESTS_RUN tests ran"
 if ! crcbl_nextest_teardown_leaks "${LOG}.plain" "crcbl mtl mesh e2e"; then
     exit 1
 fi
