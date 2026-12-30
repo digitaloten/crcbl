@@ -4,7 +4,4 @@
 # notices it ignores need no entry here, as `cargo audit` only warns on them.
 
 [advisories]
-ignore = [
-    # `zbus` 5, through `accesskit_unix`. Remove with its `deny.toml` entry.
-    "RUSTSEC-2026-0724",
-]
+ignore = []
