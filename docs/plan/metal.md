@@ -1,9 +1,9 @@
 # Metal
 
 **Status:** planned 2026-12-26, for a contributor who has a Mac. Only slices N7,
-N8, N11, N13, N15, the Metal files of N25 and the Metal part of N26 are done;
-the slices below are otherwise open. This is the one place for open work on
-`crcbl-mtl`.
+N8, N11, N13, N15, N23, the Metal files of N25 and the Metal part of N26 are
+done; the slices below are otherwise open. This is the one place for open work
+on `crcbl-mtl`.
 
 The backend is built: it runs the engine's renderer offscreen, mesh and task
 stages included. How it works, what was measured and why it is shaped as it is
@@ -193,12 +193,12 @@ changed since.
 
 ### Phase 1: the file splits
 
-The [native GPU splits](file-splits-native-gpu.md)' Metal slices: **N7** (done),
-**N8** (done), **N11** (done), **N13** (done), **N15** (done), the Metal files
-of **N25** (done) and the Metal part of **N26** (done); **N23** remains open.
-The owner said on 2026-12-26 to split them now. They need no Mac (CI proves
-them), and they land before new code in those files, so that nothing is written
-twice.
+The [file splits](file-splits.md) plan's Metal slices: **N7** (done), **N8**
+(done), **N11** (done), **N13** (done), **N15** (done), the Metal files of
+**N25** (done), the Metal part of **N26** (done) and **N23** (done); Phase 1 is
+complete. The owner said on 2026-12-26 to split them now. They need no Mac (CI
+proves them), and they land before new code in those files, so that nothing is
+written twice.
 
 CI cannot run the mesh paths of N11, N13 and N25, nor the native mesh proof that
 N7 moves. With a Metal 3 Mac, run `run-mtl-mesh-e2e.sh` on each of those (slice
@@ -248,8 +248,7 @@ All are proved by CI unless said otherwise.
 ### Phase 3: mesh shading (Metal 3)
 
 - **G1: run the native mesh proofs and `run-mesh-e2e.sh`** and record the
-  result. Repeat after each [native GPU splits](file-splits-native-gpu.md) slice
-  that touches a mesh path.
+  result. Repeat after each native GPU slice that touches a mesh path.
 - **G2: the flat task dispatch on Metal.** MSL's object function copies the
   whole payload from every thread, and the design has run on no Metal device
   ([indirect draws](../backlog/rendering-indirect-draw-leftovers.md)). After G1.
