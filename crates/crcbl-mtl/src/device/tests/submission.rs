@@ -489,16 +489,18 @@ fn wait_idle_waits_for_the_work_committed_before_it() {
 /// (or skipping the leading wait buffer) at
 /// `crates/crcbl-mtl/src/device/submit.rs:177` lets the waiter run while the
 /// gate is shut: the pre-gate wait returns `Ok(true)` and the result keeps its
-/// poison. Moving the signal before the copy would also leave the result
-/// unwritten when the test reads it.
+/// poison.
 ///
 /// **Paravirtual caveat.** CI's Apple Paravirtual device may not create a
-/// second queue or carry a shared-event wait between queues; if it cannot, H5
-/// is owed to a Mac, and this test names the device limit rather than passing.
+/// second queue or carry a shared-event wait between queues. A nil second
+/// queue fails above; a device that creates the queue but cannot carry the
+/// wait fails the pre-gate assertion or the post-gate done wait. An
+/// unsupported paravirtual host therefore turns the `macos` job red rather
+/// than passing silently; H5 then waits for a Mac.
 #[test]
 #[ignore = "needs a real Metal device; run tests/run-mtl-e2e.sh"]
 fn a_gpu_side_wait_orders_two_submissions_on_two_queues() {
-    const LEN: u64 = 4;
+    const LEN_BYTES: u64 = 4;
     const DEADLINE_NS: u64 = 20_000_000_000;
 
     let (_instance, device) = open_device();
@@ -520,15 +522,15 @@ fn a_gpu_side_wait_orders_two_submissions_on_two_queues() {
     let source = device
         .create_buffer(&BufferDesc {
             label: Some("crcbl-mtl gpu wait source"),
-            size: LEN,
+            size: LEN_BYTES,
             usage: BufferUsage::TRANSFER_SRC | BufferUsage::TRANSFER_DST,
             memory: MemoryLocation::HostUpload,
         })
         .expect("a host-upload source buffer");
     device
-        .write_buffer(source, 0, &[0x5Au8; LEN as usize])
+        .write_buffer(source, 0, &[0x5Au8; LEN_BYTES as usize])
         .expect("HostUpload is writable");
-    let result = readback_buffer(&device, LEN);
+    let result = readback_buffer(&device, LEN_BYTES);
 
     let mut encoder = device.create_command_encoder(&CommandEncoderDesc {
         label: Some("crcbl-mtl gpu wait waiter"),
@@ -539,7 +541,7 @@ fn a_gpu_side_wait_orders_two_submissions_on_two_queues() {
         src_offset: 0,
         dst: result,
         dst_offset: 0,
-        size: LEN,
+        size: LEN_BYTES,
     });
     let commands = encoder.finish().expect("the recording is complete");
 
@@ -572,7 +574,11 @@ fn a_gpu_side_wait_orders_two_submissions_on_two_queues() {
     let blit = signaller
         .blitCommandEncoder()
         .expect("MTLCommandBuffer::blitCommandEncoder returned nil");
-    blit.fillBuffer_range_value(&source_raw, NSRange::new(0, crate::device::to_ns(LEN)), 0);
+    blit.fillBuffer_range_value(
+        &source_raw,
+        NSRange::new(0, crate::device::to_ns(LEN_BYTES)),
+        0,
+    );
     blit.endEncoding();
     drop(blit);
     signaller.encodeSignalEvent_value(&ready_event, 1);
@@ -599,7 +605,7 @@ fn a_gpu_side_wait_orders_two_submissions_on_two_queues() {
             label: Some("crcbl-mtl gpu wait result"),
             buffer: result,
             offset: 0,
-            size: LEN,
+            size: LEN_BYTES,
             after: Some(SemaphoreWait {
                 semaphore: done,
                 value: 1,
@@ -607,7 +613,7 @@ fn a_gpu_side_wait_orders_two_submissions_on_two_queues() {
         })
         .expect("a HostReadback buffer and a timeline semaphore");
 
-    let mut before = vec![0u8; LEN as usize];
+    let mut before = vec![0u8; LEN_BYTES as usize];
     assert_eq!(
         device
             .poll_readback(request, &mut before)
@@ -627,7 +633,8 @@ fn a_gpu_side_wait_orders_two_submissions_on_two_queues() {
             )
             .expect("a timeout is not a failure"),
         "the waiter's done signal arrived while the host-held gate was still shut, \
-         so its GPU wait did nothing"
+         so its GPU wait did nothing — or this device cannot carry a shared-event \
+         wait between queues"
     );
 
     device
@@ -643,11 +650,12 @@ fn a_gpu_side_wait_orders_two_submissions_on_two_queues() {
                 DEADLINE_NS
             )
             .expect("the done wait resolves"),
-        "the waiter's done signal never arrived after the host opened the gate"
+        "the waiter's done signal never arrived after the host opened the gate \
+         (a device that cannot carry a shared-event wait between queues also fails here)"
     );
-    let bytes = drain(&device, request, LEN as usize);
+    let bytes = drain(&device, request, LEN_BYTES as usize);
     assert_eq!(
-        bytes, [0u8; LEN as usize],
+        bytes, [0u8; LEN_BYTES as usize],
         "the waiter copied the source before the signaller filled it: it read the \
          0x5A poison because the GPU wait did nothing"
     );
