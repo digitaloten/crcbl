@@ -114,6 +114,14 @@ effect, test-only and docs-only changes, CI repairs — is deliberately left out
   and `import_gltf` still imports it: a caller that must not calls the new
   `GltfScene::require_supported`.
 
+### Fixed
+
+- **`crcbl-mtl` drains the autorelease objects its seam calls create, except the
+  four calls that create shader modules and pipelines.** A headless 10,000-frame
+  run peaked at 493 MB for sandbox and 550 MB for lantern, against 585 and 791
+  MB before, and repeatedly creating query sets no longer runs out of device
+  memory. Windowed runs were not measured.
+
 ### Security
 
 - **Dependencies moved past `zbus` and `zvariant` advisories.** `zbus` and

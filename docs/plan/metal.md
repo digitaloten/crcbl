@@ -327,8 +327,11 @@ path otherwise follows [the parked rule](../backlog/perf-review-parked.md).
   [backend candidates](../backlog/perf-candidates-backends-browser.md) are the
   same area. After N11 and N13.
 - **T2: start-up pipelines.** MSL compiles per shader module, at an unrecorded
-  cost, and the parallel build's jobs run without an autorelease pool
-  ([start-up pipelines](../backlog/rendering-startup-pipelines.md)). The pool
+  cost ([start-up pipelines](../backlog/rendering-startup-pipelines.md)), and
+  the parallel build's jobs run without an autorelease pool: each create call
+  keeps about 0.5-1.5 KiB per module or pipeline with validation off, 1-38 KiB
+  with validation on, until the thread ends or an outer pool drains
+  ([autorelease pools](../backlog/metal-autorelease-pools.md), item 8). The pool
   needs no Mac; the timing does.
 - **T3: the exposure histogram's threadgroup arrays** on Apple GPUs
   ([unmeasured](../backlog/perf-port-unmeasured.md)). Needs the Metal debugger.

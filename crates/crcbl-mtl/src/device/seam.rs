@@ -64,11 +64,40 @@ use crcbl_hal::{
 #[cfg(doc)]
 use objc2_metal::MTLCommandBufferStatus;
 
+use objc2::rc::autoreleasepool;
+
 use crate::command::MetalCommandEncoder;
 use crate::handle::queue_handle;
 
 use super::MetalDevice;
 
+/// The lifetime rule for the autorelease pools this crate opens: most calls
+/// that send a Metal message run in an [`autoreleasepool`] opened and closed
+/// inside that one call on the calling thread. The four create calls for shader
+/// modules, graphics pipelines, mesh pipelines and compute pipelines are the
+/// exception: they open no pool, because draining them made heavy
+/// validation-on render tests about twice as slow. Validation-off timing shows
+/// no slowdown (22.5 s against 22.0 s), so draining appears to drop
+/// validation-layer state reused across devices. Any autoreleased temporaries
+/// stay until the calling thread ends or an outer pool drains.
+///
+/// A pool is never stored in device state or returned to a caller: it would
+/// outlive a call boundary, `MetalCommandEncoder` is `Send`, and a pool must
+/// pop on the thread that pushed it. Several calls open one even on arms that
+/// only record state: `bind_group` and `push_constants` in a render pass share
+/// one wrapper with an encoder arm, and `bind_index_buffer`, `draw_indirect`,
+/// `draw_indexed_indirect` and `draw_mesh_tasks_indirect` open a pool although
+/// they only record state and have no encoder arm. Calls that only look up or
+/// validate open none; dropping retained references opens none either, though
+/// dropping the last reference runs Metal's own code, so none being seen to
+/// autorelease from it is as far as that claim goes.
+///
+/// The other exception is `fault::sweep`'s `command_buffer.status()` getter,
+/// which returns an enum: production callers (`submit` and `present`) sweep
+/// inside their own pools, and only the test-only `Validated::report` calls it
+/// outside one. All methods below that send a Metal message run their bodies in
+/// an autorelease pool under this rule, except the four create calls named
+/// above.
 impl Device for MetalDevice {
     fn backend(&self) -> BackendKind {
         BackendKind::Metal
@@ -119,7 +148,7 @@ impl Device for MetalDevice {
     // --- resources ---
 
     fn create_buffer(&self, desc: &BufferDesc<'_>) -> Result<BufferHandle, HalError> {
-        self.create_buffer_impl(desc)
+        autoreleasepool(|_| self.create_buffer_impl(desc))
     }
 
     fn destroy_buffer(&self, buffer: BufferHandle) {
@@ -151,7 +180,7 @@ impl Device for MetalDevice {
     /// `conv::storage_mode` for that decision — where the write is coherent
     /// at the next command-buffer boundary with no call at all.
     fn write_buffer(&self, buffer: BufferHandle, offset: u64, data: &[u8]) -> Result<(), HalError> {
-        self.write_buffer_impl(buffer, offset, data)
+        autoreleasepool(|_| self.write_buffer_impl(buffer, offset, data))
     }
 
     /// Records what a readback is waiting for. It does not wait.
@@ -202,7 +231,7 @@ impl Device for MetalDevice {
         readback: ReadbackHandle,
         out: &mut [u8],
     ) -> Result<ReadbackState, HalError> {
-        self.poll_readback_impl(readback, out)
+        autoreleasepool(|_| self.poll_readback_impl(readback, out))
     }
 
     fn destroy_readback(&self, readback: ReadbackHandle) {
@@ -210,7 +239,7 @@ impl Device for MetalDevice {
     }
 
     fn create_image(&self, desc: &ImageDesc<'_>) -> Result<ImageHandle, HalError> {
-        self.create_image_impl(desc)
+        autoreleasepool(|_| self.create_image_impl(desc))
     }
 
     /// Destroys an image — unless the swapchain owns it.
@@ -236,7 +265,7 @@ impl Device for MetalDevice {
     /// A view that reinterprets nothing is the image's own texture rather than a
     /// second object; the block after the range checks argues why.
     fn create_image_view(&self, desc: &ImageViewDesc<'_>) -> Result<ImageViewHandle, HalError> {
-        self.create_image_view_impl(desc)
+        autoreleasepool(|_| self.create_image_view_impl(desc))
     }
 
     /// Destroys a view — unless the swapchain owns it. See
@@ -246,7 +275,7 @@ impl Device for MetalDevice {
     }
 
     fn create_sampler(&self, desc: &SamplerDesc<'_>) -> Result<SamplerHandle, HalError> {
-        self.create_sampler_impl(desc)
+        autoreleasepool(|_| self.create_sampler_impl(desc))
     }
 
     fn destroy_sampler(&self, sampler: SamplerHandle) {
@@ -262,6 +291,8 @@ impl Device for MetalDevice {
         &self,
         desc: &ShaderModuleDesc<'_>,
     ) -> Result<ShaderModuleHandle, HalError> {
+        // No pool, by the lifetime rule: the module's strings and data stay
+        // until the thread ends or an outer pool drains.
         self.create_shader_module_impl(desc)
     }
 
@@ -284,7 +315,7 @@ impl Device for MetalDevice {
     }
 
     fn create_bind_group(&self, desc: &BindGroupDesc<'_>) -> Result<BindGroupHandle, HalError> {
-        self.create_bind_group_impl(desc)
+        autoreleasepool(|_| self.create_bind_group_impl(desc))
     }
 
     fn update_bind_group(
@@ -292,7 +323,7 @@ impl Device for MetalDevice {
         group: BindGroupHandle,
         entries: &[BindGroupEntry],
     ) -> Result<(), HalError> {
-        self.update_bind_group_impl(group, entries)
+        autoreleasepool(|_| self.update_bind_group_impl(group, entries))
     }
 
     fn destroy_bind_group(&self, group: BindGroupHandle) {
@@ -315,6 +346,8 @@ impl Device for MetalDevice {
         &self,
         desc: &GraphicsPipelineDesc<'_>,
     ) -> Result<GraphicsPipelineHandle, HalError> {
+        // No pool, by the lifetime rule: its reflection stays until the thread
+        // ends or an outer pool drains.
         self.create_graphics_pipeline_impl(desc)
     }
 
@@ -327,6 +360,8 @@ impl Device for MetalDevice {
         &self,
         desc: &crcbl_hal::MeshPipelineDesc<'_>,
     ) -> Result<GraphicsPipelineHandle, HalError> {
+        // No pool, by the lifetime rule: any autoreleased temporaries stay
+        // until the thread ends or an outer pool drains.
         self.create_mesh_pipeline_impl(desc)
     }
 
@@ -338,6 +373,8 @@ impl Device for MetalDevice {
         &self,
         desc: &ComputePipelineDesc<'_>,
     ) -> Result<ComputePipelineHandle, HalError> {
+        // No pool, by the lifetime rule: its reflection and string stay until
+        // the thread ends or an outer pool drains.
         self.create_compute_pipeline_impl(desc)
     }
 
@@ -404,7 +441,7 @@ impl Device for MetalDevice {
     /// [`HalError::InvalidDescriptor`] for a set of no queries, and
     /// [`HalError::OutOfDeviceMemory`] if the allocation fails.
     fn create_query_set(&self, desc: &QuerySetDesc<'_>) -> Result<QuerySetHandle, HalError> {
-        self.create_query_set_impl(desc)
+        autoreleasepool(|_| self.create_query_set_impl(desc))
     }
 
     /// Releases the set's Metal object, whichever of the two it is.
@@ -467,7 +504,7 @@ impl Device for MetalDevice {
         first_query: u32,
         out: &mut [u64],
     ) -> Result<(), HalError> {
-        self.query_results_impl(set, first_query, out)
+        autoreleasepool(|_| self.query_results_impl(set, first_query, out))
     }
 
     // --- synchronisation ---
@@ -505,7 +542,7 @@ impl Device for MetalDevice {
     /// here signals a binary semaphore from outside a submission, so the rule
     /// stands unweakened.
     fn create_semaphore(&self, desc: &SemaphoreDesc<'_>) -> Result<SemaphoreHandle, HalError> {
-        self.create_semaphore_impl(desc)
+        autoreleasepool(|_| self.create_semaphore_impl(desc))
     }
 
     fn destroy_semaphore(&self, semaphore: SemaphoreHandle) {
@@ -515,7 +552,7 @@ impl Device for MetalDevice {
     /// The value the timeline has reached: see `SemaphoreEntry::reached`
     /// for why that can trail `signaledValue`.
     fn semaphore_value(&self, semaphore: SemaphoreHandle) -> Result<u64, HalError> {
-        self.semaphore_value_impl(semaphore)
+        autoreleasepool(|_| self.semaphore_value_impl(semaphore))
     }
 
     /// Advances a timeline from the host with `MTLSharedEvent`'s
@@ -546,7 +583,7 @@ impl Device for MetalDevice {
     /// [`HalError::InvalidDescriptor`] for a value that does not exceed the
     /// floor.
     fn signal_semaphore(&self, semaphore: SemaphoreHandle, value: u64) -> Result<(), HalError> {
-        self.signal_semaphore_impl(semaphore, value)
+        autoreleasepool(|_| self.signal_semaphore_impl(semaphore, value))
     }
 
     /// Blocks until every wait is satisfied, or until the timeout runs out.
@@ -562,7 +599,7 @@ impl Device for MetalDevice {
     /// the remaining budget is rounded *up*: rounding down would turn a
     /// sub-millisecond timeout into a busy poll that never waits at all.
     fn wait_semaphores(&self, waits: &[SemaphoreWait], timeout_ns: u64) -> Result<bool, HalError> {
-        self.wait_semaphores_impl(waits, timeout_ns)
+        autoreleasepool(|_| self.wait_semaphores_impl(waits, timeout_ns))
     }
 
     /// Blocks until the device has finished everything submitted so far.
@@ -577,13 +614,13 @@ impl Device for MetalDevice {
     /// the queue is real, the command buffer is real, and this is the call that
     /// proves both work. When submission lands, nothing here changes.
     fn wait_idle(&self) -> Result<(), HalError> {
-        self.wait_idle_impl()
+        autoreleasepool(|_| self.wait_idle_impl())
     }
 
     // --- commands ---
 
     fn create_command_encoder(&self, desc: &CommandEncoderDesc<'_>) -> Box<dyn CommandEncoder> {
-        Box::new(MetalCommandEncoder::new(Arc::clone(&self.inner), desc))
+        autoreleasepool(|_| Box::new(MetalCommandEncoder::new(Arc::clone(&self.inner), desc)))
     }
 
     fn destroy_command_buffer(&self, buffer: CommandBufferHandle) {
@@ -643,7 +680,7 @@ impl Device for MetalDevice {
     /// not fired yet and comparing against `signaledValue` would let two
     /// in-flight submissions encode the same value.
     fn submit(&self, queue: QueueHandle, submit: &SubmitInfo<'_>) -> Result<(), HalError> {
-        self.submit_impl(queue, submit)
+        autoreleasepool(|_| self.submit_impl(queue, submit))
     }
 
     // --- presentation ---
@@ -651,7 +688,7 @@ impl Device for MetalDevice {
     /// Configures a `CAMetalLayer`, or builds the offscreen ring. See
     /// `crcbl_mtl::swapchain`.
     fn create_swapchain(&self, desc: &SwapchainDesc<'_>) -> Result<SwapchainHandle, SurfaceError> {
-        self.create_swapchain_impl(desc)
+        autoreleasepool(|_| self.create_swapchain_impl(desc))
     }
 
     fn reconfigure_swapchain(
@@ -659,7 +696,7 @@ impl Device for MetalDevice {
         swapchain: SwapchainHandle,
         desc: &SwapchainDesc<'_>,
     ) -> Result<(), SurfaceError> {
-        self.reconfigure_swapchain_impl(swapchain, desc)
+        autoreleasepool(|_| self.reconfigure_swapchain_impl(swapchain, desc))
     }
 
     fn destroy_swapchain(&self, swapchain: SwapchainHandle) {
@@ -672,11 +709,11 @@ impl Device for MetalDevice {
         &self,
         swapchain: SwapchainHandle,
     ) -> Result<AcquiredFrame, SurfaceError> {
-        self.acquire_next_frame_impl(swapchain)
+        autoreleasepool(|_| self.acquire_next_frame_impl(swapchain))
     }
 
     fn present(&self, queue: QueueHandle, present: &PresentInfo<'_>) -> Result<(), SurfaceError> {
-        self.present_impl(queue, present)
+        autoreleasepool(|_| self.present_impl(queue, present))
     }
 
     /// Blocks until `present_id`'s drawable has been shown, which on Metal

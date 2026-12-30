@@ -21,7 +21,10 @@ Left, from a read-only review (measured only on radv):
   order is untested.
 - The serial-or-parallel choice is a `match` on the backend in
   `pipeline_batch::concurrent`; a capability would be the seam's idiom.
-- Metal's jobs run with no autorelease pool.
+- Metal's jobs run with no autorelease pool: each create call's temporaries stay
+  until the thread ends or an outer pool drains, about 0.5-1.5 KiB per module or
+  pipeline with validation off and 1-38 KiB with CI's validation
+  ([autorelease pools](metal-autorelease-pools.md), item 8).
 - A lazy build that fails inside `begin_frame` now ends the game where it used
   to fail at start-up.
 - `ForwardRenderer::with_scene_on_path` has no serviced form, so tide's renderer
