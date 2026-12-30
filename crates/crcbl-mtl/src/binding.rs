@@ -1776,6 +1776,11 @@ mod tests {
     #[ignore = "needs a real Metal device; run tests/run-mtl-e2e.sh"]
     fn a_writable_storage_binding_refuses_host_memory_on_create_and_update() {
         let (_instance, device) = open_device();
+        let align = device
+            .caps()
+            .limits
+            .min_storage_buffer_offset_alignment
+            .max(64);
         let writable = device
             .create_bind_group_layout(&layout(&[entry(0, WRITABLE_STORAGE, 1)]))
             .expect("one writable storage buffer");
@@ -1786,7 +1791,7 @@ mod tests {
             device
                 .create_buffer(&BufferDesc {
                     label: Some("crcbl-mtl storage memory"),
-                    size: 256,
+                    size: align + 64,
                     usage: BufferUsage::STORAGE,
                     memory,
                 })
@@ -1833,7 +1838,7 @@ mod tests {
                     array_index: 0,
                     resource: BindingResource::Buffer {
                         buffer,
-                        offset: 64,
+                        offset: align,
                         size: 64,
                     },
                 }],
@@ -1844,15 +1849,15 @@ mod tests {
             );
             assert_eq!(
                 bound_offsets(&device, read_only_group),
-                vec![(0, 64)],
+                vec![(0, align)],
                 "{what}: the read-only update must move the binding"
             );
             device.destroy_bind_group(read_only_group);
         }
 
-        let live = group_of(writable, local, 128).expect("a device-local buffer can be written");
+        let live = group_of(writable, local, align).expect("a device-local buffer can be written");
         let offsets = bound_offsets(&device, live);
-        assert_eq!(offsets, vec![(0, 128)]);
+        assert_eq!(offsets, vec![(0, align)]);
         for (buffer, what) in [(upload, "HostUpload"), (readback, "HostReadback")] {
             let error = device
                 .update_bind_group(
