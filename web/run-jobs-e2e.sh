@@ -325,7 +325,7 @@ red_label=""
 # Assert that a red run turned one named check red. The name is matched exactly:
 # a check whose text moved on has to be updated here, which is the point.
 expect_fail() {
-    if ! grep -qF "FAIL $1" "$red_log"; then
+    if ! grep -a -qF "FAIL $1" "$red_log"; then
         echo "crcbl jobs e2e: $red_label did not turn this check red:" >&2
         echo "                 $1" >&2
         echo "               so that assertion is not gating what it claims to" >&2
@@ -339,7 +339,7 @@ expect_fail() {
 # failed for any reason at all would satisfy every red run, and the four of them
 # would stop being four.
 expect_pass() {
-    if ! grep -qF "ok   $1" "$red_log"; then
+    if ! grep -a -qF "ok   $1" "$red_log"; then
         echo "crcbl jobs e2e: $red_label was expected to leave this check alone:" >&2
         echo "                 $1" >&2
         echo "               it did not, so the red runs are not distinguishable" >&2
@@ -366,7 +366,7 @@ expect_pass() {
 expect_any_fail() {
     local reached=0 failed=0 name
     for name in "$@"; do
-        if grep -qF "ok   $name" "$red_log" || grep -qF "FAIL $name" "$red_log"; then
+        if grep -a -qF "ok   $name" "$red_log" || grep -a -qF "FAIL $name" "$red_log"; then
             reached=$((reached + 1))
         else
             echo "crcbl jobs e2e: $red_label never reached this check at all:" >&2
@@ -375,7 +375,7 @@ expect_any_fail() {
             cat "$red_log" >&2
             exit 1
         fi
-        if grep -qF "FAIL $name" "$red_log"; then
+        if grep -a -qF "FAIL $name" "$red_log"; then
             failed=$((failed + 1))
             echo "    broke:      $name"
         fi
@@ -401,14 +401,14 @@ expect_any_fail() {
 # stopped being printed would otherwise satisfy nothing and be noticed by
 # nobody.
 expect_either() {
-    if ! grep -qF "ok   $1" "$red_log" && ! grep -qF "FAIL $1" "$red_log"; then
+    if ! grep -a -qF "ok   $1" "$red_log" && ! grep -a -qF "FAIL $1" "$red_log"; then
         echo "crcbl jobs e2e: $red_label never reached this check at all:" >&2
         echo "                 $1" >&2
         echo "               so nothing here is a verdict about it" >&2
         cat "$red_log" >&2
         exit 1
     fi
-    if grep -qF "FAIL $1" "$red_log"; then
+    if grep -a -qF "FAIL $1" "$red_log"; then
         echo "    also red:   $1 (a consequence, not the observation)"
     else
         echo "    left alone: $1"
