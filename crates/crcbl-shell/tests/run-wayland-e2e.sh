@@ -10,9 +10,10 @@
 # known trap, so the script fails when the suite reports zero tests run.
 #
 # Exits non-zero if sway will not start, if the socket does not appear before
-# the deadline, if no tests ran, or if any test fails. The compositor log tail is
-# printed on every failure path, because "sway exited" with no reason attached
-# costs a whole debugging session.
+# the deadline, if no tests ran, if any test fails, or if the suite or the
+# sandbox destroyed a device with objects still alive. The compositor log tail
+# is printed on every failure path, because "sway exited" with no reason
+# attached costs a whole debugging session.
 
 set -euo pipefail
 

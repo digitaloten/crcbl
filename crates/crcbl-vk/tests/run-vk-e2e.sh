@@ -206,9 +206,21 @@ fi
 
 cd "$REPO_ROOT"
 OUTPUT="$(mktemp -t crcbl-vk-e2e.XXXXXX.log)"
+SANDBOX_LOG=""
+REFUSAL_LOG=""
+NO_LAYERS=""
 cleanup() {
     local status=$?
     rm -f "$OUTPUT" "${OUTPUT}.plain"
+    if [ -n "$SANDBOX_LOG" ]; then
+        rm -f "$SANDBOX_LOG" "${SANDBOX_LOG}.plain"
+    fi
+    if [ -n "$REFUSAL_LOG" ]; then
+        rm -f "$REFUSAL_LOG"
+    fi
+    if [ -n "$NO_LAYERS" ]; then
+        rmdir "$NO_LAYERS" 2>/dev/null || true
+    fi
     exit "$status"
 }
 trap cleanup EXIT INT TERM
