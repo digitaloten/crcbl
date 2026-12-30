@@ -303,6 +303,10 @@ impl ValidationReport {
     /// Reads the switches and the device's class, and folds in what
     /// [`sweep`] has filed.
     pub(crate) fn of(device: &ProtocolObject<dyn MTLDevice>, faults: &FaultLog) -> Self {
+        objc2::rc::autoreleasepool(|_| Self::of_inner(device, faults))
+    }
+
+    fn of_inner(device: &ProtocolObject<dyn MTLDevice>, faults: &FaultLog) -> Self {
         let object: &AnyObject = device.as_ref();
         let device_class = object.class().name().to_string_lossy().into_owned();
         Self {
@@ -450,6 +454,10 @@ impl Validated {
     /// `Device::wait_idle` uses. Skipped entirely when nothing is running, which
     /// is most of this crate's device tests.
     fn drain(&self) {
+        objc2::rc::autoreleasepool(|_| self.drain_inner());
+    }
+
+    fn drain_inner(&self) {
         let running = !self.device.state().in_flight.is_empty();
         if !running {
             return;
@@ -501,14 +509,16 @@ pub(crate) fn command_buffer(
     queue: &ProtocolObject<dyn MTLCommandQueue>,
     label: &str,
 ) -> Option<Retained<ProtocolObject<dyn MTLCommandBuffer>>> {
-    let descriptor = MTLCommandBufferDescriptor::new();
-    descriptor.setErrorOptions(MTLCommandBufferErrorOption::EncoderExecutionStatus);
-    // `retainedReferences` is left at its default of `true`: an unretained
-    // command buffer requires the caller to keep every resource it touches
-    // alive itself, and the seam's handles are destroyed by whoever holds them.
-    let raw = queue.commandBufferWithDescriptor(&descriptor)?;
-    raw.setLabel(Some(&NSString::from_str(label)));
-    Some(raw)
+    objc2::rc::autoreleasepool(|_| {
+        let descriptor = MTLCommandBufferDescriptor::new();
+        descriptor.setErrorOptions(MTLCommandBufferErrorOption::EncoderExecutionStatus);
+        // `retainedReferences` is left at its default of `true`: an unretained
+        // command buffer requires the caller to keep every resource it touches
+        // alive itself, and the seam's handles are destroyed by whoever holds them.
+        let raw = queue.commandBufferWithDescriptor(&descriptor)?;
+        raw.setLabel(Some(&NSString::from_str(label)));
+        Some(raw)
+    })
 }
 
 /// Why a command buffer failed, with each of its encoders' fate beside it.
@@ -518,6 +528,10 @@ pub(crate) fn command_buffer(
 /// where Metal guarantees an `NSError`; the "no reason given" arm is the
 /// defensive one and should never be reached.
 pub(crate) fn describe(command_buffer: &ProtocolObject<dyn MTLCommandBuffer>) -> String {
+    objc2::rc::autoreleasepool(|_| describe_inner(command_buffer))
+}
+
+fn describe_inner(command_buffer: &ProtocolObject<dyn MTLCommandBuffer>) -> String {
     let Some(error) = command_buffer.error() else {
         return "no reason given".to_string();
     };
