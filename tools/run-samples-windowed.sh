@@ -313,7 +313,7 @@ self_test_validation() {
 
     # Did the message arrive at all? Asked first, because a self-test that was
     # never injected explains every other failure below it.
-    if ! grep -qE "$line" "$log"; then
+    if ! grep -a -qE "$line" "$log"; then
         echo "crcbl e2e: ${sample} ran with CRCBL_VK_VALIDATION_SELF_TEST=1 and no ${id}" >&2
         echo "           line reached its log, so the validation check the other runs" >&2
         echo "           are graded by has never been seen to fail. Either the debug" >&2
@@ -333,8 +333,8 @@ self_test_validation() {
     fi
     # ...and it failed *there* rather than somewhere else on the way. Both
     # halves: the check's own headline, and this message inside what it printed.
-    if ! grep -qF "the validation layer complained about ${sample}" "$refusal" \
-        || ! grep -qE "$line" "$refusal"; then
+    if ! grep -a -qF "the validation layer complained about ${sample}" "$refusal" \
+        || ! grep -a -qE "$line" "$refusal"; then
         echo "crcbl e2e: ${sample} failed with the self-test injected, but not on the" >&2
         echo "           validation check — so that check still has not been shown to" >&2
         echo "           fail. What it did fail on:" >&2
@@ -416,7 +416,7 @@ autoexec_run() {
 autoexec_wants() {
     local label="$1" pattern="$2" meaning="$3"
     local log="${RUNTIME_DIR}/autoexec-${label}.log"
-    if ! grep -qE "$pattern" "$log"; then
+    if ! grep -a -qE "$pattern" "$log"; then
         echo "crcbl e2e: the ${label} ${AUTOEXEC_SAMPLE} run printed no line matching" >&2
         echo "           /${pattern}/, so ${meaning}" >&2
         cat "$log" >&2
@@ -429,10 +429,10 @@ autoexec_wants() {
 autoexec_refuses() {
     local label="$1" pattern="$2" meaning="$3"
     local log="${RUNTIME_DIR}/autoexec-${label}.log"
-    if grep -qE "$pattern" "$log"; then
+    if grep -a -qE "$pattern" "$log"; then
         echo "crcbl e2e: the ${label} ${AUTOEXEC_SAMPLE} run printed a line matching" >&2
         echo "           /${pattern}/, so ${meaning}" >&2
-        grep -nE "$pattern" "$log" >&2
+        grep -a -nE "$pattern" "$log" >&2
         cat "$log" >&2
         log_tail
         exit 1

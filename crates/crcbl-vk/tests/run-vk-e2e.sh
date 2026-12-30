@@ -400,7 +400,7 @@ if [ "$SANDBOX_STATUS" -ne 0 ]; then
     rm -f "$SANDBOX_LOG"
     exit "$SANDBOX_STATUS"
 fi
-if ! grep -q "30 frames" "$SANDBOX_LOG"; then
+if ! grep -a -q "30 frames" "$SANDBOX_LOG"; then
     echo "crcbl vk e2e: the sandbox did not report 30 frames" >&2
     cat "$SANDBOX_LOG" >&2
     rm -f "$SANDBOX_LOG"
@@ -421,7 +421,7 @@ echo "crcbl vk e2e: the sandbox presented 30 frames through the Vulkan backend"
 # of them, and the pin is rightly refused rather than ignored.
 echo "crcbl vk e2e: running the sandbox headless against the null backend"
 if ! env -u CRCBL_ADAPTER cargo run --locked --quiet --package sandbox -- \
-    --headless --backend null --frames 10 | grep -q "10 frames"; then
+    --headless --backend null --frames 10 | grep -a -q "10 frames"; then
     echo "crcbl vk e2e: the null backend is no longer reachable at runtime" >&2
     exit 1
 fi
@@ -463,7 +463,7 @@ REFUSAL_STATUS=$?
 set -e
 rmdir "$NO_LAYERS"
 ELEVATED="Loader is running with elevated permissions. Environment variable VK_LAYER_PATH will be ignored"
-if [ "$REFUSAL_STATUS" -eq 0 ] && grep -qF "$ELEVATED" "$REFUSAL_LOG"; then
+if [ "$REFUSAL_STATUS" -eq 0 ] && grep -a -qF "$ELEVATED" "$REFUSAL_LOG"; then
     rm -f "$REFUSAL_LOG"
     echo "crcbl vk e2e: ############################################################"
     echo "crcbl vk e2e: # THE FATAL-GATE REFUSAL WAS NOT CHECKED ON THIS MACHINE.  #"
@@ -479,7 +479,7 @@ elif [ "$REFUSAL_STATUS" -eq 0 ]; then
     cat "$REFUSAL_LOG" >&2
     rm -f "$REFUSAL_LOG"
     exit 1
-elif ! grep -qF "CRCBL_VK_VALIDATION_FATAL=1 cannot be honoured" "$REFUSAL_LOG"; then
+elif ! grep -a -qF "CRCBL_VK_VALIDATION_FATAL=1 cannot be honoured" "$REFUSAL_LOG"; then
     echo "crcbl vk e2e: the sandbox failed with the fatal gate unavailable, but not" >&2
     echo "              for that reason — so this proves nothing about the refusal" >&2
     cat "$REFUSAL_LOG" >&2
