@@ -34,9 +34,6 @@ Whoever next edits one of these files fixes its points and deletes them here.
 
 ## From #105 (slice N11)
 
-- `docs/plan/file-splits-native-gpu.md`, the `mtl` row: four module sizes were
-  taken before the trait docs were split from the bodies. `wc -l` gives `draws`
-  501, `queries` 515, `compute` 269 and `bindings` 292.
 - `docs/backlog/ci-flaky-tests.md`, the grass price test: "with that wait in
   place" names no wait. Say it is the wait for the GPU from pull request #106,
   link [the item on it](gpu-metal-query-reads-do-not-wait.md) or, once #106
