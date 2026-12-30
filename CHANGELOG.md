@@ -114,6 +114,17 @@ effect, test-only and docs-only changes, CI repairs — is deliberately left out
   and `import_gltf` still imports it: a caller that must not calls the new
   `GltfScene::require_supported`.
 
+### Security
+
+- **Dependencies moved past `zbus` and `zvariant` advisories.** `zbus` and
+  `zbus_macros` moved from 5.19.0 to 5.19.2, `zvariant` from 5.15.1 to 5.15.2,
+  and `zvariant_utils` from 4.2.0 to 4.2.1 in `Cargo.lock` (reached through
+  `accesskit_unix` behind the optional `accesskit` feature), clearing
+  RUSTSEC-2026-0740 and RUSTSEC-2026-0741. `zbus` 5.19.1 also backported the fix
+  for RUSTSEC-2026-0724, so its ignores are removed from `deny.toml` and
+  `.cargo/audit.toml` and the closed note is removed from
+  `docs/backlog/ui-accessibility-gaps.md`.
+
 ## [0.23.0] - 2026-12-23
 
 ### Added
