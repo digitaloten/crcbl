@@ -106,10 +106,7 @@ Samples have [their own list](sample/README.md).
 - Splits: WebGPU: done
 - Splits: render: done
 - Splits: engine: done
-- [Splits: native GPU](file-splits-native-gpu.md): in progress; all non-Metal
-  slices (`N1`–`N14`, `N16`–`N22`, `N24`, `N25` non-Metal, `N26` non-Metal),
-  Metal slices `N15`, `N25` mtl and `N26` mtl done; Metal slice `N23` remains
-  open
+- [Splits: native GPU](file-splits-native-gpu.md): done
 - [Splits: shell](file-splits-shell.md): not started; next in the frame's order;
   owner decisions open in the plan
 - [Splits: libraries](file-splits-libraries.md): not started; queued in the

@@ -1,11 +1,11 @@
 # File splits: Native GPU
 
-**Status:** planned 2026-12-23, on the owner's request. All non-Metal slices
-(`N1`–`N14`, `N16`–`N22`, `N24`, `N25` non-Metal, `N26` non-Metal — noting
-`dx12 view.rs::shader_resource` was reviewed and left intact as a single
-1-arm-per-dimension `match`) are done, as are Metal slices `N15`, `N25` mtl and
-`N26` mtl; only the Metal slice `N23` remains open. The frame, the sizes and the
-checks every area shares are in [file splits](file-splits.md).
+**Status:** planned 2026-12-23, on the owner's request. All slices are done: the
+non-Metal ones (`N1`–`N14`, `N16`–`N22`, `N24`, `N25` non-Metal, `N26` non-Metal
+— noting `dx12 view.rs::shader_resource` was reviewed and left intact as a
+single 1-arm-per-dimension `match`) and the Metal ones (`N15`, `N23`, `N25` mtl,
+`N26` mtl). The frame, the sizes and the checks every area shares are in
+[file splits](file-splits.md).
 
 The area is `crcbl-hal`, `crcbl-vk`, `crcbl-mtl`, `crcbl-dx12`, `crcbl-dcomp`
 and the seam suite, `crates/crcbl/tests/hal_seam_e2e.rs`.
@@ -378,8 +378,7 @@ defect fix, ahead of the Vulkan ones if a fix is waiting.
     an allocation fails. _(done)_
 23. **N23: mtl device functions.** `submit` keeps one guard: wait buffer, then
     commands, then signals, all committed before any is tracked. `create_image`
-    keeps the order of its refusals, all before the texture is made. _(open —
-    Metal)_
+    keeps the order of its refusals, all before the texture is made. _(done)_
 24. **N24: vk `open_with` and `describe`.** _(done)_
 25. **N25: the unread functions,** one file per slice and a commit per function:
     vk `command.rs`, `pipeline.rs` and `spirv.rs` _(done)_; dx12 `command.rs`,
