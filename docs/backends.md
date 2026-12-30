@@ -4554,3 +4554,21 @@ a second game wants the same.
 `DisableProcessWindowsGhosting` stops a window greying during a long load, but
 clicks still queue unanswered, so it hides the fault. `Shell::keep_alive` is the
 answer.
+
+## What the deleted native GPU plan left behind (2026-12-31)
+
+Three functions stay whole as exhaustive matches: `crcbl-dx12`'s
+`view.rs::shader_resource` (one arm per dimension), `crcbl-mtl`'s
+`binding/apply.rs::apply` (four arms over `BoundResource`) and its
+`command/replay.rs::replay` (one arm per `RenderCommand`). `crcbl-vk`'s
+`VkDevice::open` stays one body because its `pNext` chain borrows local feature
+structs, and its `DeviceInner::drop` stays one body because it is a destruction
+order a reader checks in one place. The module layout produced by the slices is
+in the crate docs, and `README.md`'s Layout maps the crates.
+
+CI still does not run D3D12 on hardware (`windows` uses WARP only; an RX 7900
+XTX failed 158 tests WARP passed before two fixes, 2026-09-22; see
+[what is unsettled there](backlog/gpu-d3d12-hardware-gaps.md)), Metal mesh
+shading (`macos` has no Metal 3, so `run-mtl-mesh-e2e.sh` runs only on a Metal 3
+machine), or Metal counters (`counterSets = 0`, so timestamp and statistics
+code, including the render-pass timestamp and attachment paths, runs in no job).
