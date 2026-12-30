@@ -25,3 +25,6 @@ line (#117); most suites that run on a device call it. Open:
 - CI's viewer step, its `crcbl-app` read-back step and its headless sample runs
   are plain `cargo` commands that keep no log. `readback.rs` and nearly all
   viewer tests install no logger either, so a log alone would not help.
+- `run-mtl-mesh-e2e.sh` checks its log now, but no CI job runs it: a run on a
+  Metal 3 Mac is owed before that check and the native mesh proofs count as
+  seen.
