@@ -204,10 +204,14 @@ STATUS=${PIPESTATUS[0]}
 set -e
 
 # CI sets `CARGO_TERM_COLOR: always`, and a coloured pipeline has broken this
-# repository's count guards before. `$'\033'` and not `\x1b`: `\x` is a GNU sed
-# extension and BSD sed reads that pattern as a literal `x1b[…`, matching
-# nothing, silently. Same line, for the same reason, as `web/run-jobs-e2e.sh`.
-sed -E $'s/\033\\[[0-9;]*[a-zA-Z]//g' "$GREEN" >"${GREEN}.plain"
+# repository's count guards before. The NUL bytes a test can print are dropped
+# in the same copy, because GNU grep takes a file holding one for binary;
+# `LC_ALL=C` keeps `tr` byte-wise on BSD and GNU, and `\000` is the octal form
+# both accept. `$'\033'` and not `\x1b`: `\x` is a GNU sed extension and BSD
+# sed reads that pattern as a literal `x1b[…`, matching nothing, silently. Same
+# line, for the same reason, as `web/run-jobs-e2e.sh`.
+LC_ALL=C tr -d '\000' <"$GREEN" |
+    LC_ALL=C sed -E $'s/\033\\[[0-9;]*[a-zA-Z]//g' >"${GREEN}.plain"
 GREEN="${GREEN}.plain"
 
 if [ "$STATUS" -eq 2 ]; then
@@ -291,7 +295,9 @@ red_run() {
     local status=0
     node "$REPO/web/tools/horde-threads-e2e.mjs" "$site" \
         --timeout "$RED_TIMEOUT_MS" "$@" >"$red_log" 2>&1 || status=$?
-    sed -E -i $'s/\033\\[[0-9;]*[a-zA-Z]//g' "$red_log"
+    LC_ALL=C tr -d '\000' <"$red_log" |
+        LC_ALL=C sed -E $'s/\033\\[[0-9;]*[a-zA-Z]//g' >"${red_log}.plain"
+    red_log="${red_log}.plain"
     if [ "$status" -eq 0 ]; then
         echo "crcbl horde threads e2e: the run with $red_label PASSED." >&2
         echo "               A gate whose assertion cannot be made to fail is not a gate." >&2

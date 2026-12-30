@@ -432,10 +432,15 @@ set -e
 # CI sets `CARGO_TERM_COLOR: always`, and a coloured pipeline has broken this
 # repository's test-count guards before, so strip escapes before matching. This
 # harness does not colour its own output, but a browser or a Node warning might.
-# `$'\033'` and not `\x1b`: `\x` is a GNU sed extension, and BSD sed reads that
-# pattern as a literal `x1b[…` — it matches nothing and strips nothing, silently.
+# The NUL bytes a test can print are dropped in the same copy: GNU grep takes a
+# file holding one for binary, and matches on the plain copy must not need `-a`
+# because one was missed. `$'\033'` and not `\x1b`: `\x` is a GNU sed extension,
+# and BSD sed reads that pattern as a literal `x1b[…` — it matches nothing and
+# strips nothing, silently. `LC_ALL=C` keeps `tr` byte-wise on BSD and GNU, and
+# `\000` is the octal form both accept.
 # `web/run-probe-e2e.sh` carries the same line for the same reason.
-sed -E $'s/\033\\[[0-9;]*[a-zA-Z]//g' "$OUTPUT" >"${OUTPUT}.plain"
+LC_ALL=C tr -d '\000' <"$OUTPUT" |
+    LC_ALL=C sed -E $'s/\033\\[[0-9;]*[a-zA-Z]//g' >"${OUTPUT}.plain"
 
 # Exit 2 is the driver saying it could not run at all — no browser, no site, or
 # an option it does not know. `web/run-jobs-e2e.sh` carries the same branch for
@@ -451,7 +456,7 @@ fi
 # nothing must not be able to report success. The driver exits non-zero on its
 # own in that case; this is the second lock, because the failure being guarded
 # against is precisely "the thing that was supposed to notice did not".
-RAN="$(grep -aEo '[0-9]+/[0-9]+ checks passed' "${OUTPUT}.plain" | tail -1 | grep -aEo '/[0-9]+' | tr -d '/' || true)"
+RAN="$(grep -Eo '[0-9]+/[0-9]+ checks passed' "${OUTPUT}.plain" | tail -1 | grep -Eo '/[0-9]+' | tr -d '/' || true)"
 if [ -z "$RAN" ] || [ "$RAN" -eq 0 ]; then
     echo "crcbl web e2e: the driver reported no checks — the gate is not gating" >&2
     exit 1
@@ -483,7 +488,7 @@ selected() {
 # run, and still pass, on an origin with no COOP/COEP at all, so "some checks
 # ran" is not evidence that this one did. Renaming the check in the driver is
 # meant to fail here and be renamed here too.
-ISOLATION="$(grep -aF 'the document is cross-origin isolated' "${OUTPUT}.plain" || true)"
+ISOLATION="$(grep -F 'the document is cross-origin isolated' "${OUTPUT}.plain" || true)"
 if [ -z "$ISOLATION" ]; then
     echo "crcbl web e2e: the driver never asked whether the origin is cross-origin isolated;" >&2
     echo "               the COOP/COEP headers in web/tools/serve.mjs are ungated" >&2
@@ -496,7 +501,7 @@ fi
 # sends one. This one drag is the check every demo makes, so its absence means
 # the touch group did not run rather than that this demo has no bindings.
 if selected F; then
-    TOUCH="$(grep -aF 'the canvas keeps a drag the browser would otherwise take' "${OUTPUT}.plain" || true)"
+    TOUCH="$(grep -F 'the canvas keeps a drag the browser would otherwise take' "${OUTPUT}.plain" || true)"
     if [ -z "$TOUCH" ]; then
         echo "crcbl web e2e: the driver never dragged a finger across the canvas;" >&2
         echo "               'touch-action: none' in web/style.css is ungated" >&2
@@ -519,7 +524,7 @@ fi
 if selected G; then
     case "$DEMO" in
         breakout | flappy | hud)
-            ENCODE="$(grep -aF 'clear reaches the canvas sRGB-encoded' "${OUTPUT}.plain" || true)"
+            ENCODE="$(grep -F 'clear reaches the canvas sRGB-encoded' "${OUTPUT}.plain" || true)"
             if [ -z "$ENCODE" ]; then
                 echo "crcbl web e2e: the driver never compared $DEMO's clear colour against its sRGB encode;" >&2
                 echo "               the canvas viewFormats in web/engine/gpu-replay.js are ungated on the demo path" >&2
@@ -542,7 +547,7 @@ fi
 if selected C; then
     case "$DEMO" in
         viewer)
-            DROPPED="$(grep -aF 'a dropped document replaces the one the page opened with' "${OUTPUT}.plain" || true)"
+            DROPPED="$(grep -F 'a dropped document replaces the one the page opened with' "${OUTPUT}.plain" || true)"
             if [ -z "$DROPPED" ]; then
                 echo "crcbl web e2e: the driver never dropped a document onto the canvas;" >&2
                 echo "               the drop target in web/demos/viewer/main.js is ungated" >&2
@@ -567,7 +572,7 @@ fi
 if selected C; then
     case "$DEMO" in
         viewer)
-            PLAYED="$(grep -aF 'the clip in the document plays under its own steam' "${OUTPUT}.plain" || true)"
+            PLAYED="$(grep -F 'the clip in the document plays under its own steam' "${OUTPUT}.plain" || true)"
             if [ -z "$PLAYED" ]; then
                 echo "crcbl web e2e: the driver never asked whether the document's own clip is playing;" >&2
                 echo "               the rig conversion and the clip player in apps/viewer/src/anim.rs are ungated" >&2
@@ -592,7 +597,7 @@ fi
 if selected C; then
     case "$DEMO" in
         viewer)
-            DEFORMED="$(grep -aF 'the document is deformed by its own clip, with the camera held still' "${OUTPUT}.plain" || true)"
+            DEFORMED="$(grep -F 'the document is deformed by its own clip, with the camera held still' "${OUTPUT}.plain" || true)"
             if [ -z "$DEFORMED" ]; then
                 echo "crcbl web e2e: the driver never asked whether the skinned geometry moved;" >&2
                 echo "               the skinning seam in apps/viewer/src/gpu.rs is ungated, and" >&2
@@ -629,21 +634,21 @@ fi
 if selected C; then
     case "$DEMO" in
         quarry)
-            TYPED="$(grep -aF 'a command typed at the console changes the frame the demo draws' "${OUTPUT}.plain" || true)"
+            TYPED="$(grep -F 'a command typed at the console changes the frame the demo draws' "${OUTPUT}.plain" || true)"
             if [ -z "$TYPED" ]; then
                 echo "crcbl web e2e: the driver never typed a command at $DEMO's console;" >&2
                 echo "               ShellEvent::TextCommit in crates/crcbl-shell/src/web/mod.rs is" >&2
                 echo "               ungated, and the console cannot be typed at in a browser" >&2
                 exit 1
             fi
-            SHORTCUT="$(grep -aF 'the page keeps the console key when a devtools modifier is held' "${OUTPUT}.plain" || true)"
+            SHORTCUT="$(grep -F 'the page keeps the console key when a devtools modifier is held' "${OUTPUT}.plain" || true)"
             if [ -z "$SHORTCUT" ]; then
                 echo "crcbl web e2e: the driver never checked that Ctrl and the console key stay" >&2
                 echo "               the browser's; 'the shim swallows the bare console key' has no" >&2
                 echo "               control, and it passes for a shim that swallows every backquote" >&2
                 exit 1
             fi
-            PASTE="$(grep -aF 'the console says so when a browser has no clipboard to paste from' "${OUTPUT}.plain" || true)"
+            PASTE="$(grep -F 'the console says so when a browser has no clipboard to paste from' "${OUTPUT}.plain" || true)"
             if [ -z "$PASTE" ]; then
                 echo "crcbl web e2e: the driver never pressed the console's paste key; the one" >&2
                 echo "               tier whose clipboard read is refused is the one tier nothing" >&2
@@ -674,14 +679,14 @@ fi
 if selected F; then
     case "$DEMO" in
         breakout)
-            TOUCH_TYPED="$(grep -aF 'a finger opens the console and types a whole line at it' "${OUTPUT}.plain" || true)"
+            TOUCH_TYPED="$(grep -F 'a finger opens the console and types a whole line at it' "${OUTPUT}.plain" || true)"
             if [ -z "$TOUCH_TYPED" ]; then
                 echo "crcbl web e2e: the driver never opened $DEMO's console with a finger;" >&2
                 echo "               ConsoleButton and TouchKeyboard are ungated, and a phone" >&2
                 echo "               cannot reach the console at all" >&2
                 exit 1
             fi
-            TOUCH_RAN="$(grep -aF "the line a finger typed is run by the keyboard's own return key" "${OUTPUT}.plain" || true)"
+            TOUCH_RAN="$(grep -F "the line a finger typed is run by the keyboard's own return key" "${OUTPUT}.plain" || true)"
             if [ -z "$TOUCH_RAN" ]; then
                 echo "crcbl web e2e: the driver never checked that a tapped line runs; the echo" >&2
                 echo "               check beside it passes for a keyboard that fills the field" >&2
@@ -710,14 +715,14 @@ fi
 if selected C; then
     case "$DEMO" in
         puppet)
-            WALKED="$(grep -aF 'and stops where it is when the key is released' "${OUTPUT}.plain" || true)"
+            WALKED="$(grep -F 'and stops where it is when the key is released' "${OUTPUT}.plain" || true)"
             if [ -z "$WALKED" ]; then
                 echo "crcbl web e2e: the driver never let go of $DEMO's walk key;" >&2
                 echo "               'the character advances' has no control, and it passes" >&2
                 echo "               for a demo that drifts on its own" >&2
                 exit 1
             fi
-            REFUSED="$(grep -aF 'and is refused by the step above that offset' "${OUTPUT}.plain" || true)"
+            REFUSED="$(grep -F 'and is refused by the step above that offset' "${OUTPUT}.plain" || true)"
             if [ -z "$REFUSED" ]; then
                 echo "crcbl web e2e: the driver never asked whether $DEMO refused the step it" >&2
                 echo "               cannot climb; 'the controller climbs the step' has no" >&2
@@ -741,14 +746,14 @@ if selected C; then
             #  - 'settles into its idle stance' is what says the pose is being
             #    composed rather than merely varying. Without it, 'the character is
             #    posed by its own clip' passes for a rig that jitters.
-            SWEPT="$(grep -aF 'and sweeps back to the idle end rather than snapping to it' "${OUTPUT}.plain" || true)"
+            SWEPT="$(grep -F 'and sweeps back to the idle end rather than snapping to it' "${OUTPUT}.plain" || true)"
             if [ -z "$SWEPT" ]; then
                 echo "crcbl web e2e: the driver never watched $DEMO's blend weight come back to" >&2
                 echo "               idle; 'the blend weight follows the measured speed' has no" >&2
                 echo "               control, and it passes for a demo pinned at the walk" >&2
                 exit 1
             fi
-            SETTLED="$(grep -aF 'and settles into its idle stance when it stands' "${OUTPUT}.plain" || true)"
+            SETTLED="$(grep -F 'and settles into its idle stance when it stands' "${OUTPUT}.plain" || true)"
             if [ -z "$SETTLED" ]; then
                 echo "crcbl web e2e: the driver never asked whether $DEMO's pose settles;" >&2
                 echo "               'the character is posed by its own clip' has no control," >&2
@@ -819,14 +824,14 @@ fi
 if selected C; then
     case "$DEMO" in
         breach)
-            STOPPED="$(grep -aF 'and stops where they are when the key is released' "${OUTPUT}.plain" || true)"
+            STOPPED="$(grep -F 'and stops where they are when the key is released' "${OUTPUT}.plain" || true)"
             if [ -z "$STOPPED" ]; then
                 echo "crcbl web e2e: the driver never let go of $DEMO's walk key;" >&2
                 echo "               'the player advances' has no control, and it passes" >&2
                 echo "               for a demo that drifts on its own" >&2
                 exit 1
             fi
-            MISSED="$(grep -aF 'and a shot aimed away from every plate does not score' "${OUTPUT}.plain" || true)"
+            MISSED="$(grep -F 'and a shot aimed away from every plate does not score' "${OUTPUT}.plain" || true)"
             if [ -z "$MISSED" ]; then
                 echo "crcbl web e2e: the driver never fired $DEMO's pistol at anything but a" >&2
                 echo "               target; 'a shot at a plate scores a hit' has no control," >&2
@@ -834,14 +839,14 @@ if selected C; then
                 echo "               pull" >&2
                 exit 1
             fi
-            LOOKED="$(grep -aF 'a look key turns the view' "${OUTPUT}.plain" || true)"
+            LOOKED="$(grep -F 'a look key turns the view' "${OUTPUT}.plain" || true)"
             if [ -z "$LOOKED" ]; then
                 echo "crcbl web e2e: the driver never asked whether $DEMO's view can be" >&2
                 echo "               turned from the keyboard; nothing else on that page" >&2
                 echo "               reads the angle the shot is aimed along" >&2
                 exit 1
             fi
-            CAPTURED="$(grep -aF 'a mouse click takes the browser pointer lock' "${OUTPUT}.plain" || true)"
+            CAPTURED="$(grep -F 'a mouse click takes the browser pointer lock' "${OUTPUT}.plain" || true)"
             if [ -z "$CAPTURED" ]; then
                 echo "crcbl web e2e: the driver never checked that $DEMO's page holds the" >&2
                 echo "               pointer lock; with a visible cursor the demo is meant" >&2
@@ -849,7 +854,7 @@ if selected C; then
                 echo "               for the wrong reason on a page that never took it" >&2
                 exit 1
             fi
-            FREE_LOOK="$(grep -aF 'mouse movement with a visible cursor turns nothing' "${OUTPUT}.plain" || true)"
+            FREE_LOOK="$(grep -F 'mouse movement with a visible cursor turns nothing' "${OUTPUT}.plain" || true)"
             if [ -z "$FREE_LOOK" ]; then
                 echo "crcbl web e2e: the driver never moved $DEMO's mouse with the cursor" >&2
                 echo "               visible; 'the mouse turns the view' has no control, and" >&2
@@ -857,7 +862,7 @@ if selected C; then
                 echo "               whether the pointer is captured or not" >&2
                 exit 1
             fi
-            FREE_CLICK="$(grep -aF 'and the click that took it was not a shot' "${OUTPUT}.plain" || true)"
+            FREE_CLICK="$(grep -F 'and the click that took it was not a shot' "${OUTPUT}.plain" || true)"
             if [ -z "$FREE_CLICK" ]; then
                 echo "crcbl web e2e: the driver never asked what $DEMO did with the click" >&2
                 echo "               that grabbed the pointer; 'a click pulls the trigger'" >&2
@@ -865,7 +870,7 @@ if selected C; then
                 echo "               the press that was reaching for the lock" >&2
                 exit 1
             fi
-            RIG="$(grep -aF 'opening the loadout gives the pointer lock back and the demo plays on' "${OUTPUT}.plain" || true)"
+            RIG="$(grep -F 'opening the loadout gives the pointer lock back and the demo plays on' "${OUTPUT}.plain" || true)"
             if [ -z "$RIG" ]; then
                 echo "crcbl web e2e: the driver never opened $DEMO's loadout; nothing asks a" >&2
                 echo "               browser to act on the PointerMode::Free that panel wants," >&2
@@ -900,7 +905,7 @@ if selected C; then
             #
             # Renaming any of them in the driver is meant to fail here and be
             # renamed here too.
-            OPENED="$(grep -aF "the practice map opens from the page's own query string" "${OUTPUT}.plain" || true)"
+            OPENED="$(grep -F "the practice map opens from the page's own query string" "${OUTPUT}.plain" || true)"
             if [ -z "$OPENED" ]; then
                 echo "crcbl web e2e: the driver never opened $DEMO's second map;" >&2
                 echo "               milestone 0's bot practice map is not reached by any" >&2
@@ -908,7 +913,7 @@ if selected C; then
                 echo "               firing range instead" >&2
                 exit 1
             fi
-            PATROLLED="$(grep -aF 'and it is a bot that moved, not the player and not the other map' "${OUTPUT}.plain" || true)"
+            PATROLLED="$(grep -F 'and it is a bot that moved, not the player and not the other map' "${OUTPUT}.plain" || true)"
             if [ -z "$PATROLLED" ]; then
                 echo "crcbl web e2e: the driver never asked whose position moved on" >&2
                 echo "               $DEMO's practice map; 'a bot walks its patrol' has no" >&2
@@ -916,7 +921,7 @@ if selected C; then
                 echo "               plate" >&2
                 exit 1
             fi
-            COVERED="$(grep -aF 'and a bot behind cover does not, though it is near enough to' "${OUTPUT}.plain" || true)"
+            COVERED="$(grep -F 'and a bot behind cover does not, though it is near enough to' "${OUTPUT}.plain" || true)"
             if [ -z "$COVERED" ]; then
                 echo "crcbl web e2e: the driver never asked whether cover stops $DEMO's" >&2
                 echo "               bots seeing; 'a bot notices the player' has no control," >&2
@@ -924,7 +929,7 @@ if selected C; then
                 echo "               inside its range without casting a ray at all" >&2
                 exit 1
             fi
-            STOPPED_ROUND="$(grep -aF 'and a round with cover in the way never arrives' "${OUTPUT}.plain" || true)"
+            STOPPED_ROUND="$(grep -F 'and a round with cover in the way never arrives' "${OUTPUT}.plain" || true)"
             if [ -z "$STOPPED_ROUND" ]; then
                 echo "crcbl web e2e: the driver never asked whether cover stops a round on" >&2
                 echo "               $DEMO's practice map; 'a bot's round reaches the" >&2
@@ -964,14 +969,14 @@ fi
 case "$DEMO" in
     shard)
         if selected C; then
-            STOPPED_WALK="$(grep -aF 'and stops where they are when it is released' "${OUTPUT}.plain" || true)"
+            STOPPED_WALK="$(grep -F 'and stops where they are when it is released' "${OUTPUT}.plain" || true)"
             if [ -z "$STOPPED_WALK" ]; then
                 echo "crcbl web e2e: the driver never let go of $DEMO's walk key;" >&2
                 echo "               'the character walks the zone' has no control, and it" >&2
                 echo "               passes for a demo that drifts on its own" >&2
                 exit 1
             fi
-            DOUSED="$(grep -aF 'and dousing them leaves a still frame that is darker but not blank' "${OUTPUT}.plain" || true)"
+            DOUSED="$(grep -F 'and dousing them leaves a still frame that is darker but not blank' "${OUTPUT}.plain" || true)"
             if [ -z "$DOUSED" ]; then
                 echo "crcbl web e2e: the driver never put $DEMO's torches out; 'the picture" >&2
                 echo "               keeps changing' has no control, and it passes for a page" >&2
@@ -979,7 +984,7 @@ case "$DEMO" in
                 echo "               the lighting is computed rather than declared" >&2
                 exit 1
             fi
-            RELIT="$(grep -aF 'and lighting them again brings the flicker back' "${OUTPUT}.plain" || true)"
+            RELIT="$(grep -F 'and lighting them again brings the flicker back' "${OUTPUT}.plain" || true)"
             if [ -z "$RELIT" ]; then
                 echo "crcbl web e2e: the driver never lit $DEMO's torches again; 'the frame" >&2
                 echo "               holds still when they are out' passes for a page that" >&2
@@ -1009,7 +1014,7 @@ case "$DEMO" in
             #
             # Renaming any of them in the driver is meant to fail here and be
             # renamed here too.
-            MISSED_BLOW="$(grep -aF 'a blow swung with nothing in reach fells nothing' "${OUTPUT}.plain" || true)"
+            MISSED_BLOW="$(grep -F 'a blow swung with nothing in reach fells nothing' "${OUTPUT}.plain" || true)"
             if [ -z "$MISSED_BLOW" ]; then
                 echo "crcbl web e2e: the driver never swung $DEMO's blow at nothing;" >&2
                 echo "               'a blow fells a foe' has no control, and it passes for" >&2
@@ -1017,7 +1022,7 @@ case "$DEMO" in
                 echo "               the cleave against the world" >&2
                 exit 1
             fi
-            ENGAGED="$(grep -aF 'a foe engages the character once they come at it' "${OUTPUT}.plain" || true)"
+            ENGAGED="$(grep -F 'a foe engages the character once they come at it' "${OUTPUT}.plain" || true)"
             if [ -z "$ENGAGED" ]; then
                 echo "crcbl web e2e: the driver never walked $DEMO's character at a foe;" >&2
                 echo "               nothing on that page asks whether a sighting happens at" >&2
@@ -1025,7 +1030,7 @@ case "$DEMO" in
                 echo "               in a browser" >&2
                 exit 1
             fi
-            HURT="$(grep -aF "and a foe's ability costs them health" "${OUTPUT}.plain" || true)"
+            HURT="$(grep -F "and a foe's ability costs them health" "${OUTPUT}.plain" || true)"
             if [ -z "$HURT" ]; then
                 echo "crcbl web e2e: the driver never asked whether $DEMO's character can" >&2
                 echo "               be hurt; a zone whose foes cannot touch you is scenery," >&2
@@ -1053,14 +1058,14 @@ case "$DEMO" in
             #
             # Renaming either of them in the driver is meant to fail here and be
             # renamed here too.
-            TOOK="$(grep -aF 'the pickup key takes the stack it left' "${OUTPUT}.plain" || true)"
+            TOOK="$(grep -F 'the pickup key takes the stack it left' "${OUTPUT}.plain" || true)"
             if [ -z "$TOOK" ]; then
                 echo "crcbl web e2e: the driver never pressed $DEMO's pickup key; the loot" >&2
                 echo "               verb is ungated in a browser, and a build whose felled" >&2
                 echo "               foes left nothing would be green" >&2
                 exit 1
             fi
-            LEVELLED="$(grep -aF 'the kill and the find together turn the level over' "${OUTPUT}.plain" || true)"
+            LEVELLED="$(grep -F 'the kill and the find together turn the level over' "${OUTPUT}.plain" || true)"
             if [ -z "$LEVELLED" ]; then
                 echo "crcbl web e2e: the driver never read $DEMO's level off the heartbeat;" >&2
                 echo "               the level verb is ungated in a browser, and a character" >&2
@@ -1088,7 +1093,7 @@ case "$DEMO" in
             #
             # Renaming any of them in the driver is meant to fail here and be
             # renamed here too.
-            ON_DISK="$(grep -aF "the character is on the browser's own file system" "${OUTPUT}.plain" || true)"
+            ON_DISK="$(grep -F "the character is on the browser's own file system" "${OUTPUT}.plain" || true)"
             if [ -z "$ON_DISK" ]; then
                 echo "crcbl web e2e: the driver never looked in $DEMO's OPFS directory;" >&2
                 echo "               'a reloaded page resumes' passes for a save held in" >&2
@@ -1096,14 +1101,14 @@ case "$DEMO" in
                 echo "               on this site reads a byte back off browser storage" >&2
                 exit 1
             fi
-            RESUMED="$(grep -aF 'a reloaded page resumes the character the last one saved' "${OUTPUT}.plain" || true)"
+            RESUMED="$(grep -F 'a reloaded page resumes the character the last one saved' "${OUTPUT}.plain" || true)"
             if [ -z "$RESUMED" ]; then
                 echo "crcbl web e2e: the driver never reloaded $DEMO's page; the save half" >&2
                 echo "               of milestone 1 is ungated in a browser, and a build" >&2
                 echo "               that wrote a file nobody reads would be green" >&2
                 exit 1
             fi
-            FRESH="$(grep -aF 'and the same page with the store cleared comes up fresh' "${OUTPUT}.plain" || true)"
+            FRESH="$(grep -F 'and the same page with the store cleared comes up fresh' "${OUTPUT}.plain" || true)"
             if [ -z "$FRESH" ]; then
                 echo "crcbl web e2e: the driver never cleared $DEMO's store; 'a reloaded" >&2
                 echo "               page resumes the character' has no control, and it" >&2
@@ -1127,7 +1132,7 @@ case "$DEMO" in
             #
             # Renaming it in the driver is meant to fail here and be renamed here
             # too.
-            HEAP="$(grep -aF 'the page reports the peak wasm heap it grew to' "${OUTPUT}.plain" || true)"
+            HEAP="$(grep -F 'the page reports the peak wasm heap it grew to' "${OUTPUT}.plain" || true)"
             if [ -z "$HEAP" ]; then
                 echo "crcbl web e2e: the driver never read $DEMO's peak wasm heap; the" >&2
                 echo "               address-space figure milestone 1 records is not being" >&2
@@ -1161,14 +1166,14 @@ esac
 if selected C; then
     case "$DEMO" in
         sparks)
-            DRAINED="$(grep -aF 'and falls back to nothing once its emitter stops' "${OUTPUT}.plain" || true)"
+            DRAINED="$(grep -F 'and falls back to nothing once its emitter stops' "${OUTPUT}.plain" || true)"
             if [ -z "$DRAINED" ]; then
                 echo "crcbl web e2e: the driver never watched $DEMO's emitter drain;" >&2
                 echo "               'the count climbs while it runs' has no control, and it" >&2
                 echo "               passes for a demo that never retires a particle" >&2
                 exit 1
             fi
-            CLAMPED="$(grep -aF 'and its emitter is being refused rather than merely idle' "${OUTPUT}.plain" || true)"
+            CLAMPED="$(grep -F 'and its emitter is being refused rather than merely idle' "${OUTPUT}.plain" || true)"
             if [ -z "$CLAMPED" ]; then
                 echo "crcbl web e2e: the driver never asked whether $DEMO's greedy effect is" >&2
                 echo "               being refused; 'it holds at its pool share' has no control," >&2
@@ -1186,7 +1191,7 @@ fi
 if selected C; then
     case "$DEMO" in
         tumble)
-            PINNED="$(grep -aF "the wasm build's state hash at the check tick is the one the native test pins" "${OUTPUT}.plain" || true)"
+            PINNED="$(grep -F "the wasm build's state hash at the check tick is the one the native test pins" "${OUTPUT}.plain" || true)"
             if [ -z "$PINNED" ]; then
                 echo "crcbl web e2e: the driver never compared $DEMO's hash with the pinned" >&2
                 echo "               one; the native-against-wasm determinism claim went unchecked" >&2
@@ -1219,14 +1224,14 @@ fi
 if selected C; then
     case "$DEMO" in
         towers)
-            REFUSED="$(grep -aF 'and a second build on the same plot is refused rather than served' "${OUTPUT}.plain" || true)"
+            REFUSED="$(grep -F 'and a second build on the same plot is refused rather than served' "${OUTPUT}.plain" || true)"
             if [ -z "$REFUSED" ]; then
                 echo "crcbl web e2e: the driver never asked whether $DEMO's server refuses a" >&2
                 echo "               plot it has already built on; 'a tower goes up' has no" >&2
                 echo "               control, and it passes for a client that never asked" >&2
                 exit 1
             fi
-            SOONER="$(grep -aF 'the wave key sends the next wave sooner than the table had it due' "${OUTPUT}.plain" || true)"
+            SOONER="$(grep -F 'the wave key sends the next wave sooner than the table had it due' "${OUTPUT}.plain" || true)"
             if [ -z "$SOONER" ]; then
                 echo "crcbl web e2e: the driver never measured $DEMO's wave against the tick it" >&2
                 echo "               was due on; waves arrive on their own, so a wave starting" >&2
@@ -1258,7 +1263,7 @@ fi
 if selected C; then
     case "$DEMO" in
         quarry)
-            SEEDED="$(grep -aF 'a variable the seeded autoexec set is in force before the first frame' "${OUTPUT}.plain" || true)"
+            SEEDED="$(grep -F 'a variable the seeded autoexec set is in force before the first frame' "${OUTPUT}.plain" || true)"
             if [ -z "$SEEDED" ]; then
                 echo "crcbl web e2e: the driver never seeded an autoexec into the page's store;" >&2
                 echo "               the start-up config file in crates/crcbl/src/console_config.rs is ungated in a browser" >&2
@@ -1280,7 +1285,7 @@ fi
 # and cannot go missing separately. Renaming it there is meant to fail here and
 # be renamed here too.
 if selected H; then
-    CHANNELS="$(grep -aF 'a deliberate uncaught exception reaches the page-error channel' "${OUTPUT}.plain" || true)"
+    CHANNELS="$(grep -F 'a deliberate uncaught exception reaches the page-error channel' "${OUTPUT}.plain" || true)"
     if [ -z "$CHANNELS" ]; then
         echo "crcbl web e2e: the driver never provoked its own reporting channels;" >&2
         echo "               the three silences it asserts are unproven, and a closed channel reports silence too" >&2
@@ -1298,7 +1303,7 @@ fi
 # repository looks at those tables at all. Every demo runs it. Renaming the
 # check in the driver is meant to fail here and be renamed here too.
 if selected I; then
-    RELEASED="$(grep -aF 'the demo destroyed every GPU object it created' "${OUTPUT}.plain" || true)"
+    RELEASED="$(grep -F 'the demo destroyed every GPU object it created' "${OUTPUT}.plain" || true)"
     if [ -z "$RELEASED" ]; then
         echo "crcbl web e2e: the driver never asked what the replayer was still holding after shutdown;" >&2
         echo "               the handle tables in web/engine/gpu-replay.js are ungated" >&2
@@ -1318,7 +1323,7 @@ fi
 # the grep below is a green light wired to nothing. Renaming the check in the
 # driver is meant to fail here and be renamed here too.
 if selected I; then
-    REPORTED="$(grep -aF 'the engine reported for itself that its command stream ended' "${OUTPUT}.plain" || true)"
+    REPORTED="$(grep -F 'the engine reported for itself that its command stream ended' "${OUTPUT}.plain" || true)"
     if [ -z "$REPORTED" ]; then
         echo "crcbl web e2e: the driver never asked whether the command stream reported its own end;" >&2
         echo "               the teardown warning in web/engine/gpu-replay.js is ungated, and the" >&2
@@ -1344,7 +1349,7 @@ fi
 # its own button has torn down everything it built, so a line here names an
 # object the engine or the game stopped destroying.
 LEAK_STATUS=0
-LEAKS="$(grep -aF 'object(s) still alive at device teardown' "${OUTPUT}.plain")" || LEAK_STATUS=$?
+LEAKS="$(grep -F 'object(s) still alive at device teardown' "${OUTPUT}.plain")" || LEAK_STATUS=$?
 if [ "$LEAK_STATUS" -gt 1 ]; then
     echo "crcbl web e2e: could not read ${OUTPUT}.plain for teardown leaks (grep exit ${LEAK_STATUS})" >&2
     exit 1
@@ -1416,8 +1421,9 @@ case "$DEMO" in
         PLAIN_STATUS=${PIPESTATUS[0]}
         set -e
 
-        # The same escape strip, for the same reason, as the run above.
-        sed -E $'s/\033\\[[0-9;]*[a-zA-Z]//g' "$PLAIN_OUTPUT" >"${PLAIN_OUTPUT}.plain"
+        # The same escape and NUL strip, for the same reason, as the run above.
+        LC_ALL=C tr -d '\000' <"$PLAIN_OUTPUT" |
+            LC_ALL=C sed -E $'s/\033\\[[0-9;]*[a-zA-Z]//g' >"${PLAIN_OUTPUT}.plain"
 
         if [ "$PLAIN_STATUS" -eq 2 ]; then
             echo "crcbl web e2e: the non-isolated run could not run; its reason is above" >&2

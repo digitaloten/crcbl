@@ -187,10 +187,14 @@ set -e
 
 # CI sets `CARGO_TERM_COLOR: always`, and a coloured pipeline has broken this
 # repository's count guards before. This harness does not colour its own output,
-# but a browser or a node warning might. `$'\033'` and not `\x1b`: `\x` is a GNU
-# sed extension and BSD sed reads that pattern as a literal `x1b[…`, matching
-# nothing, silently. Same line, for the same reason, as `web/run-browser-e2e.sh`.
-sed -E $'s/\033\\[[0-9;]*[a-zA-Z]//g' "$GREEN" >"${GREEN}.plain"
+# but a browser or a node warning might. The NUL bytes a test can print are
+# dropped in the same copy, because GNU grep takes a file holding one for
+# binary; `LC_ALL=C` keeps `tr` byte-wise on BSD and GNU, and `\000` is the
+# octal form both accept. `$'\033'` and not `\x1b`: `\x` is a GNU sed extension
+# and BSD sed reads that pattern as a literal `x1b[…`, matching nothing,
+# silently. Same line, for the same reason, as `web/run-browser-e2e.sh`.
+LC_ALL=C tr -d '\000' <"$GREEN" |
+    LC_ALL=C sed -E $'s/\033\\[[0-9;]*[a-zA-Z]//g' >"${GREEN}.plain"
 GREEN="${GREEN}.plain"
 
 if [ "$STATUS" -eq 2 ]; then
@@ -269,7 +273,8 @@ node "$REPO/web/tools/jobs-e2e.mjs" "$SITE" --no-isolation --query no-isolation 
 STATUS=${PIPESTATUS[0]}
 set -e
 
-sed -E $'s/\033\\[[0-9;]*[a-zA-Z]//g' "$PLAIN_LOG" >"${PLAIN_LOG}.plain"
+LC_ALL=C tr -d '\000' <"$PLAIN_LOG" |
+    LC_ALL=C sed -E $'s/\033\\[[0-9;]*[a-zA-Z]//g' >"${PLAIN_LOG}.plain"
 PLAIN_LOG="${PLAIN_LOG}.plain"
 
 if [ "$STATUS" -eq 2 ]; then

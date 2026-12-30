@@ -42,18 +42,29 @@
 # anything: it feeds these functions the summary shapes nextest emits and
 # asserts what each one does, which is a thing eight inline copies cannot have.
 
-# Strip ANSI colour from a nextest log into a plain-text copy.
+# Strip ANSI colour and NUL bytes from a nextest log into a plain-text copy.
 #
 # CI sets `CARGO_TERM_COLOR: always`, so nextest emits the count as
 # `\e[1m15\e[0m tests run` and a plain-text match sees no digits next to "tests
 # run" at all. Every harness learnt that from a guard firing on a run where
 # everything had passed.
 #
+# The NUL bytes are dropped here because GNU grep takes a file holding one for
+# binary: a match is silent or absent depending on its flags, so every grep on
+# a copy that still held a NUL byte would need `-a`. Dropping them at the plain
+# copy leaves the greps that read it ordinary; only a raw log still needs `-a`.
+# `LC_ALL=C` keeps `tr` byte-wise on every BSD and GNU build, and `\000` is the
+# three-digit octal form both accept.
+#
 # The destination is the caller's to name because several harnesses grep that
 # same copy afterwards for their adapter, driver or validation lines.
 crcbl_nextest_plain() {
     local raw="$1" plain="$2"
-    sed -E 's/\x1b\[[0-9;]*[a-zA-Z]//g' "$raw" >"$plain"
+    (
+        set -o pipefail
+        LC_ALL=C tr -d '\000' <"$raw" |
+            LC_ALL=C sed -E $'s/\033\\[[0-9;]*[a-zA-Z]//g' >"$plain"
+    )
 }
 
 # Read the test count out of a colour-stripped nextest log, and refuse anything
@@ -88,6 +99,9 @@ crcbl_nextest_summary() {
     # `run-render-e2e.sh` have anchored this way through every green CI run they
     # have had, so the anchor is known to match what nextest actually emits.
     local summary counts line
+    # `-a` is for a raw log handed straight to this helper: the NUL fixture in
+    # `tools/nextest-summary-test.sh` is one. A `crcbl_nextest_plain` copy has
+    # its NUL bytes dropped, so every harness reads it without `-a`.
     summary="$(grep -aEo 'Summary \[[^]]*\] +([0-9]+/)?[0-9]+ tests? run' "$plain" \
         | tail -1 || true)"
     if [ -z "$summary" ]; then
@@ -156,7 +170,9 @@ crcbl_nextest_summary() {
 # anything above 1 is a read failure (a missing or unreadable log) that must
 # end red rather than look like a clean run. Whether text came out does not
 # decide it, because GNU grep takes a log with a NUL byte in it for binary and
-# can match without printing the line. `-a` is what keeps the lines printed.
+# can match without printing the line. `-a` is for a raw log handed straight to
+# this helper, as `tools/nextest-summary-test.sh` does with its NUL fixture; a
+# `crcbl_nextest_plain` copy has its NUL bytes dropped already.
 crcbl_nextest_teardown_leaks() {
     local plain="$1" label="$2"
     local leaks line status=0
@@ -171,8 +187,8 @@ crcbl_nextest_teardown_leaks() {
             echo "                $line" >&2
         done <<<"$leaks"
         echo "              The run's own teardown reporter wrote that. Destroy the" >&2
-        echo "              objects in the test that made them — the kinds above are" >&2
-        echo "              what it saw — rather than leaving the line in the log for" >&2
+        echo "              objects where they were made — the kinds above are what" >&2
+        echo "              it saw — rather than leaving the line in the log for" >&2
         echo "              somebody to notice." >&2
         return 1
     fi

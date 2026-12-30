@@ -230,7 +230,7 @@ crcbl_nextest_plain "$LOG" "${LOG}.plain"
 # the Graphics Tools feature this is the whole explanation for the wall of
 # failures that follows, and it would otherwise be printed only on the runs that
 # did not need it.
-VALIDATION="$(grep -aF 'crcbl-dx12 e2e: debug layer=' "${LOG}.plain" | head -1 || true)"
+VALIDATION="$(grep -F 'crcbl-dx12 e2e: debug layer=' "${LOG}.plain" | head -1 || true)"
 case "$VALIDATION" in
     *"debug layer=false"*)
         echo "crcbl dx12 e2e: the D3D12 debug layer is NOT on for this run." >&2
@@ -272,7 +272,7 @@ COUNTS="$CRCBL_NEXTEST_TESTS_RUN"
 # variable this script exported. `the_pinned_adapter_opens_a_device_and_names_itself`
 # is what prints it; if that test is renamed or stops printing, this is what says
 # so rather than a green run quietly losing the check.
-ADAPTER="$(grep -aF 'crcbl-dx12 e2e: device on ' "${LOG}.plain" | head -1 || true)"
+ADAPTER="$(grep -F 'crcbl-dx12 e2e: device on ' "${LOG}.plain" | head -1 || true)"
 if [ -z "$ADAPTER" ]; then
     echo "crcbl dx12 e2e: the suite never named the adapter it opened." >&2
     echo "                crcbl_dx12::instance's the_pinned_adapter_opens_a_device_and_names_itself" >&2

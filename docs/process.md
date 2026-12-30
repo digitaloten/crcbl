@@ -193,9 +193,9 @@ The harness rules:
   `<n> tests run:` for a complete run and `<ran>/<total> tests run:` for a
   cancelled one, so a guard matching the digits before the words reads
   `2/15 tests run` as fifteen. `tools/nextest-summary.sh` owns the whole of it —
-  strip the colour, find the summary, name the cancelled shape, fail on zero —
-  and every bash harness that drives nextest sources it; the PowerShell
-  harnesses dot-source `tools/nextest-summary.ps1`.
+  strip the colour and NUL bytes from the plain copy, find the summary, name the
+  cancelled shape, fail on zero — and every bash harness that drives nextest
+  sources it; the PowerShell harnesses dot-source `tools/nextest-summary.ps1`.
   `tools/nextest-summary-test.sh` feeds the guard each shape (complete,
   cancelled, zero, absent, colour-wrapped, repeated, behind a NUL byte), which
   an inline copy per harness could not have had.
