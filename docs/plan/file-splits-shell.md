@@ -155,9 +155,9 @@ What the move has to get right:
 
 The crate root of an integration test cannot hold `mod x;` for a directory of
 its own: keep each root file where it is, so that its citations and `--test`
-names still resolve, and declare the children with `#[path]`. As in the
-[native GPU splits](file-splits-native-gpu.md), the shared harness goes to a
-module of its own, `harness`, and its items become `pub(super)`.
+names still resolve, and declare the children with `#[path]`. As in the native
+GPU splits, the shared harness goes to a module of its own, `harness`, and its
+items become `pub(super)`.
 
 | Test file              | Root keeps                 | Children                                                                                                                                          |
 | ---------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |

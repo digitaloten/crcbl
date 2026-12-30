@@ -1,8 +1,7 @@
 # Files into modules
 
 **Status:** planned 2026-12-23, on the owner's request. In progress: the WebGPU,
-render and engine splits are done, and slices N1 to N8, N11, N13 and N15 of the
-[native GPU splits](file-splits-native-gpu.md). The rules are in `AGENTS.md`:
+render, engine and native GPU splits are done. The rules are in `AGENTS.md`:
 "File size", "Finding a seam", "Splitting is a move", "Naming" and "Rust".
 
 The work is too large for one writer, so it is planned area by area. This file
@@ -14,7 +13,7 @@ all of them. Each area has its own file.
 | WebGPU     | `crcbl-webgpu`, its JavaScript half and that half's Node checks | done                                           |
 | Render     | `crcbl-render`, `-frame`, `-shaders`, the render test suites    | done                                           |
 | Engine     | `crcbl`, `crcbl-app`, `-cli`, `-server`, `-client`              | done                                           |
-| Native GPU | `crcbl-hal`, `-vk`, `-mtl`, `-dx12`, `-dcomp`, the seam suite   | [native GPU splits](file-splits-native-gpu.md) |
+| Native GPU | `crcbl-hal`, `-vk`, `-mtl`, `-dx12`, `-dcomp`, the seam suite   | done                                           |
 | Shell      | `crcbl-shell`, `-x11`, `-wayland` and their probes and scanner  | [shell splits](file-splits-shell.md)           |
 | Libraries  | the other crates: ui, scene, phys, input, image, sprite, and on | [library splits](file-splits-libraries.md)     |
 | Apps       | `apps/`                                                         | [apps splits](file-splits-apps.md)             |
@@ -272,13 +271,13 @@ area. A plan that adds a stream command (a render feature, or the
 [profiler](profiler.md)'s counters) edits `writer.rs`, `reader.rs` and
 `gpu-replay.js`, so it waits for WebGPU's move slices or goes before them whole.
 
-Backlog notes each writer folds in: Native GPU's notes are in
-[native GPU splits](file-splits-native-gpu.md), and the DX3 one is deleted from
-the backlog; Shell's `ffi.rs` note is folded into
-[shell splits](file-splits-shell.md) and deleted from the backlog; Engine's note
-is folded into the engine splits; Web and CI's note that `browser-e2e.mjs` had
-outgrown one file is folded into [web and CI splits](file-splits-web-and-ci.md)
-and deleted from the backlog; Render's `mesh.slang` note is answered in
+Backlog notes each writer folds in: Native GPU's notes were folded into its
+retired plan, and the DX3 one is deleted from the backlog; Shell's `ffi.rs` note
+is folded into [shell splits](file-splits-shell.md) and deleted from the
+backlog; Engine's note is folded into the engine splits; Web and CI's note that
+`browser-e2e.mjs` had outgrown one file is folded into
+[web and CI splits](file-splits-web-and-ci.md) and deleted from the backlog;
+Render's `mesh.slang` note is answered in
 [the rendering record](../rendering.md): each build follows its conditionals, so
 the shader stays whole.
 
