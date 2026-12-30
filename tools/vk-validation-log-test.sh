@@ -34,13 +34,13 @@ FAILURES=0
 run_check() {
     RC=0
     crcbl_validation_saw_nothing "$1" "$2" 2>"$ERRLOG" || RC=$?
-    ERR="$(cat "$ERRLOG")"
+    ERR="$(LC_ALL=C tr -d '\000' <"$ERRLOG")"
 }
 
 run_dx12_check() {
     RC=0
     crcbl_dx12_validation_saw_nothing "$1" "$2" 2>"$ERRLOG" || RC=$?
-    ERR="$(cat "$ERRLOG")"
+    ERR="$(LC_ALL=C tr -d '\000' <"$ERRLOG")"
 }
 
 check() {
@@ -249,6 +249,70 @@ run_dx12_check "${WORK}/clean.log" "lantern"
 check "dx12: a vk log is rejected as never having enabled the layer" 1 "$RC"
 run_check "${WORK}/dx12-clean.log" "lantern"
 check "vk: a dx12 log is rejected as never having loaded the layer" 1 "$RC"
+
+# --- 18. a complaint behind a NUL byte ---------------------------------------
+# A raw log, not a plain copy, can hold a NUL byte, and GNU grep takes such a
+# file for binary. Without `-a` the enabled line and the VUID line past the NUL
+# are both missed: the first reports a layer that was never loaded and the
+# second lets the complaint through as a clean run. Both must see past it.
+{
+    printf 'a test printed \000 this\n'
+    echo "$ENABLED"
+    echo '[   0.0501s ERROR crcbl_vk::debug] vk validation: VUID-vkCmdCopyBuffer-size-00225: the region exceeds the buffer'
+} >"${WORK}/nul-error.log"
+run_check "${WORK}/nul-error.log" "the sandbox"
+check "a complaint behind a NUL byte is rejected" 1 "$RC"
+check_contains "and the layer line behind a NUL byte was found" \
+    "complained about the sandbox" "$ERR"
+check_contains "and the complaint behind the NUL is quoted" \
+    "VUID-vkCmdCopyBuffer-size-00225" "$ERR"
+
+# --- 19. a messenger panic behind a NUL byte ---------------------------------
+# The panic line is the one that says the scan below cannot be trusted; a NUL
+# before it must not turn that into a clean run.
+{
+    printf 'a test printed \000 this\n'
+    echo "$ENABLED"
+    echo '[   0.0501s ERROR crcbl_vk::debug] a panic escaped the Vulkan debug messenger callback'
+} >"${WORK}/nul-panic.log"
+run_check "${WORK}/nul-panic.log" "the sandbox"
+check "a messenger panic behind a NUL byte is rejected" 1 "$RC"
+check_contains "and says why the scan cannot be trusted" "lost validation messages" "$ERR"
+
+# --- 20. a provoked violation behind a NUL byte ------------------------------
+# The core-check probe reads the VUID directly from a raw log too.
+{
+    printf 'a test printed \000 this\n'
+    echo "$ENABLED"
+    echo "$COMPLAINT"
+} >"${WORK}/nul-provoked.log"
+RC=0
+crcbl_validation_layer_checked "${WORK}/nul-provoked.log" "the sandbox" 2>"$ERRLOG" || RC=$?
+check "a provoked violation behind a NUL byte is accepted" 0 "$RC"
+
+# --- 21. dx12: a clean run and a complaint behind a NUL byte -----------------
+# The shared body reads the layer's enabled line, the teardown closing line and
+# complaints from a raw log, so each of those three can sit past a NUL byte.
+{
+    printf 'a test printed \000 this\n'
+    echo "$DX12_ENABLED"
+    echo "$DX12_READ"
+} >"${WORK}/dx12-nul-clean.log"
+run_dx12_check "${WORK}/dx12-nul-clean.log" "lantern"
+check "dx12: a clean run behind a NUL byte is accepted" 0 "$RC"
+
+{
+    printf 'a test printed \000 this\n'
+    echo "$DX12_ENABLED"
+    echo '[   1.1900s ERROR crcbl_dx12::debug] dx12 validation: [ERROR] id 599: CreateCommittedResource: Height must be 1 for buffers'
+    echo "$DX12_READ"
+} >"${WORK}/dx12-nul-error.log"
+run_dx12_check "${WORK}/dx12-nul-error.log" "lantern"
+check "dx12: a complaint behind a NUL byte is rejected" 1 "$RC"
+check_contains "and the layer line behind the NUL was found" \
+    "complained about lantern" "$ERR"
+check_contains "and the complaint behind the NUL is quoted" \
+    "id 599: CreateCommittedResource" "$ERR"
 
 if [ "$FAILURES" -ne 0 ]; then
     echo "crcbl vk-validation-log test: ${FAILURES} assertion(s) failed" >&2
