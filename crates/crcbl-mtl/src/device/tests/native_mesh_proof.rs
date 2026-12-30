@@ -42,13 +42,14 @@ fn native_mesh_pipelines_are_refused_where_the_stages_were_not_granted() {
         let module = device
             .create_shader_module(&msl_module(MESH_MSL, "ungranted mesh"))
             .unwrap();
+        let layout = empty_layout(&device);
         let entry = |entry_point| ShaderEntry {
             module,
             entry_point,
         };
         let refused = device.create_mesh_pipeline(&crcbl_hal::MeshPipelineDesc {
             label: Some("ungranted mesh"),
-            layout: empty_layout(&device),
+            layout,
             task: task.then(|| entry("meshMain")),
             task_workgroup_size: [1, 1, 1],
             mesh: entry("meshMain"),
@@ -63,6 +64,8 @@ fn native_mesh_pipelines_are_refused_where_the_stages_were_not_granted() {
             matches!(refused, Err(HalError::Unsupported { .. })),
             "granted {granted:?}, task={task}: {refused:?}"
         );
+        device.destroy_pipeline_layout(layout);
+        device.destroy_shader_module(module);
     }
 }
 
