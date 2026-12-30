@@ -26,7 +26,10 @@ use crcbl_hal::{
     SurfaceHandle,
     SurfaceTarget,
 };
-use objc2::rc::Retained;
+use objc2::rc::{
+    Retained,
+    autoreleasepool,
+};
 use objc2::runtime::ProtocolObject;
 use objc2_metal::{
     MTLCopyAllDevices,
@@ -201,45 +204,47 @@ impl MetalInstance {
     /// answering.
     #[must_use]
     pub fn open() -> Option<Self> {
-        let version = objc2_foundation::NSProcessInfo::processInfo().operatingSystemVersion();
-        if !adapter::meets_floor(version) {
-            crcbl_core::log::warn!(
-                "crcbl-mtl: macOS {}.{} is older than the macOS {} this backend needs",
-                version.majorVersion,
-                version.minorVersion,
-                adapter::MACOS_FLOOR
-            );
-            return None;
-        }
-        let driver = adapter::driver_string();
-        let devices = MTLCopyAllDevices();
-        let adapters: Vec<AdapterRecord> = devices
-            .iter()
-            .enumerate()
-            // Described first on purpose: that borrows the device to read it,
-            // and `raw` then moves the same `Retained` in.
-            .map(|(index, device)| {
-                let (info, caps) = adapter::adapter_info(index as u32, &device, driver.clone());
-                AdapterRecord {
-                    info,
-                    caps,
-                    raw: device,
-                }
-            })
-            .collect();
+        autoreleasepool(|_| {
+            let version = objc2_foundation::NSProcessInfo::processInfo().operatingSystemVersion();
+            if !adapter::meets_floor(version) {
+                crcbl_core::log::warn!(
+                    "crcbl-mtl: macOS {}.{} is older than the macOS {} this backend needs",
+                    version.majorVersion,
+                    version.minorVersion,
+                    adapter::MACOS_FLOOR
+                );
+                return None;
+            }
+            let driver = adapter::driver_string();
+            let devices = MTLCopyAllDevices();
+            let adapters: Vec<AdapterRecord> = devices
+                .iter()
+                .enumerate()
+                // Described first on purpose: that borrows the device to read it,
+                // and `raw` then moves the same `Retained` in.
+                .map(|(index, device)| {
+                    let (info, caps) = adapter::adapter_info(index as u32, &device, driver.clone());
+                    AdapterRecord {
+                        info,
+                        caps,
+                        raw: device,
+                    }
+                })
+                .collect();
 
-        if adapters.is_empty() {
-            crcbl_core::log::warn!("crcbl-mtl: the system reports no Metal device");
-            return None;
-        }
-        let id = next_owner_id();
-        Some(Self {
-            inner: Arc::new(InstanceInner {
-                adapters,
-                id,
-                tag: device_tag(id),
-                surfaces: Mutex::new(Pool::new()),
-            }),
+            if adapters.is_empty() {
+                crcbl_core::log::warn!("crcbl-mtl: the system reports no Metal device");
+                return None;
+            }
+            let id = next_owner_id();
+            Some(Self {
+                inner: Arc::new(InstanceInner {
+                    adapters,
+                    id,
+                    tag: device_tag(id),
+                    surfaces: Mutex::new(Pool::new()),
+                }),
+            })
         })
     }
 
@@ -299,7 +304,7 @@ impl MetalInstance {
             // which is exactly what `lookup` answers.
             self.inner.check_surface(surface)?;
         }
-        MetalDevice::open(Arc::clone(&self.inner), record, desc)
+        autoreleasepool(|_| MetalDevice::open(Arc::clone(&self.inner), record, desc))
     }
 }
 
@@ -335,10 +340,12 @@ impl Instance for MetalInstance {
     /// `create_surface_impl`, which is where the `CAMetalLayer` pointer is
     /// actually retained.
     unsafe fn create_surface(&self, target: &SurfaceTarget) -> Result<SurfaceHandle, HalError> {
-        // SAFETY: forwarded verbatim — this function adds no assumption of its
-        // own, and the callee documents the same three obligations the trait
-        // does.
-        unsafe { self.create_surface_impl(target) }
+        autoreleasepool(|_| {
+            // SAFETY: forwarded verbatim — this function adds no assumption of its
+            // own, and the callee documents the same three obligations the trait
+            // does.
+            unsafe { self.create_surface_impl(target) }
+        })
     }
 
     fn destroy_surface(&self, surface: SurfaceHandle) {
@@ -350,7 +357,7 @@ impl Instance for MetalInstance {
         surface: SurfaceHandle,
         adapter: AdapterId,
     ) -> Result<SurfaceCaps, HalError> {
-        self.surface_caps_impl(surface, adapter)
+        autoreleasepool(|_| self.surface_caps_impl(surface, adapter))
     }
 
     /// Checks the handle and answers `None`: which GPU drives a window's
