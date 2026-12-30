@@ -254,6 +254,7 @@ deletes its file and its line.
 
 - [Intermittent CI failures not yet explained](ci-flaky-tests.md)
 - [CI gaps found by reading](ci-gaps-cron-apt-scripts.md)
+- [A signal to a runner's cleanup trap can exit 0](ci-runner-cleanup-signal-status.md)
 - [Coverage gates one workspace floor, not per-crate floors](ci-per-crate-coverage-floors.md)
 - [Scope PR CI runs to the jobs a change needs](ci-scope-pr-runs.md)
 - [Shared release actions: what is left to switch](ci-shared-release-actions.md)
