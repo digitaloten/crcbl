@@ -2047,8 +2047,8 @@ jobs:
     # Every Metal suite step below asserts API errors and runs shader
     # validation with `ABORT_ON_FAULT=1`; all except the HAL seam suite also
     # assert API warnings. The seam suite keeps warnings on `nslog`: the header
-    # of `crates/crcbl-mtl/tests/run-mtl-e2e.sh` explains the empty-encoder cases
-    # and `crates/crcbl/tests/hal_seam_e2e.rs` the unused-binding case.
+    # of `crates/crcbl-mtl/tests/run-mtl-e2e.sh` explains the warning cases and
+    # `crates/crcbl/tests/hal_seam_e2e.rs` the unused-binding case.
     timeout-minutes: 110
     steps:
       - id: checkout

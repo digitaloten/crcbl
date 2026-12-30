@@ -125,8 +125,8 @@ pub(crate) const ERROR_MODE_ENV_VAR: &str = "MTL_DEBUG_LAYER_ERROR_MODE";
 /// As [`ERROR_MODE_ENV_VAR`], for warnings. The hardware harness asserts API
 /// errors and keeps warnings on `nslog`; the strict renderer gates set both to
 /// `assert`. The header of `crates/crcbl-mtl/tests/run-mtl-e2e.sh` explains the
-/// empty-encoder cases and `crates/crcbl/tests/hal_seam_e2e.rs` the
-/// unused-binding case.
+/// warning cases and `crates/crcbl/tests/hal_seam_e2e.rs` the unused-binding
+/// case.
 pub(crate) const WARNING_MODE_ENV_VAR: &str = "MTL_DEBUG_LAYER_WARNING_MODE";
 
 /// GPU-side shader validation — bounds and access checking inside a running
