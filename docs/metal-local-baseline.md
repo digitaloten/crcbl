@@ -217,22 +217,22 @@ On an Apple M3 Pro, macOS 26.7.1 unless a row names another version.
 
 ### Query reads before and after the wait
 
-At `19e89b97`, three runs of twelve early reads each: 36 of 36 reads of a fresh
-timestamp set returned `[0, 0]`, and 36 of 36 reads of a reused set returned the
-previous job's values. All were `Ok`, and the marker readback polled just before
-each read was `Pending`.
+At `19e89b97`, three runs of twelve early reads of each kind: 36 of 36 reads of
+a fresh timestamp set returned `[0, 0]`, and 36 of 36 reads of a reused set
+returned the previous job's values. All were `Ok`, and the marker readback
+polled just after each read was `Pending`.
 
 At pull request #106's `7582beec8`, the query read waits for the last command
-buffer that named the set. The fresh/reused regression holds the timed
-submission behind a timeline gate until after the read returns; both reads
-return the post-`wait_idle` values. A retired set read returns without waiting
-behind a later gated submission that never named it. CI's
+buffer that named the set. The fresh/reused regression holds the gate while the
+read waits, confirms the read has not returned after 250 ms, then opens the
+gate; both reads return the post-`wait_idle` values. A retired set read returns
+without waiting behind a later gated submission that never named it. CI's
 `Apple Paravirtual device` has no timestamp counter set, so its suite skips this
 test.
 
 At pull request #106's `7582beec8` a read behind a timeline gate nobody opens
 was run three times with API validation on and three times off: 5.01 s each,
-`Ok` with real ordered timestamps, a second read the same. `fault.rs` logged
+`Ok` with real ordered timestamps. `fault.rs` logged
 `Caused GPU Timeout Error (00000002:kIOGPUCommandBufferCallbackErrorTimeout)`.
 Other macOS versions and GPUs were not measured; the mechanism and measurements
 are in [the backlog item](backlog/gpu-metal-semaphore-waits-time-out.md).

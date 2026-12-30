@@ -433,9 +433,10 @@ impl Device for MetalDevice {
     /// Pipeline statistics is still `Unrun`: the Mac this backend's CI runs on
     /// advertises `counterSets=0` and `AtStageBoundary=false`, so
     /// `crate::adapter` reports neither feature there and every call takes the
-    /// refusal instead. `crcbl_hal::DIVERGENCES` keeps only that
-    /// pipeline-statistics row for Metal; timestamp queries are gated per
-    /// device rather than a backend divergence.
+    /// refusal instead. Of the two counter-sampled query kinds,
+    /// `crcbl_hal::DIVERGENCES` has no timestamp row and keeps the
+    /// pipeline-statistics row; timestamp queries are gated per device rather
+    /// than a backend divergence.
     ///
     /// # Errors
     ///
