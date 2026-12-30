@@ -258,15 +258,6 @@ All are proved by CI unless said otherwise.
 - **H14: repair or delete `run-metal-stage-link.sh`** (Any to change, Metal 3 to
   run). It demands `slangc` 2026.14 while the pin has moved on, and nothing runs
   it. Owner's call below.
-- **H15: stop the empty blit encoder after a refused render pass** (Any;
-  unproven). The normal `nslog` run on an M3 Pro (2026-12-27), with shader
-  validation off for the seam suite, printed
-  `MTLDebugBlitCommandEncoder: endEncoding without use` in
-  `every_declared_capability_behaves_the_way_it_was_declared`, right after a
-  clear-only render pass and the refusal "begin_render_pass writes both of its
-  timestamps into query 0". Whether the test opens the empty blit encoder or
-  `crcbl-mtl`'s own recording does is not proven; it may be the timestamp
-  exercise. This is the one possible small backend fix left.
 
 ### Phase 3: mesh shading (Metal 3)
 

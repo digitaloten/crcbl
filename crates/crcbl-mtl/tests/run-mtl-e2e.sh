@@ -67,9 +67,14 @@
 # suite end such encoders on purpose or as a legal part of their setup — compute
 # `endEncoding` without a dispatch, a render pass without a draw, a blit encoder
 # without a use — so asserting warnings would turn a correct suite into aborts.
-# Their API errors still assert, and the strict renderer gates assert warnings
-# too; this file explains the empty-encoder cases, and the seam suite's
-# unused-binding case is named in `crates/crcbl/tests/hal_seam_e2e.rs`.
+# `MTLDebugBlitCommandEncoder: endEncoding without use` is also emitted for a
+# blit encoder recording only
+# `resolveCounters:inRange:destinationBuffer:destinationOffset:` (the seam's
+# timestamp resolve) or `resetCommandsInBuffer:withRange:` (the indirect command
+# buffer reset), neither of which is empty on our side. Their API errors still
+# assert, and the strict renderer gates assert warnings too; this file explains
+# the warning cases, and the seam suite's unused-binding case is named in
+# `crates/crcbl/tests/hal_seam_e2e.rs`.
 #
 # # ENVIRONMENT
 #
