@@ -52,25 +52,27 @@ export MTL_SHADER_VALIDATION_REPORT_TO_STDERR=1
 export MTL_SHADER_VALIDATION_ABORT_ON_FAULT=1
 ```
 
-The seam suite keeps warnings on `nslog` for legal empty encoders and unused
-bindings; its API errors still assert. The hardware harness defaults all three
-shader reporting/termination settings to `1` and prints their values; it
-defaults API errors to `assert` and warnings to `nslog`. The
-`crates/crcbl-mtl/tests/run-mtl-e2e.sh` header explains the empty-encoder cases,
-and `crates/crcbl/tests/hal_seam_e2e.rs` names the seam suite's unused-binding
-case. The device report checks validation-layer interposition and failed
-submissions; the runner enforces fatal shader findings.
+The seam suite keeps warnings on `nslog` for legal encoders and unused bindings;
+its API errors still assert. The hardware harness defaults all three shader
+reporting/termination settings to `1` and prints their values; it defaults API
+errors to `assert` and warnings to `nslog`. The
+`crates/crcbl-mtl/tests/run-mtl-e2e.sh` header explains the warning cases, and
+`crates/crcbl/tests/hal_seam_e2e.rs` names the seam suite's unused-binding case.
+The device report checks validation-layer interposition and failed submissions;
+the runner enforces fatal shader findings.
 
 The probe on an M3 Pro (2026-12-27) found all six strict-mode aborts were
-warnings about empty but legal encoders — compute `endEncoding` without a
-dispatch, render without a draw, blit without a use — and no API error appeared
-in any of the ten `ci.yml` Metal steps. The unused-binding warnings in the
-normal `nslog` run were not among the six aborts. `mtl-hw` passed 73 and stopped
-at 3 warnings, and `hal-seam` passed 29 and stopped at 3; with warnings on
-`nslog` all six passed. With warnings on `assert`, draw-gen (20/0), sprite
-(19/0), tiling (2/0), glTF (3/0) and the withheld seam (1/0) passed. The plan's
-earlier expectation that some `run-mtl-e2e.sh` probes must change first was
-therefore not needed, and the 2026-12-27 gate change touched no test or backend.
+warnings about legal encoders — compute `endEncoding` without a dispatch, render
+without a draw, and blit encoders recording only `resolveCounters` or
+`resetCommandsInBuffer`, which the debug layer treats as no use — and no API
+error appeared in any of the ten `ci.yml` Metal steps. The unused-binding
+warnings in the normal `nslog` run were not among the six aborts. `mtl-hw`
+passed 73 and stopped at 3 warnings, and `hal-seam` passed 29 and stopped at 3;
+with warnings on `nslog` all six passed. With warnings on `assert`, draw-gen
+(20/0), sprite (19/0), tiling (2/0), glTF (3/0) and the withheld seam (1/0)
+passed. The plan's earlier expectation that some `run-mtl-e2e.sh` probes must
+change first was therefore not needed, and the 2026-12-27 gate change touched no
+test or backend.
 
 ## Local verification
 

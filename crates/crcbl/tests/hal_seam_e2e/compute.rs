@@ -521,9 +521,10 @@ fn a_compute_dispatch_writes_the_values_it_was_asked_for() {
     // The second arm the wgpu and dx12 copies carried and the Metal one did not.
     // On Metal this ends a compute encoder with no dispatch: the API layer warns
     // about the empty encoder and reports "unused binding in encoder" for buffers
-    // 0, 1 and 2. Those empty-encoder and unused-binding cases are why the seam
-    // suite keeps warnings on `nslog`; the header of `run-mtl-e2e.sh` explains
-    // the empty encoders shared with the hardware harness.
+    // 0, 1 and 2. Those empty-encoder and unused-binding cases are one reason the
+    // seam suite keeps warnings on `nslog`; the timestamp resolve's blit warning
+    // is another. The header of `run-mtl-e2e.sh` explains the cases shared with
+    // the hardware harness.
     let empty = probe.run(&headless, |_| {});
     assert!(
         empty.iter().all(|value| *value == PROBE_SENTINEL),
