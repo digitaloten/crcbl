@@ -235,14 +235,14 @@ and the `include!` goes. The path of its tests keeps the segment that
 cannot span modules either, so it delegates as above. In `crcbl-dx12`,
 `Transitions` moves to `barriers` with its field still private.
 
-The `mtl` rows are measured after N11, N13 and N15, with the command row's two
-test modules included; the other rows are estimates from item spans.
+The `mtl` rows are measured after N11, N13, N15 and N25, with the command row's
+two test modules included; the other rows are estimates from item spans.
 
 | File under `src/`  | New modules, about                                                                                         |
 | ------------------ | ---------------------------------------------------------------------------------------------------------- |
 | vk `command.rs`    | `queries` 350, `draws` 280, `render` 270, `bindings` 220, `barriers` 210, `copies` 180; compute (70) stays |
 | dx12 `command.rs`  | `copies` 800, `queries` 500, `render` 450, `draws` 280, `barriers` 270, `bindings` 220, `compute` 180      |
-| mtl `command.rs`   | `draws` 501, `replay` 719, `render` 479, `copies` 450, `queries` 516, `compute` 269, `bindings` 292        |
+| mtl `command.rs`   | `draws` 501, `replay` 719, `render` 501, `copies` 450, `queries` 516, `compute` 269, `bindings` 292        |
 | hal `pipeline.rs`  | `bindings` 720, `state` 480; the handles and pipeline descriptors stay                                     |
 | vk `pipeline.rs`   | `bindings`, `graphics`; shaders, layouts, compute and the hook stay                                        |
 | mtl `binding.rs`   | `plan` (set and layout planning) 322, `apply` 386                                                          |
