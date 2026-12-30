@@ -321,13 +321,17 @@ STATUS=${PIPESTATUS[0]}
 set -e
 
 # CI sets `CARGO_TERM_COLOR: always`, and a coloured pipeline has broken this
-# repository's test-count guards before, so strip escapes before matching.
+# repository's test-count guards before, so strip escapes before matching. The
+# NUL bytes a test can print are dropped in the same copy, because GNU grep
+# takes a file holding one for binary; `LC_ALL=C` keeps `tr` byte-wise on BSD
+# and GNU, and `\000` is the octal form both accept.
 #
 # The escape is spelled `$'\033'` and not `\x1b`, because `\x` is a GNU sed
 # extension: BSD sed reads that pattern as a literal `x1b[…`, matches nothing,
 # and strips nothing — silently, and only on macOS, where this gate now runs.
 # `$'…'` is bash's own escape, so the byte reaches both seds already expanded.
-sed -E $'s/\033\\[[0-9;]*[a-zA-Z]//g' "$OUTPUT" > "${OUTPUT}.plain"
+LC_ALL=C tr -d '\000' <"$OUTPUT" |
+    LC_ALL=C sed -E $'s/\033\\[[0-9;]*[a-zA-Z]//g' >"${OUTPUT}.plain"
 
 # The guard every harness here has: a run that checked nothing must not be able
 # to report success. The driver exits non-zero on its own in that case; this is

@@ -235,6 +235,14 @@ LOG
     cat "${WORK}/complete.log"
 } >"${WORK}/complete-nul.log"
 
+# 11. A coloured summary behind a NUL byte, for the plain-copy helper: both
+# bytes it removes are present, and a copy that leaves the NUL in puts every
+# grep that reads it back on `-a`.
+{
+    printf 'a test printed \000 this\n'
+    cat "${WORK}/coloured.log"
+} >"${WORK}/coloured-nul.log"
+
 # --- the cases, once per leg ------------------------------------------------
 
 run_cases() {
@@ -267,6 +275,13 @@ run_cases() {
     run_summary "${WORK}/coloured.${LEG}.log" "crcbl test"
     check "a colour-stripped summary is accepted" 0 "$RC"
     check "a colour-stripped summary reports its count" 15 "$COUNT"
+
+    strip_colour "${WORK}/coloured-nul.log" "${WORK}/coloured-nul.${LEG}.log"
+    check "the plain copy drops NUL bytes as well as colour" 0 \
+        "$(LC_ALL=C tr -cd '\000' <"${WORK}/coloured-nul.${LEG}.log" | wc -c | tr -d ' ')"
+    run_summary "${WORK}/coloured-nul.${LEG}.log" "crcbl test"
+    check "a colour- and NUL-stripped summary is accepted" 0 "$RC"
+    check "a colour- and NUL-stripped summary reports its count" 15 "$COUNT"
 
     run_summary "${WORK}/multi.log" "crcbl test"
     check "several summaries take the last" 7 "$COUNT"
