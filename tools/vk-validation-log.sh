@@ -68,6 +68,13 @@
 # It never exits and it never calls the caller's `log_tail`: a harness knows
 # what else belongs on the way out — a compositor's log, an X server's — and
 # this does not. It prints the diagnosis and returns 1.
+#
+# Every grep below passes `-a`: these functions read a raw log, which a test
+# can put a NUL byte into, and GNU grep treats such a log as binary. Without
+# `-a` a pattern past the NUL is not matched, so a missing layer line would be
+# reported as the wrong reason and a complaint would be read as a clean run.
+# The plain-copy helpers drop NUL bytes for the greps that read their output;
+# a raw log has had nothing dropped.
 
 # `crcbl_validation_saw_nothing <log> <what>` — vk runs only.
 #
@@ -92,7 +99,7 @@ crcbl_dx12_validation_saw_nothing() {
 # swapped.
 crcbl_backend_validation_saw_nothing() {
     local backend="$1" log="$2" what="$3" complaints
-    if ! grep -qF "crcbl-${backend}: validation enabled (" "$log"; then
+    if ! grep -a -qF "crcbl-${backend}: validation enabled (" "$log"; then
         case "$backend" in
             vk)
                 echo "crcbl e2e: ${what} ran with CRCBL_VK_VALIDATION=1 and never loaded the" >&2
@@ -117,7 +124,7 @@ crcbl_backend_validation_saw_nothing() {
         return 1
     fi
     if [ "$backend" = vk ] &&
-        grep -qF 'a panic escaped the Vulkan debug messenger callback' "$log"; then
+        grep -a -qF 'a panic escaped the Vulkan debug messenger callback' "$log"; then
         echo "crcbl e2e: ${what} lost validation messages — a panic escaped the" >&2
         echo "           messenger callback, so the check below cannot see what the" >&2
         echo "           layer said." >&2
@@ -125,7 +132,7 @@ crcbl_backend_validation_saw_nothing() {
         return 1
     fi
     if [ "$backend" = dx12 ] &&
-        ! grep -qF 'crcbl-dx12: validation messages read at device teardown' "$log"; then
+        ! grep -a -qF 'crcbl-dx12: validation messages read at device teardown' "$log"; then
         echo "crcbl e2e: ${what} enabled the D3D12 debug layer and never read its" >&2
         echo "           messages back — crcbl-dx12 writes them when the device is" >&2
         echo "           dropped, and this run's device never was, so a log with no" >&2
@@ -134,7 +141,7 @@ crcbl_backend_validation_saw_nothing() {
         cat "$log" >&2
         return 1
     fi
-    complaints="$(grep -E "(ERROR|WARN) +crcbl_${backend}::debug] ${backend} " "$log" || true)"
+    complaints="$(grep -aE "(ERROR|WARN) +crcbl_${backend}::debug] ${backend} " "$log" || true)"
     [ -z "$complaints" ] && return 0
     echo "crcbl e2e: the validation layer complained about ${what}:" >&2
     while IFS= read -r line; do
@@ -173,7 +180,7 @@ crcbl_backend_validation_saw_nothing() {
 # the way out, and usually has the failing run's whole output to show.
 crcbl_validation_layer_checked() {
     local log="$1" what="$2"
-    grep -qE 'crcbl_vk::debug\] vk validation: VUID-vkCmdCopyBuffer-size-' "$log" && return 0
+    grep -a -qE 'crcbl_vk::debug\] vk validation: VUID-vkCmdCopyBuffer-size-' "$log" && return 0
     echo "crcbl e2e: ${what} ran with CRCBL_VK_VALIDATION_PROVOKE=1 and the layer" >&2
     echo "           reported nothing about the deliberate out-of-bounds copy" >&2
     echo "           crcbl-vk recorded at its first present. Only a core check" >&2
