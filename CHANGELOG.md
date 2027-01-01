@@ -124,6 +124,9 @@ effect, test-only and docs-only changes, CI repairs — is deliberately left out
 
 ### Security
 
+- **`zbus` moved past its RUSTSEC-2026-0752 advisory.** `zbus` and `zbus_macros`
+  moved from 5.19.2 to 5.19.3 in `Cargo.lock` (reached through `accesskit_unix`
+  behind the optional `accesskit` feature), clearing RUSTSEC-2026-0752.
 - **Dependencies moved past `zbus` and `zvariant` advisories.** `zbus` and
   `zbus_macros` moved from 5.19.0 to 5.19.2, `zvariant` from 5.15.1 to 5.15.2,
   and `zvariant_utils` from 4.2.0 to 4.2.1 in `Cargo.lock` (reached through
