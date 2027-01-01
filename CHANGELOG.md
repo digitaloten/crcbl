@@ -121,8 +121,7 @@ effect, test-only and docs-only changes, CI repairs — is deliberately left out
   refusing a zero or over-long mip count, a multisampled non-2D image and an
   out-of-range view subrange instead of clamping them; `create_sampler` calls
   `SamplerDesc::check_anisotropy_floor` and `check_anisotropy_ceiling`, so a NaN
-  anisotropy is refused. Its `resolve_count` helper is gone, and `crcbl-dx12`
-  keeps its own copy of the rules.
+  anisotropy is refused. Its `resolve_count` helper is gone.
 - **`crcbl-mtl` refuses a writable storage binding of host memory.** A
   `BindingKind::StorageBuffer { read_only: false }` slot given a `HostUpload` or
   `HostReadback` buffer now answers `HalError::InvalidDescriptor` on

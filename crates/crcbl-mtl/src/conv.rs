@@ -356,8 +356,8 @@ pub(crate) fn view_texture_type(
 /// resource. A view's format must now equal its image's, and
 /// `ImageViewDesc::check` refuses anything else before a backend sees it. So
 /// the flag now buys a permission nothing can reach, and it is not free:
-/// `PixelFormatView` can cost lossless
-/// bandwidth compression on some Apple GPUs. It is off.
+/// `PixelFormatView` can cost lossless bandwidth compression on some Apple
+/// GPUs. It is off.
 ///
 /// Turning it back on is the second half of offering reinterpretation for real,
 /// whose first half is the seam carrying the view formats a caller intends, the

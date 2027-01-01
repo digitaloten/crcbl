@@ -1,9 +1,8 @@
 # Metal
 
-**Status:** planned 2026-12-26, for a contributor who has a Mac. Only slices N7,
-N8, N11, N13, N15, N23, the Metal files of N25 and the Metal part of N26 are
-done; the slices below are otherwise open. This is the one place for open work
-on `crcbl-mtl`.
+**Status:** planned 2026-12-26, for a contributor who has a Mac. Phase 1 (the
+Metal file splits) and the landed Phase 2 slices are done; the slices below are
+otherwise open. This is the one place for open work on `crcbl-mtl`.
 
 The backend is built: it runs the engine's renderer offscreen, mesh and task
 stages included. How it works, what was measured and why it is shaped as it is
@@ -193,16 +192,13 @@ changed since.
 
 ### Phase 1: the file splits
 
-The [file splits](file-splits.md) plan's Metal slices: **N7** (done), **N8**
-(done), **N11** (done), **N13** (done), **N15** (done), the Metal files of
-**N25** (done), the Metal part of **N26** (done) and **N23** (done); Phase 1 is
-complete. The owner said on 2026-12-26 to split them now. They need no Mac (CI
-proves them), and they land before new code in those files, so that nothing is
-written twice.
+All Metal file splits from the retired native GPU splits plan (under
+[file splits](file-splits.md)) are complete. They landed before new code in
+those files so that nothing was written twice.
 
-CI cannot run the mesh paths of N11, N13 and N25, nor the native mesh proof that
-N7 moves. With a Metal 3 Mac, run `run-mtl-mesh-e2e.sh` on each of those (slice
-G1), before it lands where possible.
+CI cannot run the mesh paths of `command/` and `binding/` or the native mesh
+proofs in `device/tests/native_mesh_proof.rs`. With a Metal 3 Mac, run
+`run-mtl-mesh-e2e.sh` (slice G1) to exercise them.
 
 ### Phase 2: hardening
 
@@ -216,18 +212,18 @@ All are proved by CI unless said otherwise.
   other Metal suites a misspelled variable would leave the step green.
 - **H5: show a GPU-side wait orders two submissions** (Any; the paravirtual
   device may not be able to). The one test shows that a wait does not wedge the
-  queue and that a host signal opens it. After N8.
+  queue and that a host signal opens it.
 - **H8: a failed command buffer must not finish a timeline value** (Any: a
   deliberately failed buffer may work on CI's device). `SemaphoreEntry::reached`
   counts it as finished, so `poll_readback` with `after` and `wait_semaphores`
   could answer over unwritten memory
-  ([lost devices](../backlog/gpu-lost-device-gaps.md)). After N8.
+  ([lost devices](../backlog/gpu-lost-device-gaps.md)).
 - **H11: stale comments** (Any).
   - `mesh.slang` still says `crcbl-mtl` withdraws `DESCRIPTOR_INDEXING`; wait
     for the next shader rebuild.
   - The `binding.rs` entries in
-    [stale comments](../backlog/stale-source-comments.md); N13 has moved the
-    file.
+    [stale comments](../backlog/stale-source-comments.md); the binding split has
+    moved parts into `binding/apply.rs` and `binding/plan.rs`.
 - **H13: gate `BUFFER_DEVICE_ADDRESS` on the right question** (Any). Only when
   something on Metal needs `BufferUsage::DEVICE_ADDRESS` (ray tracing would); it
   is left alone deliberately until then, as `features_of`'s doc comment and the
@@ -243,7 +239,7 @@ All are proved by CI unless said otherwise.
 ### Phase 3: mesh shading (Metal 3)
 
 - **G1: run the native mesh proofs and `run-mesh-e2e.sh`** and record the
-  result. Repeat after each native GPU slice that touches a mesh path.
+  result.
 - **G2: the flat task dispatch on Metal.** MSL's object function copies the
   whole payload from every thread, and the design has run on no Metal device
   ([indirect draws](../backlog/rendering-indirect-draw-leftovers.md)). After G1.
@@ -268,7 +264,7 @@ Metal still prefers `IndirectPerBatch`; revisit only if a scene favours mesh
 - **W1: read the bytes off a presented drawable.** No test reads the sRGB
   encoding there: the drawable test checks the layer's configuration. D3D12's
   `a_windowed_swapchain_presents_paces_and_resizes_on_a_real_hwnd` is the
-  template. After N15.
+  template.
 - **W2: what the window server does with a `PreMultiplied` layer.** No test
   reads the screen (not checked since 2026-10-17;
   [transparency](../backlog/shell-frame-pacing-region-transparency.md)).
@@ -277,7 +273,7 @@ Metal still prefers `IndirectPerBatch`; revisit only if a scene favours mesh
   real display. `attach_presented_handler` in `swapchain.rs` would read
   `presentedTime` (an `objc2-metal` feature, `objc2-core-foundation`, not a new
   dependency), and the HAL needs a method to return it. Nothing wants one while
-  every run is offscreen. After N15.
+  every run is offscreen.
 - **W4: pace a frame loop against a layer.** No test drives `crcbl`'s
   `FramePacer` against the detached layer CI's swapchain tests use, though it
   can supply a presented sequence: that needs a frame loop over acquire, present
@@ -308,7 +304,7 @@ path otherwise follows [the parked rule](../backlog/perf-review-parked.md).
   across encoders. Nothing was changed. The per-bind vectors and `bytes_changed`
   allocation in
   [backend candidates](../backlog/perf-candidates-backends-browser.md) are the
-  same area. After N11 and N13.
+  same area.
 - **T2: start-up pipelines.** MSL compiles per shader module, at an unrecorded
   cost ([start-up pipelines](../backlog/rendering-startup-pipelines.md)), and
   the parallel build's jobs run without an autorelease pool: each create call

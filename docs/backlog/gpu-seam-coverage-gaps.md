@@ -24,14 +24,16 @@
 - **The image rules are not held across backends:** `crcbl-dx12`'s `check_image`
   carries its own copy of `ImageDesc::check`, takes `mip_levels == 0` as one,
   refuses no mip count past the full chain and accepts a multisampled image that
-  is not 2D. `crcbl-mtl` consolidated onto `ImageDesc::check`,
-  `ImageViewDesc::check` and `SamplerDesc::check_anisotropy_*`, deleted its
-  `resolve_count` and fixed NaN anisotropy.
-  `an_image_of_an_impossible_shape_is_refused` runs only the two rules
-  `crcbl-dx12` shares with the seam on every backend; consolidating `crcbl-dx12`
-  is one slice ([the notes](../backends.md)). `crcbl-dx12`'s view creation
-  clamps an over-long mip or layer count the seam refuses (refusing is right;
-  delete its `resolve_count`).
+  is not 2D. `an_image_of_an_impossible_shape_is_refused` runs only the two
+  rules `crcbl-dx12` shares with the seam on every backend; consolidating
+  `crcbl-dx12` is one slice ([the notes](../backends.md)). `crcbl-dx12`'s view
+  creation clamps an over-long mip or layer count the seam refuses (refusing is
+  right; delete its `resolve_count`).
+- **`ImageViewDesc::check` does not check `view_type` against the image's slice
+  count:** a `Cube` view of a single-layer image passes the format and
+  subresource-range checks and reaches
+  `MTLTexture::newTextureViewWithPixelFormat:textureType:levels:slices:` with
+  one slice, where Metal raises.
 - `crcbl-dx12` bounds no binding against `max_uniform_buffer_range` or
   `max_storage_buffer_range` (null, vk and webgpu check it, and test it). No
   seam-suite case binds past either limit, so nothing asks D3D12.

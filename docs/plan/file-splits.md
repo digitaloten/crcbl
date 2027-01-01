@@ -132,29 +132,29 @@ functions and names are there.
 | `crates/crcbl/src/debug_console.rs`                |      1,224 |    175 | Engine     | `commands` (E10)                      |
 | `crates/crcbl/src/web.rs`                          |      1,187 |    635 | Engine     | `logger`, `exports` (E11)             |
 | `crates/crcbl/src/registry.rs`                     |      1,177 |      0 | Engine     | leave: one job                        |
-| `crates/crcbl-dx12/src/device.rs`                  |      5,220 |  9,961 | Native GPU | pre-split size; modules (N6, N22)     |
-| `crates/crcbl/tests/hal_seam_e2e.rs`               |          0 |  9,596 | Native GPU | by subject (N20)                      |
-| `crates/crcbl-hal/src/null/tests.rs`               |          0 |  5,748 | Native GPU | pre-split size; by subject (N2)       |
-| `crates/crcbl-vk/src/device.rs`                    |      4,632 |    118 | Native GPU | pre-split size; modules (N4, N21)     |
-| `crates/crcbl-mtl/src/device.rs`                   |      3,400 |  4,453 | Native GPU | pre-split size; modules (N8, N23)     |
-| `crates/crcbl-mtl/src/command.rs`                  |      3,517 |    224 | Native GPU | pre-split size; cuts (N25)            |
-| `crates/crcbl-hal/src/null.rs`                     |      3,434 |      0 | Native GPU | pre-split size; modules (N1)          |
-| `crates/crcbl-dx12/src/command.rs`                 |      3,266 |     37 | Native GPU | modules (N10)                         |
-| `crates/crcbl-vk/src/command.rs`                   |      1,954 |     75 | Native GPU | modules (N9)                          |
-| `crates/crcbl-hal/src/null/record.rs`              |      1,725 |    332 | Native GPU | pre-split size; modules (N3)          |
-| `crates/crcbl-mtl/src/binding.rs`                  |      1,514 |  1,649 | Native GPU | pre-split size; cuts (N25)            |
-| `crates/crcbl-hal/src/pipeline.rs`                 |      1,546 |    662 | Native GPU | `bindings`, `state` (N18)             |
-| `crates/crcbl-vk/src/pipeline.rs`                  |      1,535 |     83 | Native GPU | `bindings`, `graphics` (N12)          |
-| `crates/crcbl-vk/src/instance.rs`                  |      1,457 |    431 | Native GPU | `surface.rs` (N16), a cut (N24)       |
+| `crates/crcbl-dx12/src/device.rs`                  |      5,220 |  9,961 | Native GPU | pre-split size; modules               |
+| `crates/crcbl/tests/hal_seam_e2e.rs`               |          0 |  9,596 | Native GPU | by subject                            |
+| `crates/crcbl-hal/src/null/tests.rs`               |          0 |  5,748 | Native GPU | pre-split size; by subject            |
+| `crates/crcbl-vk/src/device.rs`                    |      4,632 |    118 | Native GPU | pre-split size; modules               |
+| `crates/crcbl-mtl/src/device.rs`                   |      3,400 |  4,453 | Native GPU | pre-split size; modules               |
+| `crates/crcbl-mtl/src/command.rs`                  |      3,517 |    224 | Native GPU | pre-split size; cuts                  |
+| `crates/crcbl-hal/src/null.rs`                     |      3,434 |      0 | Native GPU | pre-split size; modules               |
+| `crates/crcbl-dx12/src/command.rs`                 |      3,266 |     37 | Native GPU | modules                               |
+| `crates/crcbl-vk/src/command.rs`                   |      1,954 |     75 | Native GPU | modules                               |
+| `crates/crcbl-hal/src/null/record.rs`              |      1,725 |    332 | Native GPU | pre-split size; modules               |
+| `crates/crcbl-mtl/src/binding.rs`                  |      1,514 |  1,649 | Native GPU | pre-split size; cuts                  |
+| `crates/crcbl-hal/src/pipeline.rs`                 |      1,546 |    662 | Native GPU | `bindings`, `state`                   |
+| `crates/crcbl-vk/src/pipeline.rs`                  |      1,535 |     83 | Native GPU | `bindings`, `graphics`                |
+| `crates/crcbl-vk/src/instance.rs`                  |      1,457 |    431 | Native GPU | `surface.rs`, a cut                   |
 | `crates/crcbl-hal/src/device.rs`                   |      1,452 |    135 | Native GPU | leave: the seam's traits              |
-| `crates/crcbl-mtl/src/swapchain.rs`                |      1,244 |  1,293 | Native GPU | pre-split size; modules (N15)         |
+| `crates/crcbl-mtl/src/swapchain.rs`                |      1,244 |  1,293 | Native GPU | pre-split size; modules               |
 | `crates/crcbl-mtl/src/pipeline.rs`                 |      1,291 |      0 | Native GPU | leave: pipelines                      |
-| `crates/crcbl-hal/src/capability.rs`               |      1,239 |    680 | Native GPU | `parity` (N19)                        |
+| `crates/crcbl-hal/src/capability.rs`               |      1,239 |    680 | Native GPU | `parity`                              |
 | `crates/crcbl-dx12/src/pipeline.rs`                |      1,198 |    172 | Native GPU | leave: pipelines                      |
-| `crates/crcbl-dx12/src/binding.rs`                 |      1,151 |    655 | Native GPU | `heap`, `plan`, `write` (N14)         |
-| `crates/crcbl-dx12/src/instance.rs`                |      1,085 |    906 | Native GPU | `surface.rs` (N17)                    |
+| `crates/crcbl-dx12/src/binding.rs`                 |      1,151 |    655 | Native GPU | `heap`, `plan`, `write`               |
+| `crates/crcbl-dx12/src/instance.rs`                |      1,085 |    906 | Native GPU | `surface.rs`                          |
 | `crates/crcbl-dx12/src/adapter.rs`                 |      1,068 |    664 | Native GPU | leave: describing an adapter          |
-| `crates/crcbl-vk/src/adapter.rs`                   |      1,067 |    967 | Native GPU | leave; a cut (N24)                    |
+| `crates/crcbl-vk/src/adapter.rs`                   |      1,067 |    967 | Native GPU | leave; a cut                          |
 | `crates/crcbl-dx12/src/debug.rs`                   |      1,025 |    524 | Native GPU | leave: device error reports           |
 | `crates/crcbl-shell/tests/wayland_e2e.rs`          |          0 |  5,349 | Shell      | by subject (S20)                      |
 | `crates/crcbl-shell/src/wayland/mod.rs`            |      5,156 |    632 | Shell      | modules (S7)                          |

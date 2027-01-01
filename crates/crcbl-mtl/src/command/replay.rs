@@ -46,8 +46,6 @@ use crate::render_arguments::{
 /// against. Nothing here borrows, and nothing here is a handle to be looked up
 /// a second time — a lookup at replay could fail, and its failure would arrive
 /// at the wrong call.
-// Keep recording allocation-free per command: the pipeline's five-stage mask
-// is inline instead of introducing a heap allocation for every pipeline bind.
 #[expect(
     clippy::large_enum_variant,
     reason = "the pipeline's five-stage mask stays inline so recording allocates nothing per command"

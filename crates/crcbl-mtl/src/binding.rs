@@ -1780,7 +1780,7 @@ mod tests {
             .caps()
             .limits
             .min_storage_buffer_offset_alignment
-            .max(64);
+            .max(1);
         let writable = device
             .create_bind_group_layout(&layout(&[entry(0, WRITABLE_STORAGE, 1)]))
             .expect("one writable storage buffer");
@@ -1800,10 +1800,10 @@ mod tests {
         let upload = buffer_of(MemoryLocation::HostUpload);
         let readback = buffer_of(MemoryLocation::HostReadback);
         let local = buffer_of(MemoryLocation::DeviceLocal);
-        let group_of = |layout, buffer, offset| {
+        let group_of = |layout_handle, buffer, offset| {
             device.create_bind_group(&BindGroupDesc {
                 label: None,
-                layout,
+                layout: layout_handle,
                 entries: &[BindGroupEntry {
                     binding: 0,
                     array_index: 0,

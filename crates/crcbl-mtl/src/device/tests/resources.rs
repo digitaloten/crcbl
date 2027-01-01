@@ -287,7 +287,7 @@ fn a_mip_chain_the_extent_cannot_hold_is_refused() {
 /// refused; valid single-mip and four-sample 2D images are accepted.
 #[test]
 #[ignore = "needs a real Metal device; run tests/run-mtl-e2e.sh"]
-fn a_multisampled_or_miplevel_less_image_is_refused() {
+fn a_multisampled_or_zero_mip_image_is_refused() {
     let (_instance, device) = open_device();
     let square = Extent3d::d2(4, 4);
     for (desc, what) in [

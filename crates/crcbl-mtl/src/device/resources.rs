@@ -260,9 +260,11 @@ impl MetalDevice {
         descriptor.setStorageMode(conv::storage_mode(MemoryLocation::DeviceLocal));
         descriptor.setCpuCacheMode(conv::cpu_cache_mode(MemoryLocation::DeviceLocal));
         // SAFETY: `objc2` marks these setters unsafe because Metal does not
-        // bounds-check them and raises on an out-of-range value. `self.check_image(desc)`
-        // ran `ImageDesc::check` above without clamping: the extent, sample count and
-        // mip count are the descriptor's own and inside this device's limits, so none
+        // bounds-check them and raises on an out-of-range value.
+        // `self.check_image(desc)` ran `ImageDesc::check` above without
+        // clamping: width and height fit the 2D/3D ceiling, depth fits
+        // `max_image_3d`, array length fits `max_image_array_layers`, and the
+        // sample and mip counts are the descriptor's own valid values, so none
         // of them can be the value Metal objects to.
         unsafe {
             descriptor.setWidth(extent.width as NSUInteger);
