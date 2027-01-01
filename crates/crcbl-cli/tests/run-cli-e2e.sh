@@ -70,12 +70,15 @@ source "${REPO_ROOT}/crates/crcbl-shell/tests/sway-session.sh"
 source "${REPO_ROOT}/tools/nextest-summary.sh"
 
 cleanup() {
-    local status=$?
+    local status="$1"
+    trap - EXIT INT TERM
     sway_session_stop
     rm -rf "$RUNTIME_DIR"
     exit "$status"
 }
-trap cleanup EXIT INT TERM
+trap 'cleanup $?' EXIT
+trap 'cleanup 130' INT
+trap 'cleanup 143' TERM
 
 # The windowed pass, when there is something to be windowed on. The suite reads
 # `CRCBL_CLI_E2E_WINDOWED` and inherits `WAYLAND_DISPLAY` from here.

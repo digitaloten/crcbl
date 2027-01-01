@@ -33,7 +33,15 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "${REPO_ROOT}/tools/nextest-summary.sh"
 
 WORK="$(mktemp -d -t crcbl-nextest-summary-test.XXXXXX)"
-trap 'rm -rf "$WORK"' EXIT INT TERM
+cleanup() {
+    local status="$1"
+    trap - EXIT INT TERM
+    rm -rf "$WORK"
+    exit "$status"
+}
+trap 'cleanup $?' EXIT
+trap 'cleanup 130' INT
+trap 'cleanup 143' TERM
 
 ERRLOG="${WORK}/stderr"
 FAILURES=0

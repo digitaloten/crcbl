@@ -210,7 +210,8 @@ SANDBOX_LOG=""
 REFUSAL_LOG=""
 NO_LAYERS=""
 cleanup() {
-    local status=$?
+    local status="$1"
+    trap - EXIT INT TERM
     rm -f "$OUTPUT" "${OUTPUT}.plain"
     if [ -n "$SANDBOX_LOG" ]; then
         rm -f "$SANDBOX_LOG" "${SANDBOX_LOG}.plain"
@@ -223,7 +224,9 @@ cleanup() {
     fi
     exit "$status"
 }
-trap cleanup EXIT INT TERM
+trap 'cleanup $?' EXIT
+trap 'cleanup 130' INT
+trap 'cleanup 143' TERM
 
 # `--success-output immediate` rather than `--no-capture`, which is what this
 # passed for most of its life. `--no-capture` hands the test binary the real

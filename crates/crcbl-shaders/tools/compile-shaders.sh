@@ -241,7 +241,15 @@ mkdir -p msl
 mkdir -p dxil
 
 WORK="$(mktemp -d -t crcbl-shaders.XXXXXX)"
-trap 'rm -rf "$WORK"' EXIT INT TERM
+cleanup() {
+    local status="$1"
+    trap - EXIT INT TERM
+    rm -rf "$WORK"
+    exit "$status"
+}
+trap 'cleanup $?' EXIT
+trap 'cleanup 130' INT
+trap 'cleanup 143' TERM
 
 MANIFEST="$WORK/manifest.txt"
 {

@@ -41,11 +41,14 @@ source "${REPO_ROOT}/tools/nextest-summary.sh"
 source "${REPO_ROOT}/tools/vk-validation-log.sh"
 
 cleanup() {
-    local status=$?
+    local status="$1"
+    trap - EXIT INT TERM
     sway_session_stop
     exit "$status"
 }
-trap cleanup EXIT INT TERM
+trap 'cleanup $?' EXIT
+trap 'cleanup 130' INT
+trap 'cleanup 143' TERM
 
 sway_session_start "$CONF"
 

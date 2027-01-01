@@ -272,11 +272,14 @@ mkdir -p "$SHOTS"
 
 LOG="$(mktemp -t crcbl-alcove-views.XXXXXX.log)"
 cleanup() {
-    local status=$?
+    local status="$1"
+    trap - EXIT INT TERM
     rm -f "$LOG"
     exit "$status"
 }
-trap cleanup EXIT INT TERM
+trap 'cleanup $?' EXIT
+trap 'cleanup 130' INT
+trap 'cleanup 143' TERM
 
 # `draw <name> <flag…>` — one run of the binary, into `$SHOTS/<name>.png`.
 draw() {

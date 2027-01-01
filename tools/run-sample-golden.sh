@@ -79,7 +79,8 @@ source "${CRCBL_SAMPLE_GOLDEN_ROOT}/tools/vk-validation-log.sh"
 
 # Remove the run's logs, keeping whatever status the shell was leaving on.
 crcbl_sample_golden_cleanup() {
-    local status=$?
+    local status="$1"
+    trap - EXIT INT TERM
     rm -f "$CRCBL_SAMPLE_GOLDEN_RAW" "$CRCBL_SAMPLE_GOLDEN_LOG"
     exit "$status"
 }
@@ -142,7 +143,9 @@ NOBACKEND
     # fires it — long after this function has returned and its locals are gone.
     CRCBL_SAMPLE_GOLDEN_RAW="$(mktemp -t "crcbl-${package}-golden.XXXXXX.log")"
     CRCBL_SAMPLE_GOLDEN_LOG="${CRCBL_SAMPLE_GOLDEN_RAW}.plain"
-    trap crcbl_sample_golden_cleanup EXIT INT TERM
+    trap 'crcbl_sample_golden_cleanup $?' EXIT
+    trap 'crcbl_sample_golden_cleanup 130' INT
+    trap 'crcbl_sample_golden_cleanup 143' TERM
     local log="$CRCBL_SAMPLE_GOLDEN_RAW"
 
     # `--success-output immediate` because the lines these suites exist to

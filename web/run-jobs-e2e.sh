@@ -171,11 +171,14 @@ cp "$PLAIN_WASM" "$SITE/jobs/web_worker_gate_plain_bg.wasm"
 RUNTIME_DIR="$(mktemp -d -t crcbl-jobs-e2e.XXXXXX)"
 chmod 700 "$RUNTIME_DIR"
 cleanup() {
-    status=$?
+    local status="$1"
+    trap - EXIT INT TERM
     rm -rf "$RUNTIME_DIR"
     exit "$status"
 }
-trap cleanup EXIT INT TERM
+trap 'cleanup $?' EXIT
+trap 'cleanup 130' INT
+trap 'cleanup 143' TERM
 
 GREEN="$RUNTIME_DIR/green.log"
 
