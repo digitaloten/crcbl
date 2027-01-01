@@ -508,18 +508,6 @@ fn a_query_set_and_a_semaphore_handle_refuse_as_unresolvable_not_as_unimplemente
 #[test]
 #[ignore = "needs a real D3D12 device; run tests/run-dx12-e2e.sh"]
 fn a_d3d12_device_refuses_what_it_was_not_granted() {
-    let open_with = |optional_features| {
-        let instance = open_instance();
-        let adapter = pinned_adapter(&instance);
-        let device = instance
-            .open_device(&DeviceDesc {
-                optional_features,
-                ..device_desc(adapter)
-            })
-            .expect("a D3D12 device opens with no required features");
-        let validated = crate::debug::Validated::new(instance, &device.inner.raw);
-        (validated, device)
-    };
     let graphics = |device: &Dx12Device, primitive| {
         device.create_graphics_pipeline(&GraphicsPipelineDesc {
             label: None,
@@ -562,7 +550,7 @@ fn a_d3d12_device_refuses_what_it_was_not_granted() {
         ..PrimitiveState::default()
     };
 
-    let (_instance, bare) = open_with(Features::empty());
+    let (_instance, bare) = open_device_with(Features::empty());
     let mut refused = vec![
         (
             "anisotropy",
@@ -593,7 +581,7 @@ fn a_d3d12_device_refuses_what_it_was_not_granted() {
 
     // The mesh grant alone, which is what reaches the mesh pipeline's later
     // checks.
-    let (_instance, meshes) = open_with(Features::MESH_SHADER);
+    let (_instance, meshes) = open_device_with(Features::MESH_SHADER);
     assert!(
         meshes.caps().features.contains(Features::MESH_SHADER),
         "the pinned adapter has no mesh shading, so three rows below check nothing"
@@ -620,5 +608,64 @@ fn a_d3d12_device_refuses_what_it_was_not_granted() {
             ),
             "{what}: {result:?}"
         );
+    }
+}
+
+/// **Each gated draw asks `crate::grant` before anything else.** Nothing is
+/// bound and no handle below was issued, so a verb that skipped its check would
+/// record `InvalidDescriptor` for the missing pipeline instead.
+#[test]
+#[ignore = "needs a real D3D12 device; run tests/run-dx12-e2e.sh"]
+fn a_d3d12_encoder_refuses_a_draw_it_was_not_granted() {
+    let (_instance, device) = open_device_with(Features::empty());
+    let queue = device
+        .queue(QueueKind::Graphics)
+        .expect("the graphics queue exists");
+
+    type Draw = (&'static str, fn(&mut dyn CommandEncoder));
+    let draws: &[Draw] = &[
+        ("draw_indirect_count ", |encoder| {
+            encoder.draw_indirect_count(&unissued_count_draw());
+        }),
+        ("draw_indexed_indirect_count ", |encoder| {
+            encoder.draw_indexed_indirect_count(&unissued_count_draw());
+        }),
+        ("draw_mesh_tasks ", |encoder| {
+            encoder.draw_mesh_tasks(1, 1, 1);
+        }),
+        ("draw_mesh_tasks_indirect ", |encoder| {
+            encoder.draw_mesh_tasks_indirect(&DrawIndirect {
+                args: unissued(),
+                offset: 0,
+                draw_count: 1,
+                stride: 0,
+            });
+        }),
+    ];
+    for (verb, record) in draws {
+        let mut encoder = device.create_command_encoder(&CommandEncoderDesc { label: None, queue });
+        record(encoder.as_mut());
+        let result = encoder.finish();
+        assert!(
+            matches!(
+                result,
+                Err(HalError::Unsupported {
+                    backend: BackendKind::Dx12,
+                    what,
+                }) if what.starts_with(verb)
+            ),
+            "{verb}: {result:?}"
+        );
+    }
+}
+
+fn unissued_count_draw() -> DrawIndirectCount {
+    DrawIndirectCount {
+        args: unissued(),
+        args_offset: 0,
+        count_buffer: unissued(),
+        count_offset: 0,
+        max_draw_count: 1,
+        stride: 0,
     }
 }

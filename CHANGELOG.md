@@ -116,6 +116,11 @@ effect, test-only and docs-only changes, CI repairs — is deliberately left out
 
 ### Fixed
 
+- **`crcbl-dx12` refuses a draw the device was not granted.**
+  `draw_indirect_count` and `draw_indexed_indirect_count` without
+  `Features::DRAW_INDIRECT_COUNT`, and `draw_mesh_tasks` and
+  `draw_mesh_tasks_indirect` without `Features::MESH_SHADER`, now make `finish`
+  return `HalError::Unsupported` naming the call.
 - **`crcbl-mtl` holds the seam's image, view and sampler rules.** `create_image`
   and `create_image_view` call `ImageDesc::check` and `ImageViewDesc::check`,
   refusing a zero or over-long mip count, a multisampled non-2D image and an

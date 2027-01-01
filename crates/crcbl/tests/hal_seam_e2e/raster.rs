@@ -1454,7 +1454,7 @@ pub(super) fn exercise_stencil_reference(headless: &Headless) -> Exercise {
 }
 
 /// Whether this device can record more than one draw from a single indirect
-/// call, which both indirect exercises need to observe anything at all.
+/// call, which both indirect exercises need for their positive reading.
 fn can_multi_draw(headless: &Headless) -> bool {
     let caps = headless.device.caps();
     caps.features.contains(Features::MULTI_DRAW_INDIRECT)
@@ -1486,7 +1486,15 @@ pub(super) fn exercise_draw_indirect_count(headless: &Headless) -> Exercise {
     /// Where the count the call actually names sits, for the same reason.
     const COUNT_AT: u64 = 4;
 
-    if !can_multi_draw(headless) {
+    // Only the reading needs two draws from one call. A device without the
+    // count grant has to refuse the call whatever else it lacks, so it is
+    // asked.
+    let granted = headless
+        .device
+        .caps()
+        .features
+        .contains(Features::DRAW_INDIRECT_COUNT);
+    if granted && !can_multi_draw(headless) {
         return Exercise::Unexercised(NO_MULTI_DRAW_INDIRECT);
     }
     let device = headless.device.as_ref();

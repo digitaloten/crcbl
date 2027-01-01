@@ -17,10 +17,18 @@ use super::*;
 /// here rather than at the end of each test is the only version that cannot
 /// be forgotten by the seventy-fourth one.
 pub(crate) fn open_device() -> (debug::Validated, Dx12Device) {
+    open_device_with(Features::all())
+}
+
+/// [`open_device`], asking for `optional_features` only.
+pub(super) fn open_device_with(optional_features: Features) -> (debug::Validated, Dx12Device) {
     let instance = open_instance();
     let adapter = pinned_adapter(&instance);
     let device = instance
-        .open_device(&device_desc(adapter))
+        .open_device(&DeviceDesc {
+            optional_features,
+            ..device_desc(adapter)
+        })
         .expect("a D3D12 device opens with no required features");
     let validated = debug::Validated::new(instance, &device.inner.raw);
     (validated, device)

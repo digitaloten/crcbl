@@ -5,7 +5,9 @@
 //! the grant ([`DeviceDesc::granted`](crcbl_hal::DeviceDesc::granted)) is held
 //! here or nowhere. Each check is a pure function over the descriptor and the
 //! granted [`Features`], so it is tested on any host, and each refusal is
-//! [`HalError::Unsupported`]: the descriptor has no field to correct.
+//! [`HalError::Unsupported`]: the descriptor has no field to correct. A
+//! command list takes an ungranted draw just as readily, so
+//! [`check_draw`] holds the grant for the encoder.
 
 use crcbl_hal::{
     BackendKind,
@@ -23,6 +25,47 @@ fn refused(what: &'static str) -> HalError {
         backend: BackendKind::Dx12,
         what,
     }
+}
+
+/// An encoder verb that draws only with an optional feature.
+#[derive(Clone, Copy, Debug)]
+pub(crate) enum GatedDraw {
+    IndirectCount,
+    IndexedIndirectCount,
+    MeshTasks,
+    MeshTasksIndirect,
+}
+
+/// A draw the encoder is asked to record.
+///
+/// # Errors
+///
+/// [`HalError::Unsupported`], naming the verb, for a count-buffer draw without
+/// the count grant, or a mesh draw without the mesh grant.
+pub(crate) fn check_draw(draw: GatedDraw, features: Features) -> Result<(), HalError> {
+    let (needs, what) = match draw {
+        GatedDraw::IndirectCount => (
+            Features::DRAW_INDIRECT_COUNT,
+            "draw_indirect_count on a device opened without Features::DRAW_INDIRECT_COUNT",
+        ),
+        GatedDraw::IndexedIndirectCount => (
+            Features::DRAW_INDIRECT_COUNT,
+            "draw_indexed_indirect_count on a device opened without \
+             Features::DRAW_INDIRECT_COUNT",
+        ),
+        GatedDraw::MeshTasks => (
+            Features::MESH_SHADER,
+            "draw_mesh_tasks on a device opened without Features::MESH_SHADER",
+        ),
+        GatedDraw::MeshTasksIndirect => (
+            Features::MESH_SHADER,
+            "draw_mesh_tasks_indirect on a device opened without Features::MESH_SHADER",
+        ),
+    };
+    if !features.contains(needs) {
+        return Err(refused(what));
+    }
+    Ok(())
 }
 
 /// The rasteriser state a graphics and a mesh pipeline share.
@@ -250,6 +293,63 @@ mod tests {
         assert_refused(
             check_mesh_stages(true, Features::MESH_SHADER),
             "TASK_SHADER",
+        );
+    }
+
+    #[test]
+    fn a_count_draw_is_refused_without_the_count_grant() {
+        check_draw(GatedDraw::IndirectCount, Features::DRAW_INDIRECT_COUNT).expect("granted");
+        let withheld = Features::all() - Features::DRAW_INDIRECT_COUNT;
+        assert_refused(
+            check_draw(GatedDraw::IndirectCount, withheld),
+            "DRAW_INDIRECT_COUNT",
+        );
+        assert_refused(
+            check_draw(GatedDraw::IndirectCount, withheld),
+            "draw_indirect_count ",
+        );
+    }
+
+    #[test]
+    fn an_indexed_count_draw_is_refused_without_the_count_grant() {
+        check_draw(
+            GatedDraw::IndexedIndirectCount,
+            Features::DRAW_INDIRECT_COUNT,
+        )
+        .expect("granted");
+        let withheld = Features::all() - Features::DRAW_INDIRECT_COUNT;
+        assert_refused(
+            check_draw(GatedDraw::IndexedIndirectCount, withheld),
+            "DRAW_INDIRECT_COUNT",
+        );
+        assert_refused(
+            check_draw(GatedDraw::IndexedIndirectCount, withheld),
+            "draw_indexed_indirect_count ",
+        );
+    }
+
+    #[test]
+    fn a_mesh_draw_is_refused_without_the_mesh_grant() {
+        check_draw(GatedDraw::MeshTasks, Features::MESH_SHADER).expect("granted");
+        let withheld = Features::all() - Features::MESH_SHADER;
+        assert_refused(check_draw(GatedDraw::MeshTasks, withheld), "MESH_SHADER");
+        assert_refused(
+            check_draw(GatedDraw::MeshTasks, withheld),
+            "draw_mesh_tasks ",
+        );
+    }
+
+    #[test]
+    fn an_indirect_mesh_draw_is_refused_without_the_mesh_grant() {
+        check_draw(GatedDraw::MeshTasksIndirect, Features::MESH_SHADER).expect("granted");
+        let withheld = Features::all() - Features::MESH_SHADER;
+        assert_refused(
+            check_draw(GatedDraw::MeshTasksIndirect, withheld),
+            "MESH_SHADER",
+        );
+        assert_refused(
+            check_draw(GatedDraw::MeshTasksIndirect, withheld),
+            "draw_mesh_tasks_indirect ",
         );
     }
 }

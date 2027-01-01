@@ -107,13 +107,14 @@ pub(crate) const MAX_DRAWS: u32 = 8;
 
 /// **The ceiling has to clear two, and this is what says so at compile time.**
 ///
-/// `crcbl/tests/hal_seam_e2e.rs`'s `can_multi_draw` declines *both* indirect
-/// exercises on a device reporting `max_draw_indirect_count` below
-/// `RASTER_INDIRECT_DRAWS`, which is 2 — the two argument structures whose
-/// difference is the only observable either has. A smaller ceiling here would
-/// therefore close [`Capability::DrawIndirectCount`](crcbl_hal::Capability::DrawIndirectCount)
-/// *and* stop `IndirectArgumentPaddedStride` being exercised, on every Metal
-/// device, with nothing failing to say so.
+/// `crcbl/tests/hal_seam_e2e.rs`'s `can_multi_draw` declines the positive
+/// reading of *both* indirect exercises on a device reporting
+/// `max_draw_indirect_count` below `RASTER_INDIRECT_DRAWS`, which is 2 — the two
+/// argument structures whose difference is the only observable either has. A
+/// smaller ceiling here would therefore leave
+/// [`Capability::DrawIndirectCount`](crcbl_hal::Capability::DrawIndirectCount),
+/// on a device granted the count feature, *and* `IndirectArgumentPaddedStride`
+/// unexercised on every Metal device, with nothing failing to say so.
 ///
 /// A `const` assertion rather than a test, because it is a fact about a
 /// constant and a test is something a run can skip. The seam's own constant
@@ -122,7 +123,7 @@ pub(crate) const MAX_DRAWS: u32 = 8;
 /// be re-checked if that suite changed it.
 const _: () = assert!(
     MAX_DRAWS >= 2,
-    "the seam suite's indirect exercises both need two argument structures out of one call"
+    "the seam suite's indirect readings both need two argument structures out of one call"
 );
 
 /// Which word of an argument structure the instance count is.

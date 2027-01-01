@@ -2256,6 +2256,12 @@ pipelines it had not been granted, and answered withheld anisotropy with
 refusals are held by those unit tests and by
 `a_d3d12_device_refuses_what_it_was_not_granted`, not by this pass.
 
+The encoder's gated draws (count-buffer and mesh) are held by the same module.
+The suite drives `DrawIndirectCount` on a device withheld the count grant even
+without `MULTI_DRAW_INDIRECT`, since only its positive reading needs two draws;
+the mesh verbs are held by `grant`'s unit tests and
+`a_d3d12_encoder_refuses_a_draw_it_was_not_granted`.
+
 **`crcbl-webgpu` was examined by reading and is clean on this point.** The
 native suite cannot open it — `crcbl::backend::open` answers "the crcbl-webgpu
 backend is not active in this build — it reaches a device only on wasm32",

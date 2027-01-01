@@ -32,7 +32,6 @@ deletes its file and its line.
 
 - [Parked branch: `refactor/file-splits-shell`](parked-file-splits-shell.md)
 - [Code comments still cite plans by number](plan-names-without-numbers.md)
-- [D3D12 records draws it was not granted](gpu-d3d12-withheld-features.md)
 - [Speed up CI: Pages sets the push cycle](ci-speed.md)
 - [lyr and pikr: standing requests and what is left](lyr-pikr-open-needs.md)
 - [Runs owed on the Windows machine with the RX 9060 XT](windows-graphics-tools.md)

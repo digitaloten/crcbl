@@ -24,6 +24,10 @@ use crate::draw::{
     check_count,
     plan_indirect,
 };
+use crate::grant::{
+    self,
+    GatedDraw,
+};
 
 use super::Dx12CommandEncoder;
 #[cfg(doc)]
@@ -125,10 +129,16 @@ impl Dx12CommandEncoder {
     }
 
     pub(super) fn draw_indirect_count_impl(&mut self, draw: &DrawIndirectCount) {
+        if self.list().is_none() || !self.granted(GatedDraw::IndirectCount) {
+            return;
+        }
         self.indirect_count(draw, IndirectKind::Draw);
     }
 
     pub(super) fn draw_indexed_indirect_count_impl(&mut self, draw: &DrawIndirectCount) {
+        if self.list().is_none() || !self.granted(GatedDraw::IndexedIndirectCount) {
+            return;
+        }
         self.indirect_count(draw, IndirectKind::DrawIndexed);
     }
 
@@ -151,7 +161,10 @@ impl Dx12CommandEncoder {
     /// [`GraphicsPipelineHandle`] — so that pairing is the debug layer's to
     /// catch, here as everywhere else.
     pub(super) fn draw_mesh_tasks_impl(&mut self, x: u32, y: u32, z: u32) {
-        if self.list().is_none() || !self.drawable("a mesh draw") {
+        if self.list().is_none()
+            || !self.granted(GatedDraw::MeshTasks)
+            || !self.drawable("a mesh draw")
+        {
             return;
         }
         self.note_mesh_draw();
@@ -184,8 +197,24 @@ impl Dx12CommandEncoder {
     /// There is no count-buffer twin because the seam has none: mesh work is
     /// culled by the amplification stage rather than by a count somebody wrote.
     pub(super) fn draw_mesh_tasks_indirect_impl(&mut self, draw: &DrawIndirect) {
+        if self.list().is_none() || !self.granted(GatedDraw::MeshTasksIndirect) {
+            return;
+        }
         self.note_mesh_draw();
         self.indirect(draw, IndirectKind::DispatchMesh);
+    }
+
+    /// Whether the device was granted what this verb needs, or the refusal
+    /// recorded. Asked before anything about the pass, so an ungranted call is
+    /// `Unsupported` whatever else is wrong with it.
+    fn granted(&mut self, draw: GatedDraw) -> bool {
+        match grant::check_draw(draw, self.device.caps.features) {
+            Ok(()) => true,
+            Err(error) => {
+                self.fail(error);
+                false
+            }
+        }
     }
 
     /// Whether a draw may be recorded, or the refusal saying it may not.
