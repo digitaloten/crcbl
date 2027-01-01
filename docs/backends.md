@@ -3074,30 +3074,30 @@ means changing the wording their own tests assert, on two backends this machine
 cannot run — one CI round trip each — so it is one slice per backend when work
 resumes.
 
-## `crcbl-mtl` still takes a writable storage binding of host memory (2026-08-24)
+## `crcbl-mtl` refuses a writable storage binding of host memory (2026-08-24, fixed 2026-12-27)
 
 `BufferDesc::memory` states the rule: a buffer a shader writes must be
 `MemoryLocation::DeviceLocal`, because D3D12's upload and readback heaps refuse
 `ALLOW_UNORDERED_ACCESS` at creation and pin the resource to a state a shader
-cannot write from. It is now enforced by the null backend
+cannot write from. It is enforced by the null backend
 (`check_shader_writable_memory`), by `crcbl-dx12` (`binding.rs`), by `crcbl-vk`
 (`write_descriptors`, covered by
 `a_writable_storage_binding_refuses_host_visible_memory` in
-`crates/crcbl-vk/tests/vk_e2e/pipeline.rs`) and by `crcbl-webgpu`
+`crates/crcbl-vk/tests/vk_e2e/pipeline.rs`), by `crcbl-webgpu`
 (`check_buffer_bindings`, covered by
 `a_buffer_binding_is_held_to_its_slots_ceiling_and_memory` in its own
-`hal::tests`). One backend does not:
-
-- **`crcbl-mtl`** (`binding.rs`, the buffer arm of its bind-group builder) —
-  DEFERRED, so this is a record, not a task. Metal has no such restriction of
-  its own, so a caller who gets this wrong sees it only on D3D12. Worth noting
-  what the WebGPU half turned out to be, since the same reasoning may apply
-  here: the browser catches nothing of this rule, because
-  `MEMORY_LOCATION_USAGE` in `web/engine/gpu-replay.js` maps `HostUpload` to
-  `COPY_DST`, and `COPY_DST | STORAGE` is an ordinary legal WebGPU buffer.
-  (`HostReadback` becomes `MAP_READ`, which may carry only `COPY_DST`, so that
-  half was refused at `createBuffer` — as a usage error, one call earlier than
-  the seam states the rule.)
+`hal::tests`) and now by `crcbl-mtl` (`binding.rs`'s `resolve`, in the buffer
+arm `create_bind_group` and `update_bind_group` share; covered by
+`a_writable_storage_binding_refuses_host_memory_on_create_and_update`, a Mac
+device test). Metal has no such restriction of its own, so a caller who gets
+this wrong sees it refused on every backend rather than only on D3D12.
+`crcbl-webgpu`'s `check_buffer_bindings` refuses both host locations; the
+browser replay layer catches nothing of this rule by itself, because
+`MEMORY_LOCATION_USAGE` in `web/engine/gpu-replay.js` maps `HostUpload` to
+`COPY_DST`, and `COPY_DST | STORAGE` is an ordinary legal WebGPU buffer.
+(`HostReadback` becomes `MAP_READ`, which may carry only `COPY_DST`, so that
+half was refused at `createBuffer` — as a usage error, one call earlier than the
+seam states the rule.)
 
 No test anywhere exercised this rule before the Vulkan one above — verified by
 searching the workspace for both backends' error wording, which appears only in

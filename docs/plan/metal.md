@@ -231,15 +231,6 @@ All are proved by CI unless said otherwise.
   - The `binding.rs` entries in
     [stale comments](../backlog/stale-source-comments.md); N13 has moved the
     file.
-- **H12: refuse a writable storage binding of host memory** (Any). The
-  [backends notes](../backends.md) hold the record. The seam requires
-  `MemoryLocation::DeviceLocal` for a buffer a shader writes
-  (`BufferDesc::memory`), and the null, Vulkan, D3D12 and WebGPU backends
-  enforce it. The buffer arm of `binding.rs`'s bind-group builder does not, so
-  the mistake shows only on D3D12 (_`crcbl-mtl` still takes a writable storage
-  binding of host memory_). Test it as
-  `a_writable_storage_binding_refuses_host_visible_memory` does on Vulkan. After
-  N13.
 - **H13: gate `BUFFER_DEVICE_ADDRESS` on the right question** (Any). Only when
   something on Metal needs `BufferUsage::DEVICE_ADDRESS` (ray tracing would); it
   is left alone deliberately until then, as `features_of`'s doc comment and the

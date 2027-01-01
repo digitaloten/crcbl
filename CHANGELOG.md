@@ -116,6 +116,12 @@ effect, test-only and docs-only changes, CI repairs — is deliberately left out
 
 ### Fixed
 
+- **`crcbl-mtl` refuses a writable storage binding of host memory.** A
+  `BindingKind::StorageBuffer { read_only: false }` slot given a `HostUpload` or
+  `HostReadback` buffer now answers `HalError::InvalidDescriptor` on
+  `create_bind_group` and `update_bind_group`, naming the binding and location.
+  Read-only storage bindings of host-visible buffers and writable bindings of
+  `MemoryLocation::DeviceLocal` buffers are unchanged.
 - **`crcbl-mtl` drains the autorelease objects its seam calls create, except the
   four calls that create shader modules and pipelines.** A headless 10,000-frame
   run peaked at 493 MB for sandbox and 550 MB for lantern, against 585 and 791
