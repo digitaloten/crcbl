@@ -21,16 +21,17 @@
 - Two tests are scoped out of the `CRCBL_SEAM_WITHHOLD=all` step
   (`the_parity_report_matches_the_reviewed_divergence_list` and the layout
   ceiling one); whether they could hold on both asks was not examined.
-- **The image rules are not held across backends:** `crcbl-mtl`'s `create_image`
-  and `crcbl-dx12`'s `check_image` carry their own copy of `ImageDesc::check`,
-  take `mip_levels == 0` as one, refuse no mip count past the full chain and
-  accept a multisampled image that is not 2D.
-  `an_image_of_an_impossible_shape_is_refused` runs only the two rules they
-  share with the seam on every backend; consolidating is one slice per deferred
-  backend ([the notes](../backends.md)). `crcbl-mtl`'s `create_sampler` floor is
-  `anisotropy < 1.0`, which a NaN passes, and both backends' view creation
+- **The image rules are not held across backends:** `crcbl-dx12`'s `check_image`
+  carries its own copy of `ImageDesc::check`, takes `mip_levels == 0` as one,
+  refuses no mip count past the full chain and accepts a multisampled image that
+  is not 2D. `crcbl-mtl` consolidated onto `ImageDesc::check`,
+  `ImageViewDesc::check` and `SamplerDesc::check_anisotropy_*`, deleted its
+  `resolve_count` and fixed NaN anisotropy.
+  `an_image_of_an_impossible_shape_is_refused` runs only the two rules
+  `crcbl-dx12` shares with the seam on every backend; consolidating `crcbl-dx12`
+  is one slice ([the notes](../backends.md)). `crcbl-dx12`'s view creation
   clamps an over-long mip or layer count the seam refuses (refusing is right;
-  delete both `resolve_count`s).
+  delete its `resolve_count`).
 - `crcbl-dx12` bounds no binding against `max_uniform_buffer_range` or
   `max_storage_buffer_range` (null, vk and webgpu check it, and test it). No
   seam-suite case binds past either limit, so nothing asks D3D12.

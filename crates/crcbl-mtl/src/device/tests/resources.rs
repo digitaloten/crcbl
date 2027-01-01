@@ -247,6 +247,194 @@ fn metal_images_views_and_samplers_create_and_destroy() {
     );
 }
 
+/// A mip chain longer than the extent can hold is refused; the full chain is
+/// accepted.
+#[test]
+#[ignore = "needs a real Metal device; run tests/run-mtl-e2e.sh"]
+fn a_mip_chain_the_extent_cannot_hold_is_refused() {
+    let (_instance, device) = open_device();
+    let extent = Extent3d::d2(4, 4);
+    let full_chain = extent.full_mip_levels(ImageType::D2);
+    let too_many = device.create_image(&ImageDesc {
+        label: None,
+        image_type: ImageType::D2,
+        extent,
+        format: Format::Rgba8Unorm,
+        mip_levels: full_chain + 1,
+        samples: 1,
+        usage: ImageUsage::SAMPLED,
+    });
+    assert!(
+        matches!(too_many, Err(HalError::InvalidDescriptor(_))),
+        "{too_many:?}"
+    );
+
+    let image = device
+        .create_image(&ImageDesc {
+            label: Some("full mip chain"),
+            image_type: ImageType::D2,
+            extent,
+            format: Format::Rgba8Unorm,
+            mip_levels: full_chain,
+            samples: 1,
+            usage: ImageUsage::SAMPLED,
+        })
+        .expect("the full mip chain fits the extent");
+    device.destroy_image(image);
+}
+
+/// A multisampled image must be 2D with one mip, and a zero mip count is
+/// refused; valid single-mip and four-sample 2D images are accepted.
+#[test]
+#[ignore = "needs a real Metal device; run tests/run-mtl-e2e.sh"]
+fn a_multisampled_or_miplevel_less_image_is_refused() {
+    let (_instance, device) = open_device();
+    let square = Extent3d::d2(4, 4);
+    for (desc, what) in [
+        (
+            ImageDesc {
+                label: None,
+                image_type: ImageType::D3,
+                extent: Extent3d {
+                    width: 4,
+                    height: 4,
+                    depth_or_layers: 4,
+                },
+                format: Format::Rgba8Unorm,
+                mip_levels: 1,
+                samples: 4,
+                usage: ImageUsage::COLOR_ATTACHMENT,
+            },
+            "a multisampled D3 image",
+        ),
+        (
+            ImageDesc {
+                label: None,
+                image_type: ImageType::D1,
+                extent: Extent3d {
+                    width: 4,
+                    height: 1,
+                    depth_or_layers: 1,
+                },
+                format: Format::Rgba8Unorm,
+                mip_levels: 1,
+                samples: 4,
+                usage: ImageUsage::COLOR_ATTACHMENT,
+            },
+            "a multisampled D1 image",
+        ),
+        (
+            ImageDesc {
+                label: None,
+                image_type: ImageType::D2,
+                extent: square,
+                format: Format::Rgba8Unorm,
+                mip_levels: 0,
+                samples: 1,
+                usage: ImageUsage::SAMPLED,
+            },
+            "a zero mip count",
+        ),
+    ] {
+        let error = device.create_image(&desc).expect_err(what);
+        assert!(
+            matches!(error, HalError::InvalidDescriptor(_)),
+            "{what}: {error:?}"
+        );
+    }
+
+    let single = device
+        .create_image(&ImageDesc {
+            label: Some("single mip"),
+            image_type: ImageType::D2,
+            extent: square,
+            format: Format::Rgba8Unorm,
+            mip_levels: 1,
+            samples: 1,
+            usage: ImageUsage::SAMPLED,
+        })
+        .expect("a single-mip 2D image");
+    let multisampled = device
+        .create_image(&ImageDesc {
+            label: Some("multisampled"),
+            image_type: ImageType::D2,
+            extent: square,
+            format: Format::Rgba8Unorm,
+            mip_levels: 1,
+            samples: 4,
+            usage: ImageUsage::COLOR_ATTACHMENT,
+        })
+        .expect("a four-sample 2D image");
+    device.destroy_image(single);
+    device.destroy_image(multisampled);
+}
+
+/// A view past the image's shape, with a zero count or a base past the end,
+/// is refused; a valid subrange and the whole-image `ALL` view are accepted.
+#[test]
+#[ignore = "needs a real Metal device; run tests/run-mtl-e2e.sh"]
+fn an_image_view_past_the_image_shape_is_refused() {
+    let (_instance, device) = open_device();
+    let image = device
+        .create_image(&ImageDesc {
+            label: Some("2-mip 2-layer array"),
+            image_type: ImageType::D2,
+            extent: Extent3d {
+                width: 4,
+                height: 4,
+                depth_or_layers: 2,
+            },
+            format: Format::Rgba8Unorm,
+            mip_levels: 2,
+            samples: 1,
+            usage: ImageUsage::SAMPLED,
+        })
+        .expect("a 4x4 two-mip two-layer array");
+    let view = |base_mip, mip_count, base_layer, layer_count| ImageViewDesc {
+        label: None,
+        image,
+        view_type: ImageViewType::D2Array,
+        format: Format::Rgba8Unorm,
+        range: ImageSubresourceRange {
+            aspect: ImageAspect::COLOR,
+            base_mip,
+            mip_count,
+            base_layer,
+            layer_count,
+        },
+    };
+    for (desc, what) in [
+        (view(1, 2, 0, 1), "over-long mip count"),
+        (view(0, 1, 1, 2), "over-long layer count"),
+        (view(0, 0, 0, 1), "zero mip count"),
+        (view(0, 1, 0, 0), "zero layer count"),
+        (view(2, 1, 0, 1), "base mip past the image"),
+        (view(0, 1, 2, 1), "base layer past the image"),
+    ] {
+        let error = device.create_image_view(&desc).expect_err(what);
+        assert!(
+            matches!(error, HalError::InvalidDescriptor(_)),
+            "{what}: {error:?}"
+        );
+    }
+
+    let one = device
+        .create_image_view(&view(1, 1, 1, 1))
+        .expect("a valid subrange view");
+    let whole = device
+        .create_image_view(&ImageViewDesc {
+            label: None,
+            image,
+            view_type: ImageViewType::D2Array,
+            format: Format::Rgba8Unorm,
+            range: ImageSubresourceRange::all(Format::Rgba8Unorm),
+        })
+        .expect("the whole-image ALL view");
+    device.destroy_image_view(one);
+    device.destroy_image_view(whole);
+    device.destroy_image(image);
+}
+
 /// **A linear image refuses a view of its sRGB partner**, and the refusal
 /// names both formats.
 ///
@@ -261,15 +449,14 @@ fn metal_images_views_and_samplers_create_and_destroy() {
 /// view on one backend and a failure on the others. The seam doc carries
 /// what offering it for real would cost.
 ///
-/// **The refusal has to be this backend's own rather than Metal's**, which
-/// is why `create_image_view` compares the two formats itself for colour
-/// exactly as it always did for depth. Metal answers a pixel-format view it
-/// will not make by raising an Objective-C exception, not by returning an
-/// error, and nothing a caller writes in Rust can catch that — so a guard
-/// narrowed back to depth and stencil would not merely let this view
-/// through, it would take the process down.
+/// **The refusal comes from `ImageViewDesc::check`**, before Metal sees the
+/// descriptor. Metal answers a pixel-format view it will not make by raising an
+/// Objective-C exception, not by returning an error, and nothing a caller
+/// writes in Rust can catch that; this backend creates textures without
+/// `MTLTextureUsagePixelFormatView`, so the seam check keeps that raise
+/// unreachable.
 ///
-/// Red when that guard narrows: the `expect_err` becomes an `Ok`, or the
+/// Red when that check is skipped: the `expect_err` becomes an `Ok`, or the
 /// raise happens. Red too if the message stops naming what was asked for or
 /// what the image actually is, which is the difference between an error a
 /// caller can act on and one that only says "no".
@@ -331,8 +518,8 @@ fn a_linear_image_refuses_a_view_of_its_srgb_partner() {
     device.destroy_image(image);
 }
 
-/// A depth image cannot be reinterpreted, and says so instead of letting
-/// Metal raise.
+/// The seam's `ImageViewDesc::check` refuses a depth image's differing view
+/// format, saying so instead of letting Metal raise.
 #[test]
 #[ignore = "needs a real Metal device; run tests/run-mtl-e2e.sh"]
 fn a_depth_image_refuses_a_differing_view_format() {
@@ -357,7 +544,15 @@ fn a_depth_image_refuses_a_differing_view_format() {
             range: ImageSubresourceRange::all(Format::D32Float),
         })
         .expect_err("depth formats have no compatible reinterpretation");
-    assert!(matches!(error, HalError::InvalidDescriptor(_)), "{error:?}");
+    let HalError::InvalidDescriptor(text) = error else {
+        panic!("expected InvalidDescriptor, got {error:?}");
+    };
+    let source = format!("{:?}", Format::D32Float);
+    let requested = format!("{:?}", Format::R32Float);
+    assert!(
+        text.contains(&source) && text.contains(&requested),
+        "the refusal must name both formats: {text}"
+    );
 
     // The same-format view is still fine, so the refusal is about the
     // reinterpretation and not about depth images.
@@ -404,6 +599,15 @@ fn metal_samplers_reject_anisotropy_outside_the_reported_cap() {
     assert!(
         matches!(too_little, Err(HalError::InvalidDescriptor(_))),
         "{too_little:?}"
+    );
+
+    let nan = device.create_sampler(&SamplerDesc {
+        anisotropy: f32::NAN,
+        ..SamplerDesc::default()
+    });
+    assert!(
+        matches!(nan, Err(HalError::InvalidDescriptor(_))),
+        "{nan:?}"
     );
 
     // And a comparison sampler at the cap is accepted — the shadow-map
