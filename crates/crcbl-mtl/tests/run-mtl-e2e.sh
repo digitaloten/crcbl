@@ -147,11 +147,14 @@ source "${REPO}/tools/nextest-summary.sh"
 
 LOG="$(mktemp -t crcbl-mtl-e2e.XXXXXX.log)"
 cleanup() {
-    local status=$?
+    local status="$1"
+    trap - EXIT INT TERM
     rm -f "$LOG" "${LOG}.plain"
     exit "$status"
 }
-trap cleanup EXIT INT TERM
+trap 'cleanup $?' EXIT
+trap 'cleanup 130' INT
+trap 'cleanup 143' TERM
 
 # Metal's own switches, exported rather than passed as flags because they are
 # read by the test process — by the Metal framework inside it, in fact, before

@@ -60,7 +60,8 @@ SWAY_ONLY=(
 # `hyprland_session_stop` removes the directory; anything else an application
 # under test left there stays, and the directory with it.
 cleanup() {
-    local status=$?
+    local status="$1"
+    trap - EXIT INT TERM
     if [ -n "${HYPR_RUNTIME_DIR:-}" ]; then
         rm -f "${HYPR_RUNTIME_DIR}/nextest.log" "${HYPR_RUNTIME_DIR}/nextest.plain.log"
         rmdir "${HYPR_RUNTIME_DIR}/state" "${HYPR_RUNTIME_DIR}/cache" 2>/dev/null || true
@@ -68,7 +69,9 @@ cleanup() {
     hyprland_session_stop
     exit "$status"
 }
-trap cleanup EXIT INT TERM
+trap 'cleanup $?' EXIT
+trap 'cleanup 130' INT
+trap 'cleanup 143' TERM
 
 hyprland_session_start
 

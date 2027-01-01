@@ -11,11 +11,14 @@ source "${REPO}/tools/nextest-summary.sh"
 
 LOG="$(mktemp -t crcbl-mtl-mesh-e2e.XXXXXX.log)"
 cleanup() {
-    local status=$?
+    local status="$1"
+    trap - EXIT INT TERM
     rm -f "$LOG" "${LOG}.plain"
     exit "$status"
 }
-trap cleanup EXIT INT TERM
+trap 'cleanup $?' EXIT
+trap 'cleanup 130' INT
+trap 'cleanup 143' TERM
 
 export MTL_DEBUG_LAYER=1
 export MTL_DEBUG_LAYER_ERROR_MODE=assert

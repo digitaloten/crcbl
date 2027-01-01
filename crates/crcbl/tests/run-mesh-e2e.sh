@@ -98,11 +98,14 @@ echo "crcbl mesh e2e: CRCBL_ADAPTER=${CRCBL_ADAPTER:-<unset>}"
 
 LOG="$(mktemp -t crcbl-mesh-e2e.XXXXXX.log)"
 cleanup() {
-    local status=$?
+    local status="$1"
+    trap - EXIT INT TERM
     rm -f "$LOG" "${LOG}.plain"
     exit "$status"
 }
-trap cleanup EXIT INT TERM
+trap 'cleanup $?' EXIT
+trap 'cleanup 130' INT
+trap 'cleanup 143' TERM
 
 # `--success-output immediate` because the lines this suite prints — the adapter
 # it opened, each golden's diff summary, the peak linear value in the HDR target

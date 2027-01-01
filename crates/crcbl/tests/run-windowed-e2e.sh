@@ -90,11 +90,14 @@ case "$(uname -s)" in
         # two things `tools/x11-display.sh` would otherwise have provided.
         RUNTIME_DIR="$(mktemp -d -t crcbl-windowed-e2e.XXXXXX)"
         cleanup() {
-            local status=$?
+            local status="$1"
+            trap - EXIT INT TERM
             rm -rf "$RUNTIME_DIR"
             exit "$status"
         }
-        trap cleanup EXIT INT TERM
+        trap 'cleanup $?' EXIT
+        trap 'cleanup 130' INT
+        trap 'cleanup 143' TERM
         log_tail() { :; }
         WINDOW_SYSTEM="this session's Win32 desktop"
         # `System32` is where a Vulkan runtime installs the loader, and `PATH`

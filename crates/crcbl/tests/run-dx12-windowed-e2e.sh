@@ -70,11 +70,14 @@ echo "crcbl dx12 windowed e2e: CRCBL_DX12_VALIDATION=${CRCBL_DX12_VALIDATION}"
 
 LOG="$(mktemp -t crcbl-dx12-windowed-e2e.XXXXXX.log)"
 cleanup() {
-    local status=$?
+    local status="$1"
+    trap - EXIT INT TERM
     rm -f "$LOG" "${LOG}.plain"
     exit "$status"
 }
-trap cleanup EXIT INT TERM
+trap 'cleanup $?' EXIT
+trap 'cleanup 130' INT
+trap 'cleanup 143' TERM
 
 # `--test-threads 1` because each test opens a window on the one desktop, and
 # the bar test moves a topmost window across it. `--no-fail-fast` for

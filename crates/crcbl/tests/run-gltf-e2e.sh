@@ -107,11 +107,14 @@ echo "crcbl gltf e2e: CRCBL_ADAPTER=${CRCBL_ADAPTER:-<unset>}"
 
 LOG="$(mktemp -t crcbl-gltf-e2e.XXXXXX.log)"
 cleanup() {
-    local status=$?
+    local status="$1"
+    trap - EXIT INT TERM
     rm -f "$LOG" "${LOG}.plain"
     exit "$status"
 }
-trap cleanup EXIT INT TERM
+trap 'cleanup $?' EXIT
+trap 'cleanup 130' INT
+trap 'cleanup 143' TERM
 
 # `--success-output immediate` because the lines this suite prints — the adapter
 # it opened, and the four quadrant colours the claim is made of — are only

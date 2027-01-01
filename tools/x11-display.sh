@@ -151,7 +151,8 @@ log_tail() {
 }
 
 cleanup() {
-    local status=$?
+    local status="$1"
+    trap - EXIT INT TERM
     if [ -n "${WM_PID:-}" ]; then
         kill "$WM_PID" 2>/dev/null || true
         wait "$WM_PID" 2>/dev/null || true
@@ -167,7 +168,9 @@ cleanup() {
     rm -rf "$RUNTIME_DIR"
     exit "$status"
 }
-trap cleanup EXIT INT TERM
+trap 'cleanup $?' EXIT
+trap 'cleanup 130' INT
+trap 'cleanup 143' TERM
 
 # The display number: Xwayland's is wlroots' to choose, and for the other two
 # servers this finds one nobody is using. Xvfb's own `-displayfd` would be

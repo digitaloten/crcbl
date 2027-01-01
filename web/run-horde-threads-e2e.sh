@@ -131,7 +131,8 @@ RUNTIME_DIR="$(mktemp -d -t crcbl-horde-threads-e2e.XXXXXX)"
 chmod 700 "$RUNTIME_DIR"
 XVFB_PID=""
 cleanup() {
-    status=$?
+    local status="$1"
+    trap - EXIT INT TERM
     if [ -n "$XVFB_PID" ]; then
         kill "$XVFB_PID" 2>/dev/null || true
         wait "$XVFB_PID" 2>/dev/null || true
@@ -139,7 +140,9 @@ cleanup() {
     rm -rf "$RUNTIME_DIR"
     exit "$status"
 }
-trap cleanup EXIT INT TERM
+trap 'cleanup $?' EXIT
+trap 'cleanup 130' INT
+trap 'cleanup 143' TERM
 
 # Inherit nothing from an outer session: a developer running this on a live
 # desktop must not have a browser window appear on their screen, and a stale

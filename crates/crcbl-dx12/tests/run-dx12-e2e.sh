@@ -189,11 +189,14 @@ fi
 
 LOG="$(mktemp -t crcbl-dx12-e2e.XXXXXX.log)"
 cleanup() {
-    local status=$?
+    local status="$1"
+    trap - EXIT INT TERM
     rm -f "$LOG" "${LOG}.plain"
     exit "$status"
 }
-trap cleanup EXIT INT TERM
+trap 'cleanup $?' EXIT
+trap 'cleanup 130' INT
+trap 'cleanup 143' TERM
 
 # `--no-fail-fast`, and it is not a preference: this is a suite nobody on this
 # team can run locally, so a round trip costs a whole CI run and it has to report

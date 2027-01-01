@@ -511,6 +511,9 @@ jobs:
       - if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         name: The validation-log guard rejects the logs it is there to reject
         run: ./tools/vk-validation-log-test.sh
+      - if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        name: Cleanup traps keep their signal status
+        run: ./tools/check-cleanup-traps.sh
       # `pages.yml` names every demo by hand, in a row of its `demos` job and in
       # a step on macOS, because the driver runs one demo per invocation. A list
       # written by hand is a list that falls behind, and it did: `apps/viewer`
