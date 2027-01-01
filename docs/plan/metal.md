@@ -1,8 +1,8 @@
 # Metal
 
-**Status:** planned 2026-12-26, for a contributor who has a Mac. Phase 1 (the
-Metal file splits) and the landed Phase 2 slices are done; the slices below are
-otherwise open. This is the one place for open work on `crcbl-mtl`.
+**Status:** planned 2026-12-26, for a contributor who has a Mac. Phase 1 is
+done; the slices below are open. This is the one place for open work on
+`crcbl-mtl`.
 
 The backend is built: it runs the engine's renderer offscreen, mesh and task
 stages included. How it works, what was measured and why it is shaped as it is
@@ -193,8 +193,7 @@ changed since.
 ### Phase 1: the file splits
 
 All Metal file splits from the retired native GPU splits plan (under
-[file splits](file-splits.md)) are complete. They landed before new code in
-those files so that nothing was written twice.
+[file splits](file-splits.md)) are complete.
 
 CI cannot run the mesh paths of `command/` and `binding/` or the native mesh
 proofs in `device/tests/native_mesh_proof.rs`. With a Metal 3 Mac, run
@@ -221,9 +220,6 @@ All are proved by CI unless said otherwise.
 - **H11: stale comments** (Any).
   - `mesh.slang` still says `crcbl-mtl` withdraws `DESCRIPTOR_INDEXING`; wait
     for the next shader rebuild.
-  - The `binding.rs` entries in
-    [stale comments](../backlog/stale-source-comments.md); the binding split has
-    moved parts into `binding/apply.rs` and `binding/plan.rs`.
 - **H13: gate `BUFFER_DEVICE_ADDRESS` on the right question** (Any). Only when
   something on Metal needs `BufferUsage::DEVICE_ADDRESS` (ray tracing would); it
   is left alone deliberately until then, as `features_of`'s doc comment and the

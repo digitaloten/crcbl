@@ -263,9 +263,11 @@ impl MetalDevice {
         // bounds-check them and raises on an out-of-range value.
         // `self.check_image(desc)` ran `ImageDesc::check` above without
         // clamping: width and height fit the 2D/3D ceiling, depth fits
-        // `max_image_3d`, array length fits `max_image_array_layers`, and the
-        // sample and mip counts are the descriptor's own valid values, so none
-        // of them can be the value Metal objects to.
+        // `max_image_3d`, array length fits `max_image_array_layers`, the
+        // sample count is a supported power of two, and `mip_levels` is in
+        // `1..=full_mip_levels`. Known gap: `ImageDesc::check` permits
+        // `mip_levels > 1` on `ImageType::D1`, which Metal does not support
+        // (`docs/backlog/gpu-seam-coverage-gaps.md`).
         unsafe {
             descriptor.setWidth(extent.width as NSUInteger);
             descriptor.setHeight(extent.height as NSUInteger);
