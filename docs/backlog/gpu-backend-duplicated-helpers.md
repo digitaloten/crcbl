@@ -6,9 +6,8 @@ Left out of the native GPU splits plan: a move adds no public item. Sharing them
 is a refactor of its own, after those moves, and adds public items to
 `crcbl-hal`.
 
-- `resolve_count`: `crcbl-dx12` and `crcbl-mtl` each carry a clamping form of
-  the private one in `crcbl-hal`'s `resource.rs` (and see
-  [the clamp](gpu-seam-coverage-gaps.md)).
+- `resolve_count`: `crcbl-dx12` carries a clamping form of the private one in
+  `crcbl-hal`'s `resource.rs` (and see [the clamp](gpu-seam-coverage-gaps.md)).
 - `next_owner_id`: one each in the Vulkan, D3D12, Metal and null backends.
 - The handle tag, stamp and lookup functions: `crcbl-dx12`'s and `crcbl-vk`'s
   `handle.rs`, and their twins in `crcbl-mtl`'s `handle.rs`.

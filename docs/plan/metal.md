@@ -217,11 +217,6 @@ All are proved by CI unless said otherwise.
 - **H5: show a GPU-side wait orders two submissions** (Any; the paravirtual
   device may not be able to). The one test shows that a wait does not wedge the
   queue and that a host signal opens it. After N8.
-- **H7: hold the seam's image rules** (Any). `create_image` takes
-  `mip_levels == 0` as one, refuses no mip count past the full chain and accepts
-  a multisampled image that is not 2D; its sampler floor lets NaN anisotropy
-  through; view counts are clamped where the seam refuses them. Details in
-  [seam coverage](../backlog/gpu-seam-coverage-gaps.md). After N8 and N23.
 - **H8: a failed command buffer must not finish a timeline value** (Any: a
   deliberately failed buffer may work on CI's device). `SemaphoreEntry::reached`
   counts it as finished, so `poll_readback` with `after` and `wait_semaphores`

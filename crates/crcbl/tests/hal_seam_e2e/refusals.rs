@@ -747,21 +747,16 @@ fn a_surface_offers_an_srgb_format_and_preferred_format_picks_it() {
 ///
 /// `1.0` is the value that *disables* anisotropy, so there is nothing below it
 /// left to ask for — a smaller number is a caller's arithmetic, not a request.
-/// The seam had only ever stated the ceiling; `crcbl-vk`, `crcbl-mtl` and
-/// `crcbl-dx12` each refused the floor from their own copy while the null
-/// backend and `crcbl-webgpu` served it.
+/// The seam had only ever stated the ceiling; the backends each refused the
+/// floor from their own copy while the null backend and `crcbl-webgpu` served
+/// it, and all now call `SamplerDesc::check_anisotropy_floor`. A NaN is refused
+/// by that floor too; `crcbl-hal`'s unit tests and `crcbl-mtl`'s
+/// `metal_samplers_reject_anisotropy_outside_the_reported_cap` hold it.
 ///
 /// **This also stands over `crcbl-vk`'s wiring, which nothing was watching.**
 /// Removing its floor call leaves both GPU suites green — every caller in the
 /// tree passes `1.0` or the device's own limit — so the rule was held up by
 /// review alone.
-///
-/// **The NaN arm is deliberately not here.** `SamplerDesc::check_anisotropy_floor`
-/// refuses a NaN, because it compares false against every bound and would
-/// otherwise reach a driver unexamined, but `crcbl-mtl` spells its floor
-/// `anisotropy < 1.0` — which is false for NaN — so it still passes one
-/// through. Asserting it here would fail on macOS for a gap on a backend nobody
-/// is working on; `docs/backlog/gpu-seam-coverage-gaps.md` carries it instead.
 #[test]
 #[ignore = "needs a real GPU and a backend pin; run tests/run-hal-seam-e2e.sh"]
 fn a_sampler_below_the_anisotropy_floor_is_refused() {
@@ -804,10 +799,9 @@ fn a_sampler_below_the_anisotropy_floor_is_refused() {
 /// **A sampler above the device's anisotropy ceiling is refused.**
 ///
 /// The other half of the floor rule, and the half nothing drove. `crcbl-vk`,
-/// `crcbl-dx12` and the null backend call
-/// `SamplerDesc::check_anisotropy_ceiling`, and `crcbl-mtl` spells
-/// `anisotropy > cap` in its own `create_sampler` — four backends refusing, and
-/// no test anywhere asking one of them to. The capability exercise
+/// `crcbl-dx12`, `crcbl-mtl` and the null backend call
+/// `SamplerDesc::check_anisotropy_ceiling` — four backends refusing, and no
+/// test anywhere asking one of them to. The capability exercise
 /// `exercise_sampler_anisotropy` asks for exactly the device's limit, which is
 /// the last accepting value, so it drives the ceiling right up to it and never
 /// over.
@@ -1162,11 +1156,10 @@ fn a_view_of_an_acquired_frame_is_checked_against_the_frame() {
 /// frame ran. `Extent3d::height` has always documented "1 for `ImageType::D1`";
 /// a multisampled image having exactly one mip is
 /// `VUID-VkImageCreateInfo-samples-02257` and is in `MTLTextureDescriptor`'s and
-/// D3D12's headers too. `crcbl-mtl` and `crcbl-dx12` refused both from their own
-/// copies of the rules, while `crcbl-vk`, the null backend and `crcbl-webgpu`
-/// served them, because the seam's `ImageDesc::check` — the only thing those
-/// three consult — did not state either one. This is the test that stops the
-/// answer depending on the backend again.
+/// D3D12's headers too. The seam's `ImageDesc::check` now states both, and every
+/// backend except `crcbl-dx12` calls it; `crcbl-dx12` still refuses both from
+/// its own copy. This is the test that stops the answer depending on the
+/// backend again.
 ///
 /// **The accepting arms are half the test.** A `check` that refused every image
 /// would satisfy both refusals and leave the engine unable to make a texture;
@@ -1174,15 +1167,13 @@ fn a_view_of_an_acquired_frame_is_checked_against_the_frame() {
 /// rules refuse the shape rather than the kind.
 ///
 /// **The wording is not asserted**, for the reason
-/// [`an_indirect_draw_at_a_misaligned_offset_is_refused`] gives: the two
-/// deferred backends word these refusals their own way, so only the error kind
-/// is common ground.
+/// [`an_indirect_draw_at_a_misaligned_offset_is_refused`] gives: `crcbl-dx12`
+/// words these refusals its own way, so only the error kind is common ground.
 ///
 /// A multisampled image also has to be two-dimensional, and that rule is
-/// deliberately **not** here: `crcbl-mtl` and `crcbl-dx12` do not check it, so
-/// asserting it agnostically would fail on Windows and macOS for a gap on
-/// backends nobody is working on. `docs/backlog/gpu-seam-coverage-gaps.md`
-/// carries it.
+/// deliberately **not** here: `crcbl-dx12` does not check it, so asserting it
+/// agnostically would fail on Windows for a gap on a backend nobody is working
+/// on. `docs/backlog/gpu-seam-coverage-gaps.md` carries it.
 #[test]
 #[ignore = "needs a real GPU and a backend pin; run tests/run-hal-seam-e2e.sh"]
 fn an_image_of_an_impossible_shape_is_refused() {

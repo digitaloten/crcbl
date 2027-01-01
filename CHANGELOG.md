@@ -116,6 +116,13 @@ effect, test-only and docs-only changes, CI repairs — is deliberately left out
 
 ### Fixed
 
+- **`crcbl-mtl` holds the seam's image, view and sampler rules.** `create_image`
+  and `create_image_view` call `ImageDesc::check` and `ImageViewDesc::check`,
+  refusing a zero or over-long mip count, a multisampled non-2D image and an
+  out-of-range view subrange instead of clamping them; `create_sampler` calls
+  `SamplerDesc::check_anisotropy_floor` and `check_anisotropy_ceiling`, so a NaN
+  anisotropy is refused. Its `resolve_count` helper is gone, and `crcbl-dx12`
+  keeps its own copy of the rules.
 - **`crcbl-mtl` refuses a writable storage binding of host memory.** A
   `BindingKind::StorageBuffer { read_only: false }` slot given a `HostUpload` or
   `HostReadback` buffer now answers `HalError::InvalidDescriptor` on
