@@ -10,10 +10,9 @@
 //! them.
 //!
 //! It is a **Vulkan** module rather than an agnostic one for the reason the
-//! seam suite cannot cover: `crcbl-mtl` silently clamps a zero mip count to one
-//! and `crcbl-dx12` does not check it at all, so an agnostic test would redden
-//! two deferred backends' jobs. `docs/backlog/gpu-seam-coverage-gaps.md`
-//! carries that.
+//! seam suite cannot cover: `crcbl-dx12` does not check a zero mip count at
+//! all, so an agnostic test would redden a deferred backend's job.
+//! `docs/backlog/gpu-seam-coverage-gaps.md` carries that.
 
 use crate::harness::Headless;
 use crcbl_hal::{

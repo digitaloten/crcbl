@@ -900,19 +900,5 @@ fn build_pack_pipeline(
     Ok(raw)
 }
 
-/// Resolves a seam subresource count against the object's real extent.
-///
-/// [`ImageSubresourceRange::ALL`](crcbl_hal::ImageSubresourceRange::ALL) means
-/// "every remaining one", and a count that runs past the end is clamped rather
-/// than refused — the request is satisfiable, just wider than the object, and
-/// Metal would raise on the raw number.
-fn resolve_count(requested: u32, base: NSUInteger, total: NSUInteger) -> NSUInteger {
-    let remaining = total.saturating_sub(base);
-    if requested == crcbl_hal::ImageSubresourceRange::ALL {
-        return remaining;
-    }
-    (requested as NSUInteger).min(remaining)
-}
-
 #[cfg(test)]
 pub(crate) mod tests;
