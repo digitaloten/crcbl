@@ -116,6 +116,13 @@ effect, test-only and docs-only changes, CI repairs — is deliberately left out
 
 ### Fixed
 
+- **`crcbl-mtl` holds the seam's image, view and sampler rules.** `create_image`
+  and `create_image_view` call `ImageDesc::check` and `ImageViewDesc::check`,
+  refusing a zero or over-long mip count, a multisampled non-2D image and an
+  out-of-range view subrange instead of clamping them; `create_sampler` calls
+  `SamplerDesc::check_anisotropy_floor` and `check_anisotropy_ceiling`, so a NaN
+  anisotropy is refused. Its `resolve_count` helper is gone, and `crcbl-dx12`
+  keeps its own copy of the rules.
 - **`crcbl-mtl` drains the autorelease objects its seam calls create, except the
   four calls that create shader modules and pipelines.** A headless 10,000-frame
   run peaked at 493 MB for sandbox and 550 MB for lantern, against 585 and 791

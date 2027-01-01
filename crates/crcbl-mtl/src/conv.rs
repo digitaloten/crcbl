@@ -353,10 +353,10 @@ pub(crate) fn view_texture_type(
 ///
 /// **On 2026-09-03 the seam took it away**, because no backend delivered it as
 /// they create images and D3D12 structurally cannot without a typeless
-/// resource. A view's format must now equal its image's, `ImageViewDesc::check`
-/// refuses anything else before a backend sees it, and this backend's
-/// `create_image_view` refuses it again. So the flag now buys a permission
-/// nothing can reach, and it is not free: `PixelFormatView` can cost lossless
+/// resource. A view's format must now equal its image's, and
+/// `ImageViewDesc::check` refuses anything else before a backend sees it. So
+/// the flag now buys a permission nothing can reach, and it is not free:
+/// `PixelFormatView` can cost lossless
 /// bandwidth compression on some Apple GPUs. It is off.
 ///
 /// Turning it back on is the second half of offering reinterpretation for real,

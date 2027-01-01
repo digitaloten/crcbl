@@ -3046,14 +3046,16 @@ be the only guard for a rule the fifth is the most likely to break. Both
 `BufferDesc::size` (2026-08-24, where `crcbl-webgpu` alone served a zero) and
 this view-format rule diverged exactly there.
 
-## Two deferred backends keep their own copy of the image rules (2026-08-24)
+## One deferred backend keeps its own copy of the image rules (2026-08-24)
 
 Record; the coverage gap it leaves is in
 [seam coverage gaps](backlog/gpu-seam-coverage-gaps.md). `ImageDesc::check`
 lives on the seam (`crcbl-hal/src/resource.rs`), lifted verbatim out of the null
-backend, and is now called by the null backend, by `crcbl-webgpu` and by
-`crcbl-vk`. `crcbl-mtl` (`device/resources.rs`) and `crcbl-dx12` (`validate.rs`)
-still carry their own, with their own wording.
+backend, and is now called by the null backend, `crcbl-webgpu`, `crcbl-vk` and
+`crcbl-mtl`. `crcbl-mtl` consolidated on 2027-01-01 onto `ImageDesc::check`,
+`ImageViewDesc::check` and `SamplerDesc::check_anisotropy_floor` /
+`check_anisotropy_ceiling`, deleting its `resolve_count` and fixing NaN
+anisotropy; only `crcbl-dx12` (`validate.rs`) keeps its own copy and wording.
 
 **The audit that consolidating `crcbl-vk` forced is the point of this entry**,
 because the copies had in fact drifted, in different directions:
@@ -3062,17 +3064,20 @@ because the copies had in fact drifted, in different directions:
   `.max(1)` on the way to `vkCreateImage`. Fixed, and covered by
   `an_image_descriptor_the_seam_refuses_never_reaches_the_driver` in
   `crates/crcbl-vk/tests/vk_e2e/resources.rs`.
-- **`crcbl-mtl` silently clamps a zero to one** —
-  `let mip_levels = desc.mip_levels.max(1);` in its `create_image`. That is
+- **`crcbl-mtl` silently clamped a zero to one** with
+  `let mip_levels = desc.mip_levels.max(1);` in its `create_image`. That was
   worse than an absent check: the caller asked for something the seam calls a
-  bug and got a working image, so nothing will ever tell them.
-- **`crcbl-dx12` does not check it either.** Its `validate.rs` checks
-  `samples > 1 && mip_levels > 1` and nothing about zero.
+  bug and got a working image, so nothing would ever tell them. Fixed by calling
+  `ImageDesc::check`; its `create_image_view` now calls `ImageViewDesc::check`
+  (refusing counts rather than clamping) and its `create_sampler` calls
+  `SamplerDesc::check_anisotropy_floor` and `check_anisotropy_ceiling`.
+- **`crcbl-dx12` does not check a zero mip count either.** Its `validate.rs`
+  checks `samples > 1 && mip_levels > 1` and nothing about zero.
 
-Both are DEFERRED, so these are records rather than tasks. Consolidating them
-means changing the wording their own tests assert, on two backends this machine
-cannot run — one CI round trip each — so it is one slice per backend when work
-resumes.
+`crcbl-dx12` is still DEFERRED, so this is a record rather than a task.
+Consolidating it means changing the wording its own tests assert, on a backend
+this machine cannot run — one CI round trip — so it is a slice of its own when
+work resumes.
 
 ## `crcbl-mtl` still takes a writable storage binding of host memory (2026-08-24)
 
