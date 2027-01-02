@@ -109,6 +109,7 @@ deletes its file and its line.
 - [D3D12 is held against a golden only, never a live render](gpu-dx12-golden-only.md)
 - [Lost devices: what is unchecked](gpu-lost-device-gaps.md)
 - [Metal timestamp reads do not wait for the GPU](gpu-metal-query-reads-do-not-wait.md)
+- [Multi-draw without its grant is not refused](gpu-multi-draw-not-refused.md)
 - [Backend parity: the rows `REVIEWED_BLOCKERS` still lists](gpu-parity-blockers.md)
 - [Timestamp reads: what the dx12 and vk fixes left open](gpu-query-readback-gaps.md)
 - [HAL seam: contracts that are unstated or that no test observes](gpu-seam-coverage-gaps.md)
