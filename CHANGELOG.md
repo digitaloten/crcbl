@@ -25,6 +25,9 @@ effect, test-only and docs-only changes, CI repairs — is deliberately left out
 
 ### Breaking
 
+- **`crcbl_inventory::CatalogError` is an enum.** A RON failure is its `Parse`
+  variant with public `line`, `column` and `message` fields, which replace the
+  methods of those names; `TooManyItems` and `TooManyTags` are new.
 - **`crcbl-webgpu`'s three request types are renamed:** `AdapterProbe` →
   `AdapterRequest`, `DeviceProbe` → `DeviceRequest`, and `SurfaceCapsProbe` →
   `SurfaceCapsRequest`. Their variants and methods are unchanged.
@@ -121,6 +124,11 @@ effect, test-only and docs-only changes, CI repairs — is deliberately left out
   `Features::DRAW_INDIRECT_COUNT`, and `draw_mesh_tasks` and
   `draw_mesh_tasks_indirect` without `Features::MESH_SHADER`, now make `finish`
   return `HalError::Unsupported` naming the call.
+- **An item catalogue too big for its ids is refused.** Past `MAX_CATALOG_TAGS`
+  distinct tags the excess ones all became the same `Tag` and their names were
+  lost on writing; past `MAX_CATALOG_ITEMS` items, `len` counted rows that
+  `items` left out and `id_of` could not name. Parsing and deserializing now
+  fail instead.
 - **`crcbl-mtl` holds the seam's image, view and sampler rules.** `create_image`
   and `create_image_view` call `ImageDesc::check` and `ImageViewDesc::check`,
   refusing a zero or over-long mip count, a multisampled non-2D image and an

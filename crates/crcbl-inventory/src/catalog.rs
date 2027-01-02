@@ -1,11 +1,23 @@
 //! The item table: what an item is, and the file it is written in.
 
+use std::collections::{
+    BTreeMap,
+    BTreeSet,
+};
+
 use serde::{
     Deserialize,
     Serialize,
 };
 
 use crate::shape::Shape;
+
+/// The most items one [`Catalog`] holds: one per [`ItemId`].
+pub const MAX_CATALOG_ITEMS: usize = u16::MAX as usize + 1;
+
+/// The most distinct tags one [`Catalog`] holds: one per [`Tag`]. Items sharing
+/// a tag count it once.
+pub const MAX_CATALOG_TAGS: usize = u16::MAX as usize + 1;
 
 /// A word an item carries and a grid can be built to accept — `helmet`,
 /// `optic`, `medical`.
@@ -100,7 +112,7 @@ impl ItemDef {
 /// file order — there is no `HashMap` in this crate, for the reason the crate
 /// docs give, and a catalogue is tens of entries rather than thousands.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-#[serde(from = "CatalogFile", into = "CatalogFile")]
+#[serde(try_from = "CatalogFile", into = "CatalogFile")]
 pub struct Catalog {
     items: Vec<ItemDef>,
     tags: Vec<String>,
@@ -111,13 +123,17 @@ impl Catalog {
     ///
     /// # Errors
     ///
-    /// [`CatalogError`] if the text is not RON, or is RON that is not a
+    /// [`CatalogError::Parse`] if the text is not RON, or is RON that is not a
     /// catalogue: an unknown field, a footprint past [`MAX_SHAPE`](crate::MAX_SHAPE),
-    /// a missing bracket. The error names the line and the column ron stopped
-    /// at and carries ron's own message, which is what holds the offending
-    /// field's name.
+    /// a missing bracket. It names the line and the column ron stopped at and
+    /// carries ron's own message, which is what holds the offending field's
+    /// name.
+    ///
+    /// [`CatalogError::TooManyItems`] past [`MAX_CATALOG_ITEMS`] items, and
+    /// [`CatalogError::TooManyTags`] past [`MAX_CATALOG_TAGS`] distinct tags.
     pub fn from_ron(text: &str) -> Result<Self, CatalogError> {
-        ron::from_str(text).map_err(CatalogError::from_spanned)
+        let file: CatalogFile = ron::from_str(text).map_err(CatalogError::from_spanned)?;
+        Self::try_from(file)
     }
 
     /// Writes the catalogue back out, deterministically.
@@ -258,9 +274,27 @@ struct ItemFile {
     colour: [f32; 4],
 }
 
-impl From<CatalogFile> for Catalog {
-    fn from(file: CatalogFile) -> Self {
+impl TryFrom<CatalogFile> for Catalog {
+    type Error = CatalogError;
+
+    fn try_from(file: CatalogFile) -> Result<Self, CatalogError> {
+        if file.items.len() > MAX_CATALOG_ITEMS {
+            return Err(CatalogError::TooManyItems {
+                count: file.items.len(),
+            });
+        }
+        let distinct = file
+            .items
+            .iter()
+            .flat_map(|item| &item.tags)
+            .collect::<BTreeSet<_>>()
+            .len();
+        if distinct > MAX_CATALOG_TAGS {
+            return Err(CatalogError::TooManyTags { count: distinct });
+        }
+
         let mut tags: Vec<String> = Vec::new();
+        let mut interned: BTreeMap<String, Tag> = BTreeMap::new();
         let items = file
             .items
             .into_iter()
@@ -271,14 +305,12 @@ impl From<CatalogFile> for Catalog {
                     .tags
                     .into_iter()
                     .map(|name| {
-                        let index =
-                            tags.iter()
-                                .position(|held| *held == name)
-                                .unwrap_or_else(|| {
-                                    tags.push(name);
-                                    tags.len() - 1
-                                });
-                        Tag(u16::try_from(index).unwrap_or(u16::MAX))
+                        *interned.entry(name).or_insert_with_key(|name| {
+                            let index = u16::try_from(tags.len())
+                                .expect("the distinct tags were counted above");
+                            tags.push(name.clone());
+                            Tag(index)
+                        })
                     })
                     .collect(),
                 stack_max: item.stack_max,
@@ -287,7 +319,7 @@ impl From<CatalogFile> for Catalog {
                 colour: item.colour,
             })
             .collect();
-        Self { items, tags }
+        Ok(Self { items, tags })
     }
 }
 
@@ -317,42 +349,42 @@ impl From<Catalog> for CatalogFile {
 }
 
 /// Why a string is not a [`Catalog`].
-///
-/// ron's own [`SpannedError`](ron::error::SpannedError) reduced to the three
-/// things a person fixing the file needs, so a caller reporting it does not
-/// have to depend on ron's types. This is the shape
-/// `crcbl_render::stack::StackError` already has, and for the same reason.
 #[derive(Clone, Debug, PartialEq, Eq, crcbl_error::Error)]
-#[error("line {line}, column {column}: {message}")]
-pub struct CatalogError {
-    line: usize,
-    column: usize,
-    message: String,
+pub enum CatalogError {
+    /// The text is not a catalogue.
+    ///
+    /// ron's own [`SpannedError`](ron::error::SpannedError) reduced to the
+    /// three things a person fixing the file needs, so a caller reporting it
+    /// does not have to depend on ron's types. This is the shape
+    /// `crcbl_render::stack::StackError` already has, and for the same reason.
+    #[error("line {line}, column {column}: {message}")]
+    Parse {
+        /// Where the parser was when it gave up: the **start** of the span,
+        /// which for an unknown field is the field's own name rather than the
+        /// end of the document.
+        line: usize,
+        /// The column of `line`, 1-based as ron counts it.
+        column: usize,
+        /// What ron said, without the position it says it at.
+        message: String,
+    },
+    /// More items than an [`ItemId`] can name.
+    #[error("{count} items is past the {MAX_CATALOG_ITEMS} a catalogue can name")]
+    TooManyItems {
+        /// How many the file lists.
+        count: usize,
+    },
+    /// More distinct tags than a [`Tag`] can name.
+    #[error("{count} distinct tags is past the {MAX_CATALOG_TAGS} a catalogue can name")]
+    TooManyTags {
+        /// How many distinct tags the file's items carry.
+        count: usize,
+    },
 }
 
 impl CatalogError {
-    /// Where the parser was when it gave up: the **start** of the span, which
-    /// for an unknown field is the field's own name rather than the end of the
-    /// document.
-    #[must_use]
-    pub const fn line(&self) -> usize {
-        self.line
-    }
-
-    /// The column of [`line`](Self::line), 1-based as ron counts it.
-    #[must_use]
-    pub const fn column(&self) -> usize {
-        self.column
-    }
-
-    /// What ron said, without the position it says it at.
-    #[must_use]
-    pub fn message(&self) -> &str {
-        &self.message
-    }
-
     fn from_spanned(error: ron::error::SpannedError) -> Self {
-        Self {
+        Self::Parse {
             line: error.span.start.line,
             column: error.span.start.col,
             message: error.code.to_string(),
@@ -362,6 +394,8 @@ impl CatalogError {
 
 #[cfg(test)]
 mod tests {
+    use std::fmt::Write;
+
     use super::*;
 
     /// A catalogue in the shape `to_ron` writes: struct names on, four-space
@@ -482,26 +516,150 @@ mod tests {
 
         let unknown = Catalog::from_ron(&CANONICAL.replace("stack_max: 5", "stackmax: 5"))
             .expect_err("an unknown field is not a catalogue");
-        assert!(unknown.line() > 1, "the position is ron's, not zero");
-        assert!(unknown.column() >= 1);
+        let shown = unknown.to_string();
+        let CatalogError::Parse {
+            line,
+            column,
+            message,
+        } = unknown
+        else {
+            panic!("an unknown field is a parse error: {shown}");
+        };
+        assert!(line > 1, "the position is ron's, not zero");
+        assert!(column >= 1);
         assert!(
-            unknown.message().contains("stackmax"),
-            "ron's message names the field: {}",
-            unknown.message()
+            message.contains("stackmax"),
+            "ron's message names the field: {message}"
         );
         assert!(
-            unknown
-                .to_string()
-                .starts_with(&format!("line {}, column ", unknown.line())),
-            "{unknown}",
+            shown.starts_with(&format!("line {line}, column ")),
+            "{shown}"
         );
 
         let huge = Catalog::from_ron(&CANONICAL.replace("\"#\",", "\"#########\","))
             .expect_err("a footprint past the mask is not a catalogue");
         assert!(
-            huge.message().contains("footprint"),
-            "the shape's own refusal is what ron reports: {}",
-            huge.message()
+            huge.to_string().contains("footprint"),
+            "the shape's own refusal is what ron reports: {huge}"
         );
+    }
+
+    /// A catalogue file of one item per entry of `items`, each named and tagged
+    /// as its entry says.
+    fn file_of(items: impl Iterator<Item = (String, Vec<String>)>) -> String {
+        let mut text = String::from("Catalog(items: [");
+        for (name, tags) in items {
+            write!(
+                text,
+                "Item(name: {name:?}, shape: [\"#\"], tags: {tags:?}, stack_max: 1, \
+                 weight_g: 1, letter: 'i', colour: (1.0, 1.0, 1.0, 1.0)),"
+            )
+            .expect("writing into a String cannot fail");
+        }
+        text.push_str("])");
+        text
+    }
+
+    /// `count` items with distinct names and no tags.
+    fn items_file(count: usize) -> String {
+        file_of((0..count).map(|n| (format!("i{n}"), Vec::new())))
+    }
+
+    /// `count` distinct tags, spread over items of a few hundred each.
+    fn tags_file(count: usize) -> String {
+        let names: Vec<String> = (0..count).map(|n| format!("t{n}")).collect();
+        file_of(
+            names
+                .chunks(256)
+                .enumerate()
+                .map(|(n, tags)| (format!("i{n}"), tags.to_vec())),
+        )
+    }
+
+    #[test]
+    fn a_catalogue_of_as_many_items_as_ids_can_name_is_kept_whole() {
+        let catalog = Catalog::from_ron(&items_file(MAX_CATALOG_ITEMS)).expect("at the limit");
+        assert_eq!(catalog.len(), MAX_CATALOG_ITEMS);
+        assert_eq!(catalog.items().count(), MAX_CATALOG_ITEMS);
+        let last = format!("i{}", MAX_CATALOG_ITEMS - 1);
+        assert_eq!(catalog.id_of(&last), Some(ItemId(u16::MAX)));
+        assert_eq!(Catalog::from_ron(&catalog.to_ron()), Ok(catalog));
+    }
+
+    #[test]
+    fn a_catalogue_with_one_item_too_many_is_refused() {
+        let text = items_file(MAX_CATALOG_ITEMS + 1);
+        let refusal = Catalog::from_ron(&text).map(|catalog| catalog.len());
+        assert_eq!(
+            refusal,
+            Err(CatalogError::TooManyItems {
+                count: MAX_CATALOG_ITEMS + 1
+            })
+        );
+        assert_eq!(
+            refusal.map_err(|why| why.to_string()),
+            Err("65537 items is past the 65536 a catalogue can name".to_owned())
+        );
+        assert!(
+            ron::from_str::<Catalog>(&text).is_err(),
+            "deserializing refuses it too"
+        );
+    }
+
+    #[test]
+    fn as_many_distinct_tags_as_ids_can_name_are_kept_whole() {
+        let catalog = Catalog::from_ron(&tags_file(MAX_CATALOG_TAGS)).expect("at the limit");
+        let last = format!("t{}", MAX_CATALOG_TAGS - 1);
+        assert_eq!(catalog.tag(&last), Some(Tag(u16::MAX)));
+        assert_eq!(catalog.tag_name(Tag(u16::MAX)), Some(last.as_str()));
+        assert_eq!(Catalog::from_ron(&catalog.to_ron()), Ok(catalog));
+    }
+
+    #[test]
+    fn one_distinct_tag_too_many_is_refused() {
+        let text = tags_file(MAX_CATALOG_TAGS + 1);
+        let refusal = Catalog::from_ron(&text).map(|catalog| catalog.len());
+        assert_eq!(
+            refusal,
+            Err(CatalogError::TooManyTags {
+                count: MAX_CATALOG_TAGS + 1
+            })
+        );
+        assert_eq!(
+            refusal.map_err(|why| why.to_string()),
+            Err("65537 distinct tags is past the 65536 a catalogue can name".to_owned())
+        );
+        assert!(
+            ron::from_str::<Catalog>(&text).is_err(),
+            "deserializing refuses it too"
+        );
+    }
+
+    #[test]
+    fn the_tag_limit_counts_distinct_tags_and_not_occurrences() {
+        let tags = ["a".to_owned(), "b".to_owned()];
+        let per_item = MAX_CATALOG_TAGS / 256 + 1;
+        let repeated: Vec<String> = tags.iter().cycle().take(per_item).cloned().collect();
+        let text = file_of((0..256).map(|n| (format!("i{n}"), repeated.clone())));
+        let catalog = Catalog::from_ron(&text).expect("two distinct tags");
+        let occurrences: usize = catalog.items().map(|(_, item)| item.tags().len()).sum();
+        assert!(occurrences > MAX_CATALOG_TAGS);
+        assert_eq!(catalog.tag("a"), Some(Tag(0)));
+        assert_eq!(catalog.tag("b"), Some(Tag(1)));
+        assert_eq!(catalog.tag_name(Tag(2)), None);
+    }
+
+    #[test]
+    fn a_duplicate_name_finds_the_first_item_of_that_name() {
+        let text = file_of(
+            ["a", "b", "a"]
+                .into_iter()
+                .map(|n| (n.to_owned(), Vec::new())),
+        );
+        let catalog = Catalog::from_ron(&text).expect("duplicate names are valid");
+        assert_eq!(catalog.len(), 3);
+        assert_eq!(catalog.id_of("a"), Some(ItemId(0)));
+        let key = catalog.key(ItemId(2)).expect("the third item is there");
+        assert_eq!(catalog.by_key(key), Some(ItemId(0)));
     }
 }

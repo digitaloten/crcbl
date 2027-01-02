@@ -209,7 +209,6 @@ deletes its file and its line.
 - [infr's image generation needs from crcbl-image](image-infr-generation.md)
 - [crcbl-image JPEG differs from libjpeg-turbo on some files](image-jpeg-libjpeg-differences.md)
 - [SVG rendering: what is refused or unverified](image-svg-gaps.md)
-- [Item catalogues past `u16` are accepted and corrupted](inventory-catalog-limits.md)
 - [Grid inventory: what the kit does not have yet](inventory-kit-gaps.md)
 - [Loading, import and cooking: unpriced candidates](perf-candidates-loading.md)
 - [glTF import: extensions and attributes not read](scene-gltf-import-gaps.md)

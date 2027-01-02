@@ -62,6 +62,12 @@
 //! that map, only [`Grid::place`] grows anything, and only when no removed slot
 //! is free to reuse.
 //!
+//! **A catalogue past what its ids can name is refused**, not saturated or
+//! truncated: [`MAX_CATALOG_ITEMS`] items and [`MAX_CATALOG_TAGS`] distinct
+//! tags, both the whole `u16` range since neither [`ItemId`] nor [`Tag`] keeps a
+//! value as a sentinel. A tag carried by many items counts once, and duplicate
+//! item names stay valid, the first one winning the lookup.
+//!
 //! **A catalogue is written with one pinned newline.** [`Catalog::to_ron`]
 //! fixes `\n` rather than taking [`ron::ser::PrettyConfig`]'s default, which is
 //! `\r\n` on Windows, for the reason `crcbl_render::stack::CameraStack`'s
@@ -108,6 +114,8 @@ pub use catalog::{
     CatalogError,
     ItemDef,
     ItemId,
+    MAX_CATALOG_ITEMS,
+    MAX_CATALOG_TAGS,
     Tag,
 };
 pub use command::{

@@ -101,8 +101,8 @@ that produced is below.
 ### The kit's model decisions, as built (2026-09-07)
 
 `crates/crcbl-inventory` is the model half of `docs/plan/inventory.md`, built
-from shard under option 1 above. Five decisions are in the crate header and are
-recorded here so they are not re-derived:
+from shard under option 1 above. The decisions in the crate header are recorded
+here so they are not re-derived:
 
 - **A footprint is an `8×8` bitmask in one `u64`** (`Shape`, `MAX_SHAPE`).
   Sixty-four bits is exactly the word, so turning a footprint is arithmetic and
@@ -121,6 +121,11 @@ recorded here so they are not re-derived:
   match. Lookups are linear scans over `Vec`s in file order.
 - **The read paths allocate nothing** — `can_place`, `find_slot`, `at`, `slot`,
   `slots`. Occupancy is a `Vec<u16>` sized once at `Grid::new`.
+- **A catalogue past what its ids can name is refused**, not saturated or
+  truncated: `MAX_CATALOG_ITEMS` items and `MAX_CATALOG_TAGS` distinct tags,
+  both the whole `u16` range since neither `ItemId` nor `Tag` keeps a value as a
+  sentinel. A tag carried by many items counts once, and duplicate item names
+  stay valid, the first one winning the lookup.
 - **`Catalog::to_ron` pins `\n`**, as `crcbl_render::stack::CameraStack`'s
   writer does: `ron::ser::PrettyConfig`'s default is `\r\n` on Windows, and a
   writer whose output depends on the host is not one a data file can be kept in
