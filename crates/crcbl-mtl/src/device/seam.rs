@@ -258,9 +258,14 @@ impl Device for MetalDevice {
     /// absolute ranges, so the seam's
     /// [`ImageSubresourceRange::ALL`](crcbl_hal::ImageSubresourceRange::ALL)
     /// sentinel is resolved here against the texture's own level and slice
-    /// counts, read back off the object rather than remembered. The texture's
-    /// `textureType` is read the same way, because it is what decides whether
-    /// the seam's `D2` view is a multisampled one — see `conv::view_texture_type`.
+    /// counts, read back off the object rather than remembered.
+    /// `ImageViewDesc::check` verifies `desc.format` against the image's format
+    /// and the subresource range against the texture's level and slice counts
+    /// (without clamping), so the resolved mip and layer ranges are in bounds;
+    /// `view_type` is not checked against the image type or slice count
+    /// (`docs/backlog/gpu-seam-coverage-gaps.md`). The texture's `textureType`
+    /// is read the same way, because it is what decides whether the seam's `D2`
+    /// view is a multisampled one — see `conv::view_texture_type`.
     ///
     /// A view that reinterprets nothing is the image's own texture rather than a
     /// second object; the block after the range checks argues why.

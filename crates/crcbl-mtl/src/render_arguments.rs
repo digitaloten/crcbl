@@ -37,11 +37,9 @@ fn final_argument_writes(
 /// one ordered list. Replacing an entry moves it to the end, preserving which
 /// write wins even when the caller switches between incompatible layouts whose
 /// table slots overlap.
-// Group masks cover five independent native stages. Boxing them would add an
-// allocation to every remembered group in this render replay hot path.
 #[expect(
     clippy::large_enum_variant,
-    reason = "boxing the group's stage mask would allocate for every remembered group"
+    reason = "boxing the group's five-stage mask would allocate for every remembered group"
 )]
 pub(crate) enum RenderArgument<'a, G> {
     Group {
@@ -111,6 +109,7 @@ pub(crate) struct RenderArguments<'a, G> {
 }
 
 impl<'a, G> RenderArguments<'a, G> {
+    /// Creates an empty argument list with no bound pipeline mask.
     pub(crate) fn new() -> Self {
         Self {
             arguments: Vec::new(),
@@ -191,7 +190,7 @@ impl<'a, G> RenderArguments<'a, G> {
 }
 
 #[cfg(test)]
-mod render_replay_tests {
+mod tests {
     use super::*;
 
     #[derive(Debug, PartialEq, Eq)]

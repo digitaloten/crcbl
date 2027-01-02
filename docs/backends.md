@@ -3058,10 +3058,10 @@ Record; the coverage gap it leaves is in
 [seam coverage gaps](backlog/gpu-seam-coverage-gaps.md). `ImageDesc::check`
 lives on the seam (`crcbl-hal/src/resource.rs`), lifted verbatim out of the null
 backend, and is now called by the null backend, `crcbl-webgpu`, `crcbl-vk` and
-`crcbl-mtl`. `crcbl-mtl` consolidated on 2027-01-01 onto `ImageDesc::check`,
+`crcbl-mtl` (which consolidated on 2027-01-01 onto `ImageDesc::check`,
 `ImageViewDesc::check` and `SamplerDesc::check_anisotropy_floor` /
 `check_anisotropy_ceiling`, deleting its `resolve_count` and fixing NaN
-anisotropy; only `crcbl-dx12` (`validate.rs`) keeps its own copy and wording.
+anisotropy); only `crcbl-dx12` (`validate.rs`) keeps its own copy and wording.
 
 **The audit that consolidating `crcbl-vk` forced is the point of this entry**,
 because the copies had in fact drifted, in different directions:
@@ -4575,7 +4575,7 @@ Three functions stay whole as exhaustive matches: `crcbl-dx12`'s
 `VkDevice::open` stays one body because its `pNext` chain borrows local feature
 structs, and its `DeviceInner::drop` stays one body because it is a destruction
 order a reader checks in one place. The module layout produced by the slices is
-in the crate docs, and `README.md`'s Layout maps the crates.
+in the modules' own docs, and `README.md`'s Layout maps the crates.
 
 CI still does not run D3D12 on hardware (`windows` uses WARP only; an RX 7900
 XTX failed 158 tests WARP passed before two fixes, 2026-09-22; see
